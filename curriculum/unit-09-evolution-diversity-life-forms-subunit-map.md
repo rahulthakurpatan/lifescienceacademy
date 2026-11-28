@@ -96,7 +96,7 @@ Trace plant evolution from aquatic ancestors to diverse land plants, comparing m
 Explore animal evolutionary relationships through comparative body plans, embryological characteristics, anatomical organisation and the diversification of major invertebrate and vertebrate lineages, including their ecological and biological importance.
 
 - 9.G.01 — **[Origin of Animals, Fundamental Body Plans and Early Animal Diversity](../origin-of-animals-fundamental-body-plans-and-early-animal-diversity.html):** Connect animal origins and choanoflagellate relationships with symmetry, germ layers, body cavities, segmentation and the diversity of Porifera, Placozoa, Cnidaria and Ctenophora.
-- 9.G.02 — **Spiralian Diversity and Comparative Organisation:** Compare Platyhelminthes, Rotifera, Nemertea, Annelida, Mollusca and lophophorate lineages, relating body organisation, reproduction, larvae and evolutionary relationships.
+- 9.G.02 — **[Spiralian Diversity and Comparative Organisation](../spiralian-diversity-and-comparative-organisation.html):** Compare Platyhelminthes, Rotifera, Nemertea, Annelida, Mollusca and lophophorate lineages, relating body organisation, reproduction, larvae and evolutionary relationships.
 - 9.G.03 — **Ecdysozoan Diversity and Arthropod Evolution:** Relate moulting and cuticular organisation to Nematoda, Nematomorpha, Onychophora, Tardigrada and Arthropoda, comparing major arthropod lineages and insect metamorphosis.
 - 9.G.04 — **Deuterostome Diversity, Chordate Origins and Evolution of Fishes:** Compare echinoderms, hemichordates, tunicates, cephalochordates, jawless and jawed fishes, connecting deuterostome relationships with vertebrate innovations.
 - 9.G.05 — **Tetrapod Evolution and Diversity of Amphibians and Reptiles:** Trace the transition to land, amphibian diversification, metamorphosis and the amniotic egg, comparing turtles, lepidosaurs, crocodilians and extinct archosaurs.
@@ -380,3 +380,11 @@ Published source: [Origin of Land Plants and Diversity of Bryophytes](../origin-
 - 14,349 genuine teaching words; 117 unique paragraphs; 10 theory sections; 13 SVGs (1 graph); 4 tables; 8 worked examples; 54 explained questions (24 B, 24 C, 6 SET); 16 misconceptions; 14 recall prompts; 12 references; internal static QA 95/100.
 - Reconciled source progress: Academy 483/723; Unit 09 32/43; Subunit 9.F 6/8. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.F: 9.F.04 — Angiosperm Diversity and Evolutionary Classification. All existing linked nodes preserved.
 - Audit: `curriculum/qa/9.F.06-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.G.02
+
+- Chapter: [Spiralian Diversity and Comparative Organisation](../spiralian-diversity-and-comparative-organisation.html).
+- Saved academic QA: 14,797 teaching words; 15 SVGs; 54 explained questions (24 B, 24 C, 6 SET); 20 misconceptions; 18 active recall prompts; internal gate 95/100.
+- Repository integration: Academy 484/723; Unit 09 33/43; Subunit 9.G 2/7. Next subunit node: 9.G.03 — Ecdysozoan Diversity and Arthropod Evolution. Earliest unpublished Unit 09 node: 9.A.07.
+- Audit: [saved-HTML and review record](qa/9.G.02-publication-audit.md). Pages deployment/live verification pending at publication.

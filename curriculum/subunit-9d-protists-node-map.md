@@ -16,7 +16,7 @@ Explore the diverse eukaryotic lineages traditionally grouped as protists, compa
 
 ## Node contracts
 
-### 9.D.01 — Protist Diversity and Eukaryotic Classification
+### 9.D.01 — [Protist Diversity and Eukaryotic Classification](../protist-diversity-and-eukaryotic-classification.html)
 
 **Student-facing description:** Compare protist cellular organisation, locomotion, nutrition and reproduction, connecting traditional groupings with modern eukaryotic lineages and plastid origins.
 
@@ -82,3 +82,11 @@ Explore the diverse eukaryotic lineages traditionally grouped as protists, compa
 - Retain all approved topic scopes, particularly merged 9.A and 9.G nodes. Organise dense chapters using internal sections; do not reduce breadth to equalise word counts. Compare traditional exam terminology with modern evidence and taxonomic uncertainty. Branching descent, not a ladder of modern organisms.
 - Boundaries: Unit 1 biochemical pathways, Unit 2 cellular structure and microbial physiology, Unit 3 molecular mechanisms, Unit 4 pathogen/immune interactions, Unit 5 detailed development, Unit 6 plant physiology, Unit 7 animal physiology, Unit 8 inheritance and population-genetic prerequisites, Unit 10 detailed ecology/conservation/behaviour, Unit 11 computational algorithms, Unit 12 industrial biotechnology. Focus on evolutionary inference, diagnostic diversity, life cycles and comparative organisation.
 - No clinical prescriptions or operational pathogen manipulation. Future lessons must distinguish established findings, models and hypotheses, and verify conservation status from authoritative sources.
+
+
+## Publication checkpoint — 2026-11-28 — 9.D.01
+
+- [9.D.01 — Protist Diversity and Eukaryotic Classification](https://rahulthakurpatan.github.io/lifescienceacademy/protist-diversity-and-eukaryotic-classification.html) — production source publication; Pages/live verification pending.
+- 14,431 qualifying teaching words; 150 unique paragraphs; 12 SVGs (one theoretical graph); 7 tables; 12 worked quantitative examples; 50 explained questions (20 B, 25 C, 5 SET); 18 misconceptions; 15 active-recall prompts; 16 references; internal static QA 95/100.
+- Reconciled source progress: Academy 466/723; Unit 09 15/43; Subunit 9.D 1/5. Earliest pending Unit 09: 9.A.07; earliest pending in 9.D: 9.D.02 — Green Algae, Red Algae and Primary Plastid Lineages.
+- Audit: `curriculum/qa/9.D.01-publication-audit.md`.

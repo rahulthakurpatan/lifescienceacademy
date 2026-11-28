@@ -115,3 +115,12 @@ Explore the origin and diversification of life, from prebiotic chemical evolutio
 - Reconciled source progress: Academy 452/723; Unit 09 1/43; Subunit 9.A 1/7.
 - Earliest pending in 9.A: 9.A.01 — Foundations and Historical Development of Evolutionary Biology; planned and non-clickable until ready.
 - Audit: `curriculum/qa/9.A.02-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.A.04
+
+- [9.A.04 — Population Genetics and Mechanisms of Evolution](https://rahulthakurpatan.github.io/lifescienceacademy/population-genetics-and-mechanisms-of-evolution.html) — production source publication; Pages/live verification pending.
+- 13,905 qualifying teaching words (14,205 lexical; 14,147 whitespace); 13 original SVGs (9 graphs), 5 tables, 9 worked examples, 56 explained questions (24 B, 24 C, 8 SET/integrated), 20 misconceptions, 15 recall prompts, 17 references; internal static QA 95/100.
+- Reconciled source progress: Academy 456/723; Unit 09 5/43; Subunit 9.A 5/7; prior linked nodes preserved.
+- Earliest pending in 9.A: 9.A.01 — Foundations and Historical Development of Evolutionary Biology.
+- Audit: `curriculum/qa/9.A.04-publication-audit.md`.

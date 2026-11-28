@@ -336,3 +336,12 @@ Mendelian foundations → modified inheritance and linkage → gene function and
 - Reconciled source progress: Academy 429/723; Unit 08 25/36; Subunit 8.C 7/8.
 - Earliest pending in 8.C and Unit 08: 8.C.03 — Molecular Markers and Genetic Mapping Methods. Global: 7.L.04 — Adipose Tissue–Skeletal Muscle Communication and Energy Expenditure.
 - Audit: `curriculum/qa/8.C.05-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 8.C.03
+
+- [8.C.03 — Molecular Markers and Genetic Mapping Methods](https://rahulthakurpatan.github.io/lifescienceacademy/molecular-markers-and-genetic-mapping-methods.html) — committed source, Pages deployment verification pending.
+- Teaching words: 14,513; 12 original SVGs, 2 graphs, 6 tables, 52 questions (20 B, 25 C, 7 SET), 18 misconceptions, 15 active-recall prompts. Internal static QA: 95/100.
+- Academy: 441/723; Unit 08: 26/36; Subunit 8.C: 8/8 (complete in source).
+- Next unpublished Unit 08: 8.D.02 — Human Linkage Analysis and LOD Scores. Global earliest pending: 8.D.02 — Human Linkage Analysis and LOD Scores.
+- Audit: [8.C.03 publication audit](qa/8.C.03-publication-audit.md).

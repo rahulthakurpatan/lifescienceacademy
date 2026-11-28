@@ -116,3 +116,11 @@ Explore animal evolutionary relationships through comparative body plans, embryo
 - Saved academic QA: 14,797 teaching words; 15 SVGs; 54 explained questions (24 B, 24 C, 6 SET); 20 misconceptions; 18 active recall prompts; internal gate 95/100.
 - Repository integration: Academy 484/723; Unit 09 33/43; Subunit 9.G 2/7. Next subunit node: 9.G.03 — Ecdysozoan Diversity and Arthropod Evolution. Earliest unpublished Unit 09 node: 9.A.07.
 - Audit: [saved-HTML and review record](qa/9.G.02-publication-audit.md). Pages deployment/live verification pending at publication.
+
+
+## Publication checkpoint — 2026-11-28 — 9.G.05
+
+- Chapter: [Tetrapod Evolution and Diversity of Amphibians and Reptiles](../tetrapod-evolution-and-diversity-of-amphibians-and-reptiles.html).
+- Saved academic QA: 14,676 genuine teaching words; 14 SVGs; 4 tables; 8 worked examples; 54 explained questions (24 B, 24 C, 6 SET); 18 misconceptions; 15 recall prompts; 95/100 internal gate.
+- Repository integration: Academy 485/723; Unit 09 34/43; Subunit 9.G 3/7. Next subunit node: 9.G.03 — Ecdysozoan Diversity and Arthropod Evolution. Earliest unpublished Unit 09 node: 9.A.07 — Primate and Human Evolution.
+- Audit: [saved-HTML and review record](qa/9.G.05-publication-audit.md). Pages deployment/live verification pending at publication.

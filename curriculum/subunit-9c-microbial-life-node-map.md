@@ -56,7 +56,7 @@ Compare the structural, evolutionary and metabolic diversity of bacteria and arc
 
 **Progression:** Build on 9.C.03. Prepare 9.C.05.
 
-### 9.C.05 — Viral Replication and Evolutionary Impact
+### 9.C.05 — [Viral Replication and Evolutionary Impact](../viral-replication-and-evolutionary-impact.html)
 
 **Student-facing description:** Trace attachment, entry, genome expression, replication, assembly and release, comparing lytic and lysogenic cycles, retroviruses, viral variation and effects on host evolution and ecosystems.
 
@@ -100,3 +100,9 @@ Compare the structural, evolutionary and metabolic diversity of bacteria and arc
 - 14,760 qualifying teaching words; 180 paragraphs; 11 SVGs (one schematic graph); 5 tables; 54 explained questions (22 B, 22 C, 10 integrated/SET); 17 misconceptions; 13 recall prompts; 9 references; internal static QA 95/100.
 - Reconciled source progress: Academy 461/723; Unit 09 10/43; Subunit 9.C 1/6. Earliest pending in 9.C: 9.C.01 — Bacterial Diversity and Classification.
 - Audit: `curriculum/qa/9.C.03-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-28 — 9.C.05
+
+- [9.C.05 — Viral Replication and Evolutionary Impact](https://rahulthakurpatan.github.io/lifescienceacademy/viral-replication-and-evolutionary-impact.html) — production source publication; Pages/live verification pending.
+- Reconciled source progress: Academy 462/723; Unit 09 11/43; Subunit 9.C 2/6. Earliest pending in 9.C: 9.C.01 — Bacterial Diversity and Classification.
+- Audit: `curriculum/qa/9.C.05-publication-audit.md`.

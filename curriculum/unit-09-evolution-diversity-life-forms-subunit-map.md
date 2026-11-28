@@ -82,7 +82,7 @@ Understand fungal organisation, nutrition, reproduction and evolutionary relatio
 
 Trace plant evolution from aquatic ancestors to diverse land plants, comparing major plant lineages, morphological innovations, anatomical organisation, reproduction and adaptations to terrestrial environments.
 
-- 9.F.01 — **Origin of Land Plants and Diversity of Bryophytes:** Relate streptophyte ancestry and terrestrial adaptations to alternation of generations and the diversity of liverworts, hornworts and mosses.
+- 9.F.01 — **[Origin of Land Plants and Diversity of Bryophytes](../origin-of-land-plants-and-diversity-of-bryophytes.html):** Relate streptophyte ancestry and terrestrial adaptations to alternation of generations and the diversity of liverworts, hornworts and mosses.
 - 9.F.02 — **Seedless Vascular Plants and Evolution of Conducting Tissues:** Compare lycophytes, ferns and horsetails, connecting vascular tissues, stelar organisation, sporophyte dominance, heterospory and precursors of the seed habit.
 - 9.F.03 — **Gymnosperm Diversity and Evolution of Seeds:** Explain pollen, ovules and seed evolution through comparative study of cycads, Ginkgo, conifers and gnetophytes, connecting reproductive cycles with terrestrial adaptations.
 - 9.F.04 — **Angiosperm Diversity and Evolutionary Classification:** Compare early-diverging angiosperms, magnoliids, monocots and eudicots, interpreting flowering-plant diversification, APG classification and diagnostic characters of representative families.
@@ -334,3 +334,8 @@ Evolutionary history and mechanisms → taxonomy and phylogenetic inference → 
 - 14,273 qualifying teaching words; 124 unique paragraphs; 12 theory sections; 12 original SVGs (3 graphs); 3 tables; 9 worked examples; 54 explained questions (22 B, 28 C, 4 SET); 17 misconceptions; 13 recall prompts; 26 bibliography entries; internal static QA 95/100.
 - Reconciled source progress: Academy 476/723; Unit 09 25/43; Subunit 9.E 5/5 (source complete). Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution. Next curriculum subunit 9.F remains planned. All existing published nodes preserved.
 - Audit: `curriculum/qa/9.E.05-publication-audit.md`.
+
+
+### Publication checkpoint — 9.F.01 (2026-11-28)
+
+Published source: [Origin of Land Plants and Diversity of Bryophytes](../origin-of-land-plants-and-diversity-of-bryophytes.html). Unit 9 source progress 26/43; deployment verification pending. Audit: [9.F.01](qa/9.F.01-publication-audit.md).

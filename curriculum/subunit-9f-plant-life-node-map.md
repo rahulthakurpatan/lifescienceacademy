@@ -115,3 +115,11 @@ Trace plant evolution from aquatic ancestors to diverse land plants, comparing m
 - Retain all approved topic scopes, particularly merged 9.A and 9.G nodes. Organise dense chapters using internal sections; do not reduce breadth to equalise word counts. Compare traditional exam terminology with modern evidence and taxonomic uncertainty. Branching descent, not a ladder of modern organisms.
 - Boundaries: Unit 1 biochemical pathways, Unit 2 cellular structure and microbial physiology, Unit 3 molecular mechanisms, Unit 4 pathogen/immune interactions, Unit 5 detailed development, Unit 6 plant physiology, Unit 7 animal physiology, Unit 8 inheritance and population-genetic prerequisites, Unit 10 detailed ecology/conservation/behaviour, Unit 11 computational algorithms, Unit 12 industrial biotechnology. Focus on evolutionary inference, diagnostic diversity, life cycles and comparative organisation.
 - No clinical prescriptions or operational pathogen manipulation. Future lessons must distinguish established findings, models and hypotheses, and verify conservation status from authoritative sources.
+
+
+## Publication checkpoint — 9.F.01 (2026-11-28)
+
+- Source chapter: [Origin of Land Plants and Diversity of Bryophytes](../origin-of-land-plants-and-diversity-of-bryophytes.html).
+- Source progress: 1/8; deployment verification pending.
+- Next planned node: 9.F.02 — Seedless Vascular Plants and Evolution of Conducting Tissues.
+- [Publication audit](qa/9.F.01-publication-audit.md).

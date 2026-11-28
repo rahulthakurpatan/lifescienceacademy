@@ -64,7 +64,7 @@ Explore the diverse eukaryotic lineages traditionally grouped as protists, compa
 
 - 9.D.01 — **[Protist Diversity and Eukaryotic Classification](../protist-diversity-and-eukaryotic-classification.html):** Compare protist cellular organisation, locomotion, nutrition and reproduction, connecting traditional groupings with modern eukaryotic lineages and plastid origins.
 - 9.D.02 — **Green Algae, Red Algae and Primary Plastid Lineages:** Compare chlorophytes, streptophyte algae, red algae and glaucophytes through pigments, storage products, thallus organisation, reproduction and relationships with land plants.
-- 9.D.03 — **Diatoms, Brown Algae and Other Photosynthetic Protists:** Explore stramenopile algae, diatoms, brown algae, dinoflagellates, euglenids, haptophytes and cryptophytes, relating plastid diversity and life cycles to aquatic productivity and blooms.
+- 9.D.03 — **[Diatoms, Brown Algae and Other Photosynthetic Protists](../diatoms-brown-algae-and-other-photosynthetic-protists.html):** Explore stramenopile algae, diatoms, brown algae, dinoflagellates, euglenids, haptophytes and cryptophytes, relating plastid diversity and life cycles to aquatic productivity and blooms.
 - 9.D.04 — **Protozoan Diversity, Life Cycles and Parasitism:** Compare amoeboid, ciliate, kinetoplastid, apicomplexan and diplomonad diversity, examining locomotion, reproduction and representative free-living and parasitic life cycles.
 - 9.D.05 — **Slime Molds, Water Molds and Protist Ecology:** Compare cellular and plasmodial slime molds with oomycetes, explaining developmental life cycles, decomposition, aquatic food webs, symbiosis and agricultural significance.
 
@@ -257,3 +257,11 @@ Evolutionary history and mechanisms → taxonomy and phylogenetic inference → 
 - 14,431 qualifying teaching words; 150 unique paragraphs; 12 SVGs (one theoretical graph); 7 tables; 12 worked quantitative examples; 50 explained questions (20 B, 25 C, 5 SET); 18 misconceptions; 15 active-recall prompts; 16 references; internal static QA 95/100.
 - Reconciled source progress: Academy 466/723; Unit 09 15/43; Subunit 9.D 1/5. Earliest pending Unit 09: 9.A.07; earliest pending in 9.D: 9.D.02 — Green Algae, Red Algae and Primary Plastid Lineages.
 - Audit: `curriculum/qa/9.D.01-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.D.03
+
+- [9.D.03 — Diatoms, Brown Algae and Other Photosynthetic Protists](https://rahulthakurpatan.github.io/lifescienceacademy/diatoms-brown-algae-and-other-photosynthetic-protists.html) — source publication; Pages/live verification pending.
+- 14,074 qualifying teaching words; 159 unique paragraphs; 14 SVGs (1 graph); 4 tables; 55 explained questions (25 B, 26 C, 4 SET); 17 misconceptions; 13 recall prompts; 19 references; internal static QA 95/100.
+- Reconciled source progress: Academy 467/723; Unit 09 16/43; Subunit 9.D 2/5. Concurrent 9.D.01 publication preserved. Earliest pending in 9.D: 9.D.02 — Green Algae, Red Algae and Primary Plastid Lineages.
+- Audit: `curriculum/qa/9.D.03-publication-audit.md`.

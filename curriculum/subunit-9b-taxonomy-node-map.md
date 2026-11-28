@@ -70,7 +70,7 @@ Understand how organisms are identified, named and classified using species conc
 
 - 9.B.05 — [Molecular Taxonomy, Cladistics and Phylogenetic Analysis](../molecular-taxonomy-cladistics-and-phylogenetic-analysis.html) — production publication; deployment verification separate.
 - 9.B.01 — [Foundations of Taxonomy, Systematics and Species Concepts](../foundations-of-taxonomy-systematics-and-species-concepts.html) — production source publication; deployment verification separate.
-- Published: 4/5. Earliest pending: 9.B.04.
+- Published: 5/5. Complete in production source; deployment verification separate.
 
 ## Revised coverage audit
 
@@ -111,3 +111,10 @@ Understand how organisms are identified, named and classified using species conc
 - 13,849 qualifying teaching words; 147 distinct teaching paragraphs; 12 original SVGs (3 graphs); 5 tables; 7 worked examples; 52 explained questions (24 B, 24 C, 4 SET); 18 misconceptions; 15 recall prompts; 13 reference entries; internal static QA 95/100.
 - Reconciled source progress: Academy 472/723; Unit 09 21/43; Subunit 9.B 4/5. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.B: 9.B.04 — Numerical Taxonomy and Quantitative Classification.
 - Audit: `curriculum/qa/9.B.01-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-28 — 9.B.04
+
+- [Numerical Taxonomy and Quantitative Classification](../numerical-taxonomy-and-quantitative-classification.html) — production source publication; deployment verification pending.
+- 14603 teaching words (excludes punctuation-only tokens), 15 SVGs, 7 tables, 52 explained questions (22 Part B, 22 Part C, 8 SET), 18 misconceptions, 15 active recall prompts; internal quality score 95/100.
+- Reconciled source progress: Academy 473/723; Unit 09 22/43; Subunit 9.B 5/5 (complete in source). Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution. Concurrent publications preserved.
+- QA record: [9.B.04 publication audit](qa/9.B.04-publication-audit.md).

@@ -44,7 +44,7 @@ Understand how organisms are identified, named and classified using species conc
 - 9.B.01 — **Foundations of Taxonomy, Systematics and Species Concepts:** Distinguish taxonomy, systematics, identification and classification, explaining hierarchical taxa and morphological, biological, ecological and phylogenetic species concepts.
 - 9.B.02 — **Biological Nomenclature and Taxonomic Documentation:** Explain binomial nomenclature, typification, priority, synonyms, homonyms, author citation and the roles of taxonomic codes, herbaria, museums and reference collections.
 - 9.B.03 — **Classical Taxonomy and Organismal Identification:** Compare morphological, anatomical, embryological, cytological, chemical and serological characters and microbial phenotypes, then use diagnostic characters and identification keys.
-- 9.B.04 — **Numerical Taxonomy and Quantitative Classification:** Apply phenetic character coding, operational taxonomic units, similarity coefficients, cluster analysis, dendrograms and ordination to quantitative classification.
+- 9.B.04 — **[Numerical Taxonomy and Quantitative Classification](../numerical-taxonomy-and-quantitative-classification.html):** Apply phenetic character coding, operational taxonomic units, similarity coefficients, cluster analysis, dendrograms and ordination to quantitative classification.
 - 9.B.05 — **[Molecular Taxonomy, Cladistics and Phylogenetic Analysis](../molecular-taxonomy-cladistics-and-phylogenetic-analysis.html):** Connect DNA barcoding, rRNA and ITS markers, genomic similarity and sequence comparison with cladistics, monophyly, tree construction and support assessment.
 
 ### 9.C — Microbial Life
@@ -304,3 +304,10 @@ Evolutionary history and mechanisms → taxonomy and phylogenetic inference → 
 - 13,849 qualifying teaching words; 147 distinct teaching paragraphs; 12 original SVGs (3 graphs); 5 tables; 7 worked examples; 52 explained questions (24 B, 24 C, 4 SET); 18 misconceptions; 15 recall prompts; 13 reference entries; internal static QA 95/100.
 - Reconciled source progress: Academy 472/723; Unit 09 21/43; Subunit 9.B 4/5. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.B: 9.B.04 — Numerical Taxonomy and Quantitative Classification.
 - Audit: `curriculum/qa/9.B.01-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-28 — 9.B.04
+
+- [Numerical Taxonomy and Quantitative Classification](../numerical-taxonomy-and-quantitative-classification.html) — production source publication; deployment verification pending.
+- 14603 teaching words (excludes punctuation-only tokens), 15 SVGs, 7 tables, 52 explained questions (22 Part B, 22 Part C, 8 SET), 18 misconceptions, 15 active recall prompts; internal quality score 95/100.
+- Reconciled source progress: Academy 473/723; Unit 09 22/43; Subunit 9.B 5/5 (complete in source). Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution. Concurrent publications preserved.
+- QA record: [9.B.04 publication audit](qa/9.B.04-publication-audit.md).

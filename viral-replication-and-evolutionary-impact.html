@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f6">
+  <meta name="description" content="Understand viral replication, genome strategies, lytic and lysogenic cycles, retroviruses, viral evolution and ecological roles.">
+  <meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/viral-replication-and-evolutionary-impact.html">
+  <title>Viral Replication and Evolutionary Impact | CSIR-NET Life Sciences | Life Science Academy</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+.source-note{font-size:.78em;color:var(--muted)} .figure-panel svg{width:100%;max-width:700px} .article-content details ol{margin:0.65em 0 0.8em;padding-inline-start:1.6em} .article-content details summary{cursor:pointer} .practice-question{margin:1.5em 0;padding-bottom:1em;border-bottom:1px solid var(--border)}.practice-question h3{font-size:1.03em;margin:0 0 .5em}.practice-question ol{padding-inline-start:1.8em}.practice-question details{margin:.7em 0} .question-block{padding:16px 0;border-bottom:1px solid var(--border)}.question-block h3{font-size:1rem}.question-block details,.article-content details{margin:.7rem 0;padding:.6rem .8rem;background:var(--panel);border:1px solid var(--border);border-radius:8px}.article-content summary{cursor:pointer;font-weight:700}.section-sources{color:var(--muted);font-size:.85em}.table-scroll{overflow-x:auto}.table-scroll table{width:100%;border-collapse:collapse}.table-scroll th,.table-scroll td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}.table-scroll th{background:var(--panel)}.figure-panel,.zoom-art{--reg-green:#116746;--reg-orange:#a45316;--reg-blue:#315f9b}body[data-theme="dark"] .figure-panel,body[data-theme="dark"] .zoom-art{--reg-green:#8be5bb;--reg-orange:#ffc388;--reg-blue:#aec7ff}.figure-panel svg,.zoom-art svg{color:var(--ink)}
+</style>
+</head>
+<body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>›</span><span>Study Notes</span><span>›</span><span>Unit 9</span><span>›</span><span>Sub-unit 9.C</span><span>›</span><strong>Node 9.C.05</strong></nav>
+    <div class="overview"><div class="meta-row"><span class="pill">Node 9.C.05</span><span>Unit 9 · CSIR-NET &amp; SET Life Sciences</span></div><h1>Viral Replication and Evolutionary Impact</h1><p class="subtitle">From genome delivery and expression to viral reproduction, inheritance and ecological change.</p></div>
+    <div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous curriculum node">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next curriculum node">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <div class="toc-list"><a href="#dependence">1. Replication as the solution to cellular dependence</a><a href="#attachment">2. Attachment and the difference between recognition and productive infection</a><a href="#entry">3. Entry, genome delivery and uncoating</a><a href="#messages">4. From genomic information to a readable message</a><a href="#genome-copy">5. Comparing genome replication across major genomic strategies</a></div>
+        <p class="toc-hint">Jump directly to a section. Reading progress appears at the top of the screen.</p>
+      </aside>
+      <div class="note-wrap">
+        <article class="reading-paper" aria-label="Viral Replication and Evolutionary Impact study notes"><div class="article-content" id="article"><section id="dependence"><h2>1. Replication as the solution to cellular dependence</h2><p class="teaching-prose">A virion is a vehicle for genetic information rather than a miniature independent cell. Outside its host, it has no complete system for producing energy, translating messages or continuously maintaining its own internal environment. Its proteins and nucleic acid can remain sufficiently stable for transmission, but a virion cannot grow by consuming nutrients and dividing into two daughter virions. The fundamental problem of viral replication is therefore how a genome carried inside a particle can redirect a living cell toward the production of additional genomes and particles. This problem unites viruses infecting bacteria, archaea, plants, animals and microbial eukaryotes despite the remarkable diversity of their genetic material.</p>
+<p class="teaching-prose">It is helpful to distinguish infection from multiplication at the outset. Infection begins when a virus establishes an interaction with a susceptible host cell that allows viral material to enter or act within that cell. Multiplication requires additional successful events, including expression of viral genes, duplication of genomic information and formation of progeny able to continue the cycle. A productive infection produces infectious progeny. An abortive infection begins but stops before infectious progeny appear. A persistent infection can continue through prolonged association with the host, with or without continuing production of particles. These outcomes depend upon properties of both the virus and its cellular environment, not simply the name of the viral species.</p>
+<p class="teaching-prose">The distinction matters experimentally. Detecting viral nucleic acid in a sample does not by itself demonstrate that infectious particles are being produced. A noninfectious particle, an incompletely degraded genome or an integrated sequence can yield a positive nucleic acid measurement. Conversely, a small population of infectious particles can have substantial biological effects even when the total amount of nucleic acid is difficult to detect. Measurements of viral proteins, genomes and infectivity answer related but different questions. A sound interpretation identifies the biological object represented by each measurement before drawing a conclusion about replication.</p>
+<p class="teaching-prose">Cellular organisms increase in number by division of existing cells. Most viruses increase in number by synthesis and assembly of components. A parent particle supplies genetic information and, in some groups, enzymes needed to initiate infection. The physical shell of that parent does not enlarge into a mature daughter particle. New structural proteins are synthesized, new genomic molecules are made and compatible components are assembled into progeny particles. Assembly can occur alongside genome synthesis rather than only after genome copying ends. The familiar sequence of attachment, entry, expression, replication, assembly and release is thus a useful causal framework, not a universal rigid timetable.</p>
+<p class="teaching-prose">A student familiar with DNA replication in cells may expect every viral genome to pass through DNA. That expectation fails because genetic information can be transmitted in several chemical forms. Some viruses possess double-stranded DNA, others single-stranded DNA, double-stranded RNA or single-stranded RNA. A further subset copies information through an intermediate of the other nucleic acid type. Whatever the genomic material, however, protein production in known viruses ultimately depends upon cellular ribosomes reading messenger RNA. The route from the incoming genome to a readable message is the organizing principle that explains many differences among replication cycles.</p>
+<p class="teaching-prose">Host dependence does not mean that all enzymes used during infection are provided by the host. Viral genomes frequently encode polymerases, proteases and proteins that reorganize cellular structures. Some virions even carry a polymerase because the first message cannot otherwise be synthesized. The distinction is between complete cellular autonomy, which viruses lack, and partial biochemical autonomy, which varies substantially. A large DNA virus that supplies many transcription enzymes remains dependent on cellular ribosomes and resources. A small RNA virus with fewer encoded functions may depend more directly on host factors but still has to solve the specific problem of copying RNA from an RNA template.</p>
+<p class="teaching-prose">The consequences of viral infection extend beyond disease. Viruses change the fate of cells, redistribute genetic information, impose selection on hosts and affect the flow of matter in ecosystems. Some viral sequences persist across generations of hosts, and a few have been recruited for useful cellular functions. To understand those evolutionary consequences, one must first establish how a viral genome persists and how progeny inherit its sequence. A biochemical event such as genome copying becomes an evolutionary event when the copied information enters a population of descendants and experiences differences in survival or reproductive success.</p><figure class="figure-panel"><svg id="life-cycle" viewBox="0 0 440 210" role="img" aria-labelledby="life-cycle-title life-cycle-desc" xmlns="http://www.w3.org/2000/svg"><title id="life-cycle-title">Conceptual replication cycle</title><desc id="life-cycle-desc">The incoming particle supplies hereditary information; synthesis and assembly produce new particles rather than division of the parental virion.</desc><g fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="30" width="126" height="35" rx="8"/><text x="77" y="51.5" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Incoming virion</text><rect x="155" y="30" width="130" height="35" rx="8"/><text x="220" y="51.5" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Genome access</text><rect x="300" y="30" width="126" height="35" rx="8"/><text x="363" y="51.5" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Gene expression</text><path d="M140 48 L155 48"/><path d="M285 48 L300 48"/><path d="M363 65 L363 122"/><rect x="300" y="122" width="126" height="35" rx="8"/><text x="363" y="143.5" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Genome copies</text><rect x="155" y="122" width="130" height="35" rx="8"/><text x="220" y="143.5" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Assembly</text><rect x="14" y="122" width="126" height="35" rx="8"/><text x="77" y="143.5" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Progeny virions</text><path d="M300 139 L285 139"/><path d="M155 139 L140 139"/><text x="220" y="190" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Information persists; particles are assembled</text></g></svg><figcaption>The incoming particle supplies hereditary information; synthesis and assembly produce new particles rather than division of the parental virion.</figcaption></figure></section>
+<section id="attachment"><h2>2. Attachment and the difference between recognition and productive infection</h2><p class="teaching-prose">The first obstacle for an extracellular virus is finding a suitable cell among many possible surfaces. Viral attachment proteins recognize chemical features on the host surface. The corresponding host structure is called a receptor when its interaction is functionally involved in infection. It can be a membrane protein, carbohydrate-containing molecule or another exposed cellular component. The virus did not manufacture this structure for its own use; ordinarily it is a component involved in some aspect of normal host biology. Viral binding exploits an existing molecular property of the host.</p>
+<p class="teaching-prose">Recognition is often highly specific because complementary molecular surfaces must interact. Nevertheless, specificity is not always an all-or-none property. Individual weak contacts can combine into a stronger attachment when several binding sites engage simultaneously. Reversible contact can precede a more stable interaction. A cell may also carry a broadly distributed attachment factor that concentrates particles near the surface while a different receptor performs the decisive entry-associated function. Distinguishing initial binding from subsequent entry prevents the mistaken inference that every molecule capable of attaching a virion is sufficient to support infection.</p>
+<p class="teaching-prose">A host range describes the organisms or cells in which a virus can establish the relevant infection. Tropism describes preference for particular cell types, tissues or anatomical locations. A virus may encounter a receptor on one tissue but fail to multiply there because essential intracellular conditions are absent. Susceptibility, the capacity for the initial infection-associated interaction, and permissiveness, the capacity to support a particular replication program, are related but not identical. A cell can bind a virus and still be nonpermissive. In the opposite direction, a cell might contain intracellular factors that would support viral expression but lack the natural entry route.</p>
+<p class="teaching-prose">These distinctions are especially useful when interpreting a hypothetical comparison among cell types. Suppose cell type A binds a virus and later expresses viral proteins, whereas cell type B binds a similar number of particles but lacks detectable viral protein. The observations imply that surface association alone is insufficient to explain productive infection. The difference may lie in entry, delivery of the genome, intracellular restrictions or expression. The experiment does not identify which step is responsible unless additional independent observations distinguish those stages. This style of reasoning is more valuable than merely memorizing a receptor name.</p>
+<p class="teaching-prose">Bacteriophages face physical barriers different from those encountered by many animal viruses. A typical tailed phage attaches to structures on the bacterial surface, then transfers its genetic material across the bacterial envelope. The capsid remains outside in the classic model. The host's cell wall and membranes do not have to admit a complete particle for genome delivery to occur. However, phages have diverse architectures; a single familiar tailed-phage diagram should not be generalized into an obligatory entry mechanism for every bacterial or archaeal virus.</p>
+<p class="teaching-prose">Plant viruses encounter a rigid extracellular cell wall that ordinarily prevents direct access of intact particles to the plasma membrane. Natural transmission commonly involves injury, biological vectors or other routes that allow viral material to reach the appropriate living cells. Once a plant virus has established an intracellular infection, further spread among neighboring cells frequently depends on plasmodesmata, the intercellular channels connecting plant cell cytoplasm. Movement within an organism and entry into the first cell are separate biological problems. A virus may multiply within an isolated plant cell yet be unable to spread through the intact plant.</p>
+<p class="teaching-prose">Receptor distribution is only one contributor to tissue specificity. Physical access to a tissue, host cell differentiation, the availability of cellular machinery and antiviral defenses also determine where infection develops. For example, a dividing cell and a differentiated cell with comparable surface characteristics can have different capacities to supply nucleotide precursors or DNA replication-associated activities. It follows that a tissue distribution observed in an infected organism cannot automatically be explained solely by the distribution of a receptor. The organism is a structured environment, not a uniform suspension of identical cells.</p><figure class="figure-panel"><svg id="tropism" viewBox="0 0 440 210" role="img" aria-labelledby="tropism-title tropism-desc" xmlns="http://www.w3.org/2000/svg"><title id="tropism-title">Susceptibility versus permissiveness</title><desc id="tropism-desc">Binding does not establish productive infection. Both genome access and a supportive intracellular environment are required.</desc><g fill="none" stroke="currentColor" stroke-width="2"><rect x="15" y="25" width="125" height="35" rx="8"/><text x="77.5" y="46.5" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Attachment</text><path d="M140 42 L156 42"/><rect x="156" y="25" width="125" height="35" rx="8"/><text x="218.5" y="46.5" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Genome access</text><path d="M281 42 L296 42"/><rect x="296" y="25" width="129" height="35" rx="8"/><text x="360.5" y="46.5" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Cellular support</text><path d="M360 60 L360 105"/><rect x="296" y="105" width="129" height="35" rx="8"/><text x="360.5" y="126.5" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Progeny</text><path d="M218 60 L218 158"/><rect x="131" y="158" width="175" height="35" rx="8"/><text x="218.5" y="179.5" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Abortive infection</text><text x="85" y="105" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Binding alone</text></g></svg><figcaption>Binding does not establish productive infection. Both genome access and a supportive intracellular environment are required.</figcaption></figure></section>
+<section id="entry"><h2>3. Entry, genome delivery and uncoating</h2><p class="teaching-prose">Attachment establishes proximity; entry establishes access to a cellular compartment in which the genome can participate in infection. For many animal viruses, the membrane separating the cell from the extracellular environment is the immediate barrier. Enveloped particles carry a lipid bilayer distinct from the host plasma membrane. Fusion joins compatible lipid bilayers and creates continuity across which viral contents can be released. Proteins associated with the viral envelope mediate this process. A nonenveloped virus has no viral lipid bilayer to fuse, so its passage across a cellular membrane involves a different physical mechanism.</p>
+<p class="teaching-prose">Some viruses enter by endocytosis, a normal cellular process through which the plasma membrane invaginates and internalizes extracellular material in vesicles. Entering an endosome is not equivalent to entering the cytosol. Endosomal contents remain separated from cytosolic contents by a membrane. A particle internalized by endocytosis must still deliver its genome or an appropriate genome-containing structure across this barrier. Otherwise, it may remain trapped in vesicles that ultimately deliver it to degradative compartments. Therefore, counting intracellular particles without distinguishing their location may exaggerate the extent of successful genome delivery.</p>
+<p class="teaching-prose">Uncoating is the removal or structural rearrangement of protective viral components so that the genome becomes available for its next function. In some infections, this is extensive disassembly. In others, a partially intact core remains important for the initiation of viral nucleic acid synthesis. The essential concept is functional access, rather than an absolute requirement that every protein surrounding the genome disappear. For a virus carrying a polymerase, retention of a suitable protein-genome complex may allow transcription to begin while other structural components are released.</p>
+<p class="teaching-prose">The location of the viral genome during early infection helps explain its dependence on particular cellular processes. A virus that uses nuclear transcription machinery must deliver its nucleic acid or an appropriate intermediate to a location where those factors are accessible. A virus that produces RNA messages in the cytoplasm may not require nuclear delivery for its main expression program. General patterns are useful, but they have notable exceptions. Many DNA viruses carry out important steps in the nucleus; poxviruses are a classic example of DNA viruses with a primarily cytoplasmic replication program. Most animal RNA viruses replicate mainly in the cytoplasm, whereas influenza viruses perform essential RNA synthesis steps in the nucleus.</p>
+<p class="teaching-prose">An infection-associated molecular signal can appear before genome replication. An incoming genome may be sensed by the cell, or an incoming particle-associated protein may interact with a host structure before any new viral protein has been synthesized. Consequently, the earliest visible cellular response is not necessarily evidence for successful viral multiplication. A mechanistic explanation must distinguish material introduced with the original virion from material synthesized subsequently by the infected cell.</p>
+<p class="teaching-prose">Consider an illustrative data set in which a viral nucleic acid signal is detectable shortly after particle association, but newly synthesized viral protein and subsequent infectious progeny are absent. This pattern is compatible with failure of genome delivery or early gene expression. It is also compatible with an infection that is restricted before substantial viral protein synthesis. It is not enough to conclude that the virus never attached, since nucleic acid was detected in the associated sample. Nor does the nucleic acid signal prove replication. The same experimental logic applies to many systems involving a sequence of dependent biochemical events.</p>
+<p class="teaching-prose">When comparing phages and animal viruses, the event that is conserved is transfer of biologically usable viral information into the host environment. The physical paths differ because the barriers differ. A useful examination answer therefore describes the genome's location and accessibility after each step rather than treating infection as a simple disappearance of a particle from the extracellular fluid.</p><figure class="figure-panel"><svg id="endosome" viewBox="0 0 440 210" role="img" aria-labelledby="endosome-title endosome-desc" xmlns="http://www.w3.org/2000/svg"><title id="endosome-title">Endosome and cytosol</title><desc id="endosome-desc">A particle inside an endosome remains separated from cytosol until genome access occurs; the diagram is schematic.</desc><g fill="none" stroke="currentColor" stroke-width="2"><rect x="15" y="15" width="410" height="180" rx="30"/><ellipse cx="150" cy="105" rx="76" ry="62"/><circle cx="150" cy="105" r="20"/><path d="M141 105 q9 -16 18 0 q-9 16 -18 0"/><text x="150" y="174" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Endosomal lumen</text><text x="330" y="40" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Cytosol</text><path d="M171 105 L271 105 l-10 -7 m10 7 l-10 7"/><path d="M283 105 q14 -23 28 0 q14 23 28 0"/><text x="320" y="139" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Accessible genome</text></g></svg><figcaption>A particle inside an endosome remains separated from cytosol until genome access occurs; the diagram is schematic.</figcaption></figure></section>
+<section id="messages"><h2>4. From genomic information to a readable message</h2><p class="teaching-prose">A ribosome reads a messenger RNA in a direction determined by the order of its nucleotides. The sequence must present codons in the orientation needed to specify a protein. In viral biology, the term positive sense describes an RNA sequence with the same coding orientation as the corresponding messenger RNA. Negative sense describes an RNA sequence complementary to that message. This terminology concerns information orientation, not the electrical charge of RNA. Both positive-sense and negative-sense RNA have negatively charged phosphate groups under ordinary physiological conditions.</p>
+<p class="teaching-prose">Cells possess DNA-dependent RNA polymerases that transcribe RNA from DNA templates. They do not generally supply a universal enzyme capable of copying arbitrary viral RNA genomes into complementary RNA for productive infection. An RNA virus therefore typically encodes an RNA-dependent RNA polymerase, often abbreviated RdRp. Its precise role depends on the genomic strategy. A positive-sense RNA genome can, in many cases, act as a message immediately after becoming accessible to ribosomes. A negative-sense RNA genome cannot directly serve as the required coding message, so the infecting particle must provide a suitable transcription activity before newly synthesized viral polymerase can be made.</p>
+<p class="teaching-prose">This creates an instructive dependency. If a genome needs a viral enzyme to generate its first message, it cannot rely on translation of that same message as the initial source of the enzyme. Carrying polymerase activity within the infecting particle solves the problem. Negative-sense RNA viruses and double-stranded RNA viruses exemplify the importance of such virion-associated enzymes. The requirement follows from the chemical form and orientation of the incoming genome, rather than from the physical size of the particle.</p>
+<p class="teaching-prose">Transcription and genome replication are different uses of a polymerase. Transcription produces messages that can be translated or otherwise used to express genes. Genome replication produces nucleic acid molecules that can transmit the complete hereditary information of the virus. In an RNA virus, messages and replicated genomes may differ in length, orientation, terminal structures or protein association. For some positive-sense RNA viruses, the same newly made genomic RNA can serve as a template for further protein synthesis or be incorporated into a progeny particle. Its eventual role depends on interactions with the viral and cellular machinery, not on a permanent chemical label saying message or genome.</p>
+<p class="teaching-prose">A negative-sense RNA virus may produce shorter coding messages for individual genes and also generate a full-length complementary copy used as an intermediate in genome replication. The latter is often called an antigenome. The antigenome has the orientation opposite to that of the parental genomic RNA and provides a template for synthesis of new genomic RNA. A complementary sequence can therefore have a replication role without being equivalent to the collection of messenger RNAs. Its boundaries and associations with viral proteins help distinguish those roles.</p>
+<p class="teaching-prose">Double-stranded RNA presents another conceptual challenge. The positive-oriented strand is paired with its complementary strand, so it is not automatically available as a free translatable message. A viral polymerase produces accessible RNA transcripts from the genomic template. Some double-stranded RNA viruses maintain their genome in a protective core during transcription. This illustrates why uncoating and genome access cannot always be equated with complete disassembly. The organization of a replication complex can protect an essential template while allowing products to become accessible to the surrounding cell.</p>
+<p class="teaching-prose">The Baltimore grouping of viruses organizes these relationships according to how viral genomes give rise to messenger RNA. It is not equivalent to a phylogenetic tree. Viruses using similar routes to make messages need not share recent common ancestry, and related biochemical tasks can be solved by different proteins. The framework is valuable because it lets a student predict the minimum information-processing steps required by an unfamiliar genome. Detailed taxonomic classification belongs to the preceding chapter; here the framework is used to reason about replication.</p><figure class="figure-panel"><svg id="rna-orientation" viewBox="0 0 440 210" role="img" aria-labelledby="rna-orientation-title rna-orientation-desc" xmlns="http://www.w3.org/2000/svg"><title id="rna-orientation-title">RNA polarity and transcription</title><desc id="rna-orientation-desc">Positive-oriented RNA can carry codons; negative-oriented RNA must first give rise to coding RNA. Polarity is not electric charge.</desc><g fill="none" stroke="currentColor" stroke-width="2"><text x="115" y="25" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Positive sense</text><text x="115" y="67" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">5′ — coding RNA — 3′</text><path d="M115 80 L115 120"/><rect x="43" y="120" width="144" height="38" rx="8"/><text x="115" y="143" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Protein</text><text x="330" y="25" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Negative sense</text><text x="330" y="67" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">3′ — complement — 5′</text><path d="M330 80 L330 115"/><text x="330" y="130" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">5′ — coding RNA — 3′</text><path d="M330 140 L330 164"/><rect x="258" y="164" width="144" height="35" rx="8"/><text x="330" y="185.5" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">Protein</text></g></svg><figcaption>Positive-oriented RNA can carry codons; negative-oriented RNA must first give rise to coding RNA. Polarity is not electric charge.</figcaption></figure></section>
+<section id="genome-copy"><h2>5. Comparing genome replication across major genomic strategies</h2><p class="teaching-prose">In a double-stranded DNA virus, complementary strands provide templates for further DNA synthesis. Gene expression requires transcription into RNA. Many nuclear DNA viruses use cellular transcription machinery and employ different mixtures of cellular and viral DNA synthesis factors. A small DNA virus can depend heavily upon functions normally associated with the host cell cycle, whereas a larger DNA virus may encode additional components that support its own DNA synthesis. The size of the genome is not a perfect predictor of dependence, but it helps illustrate the range of biochemical strategies.</p>
+<p class="teaching-prose">A single-stranded DNA genome ordinarily must be converted into a double-stranded form before conventional DNA-dependent transcription can occur. The complementary DNA strand supplies the second strand of that transcriptionally useful intermediate. Production of progeny single-stranded genomes then requires the appropriate replication and packaging program. Notice the distinction between the physical genome in the extracellular particle and the intracellular form of that genome. The latter may have a different strandedness because the chemistry required for copying and expression differs from that required for packaging.</p>
+<p class="teaching-prose">In a conventional positive-sense RNA virus, translation of accessible incoming RNA produces viral proteins, including the machinery for RNA copying. Synthesis of a complementary negative-sense RNA provides a template from which additional positive-sense genomic RNA can be made. Depending on the particular virus, additional messages may be made to express subsets of genes. An RNA complement is an intermediate in this pathway; it does not imply that the viral genome has entered the DNA phase of a retroviral cycle. RNA-dependent RNA synthesis and reverse transcription involve different template-product relationships.</p>
+<p class="teaching-prose">In a negative-sense RNA virus, initial transcription generates coding RNA before translation can supply more viral proteins. New genomic RNA is copied through a full-length complementary intermediate. The virus must ensure that the appropriate RNA products are used for expression and the hereditary molecules are assembled with the proteins required for the next infection. If RNA synthesis is measured without distinguishing message from genome, an apparent increase in RNA might reflect transcription alone. In an examination data set, the orientation and length of measured RNA are useful clues to the underlying process.</p>
+<p class="teaching-prose">For a double-stranded RNA virus, the production of positive-oriented transcripts is an important step both for translation and, depending on the group, as a source of material for genome assembly and complementary-strand synthesis. Because cellular ribosomes do not translate an intact double-stranded RNA genome as such, the virus provides a route to accessible messages. Individual viral groups differ in how and where the complementary strands are synthesized. A universal scheme should therefore state the information flow while avoiding an assertion that every group uses the same assembly sequence.</p>
+<p class="teaching-prose">The reverse-transcribing viruses require separate consideration. Retroviruses have RNA genomes but produce DNA intermediates that become integrated into host chromosomal DNA during their replication cycle. Transcription from that DNA yields both messages and genomic RNA. Hepadnaviruses instead package a DNA genome and generate an RNA intermediate that is reverse transcribed during genome production. The two groups share reverse transcription but use it at different positions in their cycles. The fact that a polymerase converts RNA into DNA is therefore insufficient on its own to identify the starting genomic form.</p>
+<p class="teaching-prose">One can summarize these strategies by asking three questions of an incoming genome. First, can it immediately act as a message, or must a message be synthesized? Second, what intermediate is necessary to copy its hereditary information? Third, what nucleic acid form must ultimately be incorporated into progeny particles? These questions separate expression from replication and replication from packaging. They are particularly helpful when a question changes one step and asks which later observations would still be possible.</p></section></div></article>
+        <nav class="node-navigation" aria-label="Curriculum navigation" id="chapter-navigation"><a href="./">← Unit 9 curriculum</a></nav>
+      </div>
+    </div>
+    <footer class="site-footer">Life Science Academy · Unit 9 · Evolution and Diversity of Life Forms</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog");
+      // Resolve adjacent chapters only from published curriculum links.
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");const nav=byId("chapter-navigation");for(const [code,id,label] of [["9.C.04","previous-node","← "],["9.C.06","next-node",""]]){const entry=Array.from(menu.querySelectorAll(".topic-code")).find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.addEventListener("click",()=>location.href=href);const a=document.createElement("a");a.href=href;a.textContent=label+code+" "+link.textContent+(id==="next-node"?" →":"");nav.append(a)}}).catch(()=>{});
+
+
+      document.querySelectorAll(".diagram-zoom").forEach(btn=>btn.addEventListener("click",()=>{
+        if(typeof dialog.showModal!=="function"){inform("Diagram enlargement is unavailable in this browser.");return;}
+        const figure=byId(btn.dataset.figure),copy=figure.cloneNode(true);
+        copy.removeAttribute("id");
+        const labels=copy.getAttribute("aria-labelledby").split(" ");
+        copy.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);
+        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" "));
+        byId("diagram-dialog-title").textContent=figure.querySelector("title").textContent;
+        byId("zoom-art").replaceChildren(copy);dialog.showModal();
+      }));
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

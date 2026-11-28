@@ -358,3 +358,10 @@ Published source: [Origin of Land Plants and Diversity of Bryophytes](../origin-
 - 13,466 genuine teaching words; 161 unique paragraphs; 13 theory sections; 15 SVGs including one graph; 4 tables; 8 worked examples; 54 explained questions (24 B, 24 C, 6 SET); 18 misconceptions; 16 recall prompts; 20 reference entries; internal static QA 95/100.
 - Reconciled source progress: Academy 480/723; Unit 09 29/43; Subunit 9.F 4/8. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; next pending 9.F: 9.F.04 — Angiosperm Diversity and Evolutionary Classification. All existing linked nodes preserved.
 - Audit: `curriculum/qa/9.F.07-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.F.08
+- [9.F.08 — Indian Plant Diversity, Phenology and Economic Importance](https://rahulthakurpatan.github.io/lifescienceacademy/indian-plant-diversity-phenology-and-economic-importance.html) — production source publication; Pages/live verification pending.
+- 14,396 teaching words; 150 unique paragraphs; 14 theory sections; 12 SVGs (2 plots); 4 tables; 8 worked examples; 55 explained questions (25 B, 25 C, 5 SET); 17 misconceptions; 12 recall prompts; 18 references; internal static QA 95/100.
+- Reconciled source progress: Academy 481/723; Unit 09 30/43; Subunit 9.F 5/8. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.F: 9.F.04 — Angiosperm Diversity and Evolutionary Classification. Existing published links preserved.
+- Audit: `curriculum/qa/9.F.08-publication-audit.md`.

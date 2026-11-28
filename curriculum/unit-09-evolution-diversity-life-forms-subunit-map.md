@@ -196,3 +196,10 @@ Evolutionary history and mechanisms → taxonomy and phylogenetic inference → 
 - Reconciled source progress: Academy 457/723; Unit 09 6/43; Subunit 9.A 6/7. Preserved concurrent publications 9.A.02, 9.A.03, 9.A.04, 9.A.05, 9.A.06.
 - Earliest pending: 9.A.07 — Primate and Human Evolution.
 - Audit: `curriculum/qa/9.A.01-publication-audit.md`.
+
+
+### Publication checkpoint — 9.B.03 (2026-11-28)
+- Chapter: [Classical Taxonomy and Organismal Identification](https://rahulthakurpatan.github.io/lifescienceacademy/classical-taxonomy-and-organismal-identification.html)
+- Source publication: Academy 458/723; Unit 09 7/43; Subunit 9.B 1/5.
+- 14,211 teaching words; 12 SVGs; 56 explained questions (24 B, 24 C, 8 other); internal QA 95/100.
+- [Publication audit](qa/9.B.03-publication-audit.md). Pages verification pending.

@@ -82,3 +82,10 @@ Understand how organisms are identified, named and classified using species conc
 - Retain all approved topic scopes, particularly merged 9.A and 9.G nodes. Organise dense chapters using internal sections; do not reduce breadth to equalise word counts. Compare traditional exam terminology with modern evidence and taxonomic uncertainty. Branching descent, not a ladder of modern organisms.
 - Boundaries: Unit 1 biochemical pathways, Unit 2 cellular structure and microbial physiology, Unit 3 molecular mechanisms, Unit 4 pathogen/immune interactions, Unit 5 detailed development, Unit 6 plant physiology, Unit 7 animal physiology, Unit 8 inheritance and population-genetic prerequisites, Unit 10 detailed ecology/conservation/behaviour, Unit 11 computational algorithms, Unit 12 industrial biotechnology. Focus on evolutionary inference, diagnostic diversity, life cycles and comparative organisation.
 - No clinical prescriptions or operational pathogen manipulation. Future lessons must distinguish established findings, models and hypotheses, and verify conservation status from authoritative sources.
+
+
+### Publication checkpoint — 9.B.03 (2026-11-28)
+- Chapter: [Classical Taxonomy and Organismal Identification](https://rahulthakurpatan.github.io/lifescienceacademy/classical-taxonomy-and-organismal-identification.html)
+- Source publication: Academy 458/723; Unit 09 7/43; Subunit 9.B 1/5.
+- 14,211 teaching words; 12 SVGs; 56 explained questions (24 B, 24 C, 8 other); internal QA 95/100.
+- [Publication audit](qa/9.B.03-publication-audit.md). Pages verification pending.

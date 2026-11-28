@@ -54,7 +54,7 @@ Compare the structural, evolutionary and metabolic diversity of bacteria and arc
 - 9.C.01 — **Bacterial Diversity and Classification:** Compare bacterial morphology, cell-envelope organisation, major bacterial lineages and representative diagnostic criteria, relating traditional names to modern phylogenetic classification.
 - 9.C.02 — **[Archaeal Diversity and Evolutionary Significance](https://rahulthakurpatan.github.io/lifescienceacademy/archaeal-diversity-and-evolutionary-significance.html):** Explore archaeal cellular organisation, membrane chemistry and diversity, from methanogens and extremophiles to widely distributed archaea and their relationships with eukaryotes.
 - 9.C.03 — **[Microbial Metabolic Diversity and Ecological Roles](../microbial-metabolic-diversity-and-ecological-roles.html):** Relate microbial nutritional and metabolic strategies to nitrogen and sulfur transformations, methanogenesis, decomposition, symbiosis and biogeochemical cycling.
-- 9.C.04 — **Virus Structure, Diversity and Classification:** Compare viral genomes, capsid and envelope organisation, bacteriophages, Baltimore groups and ICTV taxonomy, distinguishing viruses from viroids, satellite agents and prions.
+- 9.C.04 — **[Virus Structure, Diversity and Classification](../virus-structure-diversity-and-classification.html):** Compare viral genomes, capsid and envelope organisation, bacteriophages, Baltimore groups and ICTV taxonomy, distinguishing viruses from viroids, satellite agents and prions.
 - 9.C.05 — **[Viral Replication and Evolutionary Impact](../viral-replication-and-evolutionary-impact.html):** Trace attachment, entry, genome expression, replication, assembly and release, comparing lytic and lysogenic cycles, retroviruses, viral variation and effects on host evolution and ecosystems.
 - 9.C.06 — **Economic, Agricultural and Medical Importance of Microorganisms:** Connect beneficial and harmful microbes with fermentation, biofertilisers, antibiotics, bioremediation, spoilage and representative pathogens of humans, domestic animals and crops.
 
@@ -233,3 +233,11 @@ Evolutionary history and mechanisms → taxonomy and phylogenetic inference → 
 - 13,598 genuine teaching words; 14 SVGs (2 graphs); 4 tables; 10 worked examples; 56 explained questions (25 B, 27 C, 4 SET); 15 misconceptions; 12 recall; 33 bibliography entries; internal static QA 95/100.
 - Reconciled source progress: Academy 463/723; Unit 09 12/43; Subunit 9.C 3/6. Earliest pending in 9.C: 9.C.01 — Bacterial Diversity and Classification.
 - Audit: `curriculum/qa/9.C.02-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.C.04
+
+- [9.C.04 — Virus Structure, Diversity and Classification](https://rahulthakurpatan.github.io/lifescienceacademy/virus-structure-diversity-and-classification.html) — production source publication; Pages/live verification pending.
+- 14,092 qualifying teaching words; 144 distinct paragraphs; 11 original SVGs (1 graph), 5 tables, 12 worked quantitative comparisons, 55 explained questions (25 B, 25 C, 5 other), 19 misconceptions, 14 recall, 17 references; internal static QA 95/100.
+- Reconciled source progress: Academy 464/723; Unit 09 13/43; Subunit 9.C 4/6. Concurrent publications preserved. Earliest pending Unit 09: 9.A.07; earliest pending 9.C: 9.C.01.
+- Audit: `curriculum/qa/9.C.04-publication-audit.md`.

@@ -95,7 +95,7 @@ Trace plant evolution from aquatic ancestors to diverse land plants, comparing m
 
 Explore animal evolutionary relationships through comparative body plans, embryological characteristics, anatomical organisation and the diversification of major invertebrate and vertebrate lineages, including their ecological and biological importance.
 
-- 9.G.01 — **Origin of Animals, Fundamental Body Plans and Early Animal Diversity:** Connect animal origins and choanoflagellate relationships with symmetry, germ layers, body cavities, segmentation and the diversity of Porifera, Placozoa, Cnidaria and Ctenophora.
+- 9.G.01 — **[Origin of Animals, Fundamental Body Plans and Early Animal Diversity](../origin-of-animals-fundamental-body-plans-and-early-animal-diversity.html):** Connect animal origins and choanoflagellate relationships with symmetry, germ layers, body cavities, segmentation and the diversity of Porifera, Placozoa, Cnidaria and Ctenophora.
 - 9.G.02 — **Spiralian Diversity and Comparative Organisation:** Compare Platyhelminthes, Rotifera, Nemertea, Annelida, Mollusca and lophophorate lineages, relating body organisation, reproduction, larvae and evolutionary relationships.
 - 9.G.03 — **Ecdysozoan Diversity and Arthropod Evolution:** Relate moulting and cuticular organisation to Nematoda, Nematomorpha, Onychophora, Tardigrada and Arthropoda, comparing major arthropod lineages and insect metamorphosis.
 - 9.G.04 — **Deuterostome Diversity, Chordate Origins and Evolution of Fishes:** Compare echinoderms, hemichordates, tunicates, cephalochordates, jawless and jawed fishes, connecting deuterostome relationships with vertebrate innovations.
@@ -365,3 +365,11 @@ Published source: [Origin of Land Plants and Diversity of Bryophytes](../origin-
 - 14,396 teaching words; 150 unique paragraphs; 14 theory sections; 12 SVGs (2 plots); 4 tables; 8 worked examples; 55 explained questions (25 B, 25 C, 5 SET); 17 misconceptions; 12 recall prompts; 18 references; internal static QA 95/100.
 - Reconciled source progress: Academy 481/723; Unit 09 30/43; Subunit 9.F 5/8. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.F: 9.F.04 — Angiosperm Diversity and Evolutionary Classification. Existing published links preserved.
 - Audit: `curriculum/qa/9.F.08-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.G.01
+
+- Chapter: [Origin of Animals, Fundamental Body Plans and Early Animal Diversity](../origin-of-animals-fundamental-body-plans-and-early-animal-diversity.html)
+- Academic gate: 14,221 genuine teaching words; 14 SVGs; 5 tables; 8 worked examples; 54 explained questions (24 Part B, 24 Part C, 6 SET); 19 misconceptions; 16 recall prompts; 95/100 internal QA.
+- Repository integration: Academy 482/723; Unit 09 31/43; Subunit 9.G 1/7. Next subunit node: 9.G.02 — Spiralian Diversity and Comparative Organisation. Earliest unpublished Unit 09 node: 9.A.07.
+- Audit: [saved-HTML and review record](qa/9.G.01-publication-audit.md). Pages deployment/live verification pending at publication.

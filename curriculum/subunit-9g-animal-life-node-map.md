@@ -100,3 +100,11 @@ Explore animal evolutionary relationships through comparative body plans, embryo
 - Retain all approved topic scopes, particularly merged 9.A and 9.G nodes. Organise dense chapters using internal sections; do not reduce breadth to equalise word counts. Compare traditional exam terminology with modern evidence and taxonomic uncertainty. Branching descent, not a ladder of modern organisms.
 - Boundaries: Unit 1 biochemical pathways, Unit 2 cellular structure and microbial physiology, Unit 3 molecular mechanisms, Unit 4 pathogen/immune interactions, Unit 5 detailed development, Unit 6 plant physiology, Unit 7 animal physiology, Unit 8 inheritance and population-genetic prerequisites, Unit 10 detailed ecology/conservation/behaviour, Unit 11 computational algorithms, Unit 12 industrial biotechnology. Focus on evolutionary inference, diagnostic diversity, life cycles and comparative organisation.
 - No clinical prescriptions or operational pathogen manipulation. Future lessons must distinguish established findings, models and hypotheses, and verify conservation status from authoritative sources.
+
+
+## Publication checkpoint — 2026-11-28 — 9.G.01
+
+- Chapter: [Origin of Animals, Fundamental Body Plans and Early Animal Diversity](../origin-of-animals-fundamental-body-plans-and-early-animal-diversity.html)
+- Academic gate: 14,221 genuine teaching words; 14 SVGs; 5 tables; 8 worked examples; 54 explained questions (24 Part B, 24 Part C, 6 SET); 19 misconceptions; 16 recall prompts; 95/100 internal QA.
+- Repository integration: Academy 482/723; Unit 09 31/43; Subunit 9.G 1/7. Next subunit node: 9.G.02 — Spiralian Diversity and Comparative Organisation. Earliest unpublished Unit 09 node: 9.A.07.
+- Audit: [saved-HTML and review record](qa/9.G.01-publication-audit.md). Pages deployment/live verification pending at publication.

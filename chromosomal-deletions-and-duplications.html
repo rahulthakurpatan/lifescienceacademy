@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f6">
+  <meta name="description" content="Explain chromosome segment loss and gain, dosage effects, meiotic pairing, pseudodominance, unequal crossing over, deficiency mapping and copy-number variation.">
+  <meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/chromosomal-deletions-and-duplications.html">
+  <title>Chromosomal Deletions and Duplications | CSIR-NET Life Sciences | Life Science Academy</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+.source-note{font-size:.78em;color:var(--muted)} .figure-panel svg{width:100%;max-width:700px} .article-content details ol{margin:0.65em 0 0.8em;padding-inline-start:1.6em} .article-content details summary{cursor:pointer} .practice-question{margin:1.5em 0;padding-bottom:1em;border-bottom:1px solid var(--border)}.practice-question h3{font-size:1.03em;margin:0 0 .5em}.practice-question ol{padding-inline-start:1.8em}.practice-question details{margin:.7em 0} .question-block{padding:16px 0;border-bottom:1px solid var(--border)}.question-block h3{font-size:1rem}.question-block details,.article-content details{margin:.7rem 0;padding:.6rem .8rem;background:var(--panel);border:1px solid var(--border);border-radius:8px}.article-content summary{cursor:pointer;font-weight:700}.section-sources{color:var(--muted);font-size:.85em}.table-scroll{overflow-x:auto}.table-scroll table{width:100%;border-collapse:collapse}.table-scroll th,.table-scroll td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}.table-scroll th{background:var(--panel)}.figure-panel,.zoom-art{--reg-green:#116746;--reg-orange:#a45316;--reg-blue:#315f9b}body[data-theme="dark"] .figure-panel,body[data-theme="dark"] .zoom-art{--reg-green:#8be5bb;--reg-orange:#ffc388;--reg-blue:#aec7ff}.figure-panel svg,.zoom-art svg{color:var(--ink)}
+.article-content .question{padding:1em 1.1em;margin:1.2em 0;border:1px solid var(--border);border-radius:12px;background:var(--panel)} .article-content .question h3{margin:0 0 .5em}.article-content .question details{margin-top:.8em}.article-content figure{margin:1.5em 0;padding:1em;border:1px solid var(--border);border-radius:14px;background:var(--panel)}.article-content figure svg{display:block;margin:auto;width:100%;height:auto}.article-content figcaption{font-size:.88em;color:var(--muted);margin-top:.7em}.table-scroll{max-width:100%;overflow-x:auto}.table-scroll table{width:100%;border-collapse:collapse}.table-scroll td,.table-scroll th{padding:.55em;border:1px solid var(--border);text-align:left}.table-scroll caption{font-weight:700;text-align:left;margin:.5em 0}.diagram-zoom{display:block;margin:.5em auto} </style>
+</head>
+<body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>›</span><span>Study Notes</span><span>›</span><span>Unit 8</span><span>›</span><span>Sub-unit 8.F</span><span>›</span><strong>Node 8.F.02</strong></nav>
+    <div class="overview"><div class="meta-row"><span class="pill">Node 8.F.02</span><span>Unit 8 · CSIR-NET &amp; SET Life Sciences</span></div><h1>Chromosomal Deletions and Duplications</h1><p class="subtitle">Explain chromosome segment loss and gain, dosage effects, meiotic pairing, pseudodominance, unequal crossing over, deficiency mapping and copy-number variation.</p></div>
+    <div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous curriculum node">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next curriculum node">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <div class="toc-list"><a href="#foundation">Why chromosome structure matters</a><a href="#deletion">Terminal and interstitial deletions</a><a href="#duplication">Tandem, inverted and displaced duplications</a><a href="#pairing">Homologue alignment and deficiency or duplication loops</a><a href="#mechanism">Unequal crossing over and other routes to structural change</a><a href="#dosage">Gene dosage, haploinsufficiency and dosage sensitivity</a><a href="#pseudodominance">Pseudodominance and segregation of deficient chromosomes</a><a href="#mapping">Deficiency mapping and duplication rescue</a><a href="#bar">Classical evidence from the Drosophila Bar locus</a><a href="#cnv">Copy-number variation and molecular evidence</a><a href="#viability">Transmission, survival and interpreting genetic imbalance</a><a href="#refs">References</a></div>
+        <p class="toc-hint">Jump directly to a section. Reading progress appears at the top of the screen.</p>
+      </aside>
+      <div class="note-wrap">
+        <article class="reading-paper" aria-label="Chromosomal Deletions and Duplications study notes"><div class="article-content" id="article"><section id="foundation"><h2>Why chromosome structure matters</h2><p class="teaching-prose">A diploid organism ordinarily inherits one copy of each autosome from each parent. Mendelian genetics begins with the assumption that both homologues carry the same series of loci, although the alleles at those loci may differ. This assumption is not a law of DNA chemistry. The process of copying, repairing and exchanging chromosomes can alter the number of copies of an entire segment. A cell can therefore inherit the expected number of chromosomes while carrying more or less of the genetic material needed for normal development. The distinction between chromosome number and the amount of material at a particular locus is central to understanding structural chromosome abnormalities.</p>
+<p class="teaching-prose">Imagine a pair of homologues with genes A, B, C, D and E in the same order. The alleles need not be identical; one homologue might contain B and the other b. If one chromosome loses the segment containing C and D, the other chromosome still carries both genes. The cell has not necessarily lost an entire chromosome, nor has it lost every copy of C or D. Instead, the diploid complement contains one copy of each of the genes in the deleted segment rather than two. The intact portions of both chromosomes still contribute two copies per locus. The biological consequences depend on the functions of the missing sequences, the activity of the surviving alleles and the capacity of the cell to compensate.</p>
+<p class="teaching-prose">Conversely, a duplication introduces an additional copy of a chromosome segment. In a simple diploid heterozygote carrying one extra copy of C and D, each of those genes is present three times while adjacent genes remain at two copies. A duplication is not automatically equivalent to an extra functional gene. It may be incomplete, interrupted at a breakpoint, placed next to different regulatory sequences, or subject to silencing. Copy number describes the physical DNA state; functional dosage describes the effective output of that DNA. Keeping these quantities separate prevents many mistakes when interpreting cytogenetic and expression data.</p>
+<p class="teaching-prose">Chromosomal alterations have three kinds of consequence that must be considered independently. The first is loss or gain of a DNA interval, which changes the available genetic material. The second is alteration of the arrangement of remaining DNA, which may affect regulatory relationships and meiotic pairing. The third is an effect on transmission or survival, which changes the genotypes actually recovered among descendants. The mere observation of a distorted offspring ratio cannot identify which of these three mechanisms acted. A complete explanation must identify the chromosome structure, the predicted meiotic products and the viability of those products.</p>
+<p class="teaching-prose">In this chapter, capital letters will often label intervals rather than individual alleles. A vertical mark will designate a centromere when its position matters. A chromosome written A B C D E can be shorter in a drawing than its partner without implying a numerical difference in base pairs. These diagrams illustrate order and correspondence, not physical scale. The loss of a letter may represent the loss of one gene, a regulatory element, or a segment containing many genes. When the distinction is important, the text will state which interpretation is intended.</p>
+<p class="teaching-prose">The genetic question is especially clear when contrasted with a balanced inversion. A simple inversion changes the orientation of an interval but does not necessarily alter its copy number. A deletion and a duplication, by definition, change the number of copies of the affected interval relative to a chosen reference. Complex rearrangements may combine these changes in the same chromosome, but it is useful to learn the elementary cases before interpreting compound structures. This chapter focuses on loss and gain, leaving the detailed crossover products of inversions to the next node.</p></section>
+<section id="deletion"><h2>Terminal and interstitial deletions</h2><p class="teaching-prose">A deletion, also called a deficiency in classical genetics, removes DNA that was present in the reference chromosome. A terminal deletion extends to the end of an arm. For example, if the normal arrangement is A B C D E and the terminal region D E is lost, the retained chromosome is A B C. An interstitial deletion removes DNA from the interior of a chromosome, joining sequences that originally lay on either side of the deleted interval. Deleting C D from the same example produces A B E. The newly adjacent B and E sequences create a novel junction that can serve as a marker of the rearrangement.</p>
+<p class="teaching-prose">The location of a centromere determines whether a broken chromosome fragment can be efficiently segregated during cell division. An acentric fragment has no functional centromere and ordinarily cannot make the stable spindle attachments required for routine segregation. A centromere-containing fragment has a better opportunity to be inherited, but if it has a broken end it is also vulnerable to further rearrangement or degradation. Stability therefore depends on more than whether a fragment is large or small. A terminal deletion can become stable when an exposed chromosome end is healed by acquisition or addition of telomeric sequence, or when it is incorporated into another structural arrangement.</p>
+<p class="teaching-prose">The textbook two-break model explains a simple interstitial deletion: breaks flank an interval, the middle fragment is removed, and the two outer ends are joined. This is a useful model of the final structure, not proof of the exact molecular process in every case. A single recombination event between repeated sequences can also yield an interstitial loss. DNA replication errors may produce deletions without a conventional pair of simultaneously existing double-strand breaks. Inferring a mechanism requires information about the junction and the sequence context in which the event arose.</p>
+<p class="teaching-prose">A deletion can remove complete coding sequences, interrupt a gene at one endpoint, eliminate an enhancer needed by a gene outside the interval, or bring a distant enhancer unusually close to a promoter. The phenotype therefore does not necessarily correspond exactly to the list of genes physically located between the breakpoints. When a student is asked why two overlapping deletions generate different traits, the answer may be that one of them includes an additional dosage-sensitive gene. Other possibilities include different breakpoint effects, altered regulation, or a different allelic background on the intact homologue.</p>
+<p class="teaching-prose">In a normally diploid autosomal region, an organism carrying one deleted homologue and one intact homologue is hemizygous for the missing interval. Hemizygosity means that only one physical copy of a locus remains in the complement under discussion. It is not the same as homozygosity, which means that two or more homologous allelic copies are identical at a locus. A hemizygous recessive allele can be expressed when its usual wild-type counterpart is absent. A locus outside the deletion remains capable of ordinary heterozygosity.</p>
+<p class="teaching-prose">A homozygous deletion can remove both allelic copies of an essential gene. If no other locus can supply the function, development may fail or the cell may be unable to proliferate. However, not all homozygous deletions are lethal: some affect dispensable sequences, redundant genes, or genes whose function is required only in a particular environment. Likewise, heterozygous deletions can be harmful when a single wild-type copy does not produce sufficient activity. Deletion size influences the likelihood of losing important sequences, but size alone cannot determine biological outcome.</p>
+<p class="teaching-prose">Cytogenetic notation records the affected chromosome and, when resolved, its breakpoint bands. For example, an illustrative notation 46,XX,del(5)(p15.2) describes a female chromosome complement containing 46 chromosomes and a deletion interpreted as extending from band 5p15.2 toward the end of the short arm. The total chromosome count is not 45. A two-break notation such as del(5)(q13q21) describes loss between two band positions on the long arm. A band is an optical or mapped cytogenetic region, not an exact nucleotide coordinate, so sequencing may refine the molecular boundaries.</p></section>
+<section id="duplication"><h2>Tandem, inverted and displaced duplications</h2><p class="teaching-prose">A duplication creates additional DNA copies relative to the reference. If the extra interval lies immediately beside its original counterpart in the same orientation, it is a direct tandem duplication. In the arrangement A B C D E, duplication of C D in direct tandem gives A B C D C D E. The two copies can be adjacent while still retaining internal sequence differences. The orientation of each segment is important because direct repeats can participate in future recombination events that add or remove copies.</p>
+<p class="teaching-prose">An inverted tandem duplication contains an adjacent copy in the reverse orientation. To represent this without confusing a reversed interval with different genes, it is useful to draw arrows over the segment. An original interval C→ D→ followed by ←D ←C is not equivalent to C→ D→ followed by C→ D→. Both structures increase the dosage of the C and D sequences, but their breakpoint geometry and possible secondary rearrangements differ. Inverted repeats can provide substrates for fold-back structures or recombination that would not occur with the same geometry between directly oriented repeats.</p>
+<p class="teaching-prose">A displaced duplication places the added segment at a nonadjacent position. The extra copy may lie elsewhere on the same chromosome or on another chromosome. If it is inserted into the interval between D and E on a different chromosome, the original segment can remain intact at its original locus while the second chromosome acquires new material. In such a case, total copy number and transmission pattern need not track each other simply. Independent segregation may separate an original allele from an extra copy on another chromosome. A physical assay that measures total DNA abundance may detect the gain without telling where the additional sequence resides.</p>
+<p class="teaching-prose">Some duplications carry intact genes and their complete regulatory regions. Others copy only part of a gene or separate a gene from the enhancer that would normally drive its expression. A duplicated exon can cause a reading-frame shift in a transcript even when the DNA copy count has increased. A duplication breakpoint can therefore behave as a loss-of-function mutation rather than producing increased protein abundance. The label gain of DNA should not be interpreted as a guaranteed gain of normal gene function.</p>
+<p class="teaching-prose">Even when all copies are intact, expression may not increase in exact proportion to the copy number. Transcriptional feedback, competition for transcription factors, altered chromatin state and degradation of excess protein can all buffer an increase. Conversely, a duplicated transcription factor or signalling regulator can change expression of many downstream genes. In that situation, the phenotype may be more widespread than the physical size of the duplicated interval would suggest.</p>
+<p class="teaching-prose">Duplications have evolutionary significance because an extra copy can sometimes retain an ancestral function while the other accumulates sequence changes. If mutations impair a gene's original activity, the unchanged copy may maintain fitness. Over time, the two copies may become specialised for different tissues or developmental stages, one may acquire a distinct biochemical activity, or one may become a nonfunctional pseudogene. None of these outcomes is inevitable. Selection on dosage itself, genetic drift, and the stability of the duplication influence whether a new copy persists.</p>
+<p class="teaching-prose">Terminology depends on the reference. A chromosome carrying three copies of an interval that normally occurs once per haploid genome may be described as a triplication of the interval. A diploid individual with two copies on one homologue and one on the other has three total copies, yet the altered chromosome has a duplication rather than a triplication. State whether counts refer to a haploid chromosome, a diploid individual or a replicated chromosome pair. This convention is particularly important in the classic Bar locus experiments.</p></section>
+<section id="pairing"><h2>Homologue alignment and deficiency or duplication loops</h2><p class="teaching-prose">During prophase I of meiosis, homologous chromosomes align with matching regions. The axes of homologues become associated through the synaptonemal complex, and recombination intermediates form between nonsister chromatids. Alignment is determined by homology and chromosome organization rather than by a rule that corresponding loci must always sit at the same physical distance from the centromere. An insertion or deletion on one homologue changes the relative positions of sequences on the two partners. Matching the regions on either side of the structural change can require the unmatched DNA to bend away from its partner.</p>
+<p class="teaching-prose">Consider a deletion heterozygote with one chromosome A B C D E and another A B E. If A and B align and E aligns with E, the C D interval on the intact chromosome has no corresponding sequence on the deficient homologue. In an idealized pairing diagram, C and D form a loop on the intact homologue. It is a common mistake to place the deficiency loop on the chromosome that has actually lost the DNA. Missing DNA cannot itself form a loop. The visual structure is called a deficiency loop because it reveals a deletion in the paired chromosome.</p>
+<p class="teaching-prose">In a duplication heterozygote, the extra segment on the chromosome carrying the duplication may instead loop out. Suppose the partners are A B C D E and A B C D C D E. One C D unit on the longer homologue can pair with C D on the shorter one, leaving the other C D unit unpaired. This arrangement also creates ambiguity about which repeated unit should align. A shift in alignment can facilitate recombination between corresponding sequences that occupy different positions within the repeat array.</p>
+<p class="teaching-prose">Loops are idealised descriptions of a possible pairing configuration rather than universal permanent structures. Very small rearrangements may not be resolved cytologically; very large or complex changes may interfere with synapsis more extensively. Repetitive DNA and regions of heterochromatin complicate the identification of homologous regions. The physical chromosome can adopt different conformations over meiotic time, and a fixed image is a snapshot rather than a record of every pairing event.</p>
+<p class="teaching-prose">When two chromosomes have the same internal deletion and identical breakpoints, their remaining sequences may align without an obvious deficiency loop. This observation would not demonstrate that the missing sequence has been restored. It would mean that the two chromosomes have matching arrangements. Likewise, pairing of two homologues with equal tandem duplications may look relatively regular in one register, while alternative registers remain possible in a repeated array.</p>
+<p class="teaching-prose">Classical cytogenetics also used the giant polytene chromosomes of dipteran larvae to associate genetic changes with visible banding patterns. Polytene chromosomes contain many aligned chromatids produced by repeated DNA replication without ordinary cell division. The close somatic pairing of homologues in Drosophila facilitates recognition of missing or additional band regions. These structures should not be described as ordinary pachytene chromosomes. Both systems can reveal structural mismatches, but they occur in different cell types and arise through different biological processes.</p>
+<p class="teaching-prose">A pairing loop provides evidence about correspondence between chromosomes. It does not alone reveal gene expression, viability or the historical mechanism that created the structural difference. To distinguish a deletion from an insertion or duplication unambiguously, the investigator needs a reference arrangement or independent molecular information. An exam diagram often explicitly identifies the normal homologue; use that information rather than simply choosing the shorter chromosome as abnormal in every possible biological comparison.</p></section>
+<section id="mechanism"><h2>Unequal crossing over and other routes to structural change</h2><p class="teaching-prose">The preceding chapter introduced recombination as exchange or transfer of genetic information between DNA molecules. Ordinary allelic crossing over between aligned homologues exchanges corresponding portions of chromosomes. When the alignment is accurate and the sequences are collinear, exchange can change combinations of alleles without altering the number of copies of the loci involved. The same recombination machinery can produce a different outcome when repeated sequences bring nonallelic positions into contact.</p>
+<p class="teaching-prose">Imagine two homologues with a directly repeated sequence R at either side of interval X. Their normal order is A R X R B. If the left R of one chromatid aligns with the right R of the other, crossover within the aligned repeats joins segments from different positions. One product contains A R B and therefore lacks X and one R copy relative to the starting arrangement. Its reciprocal product contains A R X R X R B and carries an additional copy of X. The total amount of X across these two products is conserved in this simplified reciprocal exchange, although its allocation between the two molecules has changed.</p>
+<p class="teaching-prose">When the exchange occurs between two nonsister chromatids of a four-chromatid meiotic bivalent, the other two chromatids are unchanged under the single-event model. Four products are therefore possible: two normal copies, one deletion and one duplication. Equal production of these products at the chromatid level does not guarantee equal frequencies in adult progeny. Some products may be eliminated during gametogenesis; others may fail after fertilisation. In animals where only one of the female meiotic products contributes to the embryo, the four chromatids do not translate directly into four offspring from one meiosis.</p>
+<p class="teaching-prose">Unequal exchange can also occur between sister chromatids. The reciprocal structures can be separated at a later cell division, but the genetic context differs because sisters normally start with the same alleles. An exchange between directly repeated sequences within one chromatid can remove an intervening segment as a circular DNA molecule, leaving the chromosome with a deletion. The excised circle ordinarily does not behave like a conventional chromosome without an appropriate centromere and replication properties. This intrachromatid event does not necessarily generate a stable reciprocal duplication.</p>
+<p class="teaching-prose">The term nonallelic homologous recombination describes exchange involving homologous DNA sequences at different genomic locations. Repeated regions need not be identical in sequence, but sufficient similarity and appropriate orientation can allow them to serve as recombination substrates. Direct repeats on a chromosome are associated with loss or gain outcomes in suitable geometries; inverted repeats more readily support inversion-related outcomes. It is essential to identify whether the repeats are on the same molecule or on distinct chromatids before predicting the final arrangement.</p>
+<p class="teaching-prose">Not every deletion and duplication is explained by unequal crossing over. End joining after double-strand breaks may remove DNA as ends are processed and rejoined. Replication-associated template switching can produce a copy of a sequence in an abnormal location or omit an intervening region. Complex events may generate multiple junctions and alternating copy-number states. For NET-level reasoning, it is sufficient to recognise that a copy-number observation specifies an outcome, whereas a molecular mechanism requires additional evidence.</p>
+<p class="teaching-prose">A recurrent rearrangement may occur independently in different families when the same flanking repeats predispose to misalignment. Recurrent does not mean that every affected individual inherited the variant from a common recent ancestor. Breakpoint sequences and linked alleles may help distinguish repeated independent events from an ancestral variant shared through inheritance. Conversely, finding short matching sequences at a breakpoint is not by itself definitive proof of one repair mechanism, because multiple pathways may leave superficially similar signatures.</p>
+<p class="teaching-prose">The simplest way to solve an unequal crossover problem is to write the chromosome sequences, align the participating repeats, mark the exchange point and exchange the distal tails. Count each interval in both products and compare the total to the starting molecules. If the result changes the total number of copies in a supposed purely reciprocal crossover, either the bookkeeping is wrong or the model includes an additional loss or synthesis step that has not yet been stated.</p></section>
+<section id="dosage"><h2>Gene dosage, haploinsufficiency and dosage sensitivity</h2><p class="teaching-prose">Gene dosage refers to the number of copies of a gene, or in a functional context the amount of effective gene product supplied by those copies. For an ordinary autosomal gene in an unreplicated diploid cell, the reference copy number is two. A heterozygous deletion reduces the physical count to one, and a heterozygous simple duplication raises it to three. Under the simplifying assumption that all copies are expressed at equal rates, transcript synthesis would be one half or one and a half times the reference, respectively. The assumption is a model to test, not a universal biological constant.</p>
+<p class="teaching-prose">Consider an enzyme that is produced from two normal alleles. Each allele supplies 50 arbitrary activity units, for a total of 100. If only 30 units are required to sustain normal metabolic flux in a given tissue, the one-copy genotype may retain a normal phenotype. Here the gene is haplosufficient under the stated conditions. A different gene might require at least 75 units of activity for normal development. The one-copy genotype would fall below the threshold and produce a phenotype even if the remaining allele were completely normal. This is haploinsufficiency.</p>
+<p class="teaching-prose">The notion of a threshold also helps explain why the same deletion can have different consequences in different tissues or environmental contexts. One tissue may express a compensating paralogue, while another lacks it. A higher developmental demand can make a previously sufficient dose inadequate. Temperature or nutrition may alter the efficiency of an enzyme or the availability of a substrate. Haploinsufficiency is a relationship between effective dosage and biological function, not simply a universal consequence of having one copy of a gene.</p>
+<p class="teaching-prose">An additional copy can also be detrimental. A gene is described as triplosensitive when three functional copies, instead of the ordinary two, can cause a phenotype. The excess may increase a rate-limiting signalling reaction, change a transcriptional programme, or disrupt a stoichiometric balance. Haploinsufficiency and triplosensitivity are distinct properties. A gene may be sensitive to loss but tolerant of gain, sensitive to gain but tolerant of loss, sensitive to both directions, or tolerant of both within a given range.</p>
+<p class="teaching-prose">Multi-protein complexes illustrate why relative dosage matters. Suppose a complex consists of one subunit A and one subunit B, and the cell makes 100 molecules of each per unit time. With no alternate interactions and no recycling, the maximum number of complexes is limited to 100. If gene A is duplicated and produces 150 molecules while B remains at 100, the number of complete complexes cannot exceed 100 under those assumptions. The remaining 50 A molecules may be degraded or may accumulate and interact inappropriately. Increasing one component does not necessarily increase the amount of functional complex.</p>
+<p class="teaching-prose">This argument differs from a balanced increase of all components. If both A and B rise to 150, the relative stoichiometry is maintained and the hypothetical capacity becomes 150. Real organisms have additional constraints, including synthesis rates, organellar capacity and feedback, so even a balanced increase need not increase complex activity proportionally. Nevertheless, this comparison provides a conceptual reason that changes involving individual chromosomes or chromosome segments can be especially disruptive relative to balanced whole-genome duplication in some biological systems.</p>
+<p class="teaching-prose">A dominant phenotype caused by deletion of a wild-type allele does not imply that the missing gene produces a toxic dominant mutant protein. In a simple deficiency, the lost sequence cannot encode a new protein. The phenotype can follow from reduced dosage, unmasking of a recessive allele, or a breakpoint effect. A dominant-negative allele, in contrast, produces a mutant product that interferes with the normal product. These mechanisms may yield similar phenotypes in a heterozygote but make different predictions when a wild-type copy is added.</p>
+<p class="teaching-prose">If a duplication restores a missing dose and rescues a phenotype, dosage is supported as an explanation, especially when the duplicated interval is small and well characterised. However, rescue can occur by suppression rather than replacement of the exact gene originally affected. An added pathway component could compensate for a defect elsewhere. Appropriate controls include the duplication alone, the mutant alone, and variants of the duplication with progressively smaller intervals. Together these comparisons help identify the causal sequence.</p></section>
+<section id="pseudodominance"><h2>Pseudodominance and segregation of deficient chromosomes</h2><p class="teaching-prose">Pseudodominance is the phenotypic expression of a normally recessive allele when its corresponding dominant or wild-type allele is absent, often because the homologous chromosome carries a deletion. Suppose a recessive allele a causes loss of a pigment. A diploid A/a individual has normal pigment because one functional A allele supplies enough activity. The genotype a/Df has no A allele at the deleted locus. If the remaining a allele does not produce sufficient activity, the recessive phenotype appears even though the individual is not homozygous a/a.</p>
+<p class="teaching-prose">The allele a has not changed its intrinsic molecular properties. Its appearance in a genotype that carries a chromosome of different origin does not establish that a is dominant. The usual dominance relation between A and a is defined by the A/a heterozygote; a/Df is not that genotype. A deletion is represented as Df, Δ, or a dash at a specified locus, but the notation should not be mistaken for a newly altered nucleotide allele at every locus in the interval. The underlying chromosome contains no copy of the relevant sequence.</p>
+<p class="teaching-prose">A useful genetic cross is a/a crossed with A/Df, where the Df chromosome lacks the A locus. If both parental genotypes are viable and gametes transmit equally, the first parent supplies a to all offspring, while the second supplies A or Df in equal proportions. The expected zygotic genotypes are A/a and Df/a in a one-to-one ratio. If the former is wild type and the latter expresses the recessive phenotype, half the zygotes display pseudodominance. This prediction is conditional on the viability and expression assumptions.</p>
+<p class="teaching-prose">The distinction becomes important when a deficiency removes several loci. Suppose one chromosome lacks genes B and C, and the intact homologue carries recessive b and wild-type C. The individual may show the b phenotype while retaining sufficient C activity from the single C allele. If the remaining C gene is haploinsufficient, a second phenotype may be superimposed. An investigator must distinguish the unmasked allele-specific trait from the phenotype of having the deletion itself.</p>
+<p class="teaching-prose">A cross using Df/+ as one parent and +/+ as the other does not necessarily produce a visibly abnormal half of the offspring. Half of the zygotes inherit the deficient chromosome if transmission is equal. Whether they are visibly abnormal depends on the interval, dosage sensitivity and environmental conditions. A genetic marker that follows the deficient chromosome may be necessary to count the genotypes accurately.</p>
+<p class="teaching-prose">When Df/+ individuals are crossed, the simplest preselection expectation is one quarter +/+, one half Df/+ and one quarter Df/Df. If Df/Df is lethal and all other classes survive equally, the surviving classes occur in the ratio one +/+ to two Df/+. The deficiency has not altered Mendelian segregation merely because the observed adult ratio is no longer one-to-two-to-one. One must distinguish transmission probabilities from survival probabilities. Genotyping embryos at different stages could help locate when the missing class is lost.</p>
+<p class="teaching-prose">Pseudodominance can create misleading apparent linkage or dominance patterns in a pedigree if the chromosome structure is not known. A sequence assay may also incorrectly call the intact allele homozygous when a deletion removes the target on the other homologue. An allele-counting assay with independent dosage information can distinguish two identical copies from one surviving copy. Thus the classical genetic concept connects directly with modern molecular interpretation.</p></section>
+<section id="mapping"><h2>Deficiency mapping and duplication rescue</h2><p class="teaching-prose">Geneticists can exploit a deletion as a tool to locate a mutation. The basic reasoning starts with a recessive mutation whose phenotype is rescued by a functional allele at the same locus. If the mutation is placed opposite a chromosome that lacks the relevant locus, the missing chromosome cannot supply the functional product. The offspring displays the mutant phenotype. If a deficiency does not include the locus, the wild-type copy on that chromosome can complement the mutation, provided it is functional and sufficiently expressed.</p>
+<p class="teaching-prose">Suppose the genome interval is represented by six ordered markers A B C D E F. Deficiency Df1 removes B C D, Df2 removes D E, and Df3 removes E F. A recessive mutation fails to complement Df1 and Df2 but complements Df3. Under the ideal assumptions of a single causal locus, complete deletion of listed regions, normal retained alleles and absence of interaction effects, the candidate interval is their common deleted region D. This method uses physical interval overlap rather than the frequency of meiotic crossovers.</p>
+<p class="teaching-prose">The negative information is as important as the positive information. If Df1 and Df2 both uncover a phenotype but Df3 also uncovers it, the original simple interpretation may fail because the three intervals have no common region. The investigator should not choose the midpoint of the union or average marker positions. A lack of intersection suggests inconsistent breakpoint information, multiple mutations, a background effect, nonallelic noncomplementation, or another violated assumption. Additional crosses and molecular information are then necessary.</p>
+<p class="teaching-prose">A deficiency mapping experiment needs controls. The deficiency heterozygote alone may have an abnormal phenotype because it removes a haploinsufficient gene; this can be confused with uncovering a recessive mutation. The mutant heterozygote should be phenotyped in the same genetic background. Crossing the mutation to a normal chromosome establishes its baseline complementation behaviour. If a chromosomal balancer or marker is used, progeny need to be classified by genotype rather than simply by whether they survived.</p>
+<p class="teaching-prose">For a more quantitative interval problem, consider deficiencies covering the half-open reference coordinate intervals [100, 400), [250, 600), and [350, 500) kilobases. The first two fail to complement, while the third complements. Their positive intersection is [250, 400). Removing the region covered by the complementing deficiency gives [250, 350), a candidate interval of 100 kb. Half-open coordinates include the lower boundary but exclude the upper boundary. This convention avoids counting the same boundary position twice when adjacent intervals are joined. Actual breakpoint uncertainty can make such exact interval limits approximate.</p>
+<p class="teaching-prose">Mapping with duplications asks a complementary question. If an extra copy containing a candidate wild-type gene restores function to a mutant genotype, the added material may supply the missing product. When several overlapping duplications are available, rescue patterns can further narrow the region. However, a duplication might suppress the phenotype through a different gene within the interval. The strongest inference comes when deficiency mapping, overlapping duplication rescue, sequence evidence and a defined single-gene rescue converge.</p>
+<p class="teaching-prose">Deficiency mapping is not the same as a conventional allelic complementation test between two recessive mutations. In the latter, the question is whether two mutant chromosomes together supply all necessary functional gene products. In deficiency mapping, one partner is deliberately missing a known stretch of chromosome, and the question is whether the tested mutation lies within that stretch. Both use the logic of functional complementation but operate at different levels of physical information.</p></section>
+<section id="bar"><h2>Classical evidence from the Drosophila Bar locus</h2><p class="teaching-prose">The Drosophila Bar eye phenotype is a classic demonstration that chromosome architecture can change the severity and inheritance of a trait. Bar flies have reduced eye size compared with the wild type, reflecting altered development of the compound eye. Early genetic observations showed that Bar chromosomes occasionally produced derivatives with either less severe or more severe phenotypes. A model based only on isolated nucleotide substitutions did not readily explain why the two kinds of derivative were associated with crossing over.</p>
+<p class="teaching-prose">In 1925, Alfred H. Sturtevant reported a genetic analysis of unequal crossing over at the Bar locus. The results supported exchange between repeated units arranged out of register. The wild-type chromosome has one Bar-region unit in the simplified structural model, the Bar chromosome two adjacent units, and double-Bar three. When two chromosomes each bearing two units align so that only one repeated unit overlaps, an exchange within the overlap can generate one chromosome with a single unit and one with three. The model accounts for reciprocal products without inventing a separate point mutation for each derivative.</p>
+<p class="teaching-prose">In Drosophila melanogaster, meiotic crossing over normally occurs in females but not in males. This difference provides important genetic context for testing a crossover-based explanation: observations of derivative formation and the transmission of linked markers can be compared across parental arrangements. The interpretation rests on association between the change at Bar and recombination in the region, not simply on the appearance of smaller or larger eyes.</p>
+<p class="teaching-prose">Cytological studies subsequently linked the genetic behaviour to duplicated chromosomal material. The Bar case therefore illustrates a sequence of scientific inference. A phenotypic observation generated a question about inheritance; genetic crosses connected unusual derivatives with chromosomal exchange; chromosome band analysis established a physical difference in the region. Neither phenotype alone nor the appearance of a repeated band by itself explained the complete inheritance pattern.</p>
+<p class="teaching-prose">An especially instructive observation is that dosage and arrangement need not be interchangeable. A female with two Bar units on each X chromosome has four units in total, as does a female with three units on one X and one on the other. Nevertheless, the classic comparison indicates that these arrangements can produce different eye phenotypes. The distribution of copies between chromosomes affects their behaviour. A simple model that treats all four units as identical independent contributions therefore misses a position-dependent component.</p>
+<p class="teaching-prose">The Bar experiment should not be memorised as a statement that all duplications produce a dominant phenotype or that all recombination within repeats causes disease. Its value is that it connects a specific structural model to testable genetic predictions: reciprocal copy-number derivatives, exchange of nearby markers and phenotypic differences associated with copy arrangement. Modern DNA analysis can examine the junctions of similar rearrangements directly, but the logic of testing competing structural explanations remains the same.</p></section>
+<section id="cnv"><h2>Copy-number variation and molecular evidence</h2><p class="teaching-prose">Copy-number variation describes variation in the physical abundance of genomic segments among genomes. A reference genome is a coordinate system and a comparison standard; it is not a claim that every sequence represented there occurs at the same copy number in every individual. Some copy-number variants are common and have little detectable effect under ordinary conditions. Others remove or duplicate critical genes or regulatory sequences. A CNV is therefore a structural observation, not a classification of pathogenicity.</p>
+<p class="teaching-prose">The use of a diploid reference is convenient for autosomal loci that ordinarily occur once on each homologue. In this setting, a loss from two to one copies produces a relative dosage ratio of 0.5. A gain from two to three copies produces a ratio of 1.5. If the assay represents ratios on a base-two logarithmic scale, the expected ideal values are log₂(0.5) = −1 and log₂(1.5) ≈ 0.585. A zero log ratio denotes equal copy abundance to the reference; it does not mean that the sample has zero copies.</p>
+<p class="teaching-prose">This calculation assumes a homogeneous population of diploid cells, comparable DNA extraction, accurate measurement and a reference with two copies of the locus. Consider instead a sample in which 40 percent of cells have one copy and the remaining 60 percent have two. The average copy number is 0.4 × 1 + 0.6 × 2 = 1.6. The ratio relative to two is 0.8 and the log₂ ratio is about −0.322. An intermediate signal can therefore reflect mosaicism or a mixture of cell populations. Technical noise and normalization errors are alternative explanations that must be considered.</p>
+<p class="teaching-prose">Different cytogenetic and molecular assays reveal different aspects of a structural variant. Conventional karyotyping can identify sufficiently large gains and losses by chromosome size and banding. Fluorescence in situ hybridisation can localise selected DNA sequences on chromosomes and compare their number with control probes. Array-based copy-number assays compare DNA abundance across many genomic regions; the resulting profiles help identify the boundaries of gains and losses at the resolution of the probes. Read-depth measurements from sequencing can provide a similar quantitative indication.</p>
+<p class="teaching-prose">A copy-number assay does not ordinarily establish orientation or insertion location by itself. A gain of three copies may reflect a tandem duplication, a displaced duplication or another complex structure. Junction-spanning reads, long-range physical information or targeted FISH can help resolve where the added sequence is located. Conversely, a balanced inversion may create a novel junction without producing a copy-number signal. Students should choose the assay that answers the question posed rather than assuming one method detects every structural variant.</p>
+<p class="teaching-prose">Loss of heterozygosity can accompany a deletion when one of two alleles disappears. However, loss of heterozygosity can also occur without a change in copy number, for example if a chromosome region becomes homozygous through a copy-neutral process. SNP genotyping or allele-specific read information therefore needs to be interpreted together with abundance data. A homozygous-looking SNP signal is not sufficient evidence of a deletion.</p>
+<p class="teaching-prose">Representative human examples help distinguish the physical change from the functional consequence. Loss of material from chromosome 5p is associated with cri-du-chat syndrome; the phenotype reflects the affected interval and developmental consequences rather than loss of the whole chromosome 5. In a different region, increased dosage of PMP22 is associated with Charcot–Marie–Tooth disease type 1A, while deletion involving the same gene is associated with hereditary neuropathy with liability to pressure palsies. These examples demonstrate that reciprocal dosage changes can lead to distinct biological outcomes. They are not a basis for interpreting individual genetic tests without clinical context.</p>
+<p class="teaching-prose">An analysis of a CNV should begin by identifying the interval and reference, then estimating copy number, establishing the structure where necessary, considering dosage-sensitive genes and breakpoint effects, and finally testing the relationship to phenotype or transmission. The order matters: a correlation between a segment gain and a trait does not establish which gene is responsible, and a plausible gene in the interval does not establish the exact structural mechanism.</p></section>
+<section id="viability"><h2>Transmission, survival and interpreting genetic imbalance</h2><p class="teaching-prose">A chromosome segment can be gained or lost without changing the number of centromeres in the cell. A conventional heterozygous interstitial deletion and a simple tandem duplication usually preserve the diploid chromosome count. The altered interval may be described as partial monosomy or partial trisomy when the normal reference dosage is two and the observed dosage is one or three. Whole-chromosome monosomy or trisomy, by contrast, involves the loss or gain of an entire chromosome. A count of 46 chromosomes cannot exclude partial aneuploidy.</p>
+<p class="teaching-prose">The impact of a rearrangement depends on when it arises. A constitutional variant present in the fertilised egg can be propagated through many lineages of the developing organism. A somatic deletion arising later may be restricted to one lineage or tissue. If a rearrangement affects the germ line, it can be transmitted to descendants even when it is absent from many somatic cells. These situations make the observed tissue sample and the reproductive cell population distinct objects of investigation.</p>
+<p class="teaching-prose">To interpret recovery of structural variants, separate formation, transmission and survival. Suppose a hypothetical cross yields equal numbers of normal and deficiency-bearing zygotes. If the relative survival of normal zygotes is one and that of deficiency-bearing zygotes is 0.4, the fractions among surviving progeny are proportional to 0.5 and 0.2. The deficiency-bearing fraction is 0.2 divided by 0.7, or approximately 28.6 percent. This does not show that the deletion formed in only 28.6 percent of the zygotes. It reflects conditioning on survival.</p>
+<p class="teaching-prose">Large deletions frequently remove many genes and can reduce viability, but there is no universal safe or lethal length. A small loss containing a critical dosage-sensitive gene may have a pronounced consequence. A comparatively large region lacking essential dosage-sensitive elements may be tolerated better than expected. Organism, tissue, developmental stage and genetic background can change the biological result.</p>
+<p class="teaching-prose">The same caution applies to duplication. An extra copy of a complete gene may be harmless or beneficial under one condition and disruptive under another. Duplication can alter neighbouring genes at breakpoints and introduce a new recombination substrate. The evolutionary persistence of a duplication is thus not guaranteed by its potential to create new functions. Most genetic questions about a particular rearrangement require the actual structure and a stated phenotypic model rather than a general assumption that more genes are advantageous.</p>
+<p class="teaching-prose">At this point the three principal axes of interpretation can be integrated. The structure describes the DNA arrangement, including copy count and breakpoints. The phenotype describes functional changes in a specified organism or tissue. The transmission data describe which chromosome arrangements reach the sampled offspring. These dimensions often influence each other, but a successful explanation makes the causal steps explicit. The next chapter extends the same framework to inversions, where orientation rather than copy count is the primary initial change.</p></section><section id="refs"><h2>References</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1200852/">Sturtevant, A. H. (1925). The Effects of Unequal Crossing over at the Bar Locus in Drosophila. Genetics 10, 117–147.</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5105861/">Alfred Sturtevant Walks into a Bar: Gene Dosage, Gene Position, and Unequal Crossing Over in Drosophila (2016). Genetics 204.</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK19687/">Mapping with deficiencies and duplications. WormBook, NCBI Bookshelf.</a></li><li><a href="https://www.genome.gov/genetics-glossary/Copy-Number-Variation-CNV">NHGRI: Copy Number Variation.</a></li><li><a href="https://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genomic-variation">NHGRI: Human Genomic Variation.</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK5191/">GeneReviews Glossary: deletion, duplication and nonallelic homologous recombination.</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK557691/">Genetics, Chromosome Abnormalities. NCBI Bookshelf.</a></li><li><a href="https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf">CSIR–UGC–DBT revised syllabus, Unit 8.F, p. 9.</a></li><li><a href="https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260129163159108LS_Sylbs_29Jan2026.pdf">CSIR separate Life Sciences syllabus, Unit 8.J, p. 6.</a></li><li><a href="https://cdn-images.prepp.in/public/image/mp-set-paper-2-life-scinces-1760795800.pdf">MP SET 2024 Life Sciences syllabus, Unit 8.J, p. 6 (archived copy).</a></li></ul></section></div></article>
+        <nav class="node-navigation" aria-label="Curriculum navigation" id="chapter-navigation"><a href="./">← Unit 8 curriculum</a></nav>
+      </div>
+    </div>
+    <footer class="site-footer">Life Science Academy · Unit 8 · Inheritance Biology</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog");
+      // Resolve adjacent chapters only from published curriculum links.
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");const nav=byId("chapter-navigation");for(const [code,id,label] of [["8.F.01","previous-node","← "],["8.F.03","next-node",""]]){const entry=Array.from(menu.querySelectorAll(".topic-code")).find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.addEventListener("click",()=>location.href=href);const a=document.createElement("a");a.href=href;a.textContent=label+code+" "+link.textContent+(id==="next-node"?" →":"");nav.append(a)}}).catch(()=>{});
+
+
+      document.querySelectorAll(".diagram-zoom").forEach(btn=>btn.addEventListener("click",()=>{
+        if(typeof dialog.showModal!=="function"){inform("Diagram enlargement is unavailable in this browser.");return;}
+        const figure=byId(btn.dataset.figure),copy=figure.cloneNode(true);
+        copy.removeAttribute("id");
+        const labels=copy.getAttribute("aria-labelledby").split(" ");
+        copy.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);
+        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" "));
+        byId("diagram-dialog-title").textContent=figure.querySelector("title").textContent;
+        byId("zoom-art").replaceChildren(copy);dialog.showModal();
+      }));
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

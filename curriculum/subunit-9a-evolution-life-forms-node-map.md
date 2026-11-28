@@ -106,3 +106,12 @@ Explore the origin and diversification of life, from prebiotic chemical evolutio
 - Retain all approved topic scopes, particularly merged 9.A and 9.G nodes. Organise dense chapters using internal sections; do not reduce breadth to equalise word counts. Compare traditional exam terminology with modern evidence and taxonomic uncertainty. Branching descent, not a ladder of modern organisms.
 - Boundaries: Unit 1 biochemical pathways, Unit 2 cellular structure and microbial physiology, Unit 3 molecular mechanisms, Unit 4 pathogen/immune interactions, Unit 5 detailed development, Unit 6 plant physiology, Unit 7 animal physiology, Unit 8 inheritance and population-genetic prerequisites, Unit 10 detailed ecology/conservation/behaviour, Unit 11 computational algorithms, Unit 12 industrial biotechnology. Focus on evolutionary inference, diagnostic diversity, life cycles and comparative organisation.
 - No clinical prescriptions or operational pathogen manipulation. Future lessons must distinguish established findings, models and hypotheses, and verify conservation status from authoritative sources.
+
+
+## Publication checkpoint — 2026-11-28 — 9.A.02
+
+- [9.A.02 — Origin of Life and Evolution of Early Cellular Systems](https://rahulthakurpatan.github.io/lifescienceacademy/origin-of-life-and-evolution-of-early-cellular-systems.html) — production source publication; Pages/live verification pending.
+- 14,595 lexical teaching words (14,571 whitespace); 12 original SVGs (2 graphs), 5 tables, 54 explained questions (22 B, 27 C, 5 SET/integrated), 15 misconceptions, 12 recall prompts, 14 references; internal static QA 95/100.
+- Reconciled source progress: Academy 452/723; Unit 09 1/43; Subunit 9.A 1/7.
+- Earliest pending in 9.A: 9.A.01 — Foundations and Historical Development of Evolutionary Biology; planned and non-clickable until ready.
+- Audit: `curriculum/qa/9.A.02-publication-audit.md`.

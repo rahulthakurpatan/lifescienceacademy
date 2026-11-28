@@ -119,3 +119,12 @@ Progress from population allele frequencies and Hardy–Weinberg equilibrium to 
 - Reconciled source progress: Academy 444/723; Unit 08 29/36; Subunit 8.E 4/5.
 - Earliest pending 8.E: 8.E.05 — Quantitative Trait Loci and Molecular Mapping; Unit 08: 8.E.05 — Quantitative Trait Loci and Molecular Mapping; global: 8.E.05 — Quantitative Trait Loci and Molecular Mapping.
 - Audit: `curriculum/qa/8.E.01-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 8.E.05
+
+- [8.E.05 — Quantitative Trait Loci and Molecular Mapping](https://rahulthakurpatan.github.io/lifescienceacademy/quantitative-trait-loci-and-molecular-mapping.html) — production source; Pages/live verification pending.
+- Teaching words: 14,027; 11 original SVGs (6 graphs), 5 tables, 50 explained questions (20 B, 20 C, 10 SET), 17 misconceptions, 15 recall prompts, 12 references; internal static QA 95/100.
+- Reconciled counts: Academy 445/723; Unit 08 30/36; 8.E 5/5 (complete in source).
+- Earliest pending: 8.F.01 — Genetic Recombination and Transposition; Unit 08: 8.F.01 — Genetic Recombination and Transposition.
+- Audit: [publication audit](qa/8.E.05-publication-audit.md).

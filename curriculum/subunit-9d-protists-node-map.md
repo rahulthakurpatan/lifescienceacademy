@@ -98,3 +98,10 @@ Explore the diverse eukaryotic lineages traditionally grouped as protists, compa
 - 14,074 qualifying teaching words; 159 unique paragraphs; 14 SVGs (1 graph); 4 tables; 55 explained questions (25 B, 26 C, 4 SET); 17 misconceptions; 13 recall prompts; 19 references; internal static QA 95/100.
 - Reconciled source progress: Academy 467/723; Unit 09 16/43; Subunit 9.D 2/5. Concurrent 9.D.01 publication preserved. Earliest pending in 9.D: 9.D.02 — Green Algae, Red Algae and Primary Plastid Lineages.
 - Audit: `curriculum/qa/9.D.03-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.D.04
+- [9.D.04 — Protozoan Diversity, Life Cycles and Parasitism](https://rahulthakurpatan.github.io/lifescienceacademy/protozoan-diversity-life-cycles-and-parasitism.html) — source publication; Pages/live verification pending.
+- 14,703 qualifying teaching words; 177 paragraphs; 14 SVGs (1 graph), 5 tables; 55 explained questions (25 B, 25 C, 5 SET); 20 misconceptions; 15 recall prompts; 23 references; internal static QA 95/100.
+- Reconciled source progress: Academy 469/723; Unit 09 18/43; Subunit 9.D 3/5. Earliest pending Unit 09: 9.A.07; earliest pending in 9.D: 9.D.02.
+- Audit: `curriculum/qa/9.D.04-publication-audit.md`.

@@ -65,7 +65,7 @@ Explore the diverse eukaryotic lineages traditionally grouped as protists, compa
 - 9.D.01 — **[Protist Diversity and Eukaryotic Classification](../protist-diversity-and-eukaryotic-classification.html):** Compare protist cellular organisation, locomotion, nutrition and reproduction, connecting traditional groupings with modern eukaryotic lineages and plastid origins.
 - 9.D.02 — **Green Algae, Red Algae and Primary Plastid Lineages:** Compare chlorophytes, streptophyte algae, red algae and glaucophytes through pigments, storage products, thallus organisation, reproduction and relationships with land plants.
 - 9.D.03 — **[Diatoms, Brown Algae and Other Photosynthetic Protists](../diatoms-brown-algae-and-other-photosynthetic-protists.html):** Explore stramenopile algae, diatoms, brown algae, dinoflagellates, euglenids, haptophytes and cryptophytes, relating plastid diversity and life cycles to aquatic productivity and blooms.
-- 9.D.04 — **Protozoan Diversity, Life Cycles and Parasitism:** Compare amoeboid, ciliate, kinetoplastid, apicomplexan and diplomonad diversity, examining locomotion, reproduction and representative free-living and parasitic life cycles.
+- 9.D.04 — **[Protozoan Diversity, Life Cycles and Parasitism](../protozoan-diversity-life-cycles-and-parasitism.html):** Compare amoeboid, ciliate, kinetoplastid, apicomplexan and diplomonad diversity, examining locomotion, reproduction and representative free-living and parasitic life cycles.
 - 9.D.05 — **Slime Molds, Water Molds and Protist Ecology:** Compare cellular and plasmodial slime molds with oomycetes, explaining developmental life cycles, decomposition, aquatic food webs, symbiosis and agricultural significance.
 
 ### 9.E — Fungi
@@ -273,3 +273,10 @@ Evolutionary history and mechanisms → taxonomy and phylogenetic inference → 
 - 13,607 qualifying teaching words; 117 unique paragraphs; 20 theory sections; 11 SVGs (2 graphs); 4 tables; 11 worked numerical examples; 56 explained questions (25 B, 25 C, 6 SET); 18 misconceptions; 15 active-recall prompts; 12 references; internal static QA 95/100.
 - Reconciled source progress: Academy 468/723; Unit 09 17/43; Subunit 9.E 1/5. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.E: 9.E.01 — Foundations of Fungal Biology and Classification.
 - Audit: `curriculum/qa/9.E.03-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.D.04
+- [9.D.04 — Protozoan Diversity, Life Cycles and Parasitism](https://rahulthakurpatan.github.io/lifescienceacademy/protozoan-diversity-life-cycles-and-parasitism.html) — source publication; Pages/live verification pending.
+- 14,703 qualifying teaching words; 177 paragraphs; 14 SVGs (1 graph), 5 tables; 55 explained questions (25 B, 25 C, 5 SET); 20 misconceptions; 15 recall prompts; 23 references; internal static QA 95/100.
+- Reconciled source progress: Academy 469/723; Unit 09 18/43; Subunit 9.D 3/5. Earliest pending Unit 09: 9.A.07; earliest pending in 9.D: 9.D.02.
+- Audit: `curriculum/qa/9.D.04-publication-audit.md`.

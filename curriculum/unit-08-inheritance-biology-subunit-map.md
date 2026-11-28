@@ -345,3 +345,12 @@ Mendelian foundations → modified inheritance and linkage → gene function and
 - Academy: 441/723; Unit 08: 26/36; Subunit 8.C: 8/8 (complete in source).
 - Next unpublished Unit 08: 8.D.02 — Human Linkage Analysis and LOD Scores. Global earliest pending: 8.D.02 — Human Linkage Analysis and LOD Scores.
 - Audit: [8.C.03 publication audit](qa/8.C.03-publication-audit.md).
+
+
+## Publication checkpoint — 2026-11-28 — 8.D.03
+
+- [8.D.03 — Human Karyotypes and Cytogenetic Analysis](https://rahulthakurpatan.github.io/lifescienceacademy/human-karyotypes-and-cytogenetic-analysis.html) — production publication; Pages deployment verification pending.
+- Recovered previously audited chapter: 13,586 teaching words, 13 original SVGs (2 graphs), 2 tables, 50 explained questions (20 Part B, 25 Part C, 5 SET), 18 misconceptions, 15 recall prompts, 11 references; internal static review 95/100.
+- Reconciled counts: academy 442/723; Unit 08 27/36; Subunit 8.D 3/4.
+- Earliest pending in 8.D: 8.D.02 — Human Linkage Analysis and LOD Scores; global checkpoint: 8.D.02 — Human Linkage Analysis and LOD Scores.
+- Audit: `curriculum/qa/8.D.03-publication-audit.md`.

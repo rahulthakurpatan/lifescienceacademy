@@ -124,3 +124,12 @@ Explore the origin and diversification of life, from prebiotic chemical evolutio
 - Reconciled source progress: Academy 456/723; Unit 09 5/43; Subunit 9.A 5/7; prior linked nodes preserved.
 - Earliest pending in 9.A: 9.A.01 — Foundations and Historical Development of Evolutionary Biology.
 - Audit: `curriculum/qa/9.A.04-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.A.01
+
+- [9.A.01 — Foundations and Historical Development of Evolutionary Biology](https://rahulthakurpatan.github.io/lifescienceacademy/foundations-and-historical-development-of-evolutionary-biology.html) — production source publication; Pages/live verification pending.
+- 13,526 qualifying teaching words; 154 unique paragraphs; 22 theory sections; 13 SVGs (3 graphs); 3 tables; 10 worked examples; 52 explained questions (24 B, 24 C, 4 SET); 18 misconceptions; 16 recall; 17 references; internal static QA 95/100.
+- Reconciled source progress: Academy 457/723; Unit 09 6/43; Subunit 9.A 6/7. Preserved concurrent publications 9.A.02, 9.A.03, 9.A.04, 9.A.05, 9.A.06.
+- Earliest pending: 9.A.07 — Primate and Human Evolution.
+- Audit: `curriculum/qa/9.A.01-publication-audit.md`.

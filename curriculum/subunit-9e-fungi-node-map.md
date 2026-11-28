@@ -98,3 +98,11 @@ Understand fungal organisation, nutrition, reproduction and evolutionary relatio
 - 14,470 qualifying teaching words; 153 unique paragraphs; 13 SVGs (1 graph); 6 tables; 55 explained questions (24 B, 24 C, 7 SET), 18 misconceptions, 16 recall prompts, 21 bibliography entries; internal static QA 95/100.
 - Reconciled source progress: Academy 470/723; Unit 09 19/43; Subunit 9.E 2/5. Earliest pending Unit 09: 9.A.07; earliest pending in 9.E: 9.E.01 — Foundations of Fungal Biology and Classification.
 - Audit: `curriculum/qa/9.E.02-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.E.01
+
+- [9.E.01 — Foundations of Fungal Biology and Classification](https://rahulthakurpatan.github.io/lifescienceacademy/foundations-of-fungal-biology-and-classification.html) — production source publication; Pages/live verification pending.
+- 14,279 qualifying teaching words; 140 unique paragraphs; 9 theory sections; 11 SVGs (1 graph); 6 tables; 11 worked quantitative examples; 53 explained questions (24 B, 25 C, 4 SET); 17 misconceptions; 12 active recall prompts; 12 reference entries; internal static QA 95/100.
+- Reconciled source progress: Academy 474/723; Unit 09 23/43; Subunit 9.E 3/5. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.E: 9.E.04 — Basidiomycetes and Complex Fungal Life Cycles.
+- Audit: `curriculum/qa/9.E.01-publication-audit.md`.

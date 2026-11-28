@@ -72,7 +72,7 @@ Explore the diverse eukaryotic lineages traditionally grouped as protists, compa
 
 Understand fungal organisation, nutrition, reproduction and evolutionary relationships across major fungal lineages, connecting fungal diversity with ecological interactions, economic applications and diseases.
 
-- 9.E.01 — **Foundations of Fungal Biology and Classification:** Explain fungal cell walls, hyphal and yeast organisation, absorptive nutrition, spores and sexual and asexual cycles, establishing a framework for fungal phylogeny.
+- 9.E.01 — **[Foundations of Fungal Biology and Classification](../foundations-of-fungal-biology-and-classification.html):** Explain fungal cell walls, hyphal and yeast organisation, absorptive nutrition, spores and sexual and asexual cycles, establishing a framework for fungal phylogeny.
 - 9.E.02 — **Chytrids, Zygomycete Lineages and Glomeromycetes:** Compare chytrids, traditional zygomycetes and glomeromycetes using reproductive structures, life cycles, modern lineage relationships and mycorrhizal associations.
 - 9.E.03 — **Ascomycetes and Their Reproductive Diversity:** Trace sac-fungus reproduction, asci, ascospores, ascocarps and conidia through representative yeasts, filamentous fungi and model organisms.
 - 9.E.04 — **Basidiomycetes and Complex Fungal Life Cycles:** Compare basidia, basidiospores, dikaryotic mycelia, clamp connections and the reproductive cycles of mushrooms, rusts and smuts.
@@ -311,3 +311,11 @@ Evolutionary history and mechanisms → taxonomy and phylogenetic inference → 
 - 14603 teaching words (excludes punctuation-only tokens), 15 SVGs, 7 tables, 52 explained questions (22 Part B, 22 Part C, 8 SET), 18 misconceptions, 15 active recall prompts; internal quality score 95/100.
 - Reconciled source progress: Academy 473/723; Unit 09 22/43; Subunit 9.B 5/5 (complete in source). Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution. Concurrent publications preserved.
 - QA record: [9.B.04 publication audit](qa/9.B.04-publication-audit.md).
+
+
+## Publication checkpoint — 2026-11-28 — 9.E.01
+
+- [9.E.01 — Foundations of Fungal Biology and Classification](https://rahulthakurpatan.github.io/lifescienceacademy/foundations-of-fungal-biology-and-classification.html) — production source publication; Pages/live verification pending.
+- 14,279 qualifying teaching words; 140 unique paragraphs; 9 theory sections; 11 SVGs (1 graph); 6 tables; 11 worked quantitative examples; 53 explained questions (24 B, 25 C, 4 SET); 17 misconceptions; 12 active recall prompts; 12 reference entries; internal static QA 95/100.
+- Reconciled source progress: Academy 474/723; Unit 09 23/43; Subunit 9.E 3/5. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.E: 9.E.04 — Basidiomycetes and Complex Fungal Life Cycles.
+- Audit: `curriculum/qa/9.E.01-publication-audit.md`.

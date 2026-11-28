@@ -88,7 +88,7 @@ Trace plant evolution from aquatic ancestors to diverse land plants, comparing m
 - 9.F.04 — **Angiosperm Diversity and Evolutionary Classification:** Compare early-diverging angiosperms, magnoliids, monocots and eudicots, interpreting flowering-plant diversification, APG classification and diagnostic characters of representative families.
 - 9.F.05 — **Plant Morphology and Adaptive Modifications:** Compare roots, stems, leaves, inflorescences, flowers, fruits and seeds, using floral diagrams and formulae to explain structural diversity and adaptive modifications.
 - 9.F.06 — **Plant Anatomy and Structural Organisation:** Trace meristems, tissues and vascular organisation in roots, stems and leaves, connecting primary and secondary growth, wood, periderm and anomalous growth with plant structure.
-- 9.F.07 — **Plant Reproduction and Comparative Life Cycles:** Integrate vegetative reproduction and alternation of generations with pollination, fertilisation, seed and fruit formation, apomixis and reproductive adaptations.
+- 9.F.07 — **[Plant Reproduction and Comparative Life Cycles](../plant-reproduction-and-comparative-life-cycles.html):** Integrate vegetative reproduction and alternation of generations with pollination, fertilisation, seed and fruit formation, apomixis and reproductive adaptations.
 - 9.F.08 — **Indian Plant Diversity, Phenology and Economic Importance:** Explore representative Indian flora and habitats, geographic origins, seasonal flowering and fruiting, monsoon-linked phenology, economically important plants and conservation concern.
 
 ### 9.G — Animal Life
@@ -352,3 +352,9 @@ Published source: [Origin of Land Plants and Diversity of Bryophytes](../origin-
 - 13,755 genuine teaching words; 138 unique paragraphs; 12 mapped theory sections; 15 SVGs including one graph; 4 tables; 8 worked examples; 55 explained questions (25 B, 25 C, 5 SET); 18 misconceptions; 14 recall prompts; 17 reference entries; internal static QA 95/100.
 - Reconciled source progress: Academy 479/723; Unit 09 28/43; Subunit 9.F 3/8. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; next pending 9.F: 9.F.04 — Angiosperm Diversity and Evolutionary Classification. Existing published links preserved.
 - Audit: `curriculum/qa/9.F.03-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-28 — 9.F.07
+- [9.F.07 — Plant Reproduction and Comparative Life Cycles](https://rahulthakurpatan.github.io/lifescienceacademy/plant-reproduction-and-comparative-life-cycles.html) — production source publication; Pages/live verification pending.
+- 13,466 genuine teaching words; 161 unique paragraphs; 13 theory sections; 15 SVGs including one graph; 4 tables; 8 worked examples; 54 explained questions (24 B, 24 C, 6 SET); 18 misconceptions; 16 recall prompts; 20 reference entries; internal static QA 95/100.
+- Reconciled source progress: Academy 480/723; Unit 09 29/43; Subunit 9.F 4/8. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; next pending 9.F: 9.F.04 — Angiosperm Diversity and Evolutionary Classification. All existing linked nodes preserved.
+- Audit: `curriculum/qa/9.F.07-publication-audit.md`.

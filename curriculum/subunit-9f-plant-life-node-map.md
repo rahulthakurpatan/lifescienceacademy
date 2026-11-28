@@ -136,3 +136,9 @@ Trace plant evolution from aquatic ancestors to diverse land plants, comparing m
 - 13,755 genuine teaching words; 138 unique paragraphs; 12 mapped theory sections; 15 SVGs including one graph; 4 tables; 8 worked examples; 55 explained questions (25 B, 25 C, 5 SET); 18 misconceptions; 14 recall prompts; 17 reference entries; internal static QA 95/100.
 - Reconciled source progress: Academy 479/723; Unit 09 28/43; Subunit 9.F 3/8. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; next pending 9.F: 9.F.04 — Angiosperm Diversity and Evolutionary Classification. Existing published links preserved.
 - Audit: `curriculum/qa/9.F.03-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-28 — 9.F.07
+- [9.F.07 — Plant Reproduction and Comparative Life Cycles](https://rahulthakurpatan.github.io/lifescienceacademy/plant-reproduction-and-comparative-life-cycles.html) — production source publication; Pages/live verification pending.
+- 13,466 genuine teaching words; 161 unique paragraphs; 13 theory sections; 15 SVGs including one graph; 4 tables; 8 worked examples; 54 explained questions (24 B, 24 C, 6 SET); 18 misconceptions; 16 recall prompts; 20 reference entries; internal static QA 95/100.
+- Reconciled source progress: Academy 480/723; Unit 09 29/43; Subunit 9.F 4/8. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; next pending 9.F: 9.F.04 — Angiosperm Diversity and Evolutionary Classification. All existing linked nodes preserved.
+- Audit: `curriculum/qa/9.F.07-publication-audit.md`.

@@ -63,7 +63,7 @@ Compare the structural, evolutionary and metabolic diversity of bacteria and arc
 Explore the diverse eukaryotic lineages traditionally grouped as protists, comparing their cellular organisation, nutritional strategies, reproduction, evolutionary relationships and ecological significance.
 
 - 9.D.01 — **[Protist Diversity and Eukaryotic Classification](../protist-diversity-and-eukaryotic-classification.html):** Compare protist cellular organisation, locomotion, nutrition and reproduction, connecting traditional groupings with modern eukaryotic lineages and plastid origins.
-- 9.D.02 — **Green Algae, Red Algae and Primary Plastid Lineages:** Compare chlorophytes, streptophyte algae, red algae and glaucophytes through pigments, storage products, thallus organisation, reproduction and relationships with land plants.
+- 9.D.02 — **[Green Algae, Red Algae and Primary Plastid Lineages](../green-algae-red-algae-and-primary-plastid-lineages.html):** Compare chlorophytes, streptophyte algae, red algae and glaucophytes through pigments, storage products, thallus organisation, reproduction and relationships with land plants.
 - 9.D.03 — **[Diatoms, Brown Algae and Other Photosynthetic Protists](../diatoms-brown-algae-and-other-photosynthetic-protists.html):** Explore stramenopile algae, diatoms, brown algae, dinoflagellates, euglenids, haptophytes and cryptophytes, relating plastid diversity and life cycles to aquatic productivity and blooms.
 - 9.D.04 — **[Protozoan Diversity, Life Cycles and Parasitism](../protozoan-diversity-life-cycles-and-parasitism.html):** Compare amoeboid, ciliate, kinetoplastid, apicomplexan and diplomonad diversity, examining locomotion, reproduction and representative free-living and parasitic life cycles.
 - 9.D.05 — **Slime Molds, Water Molds and Protist Ecology:** Compare cellular and plasmodial slime molds with oomycetes, explaining developmental life cycles, decomposition, aquatic food webs, symbiosis and agricultural significance.
@@ -288,3 +288,11 @@ Evolutionary history and mechanisms → taxonomy and phylogenetic inference → 
 - 14,470 qualifying teaching words; 153 unique paragraphs; 13 SVGs (1 graph); 6 tables; 55 explained questions (24 B, 24 C, 7 SET), 18 misconceptions, 16 recall prompts, 21 bibliography entries; internal static QA 95/100.
 - Reconciled source progress: Academy 470/723; Unit 09 19/43; Subunit 9.E 2/5. Earliest pending Unit 09: 9.A.07; earliest pending in 9.E: 9.E.01 — Foundations of Fungal Biology and Classification.
 - Audit: `curriculum/qa/9.E.02-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.D.02
+
+- [9.D.02 — Green Algae, Red Algae and Primary Plastid Lineages](https://rahulthakurpatan.github.io/lifescienceacademy/green-algae-red-algae-and-primary-plastid-lineages.html) — production source publication; Pages/live verification pending.
+- 14,113 teaching words; 159 distinct paragraphs; 15 original SVGs (1 graph); 4 tables; 9 worked quantitative examples; 52 explained questions (22 B, 22 C, 8 integrated/SET); 16 misconceptions; 12 recall prompts; 15 references; internal static QA 95/100.
+- Reconciled source progress: Academy 471/723; Unit 09 20/43; Subunit 9.D 4/5. Concurrent publications preserved. Earliest pending Unit 09: 9.A.07; earliest pending 9.D: 9.D.05 — Slime Molds, Water Molds and Protist Ecology.
+- Audit: `curriculum/qa/9.D.02-publication-audit.md`.

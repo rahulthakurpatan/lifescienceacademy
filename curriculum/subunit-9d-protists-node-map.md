@@ -105,3 +105,11 @@ Explore the diverse eukaryotic lineages traditionally grouped as protists, compa
 - 14,703 qualifying teaching words; 177 paragraphs; 14 SVGs (1 graph), 5 tables; 55 explained questions (25 B, 25 C, 5 SET); 20 misconceptions; 15 recall prompts; 23 references; internal static QA 95/100.
 - Reconciled source progress: Academy 469/723; Unit 09 18/43; Subunit 9.D 3/5. Earliest pending Unit 09: 9.A.07; earliest pending in 9.D: 9.D.02.
 - Audit: `curriculum/qa/9.D.04-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.D.02
+
+- [9.D.02 — Green Algae, Red Algae and Primary Plastid Lineages](https://rahulthakurpatan.github.io/lifescienceacademy/green-algae-red-algae-and-primary-plastid-lineages.html) — production source publication; Pages/live verification pending.
+- 14,113 teaching words; 159 distinct paragraphs; 15 original SVGs (1 graph); 4 tables; 9 worked quantitative examples; 52 explained questions (22 B, 22 C, 8 integrated/SET); 16 misconceptions; 12 recall prompts; 15 references; internal static QA 95/100.
+- Reconciled source progress: Academy 471/723; Unit 09 20/43; Subunit 9.D 4/5. Concurrent publications preserved. Earliest pending Unit 09: 9.A.07; earliest pending 9.D: 9.D.05 — Slime Molds, Water Molds and Protist Ecology.
+- Audit: `curriculum/qa/9.D.02-publication-audit.md`.

@@ -678,3 +678,12 @@ Every explicit official topic is represented in the corresponding subunit scope.
 - Academy: 422/723; Unit 07: 89/90; 7.L: 7/8.
 - Earliest pending: 7.L.04 — Adipose Tissue–Skeletal Muscle Communication and Energy Expenditure.
 - Audit: `curriculum/qa/7.L.02-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 7.L.04
+
+- [7.L.04 — Adipose Tissue–Skeletal Muscle Communication and Energy Expenditure](https://rahulthakurpatan.github.io/lifescienceacademy/adipose-tissue-skeletal-muscle-communication-and-energy-expenditure.html) — production publication; Pages deployment verification pending.
+- Teaching words: 13,294 whitespace; 13,338 lexical; 14 original SVGs (2 graphs), 5 tables, 54 explained questions (21 B, 29 C, 4 SET/application), 18 misconceptions, 16 recall prompts, 25 references; internal QA 95/100.
+- Academy: 440/723; Unit 07: 90/90 (complete); 7.L: 8/8 (complete).
+- Earliest pending: 8.C.03 — Molecular Markers and Genetic Mapping Methods.
+- Audit: `curriculum/qa/7.L.04-publication-audit.md`.

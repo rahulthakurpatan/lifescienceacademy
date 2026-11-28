@@ -390,3 +390,12 @@ Mendelian foundations → modified inheritance and linkage → gene function and
 - Reconciled source progress: Academy 446/723; Unit 08 31/36; Subunit 8.F 1/6.
 - Earliest pending: 8.F.02 — Chromosomal Deletions and Duplications.
 - Audit: `curriculum/qa/8.F.01-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 8.F.02
+
+- [8.F.02 — Chromosomal Deletions and Duplications](https://rahulthakurpatan.github.io/lifescienceacademy/chromosomal-deletions-and-duplications.html) — production source publication; Pages/live verification pending.
+- 14,153 genuine teaching words; 11 original SVGs (3 graphs), 4 tables, 54 explained questions (20 B, 24 C, 10 SET/integrated), 18 misconceptions, 12 recall prompts, 15 reference entries; internal static QA 95/100.
+- Reconciled source progress: Academy 447/723; Unit 08 32/36; Subunit 8.F 2/6.
+- Earliest pending in 8.F: 8.F.03 — Chromosomal Inversions and Meiotic Consequences.
+- Audit: `curriculum/qa/8.F.02-publication-audit.md`.

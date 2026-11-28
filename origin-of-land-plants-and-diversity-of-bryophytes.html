@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f6">
+  <meta name="description" content="Understand streptophyte ancestry, terrestrial adaptations, life cycles and the comparative diversity of liverworts, hornworts and mosses.">
+  <meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/origin-of-land-plants-and-diversity-of-bryophytes.html">
+  <title>Origin of Land Plants and Diversity of Bryophytes | CSIR-NET Life Sciences | Life Science Academy</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+.source-note{font-size:.78em;color:var(--muted)} .figure-panel svg{width:100%;max-width:700px} .article-content details ol{margin:0.65em 0 0.8em;padding-inline-start:1.6em} .article-content details summary{cursor:pointer} .practice-question{margin:1.5em 0;padding-bottom:1em;border-bottom:1px solid var(--border)}.practice-question h3{font-size:1.03em;margin:0 0 .5em}.practice-question ol{padding-inline-start:1.8em}.practice-question details{margin:.7em 0} .question-block{padding:16px 0;border-bottom:1px solid var(--border)}.question-block h3{font-size:1rem}.question-block details,.article-content details{margin:.7rem 0;padding:.6rem .8rem;background:var(--panel);border:1px solid var(--border);border-radius:8px}.article-content summary{cursor:pointer;font-weight:700}.section-sources{color:var(--muted);font-size:.85em}.table-scroll{overflow-x:auto}.table-scroll table{width:100%;border-collapse:collapse}.table-scroll th,.table-scroll td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}.table-scroll th{background:var(--panel)}.figure-panel,.zoom-art{--reg-green:#116746;--reg-orange:#a45316;--reg-blue:#315f9b}body[data-theme="dark"] .figure-panel,body[data-theme="dark"] .zoom-art{--reg-green:#8be5bb;--reg-orange:#ffc388;--reg-blue:#aec7ff}.figure-panel svg,.zoom-art svg{color:var(--ink)}
+.article-content .question{padding:1em 1.1em;margin:1.2em 0;border:1px solid var(--border);border-radius:12px;background:var(--panel)} .article-content .question h3{margin:0 0 .5em}.article-content .question details{margin-top:.8em}.article-content figure{margin:1.5em 0;padding:1em;border:1px solid var(--border);border-radius:14px;background:var(--panel)}.article-content figure svg{display:block;margin:auto;width:100%;height:auto}.article-content figcaption{font-size:.88em;color:var(--muted);margin-top:.7em}.table-scroll{max-width:100%;overflow-x:auto}.table-scroll table{width:100%;border-collapse:collapse}.table-scroll td,.table-scroll th{padding:.55em;border:1px solid var(--border);text-align:left}.table-scroll caption{font-weight:700;text-align:left;margin:.5em 0}.diagram-zoom{display:block;margin:.5em auto} .practice-question { border-bottom:1px solid var(--border); padding:0 0 1.1em; margin:1.2em 0; } .practice-question details { background:var(--panel); padding:12px 15px; border-radius:10px; } .practice-question summary { cursor:pointer; font-weight:700; } .misconception { border-bottom:1px solid var(--border); padding-bottom:.55em; }</style>
+</head>
+<body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>›</span><span>Study Notes</span><span>›</span><span>Unit 9</span><span>›</span><span>Sub-unit 9.D</span><span>›</span><strong>Node 9.F.01</strong></nav>
+    <div class="overview"><div class="meta-row"><span class="pill">Node 9.F.01</span><span>Unit 9 · CSIR-NET &amp; SET Life Sciences</span></div><h1>Origin of Land Plants and Diversity of Bryophytes</h1><p class="subtitle">Understand streptophyte ancestry, terrestrial adaptations, life cycles and the comparative diversity of liverworts, hornworts and mosses.</p></div>
+    <div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous curriculum node">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next curriculum node">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <div class="toc-list"><a href="#ancestry">From aquatic ancestors to embryophytes</a><a href="#terrestrial">The selective challenges of terrestrial life</a><a href="#cycle">Alternation of generations and reproductive dependence</a><a href="#liverworts">Liverwort diversity: Marchantia and Riccia</a><a href="#hornworts">Hornworts and the persistent sporophyte meristem</a><a href="#mosses">Mosses: Funaria, protonemal development and Sphagnum</a><a href="#comparison">Comparative interpretation and ecological function</a><a href="#references">References</a></div>
+        <p class="toc-hint">Jump directly to a section. Reading progress appears at the top of the screen.</p>
+      </aside>
+      <div class="note-wrap">
+        <article class="reading-paper" aria-label="Origin of Land Plants and Diversity of Bryophytes study notes"><div class="article-content" id="article"><section id="ancestry"><h2>From aquatic ancestors to embryophytes</h2><p class="teaching-prose">The familiar image of a plant is a rooted green organism growing in soil, yet neither roots nor soil define the evolutionary origin of plants. A moss on a wet rock can complete its life cycle without a true root system. A liverwort can spread across a surface through a flattened body, and a hornwort can produce a spore-bearing cylinder from a body only a few millimetres thick. To understand these organisms, distinguish the origin of green photosynthesis from the origin of the land plant body. The former took place long before the latter. Embryophytes are a lineage within green plants, not the entirety of photosynthetic life on land. Their name refers to the retention and development of a multicellular embryo within parental tissue after fertilisation.</p><p class="teaching-prose">The primary plastids of green algae and land plants descend from an ancient cyanobacterial endosymbiont. Their chlorophylls a and b, chloroplast starch storage and related photosynthetic machinery establish a broad relationship, but these characters alone cannot distinguish the closest algal relatives of land plants from more distant green algae. The green lineage contains two large branches, Chlorophyta and Streptophyta. The latter contains land plants together with several algal lineages. A comparison restricted to sea lettuce and moss would miss the critical question of relationships among streptophytes. A more useful comparison includes Klebsormidium, Chara, Coleochaete and members of Zygnematophyceae as distinct examples rather than stages in a single transformation.</p><p class="teaching-prose">The morphology of Chara was historically attractive as a model of land plant ancestry because its elaborate body has nodes, internodes and conspicuous reproductive structures. Coleochaete offers other interesting similarities, including retention of the zygote in some species. Neither observation establishes that modern Chara or Coleochaete is the ancestor of living embryophytes. Similarities may be inherited from a deeper shared ancestor, independently evolved or lost in other branches. Molecular phylogenetic studies using many nuclear genes now strongly support Zygnematophyceae as the closest extant algal sister group to embryophytes. This group includes filamentous forms such as Spirogyra and unicellular desmids. Its morphological simplicity illustrates why the most complex-looking living alga need not be the nearest relative.</p><p class="teaching-prose">A sister group is defined by a shared branching point: two lineages descend from a common ancestor that is not shared exclusively with a third group. The last common ancestor of zygnematophytes and embryophytes is not a species of living Spirogyra. Modern zygnematophytes have experienced their own evolutionary history, including changes in reproduction and cell organisation. Their conjugation-based reproduction lacks flagellated gametes, whereas bryophytes commonly produce flagellated sperm. The correct inference is that absence of motile gametes in the algal sister lineage cannot by itself reconstruct the ancestral reproductive condition. In a phylogenetic character analysis, both gains and losses must be considered.</p><p class="teaching-prose">One Thousand Plant Transcriptomes (2019) compared hundreds of conserved nuclear gene families across a broad sample of plants. A transcriptome is the collection of RNA transcripts obtained from a sample; it can provide evidence of expressed genes even when a complete genome is unavailable. By aligning homologous sequences and estimating gene trees, researchers can compare alternative species-tree relationships. The distribution of supported gene trees matters because no individual gene necessarily records the entire history of species divergence. Incomplete lineage sorting, duplication, loss and estimation errors can all produce disagreement. A subsequent broad analysis by Su and colleagues (2021) also strongly supported the sister relationship between zygnematophytes and land plants and the monophyly of bryophytes. These studies support branching relationships, not a claim that a modern alga turned directly into a modern moss.</p><p class="teaching-prose">The fossil record supplies a different kind of evidence. Resistant microscopic spores, including cryptospores preserved as dyads or tetrads, occur in Middle Ordovician sediments, roughly 470 million years old. Their wall structure and organisation suggest early terrestrial plants with bryophyte-like reproductive features. A fossil spore may indicate the presence of a parent organism even when the fragile body has disappeared. It does not necessarily reveal the shape, developmental anatomy or precise phylogenetic position of that organism. Wellman and Gray's review of early land plant microfossils explains why spore evidence predates many unequivocal body fossils. The oldest known fossil is a minimum age for a lineage's existence, not an exact date of its origin. Molecular clock estimates may extend the inferred origin further back and depend on fossil calibrations, evolutionary rate models and the lineages included.</p><p class="teaching-prose">These two lines of evidence answer complementary questions. A phylogeny estimates which lineages share recent ancestors, whereas fossils help establish when particular characters and organisms existed. Developmental biology investigates how those characters arise. A robust evolutionary explanation reconciles all three without requiring each source to answer questions outside its capacity. In this chapter, the central problem is how a photosynthetic lineage acquired a reproductive and vegetative organisation compatible with intermittent water supply, exposure to air and growth on a solid substrate.</p><figure class="figure-panel"><svg id="plant-tree" role="img" aria-labelledby="plant-tree-t plant-tree-d" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;color:var(--ink)"><title id="plant-tree-t">Branching relationships of green plants</title><desc id="plant-tree-d">Chlorophytes branch outside Streptophyta; zygnematophytes are sister to land plants; bryophytes and tracheophytes are sister groups.</desc><g font-family="Arial,sans-serif" font-size="16" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M25 125H85V35H190 M85 125V200H155V90H250 M155 200H225V150H320 M225 200H300V215H390 M300 215V270H390"/></g><text x="195" y="40">Chlorophyta</text><text x="90" y="193">Streptophyta</text><text x="255" y="95">Other streptophyte algae*</text><text x="325" y="155">Zygnematophyceae</text><text x="305" y="204" font-size="13">Embryophyta</text><text x="395" y="220">Bryophytes</text><text x="395" y="275">Tracheophytes</text><text x="20" y="295" font-size="12">*Collapsed lineages; not a single clade in this diagram.</text></g></svg><figcaption>Schematic relationships, not a time-scaled tree. Other streptophyte algal branches are collapsed for clarity.</figcaption></figure></section>
+<section id="terrestrial"><h2>The selective challenges of terrestrial life</h2><p class="teaching-prose">Water is not simply a nutrient. It is the solvent in which metabolic reactions occur, the medium supporting cell turgor and a route through which dissolved ions move. In an aquatic habitat the surrounding medium may buffer changes in hydration and mechanically support a body. At the land surface, exposure to dry air creates a water vapour gradient. Evaporation can exceed water uptake, cells may lose turgor, and sensitive membranes and proteins may be damaged during dehydration. Air also offers opportunities: carbon dioxide diffuses readily through air, light may be abundant and a substrate may offer mineral resources. Terrestrial adaptation therefore involves a set of interacting compromises rather than a single innovation.</p><p class="teaching-prose">A cuticle is an extracellular surface layer containing hydrophobic materials, including cutin and associated waxes in many land plants. It restricts uncontrolled water loss and modifies the relationship between an exposed cell wall and the atmosphere. It is not an impermeable plastic covering. If gas exchange and liquid-water uptake were completely blocked across every surface, a small nonvascular plant could not maintain its carbon and water economy. Bryophyte cuticles differ across species, tissues and generations; some are relatively permeable. The importance of a cuticle is best understood through its effect on rates of exchange rather than the simplistic question of whether an organism has a cuticle or not.</p><p class="teaching-prose">A stoma is a specialised epidermal pore associated with guard cells. Stomata can couple gas exchange with water loss, but their distribution and function vary in early land plant lineages. Liverworts lack true stomata. The conspicuous air pores on a Marchantia thallus lead into photosynthetic chambers; they are not pairs of movable guard cells and cannot be treated as the equivalent of regulated stomatal openings in a leaf. Mosses and hornworts possess stomata on the sporophytes of many species, not on their ordinary photosynthetic gametophytes. Some lineages, including Sphagnum with its unusual sporophyte pores, differ in stomatal structure and operation. In several bryophyte groups stomata appear important in capsule drying and spore release rather than operating precisely as the reversible water-saving valves familiar from many vascular plant leaves.</p><p class="teaching-prose">The problem of reproduction is distinct from the problem of photosynthesis. A motile sperm cell that can reach an egg in water needs a continuous wet pathway when organisms live on an exposed substrate. Bryophytes retain this requirement, but their sexual organs and spores mitigate other dangers. Gametangia are gamete-producing structures; the typical bryophyte antheridium produces sperm and the archegonium protects the egg. Sterile tissue surrounding reproductive cells limits direct exposure to damaging conditions. At maturity, the archegonial neck provides access to the egg region. Water-mediated transfer may be over short distances even where vegetative growth extends over large surfaces.</p><p class="teaching-prose">After fertilisation, the zygote is retained in the maternal gametophyte rather than immediately released to the environment. It divides by mitosis and differentiates into an embryo. The maternal tissue can supply nutrients and water to the developing sporophyte. This condition links two generations physically without eliminating their difference in chromosome number or genetic constitution. Retention allows a vulnerable new diploid organism to develop before it must contribute to dispersal. A bryophyte sporophyte commonly remains attached throughout its development; the mature structures differ in the extent to which they supplement parental resources with photosynthesis.</p><p class="teaching-prose">Spores face a contrasting problem. Their function is to establish new individuals or populations, often after transport through air or across a dry interval. Sporopollenin is a resistant component of many embryophyte spore walls that contributes to persistence against physical and chemical degradation. Protection is not immortality: a spore can survive some stresses and still lose viability, and a well-preserved fossil wall does not indicate a living cell. Resistant spore walls, retention of a multicellular embryo, protective reproductive organs, and various surface adaptations together help explain early land plant persistence. These traits need not have originated simultaneously or in an identical form across every lineage.</p><p class="teaching-prose">Small size is itself a viable adaptation. Diffusion over short distances and uptake across much of an exposed body can support a thin thallus or small leafy shoot without the lignified xylem typical of vascular plants. Diffusion times increase approximately with the square of distance under the simplest assumptions. Doubling the distance requires about four times as long for diffusion over that distance if the effective diffusion coefficient remains constant. This scaling helps explain why changing body thickness or height creates transport constraints. It does not establish a fixed maximum bryophyte height, since capillary transport, specialised conducting cells, habitat moisture and tissue geometry can all alter transport.</p></section>
+<section id="cycle"><h2>Alternation of generations and reproductive dependence</h2><p class="teaching-prose">Every life cycle must be understood in terms of the events that change chromosome number and the events that preserve it. A haploid cell has one chromosome set, denoted n. A diploid cell has two sets, denoted 2n. Mitosis generally preserves the number of sets in each daughter nucleus, whereas meiosis reduces the chromosome number from diploid to haploid. Fertilisation joins haploid gametes and restores diploidy. The common land plant pattern contains multicellular stages on both sides of these two transitions. The names of the generations describe their reproductive output, not the number of cells they contain or their relative size.</p><p class="teaching-prose">The gametophyte develops from a haploid spore through mitotic divisions. It produces gametes by mitosis and associated differentiation because its cells are already haploid. The sperm and egg fuse to produce a diploid zygote. Mitotic development of the zygote generates the multicellular sporophyte, which ultimately contains spore mother cells. Meiosis in these cells produces haploid spores, completing the cycle. In a moss, a spore first gives rise to a protonema, a juvenile gametophytic form from which leafy shoots can develop. In a liverwort the details of germination differ, but the transition from spore to gametophyte still preserves haploidy.</p><p class="teaching-prose">A gamete and a spore can have the same ploidy but different developmental roles. A sperm normally needs to fuse with an egg before contributing to development of the next sporophyte. A typical bryophyte spore can germinate into a new multicellular gametophyte without fusing with another cell. A gemma is another kind of reproductive unit: in Marchantia it is a multicellular haploid vegetative propagule derived from the parental gametophyte. Its formation does not require meiosis or fertilisation, and a new thallus produced by a gemma is ordinarily genetically very similar to the parental clone, apart from mutation and other sources of variation.</p><p class="teaching-prose">Imagine a bryophyte with n = 8 chromosomes. A mature gametophyte cell has eight chromosomes, a sperm has eight, and an egg has eight. The zygote contains sixteen chromosomes. The sporophyte seta, foot and capsule wall also ordinarily contain sixteen chromosomes per unreplicated nucleus. A diploid spore mother cell with sixteen chromosomes replicates its DNA before meiosis. The replicated chromosomes each contain two sister chromatids, but the chromosome count remains sixteen when chromosomes are counted by centromeres. After the two meiotic divisions, each normal spore has eight chromosomes. This distinguishes ploidy and chromosome number from DNA content, which changes during the cell cycle even when ploidy remains constant.</p><p class="teaching-prose">The dominance of a generation refers primarily to the conspicuous persistent vegetative body and its degree of independence, not the evolutionary worth of that generation. In bryophytes the familiar green plant is usually haploid and the sporophyte is attached to it. A moss sporophyte can be green and photosynthetically active before maturation; this does not make it physiologically independent. Water and mineral transfer through the attachment region remain important. The sporophyte may be conspicuous despite being comparatively short-lived. In a fern the familiar large plant is the diploid sporophyte, whereas a typical fern gametophyte is small but can be free-living. These contrasting allocations of growth occur within the same fundamental alternation-of-generations pattern.</p><p class="teaching-prose">The region where maternal gametophyte and sporophyte contact one another is often called the placenta in bryological literature. It should not be confused with the placenta of a mammalian embryo or the placenta bearing ovules in an angiosperm ovary. The analogy is functional: a boundary allows resource transfer between two connected developmental entities. In bryophytes, transfer cells with elaborate wall ingrowths can increase membrane surface area available for transport. Their distribution varies among lineages, so one should not assume that identical transfer-cell architecture occurs in every bryophyte. The foot is diploid tissue derived from the zygote and is embedded in haploid maternal tissue.</p><p class="teaching-prose">This distinction can resolve an examination question about the calyptra of a moss. The cap that covers a developing sporophyte originates from archegonial tissue of the maternal gametophyte. It is therefore haploid, even though it sits on a diploid capsule. By contrast the operculum, when present as the capsule lid, is part of the sporophyte and is diploid. Physical proximity is not evidence of shared developmental origin. The same principle applies to protective gametophytic structures surrounding a liverwort sporophyte.</p><figure class="figure-panel"><svg id="generation-cycle" role="img" aria-labelledby="generation-cycle-t generation-cycle-d" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;color:var(--ink)"><title id="generation-cycle-t">Alternation of generations</title><desc id="generation-cycle-d">Haploid spores develop into gametophytes; gametes fuse and develop into diploid sporophytes; meiosis produces spores.</desc><g font-family="Arial,sans-serif" font-size="16" fill="currentColor"><g fill="var(--panel)" stroke="var(--accent)" stroke-width="2"><rect x="20" y="24" width="155" height="52" rx="8"/><rect x="225" y="24" width="155" height="52" rx="8"/><rect x="425" y="24" width="155" height="52" rx="8"/><rect x="425" y="210" width="155" height="52" rx="8"/><rect x="225" y="210" width="155" height="52" rx="8"/></g><g text-anchor="middle"><text x="97" y="56">Spore (n)</text><text x="302" y="56">Gametophyte (n)</text><text x="502" y="56">Gametes (n)</text><text x="502" y="242">Zygote (2n)</text><text x="302" y="242">Sporophyte (2n)</text></g><g fill="none" stroke="currentColor" stroke-width="2"><path d="M175 50H225l-8 -5m8 5l-8 5 M380 50H425l-8 -5m8 5l-8 5 M502 76V210l-5 -8m5 8l5 -8 M425 236H380l8 -5m-8 5l8 5 M225 236H97V76l-5 8m5 -8l5 8"/></g><text x="177" y="20" font-size="12">Mitosis</text><text x="382" y="20" font-size="12">Mitosis</text><text x="410" y="145" font-size="13">Fertilisation</text><text x="382" y="285" font-size="12">Mitosis</text><text x="105" y="166" font-size="13">Meiosis</text></g></svg><figcaption>Only fertilisation and meiosis change the number of chromosome sets.</figcaption></figure></section>
+<section id="liverworts"><h2>Liverwort diversity: Marchantia and Riccia</h2><p class="teaching-prose">Liverworts belong to Marchantiophyta. A liverwort may be thalloid or leafy. In a thalloid form the photosynthetic body is a sheet rather than an axis with distinct leaf-like appendages. In many leafy liverworts, flattened shoots carry leaves arranged in two lateral rows and sometimes a third ventral row. Their leaves usually lack a moss-like costa, and the cellular oil bodies found in many liverworts are useful diagnostic characters. Neither leafiness nor a flattened body alone is a reliable taxonomic criterion, because different bryophyte groups can converge on similar growth forms.</p><p class="teaching-prose">Marchantia polymorpha provides a convenient example of a complex thalloid liverwort. Its thallus branches dichotomously, meaning that an apex produces two branches. The upper surface contains polygonal areas corresponding to air chambers beneath the epidermis. Each chamber communicates with the atmosphere through an air pore. Photosynthetic filaments or tissues inside the chamber increase the available surface for carbon dioxide exchange. The lower region contains storage tissue, ventral scales and unicellular rhizoids. Rhizoids attach the plant to the substrate and participate in its water relations, but they are not true roots because they lack the tissue organisation and vascular architecture of a root.</p><p class="teaching-prose">The organisation of the thallus provides a useful lesson in division of labour without true vascular tissue. The dorsal photosynthetic region is exposed to light and air. The ventral surface contacts the substrate and contains structures facilitating attachment and movement of water. A simple homogeneous sheet would not provide the same spatial separation between gas exchange and storage. However, the air pore is structurally different from a stoma and does not offer the same rapid guard-cell control. Surface films and the hydration of tissues can change the effective diffusion path from the atmosphere to the photosynthetic cells.</p><p class="teaching-prose">A conspicuous feature of Marchantia is the gemma cup. A cup holds multicellular gemmae that may be dislodged by raindrops. A gemma often has two opposed growing regions, allowing establishment of new thalli. The process disperses vegetative offspring and can rapidly colonise suitable patches after rain. It must not be confused with sexual reproduction: gemmae come from gametophyte tissue and have no intervening diploid generation. A population founded by vegetative propagules may contain many shoots but relatively few independent genotypes. Thus counts of thalli and estimates of genetic diversity answer different questions.</p><p class="teaching-prose">Sexual reproduction in the commonly studied dioicous Marchantia polymorpha involves separate male and female gametophytes. The stalked antheridiophore bears antheridia associated with a disc-like head. The archegoniophore bears archegonia on the underside of a radiating head at maturity. Sperm released under wet conditions reach an archegonium and fertilise the egg. The resulting sporophyte develops within maternal protective tissues. It differentiates a foot, a short seta and a capsule. As the capsule matures, meiosis generates spores and sterile elaters develop with characteristic wall thickenings. Elaters respond to changes in moisture and assist dispersal; they do not themselves germinate into gametophytes.</p><p class="teaching-prose">Riccia offers a contrast in architecture. Its typically dichotomously branched thalli can form rosettes, and its reproductive organs occur within the thallus rather than being elevated on the conspicuous stalked receptacles of Marchantia. Its sporophyte is extremely reduced in the usual textbook examples: essentially a capsule embedded in gametophytic tissue, without a differentiated foot and seta. A spore mass can be liberated as surrounding tissues decay or break apart. Ordinary Riccia sporophytes lack the specialised elaters characteristic of Marchantia. The contrast illustrates different strategies of spore maturation and release, not a universal sequence in which one living genus necessarily evolved into the other.</p><p class="teaching-prose">Consider the examination claim that a reduced sporophyte in Riccia proves it is the direct ancestor of Marchantia. This claim combines a morphological observation with an unsupported evolutionary conclusion. Reduction may be derived, and ancestral states must be reconstructed from multiple lineages on a phylogeny. Even when a feature is ancestral, a living organism retaining it is not the ancestor itself. The scientifically defensible statement compares the existing structures and identifies plausible functional consequences of different investments in sterile sporophyte tissue and spore release.</p></section>
+<section id="hornworts"><h2>Hornworts and the persistent sporophyte meristem</h2><p class="teaching-prose">Hornworts form the lineage Anthocerotophyta. The photosynthetic gametophyte is commonly a flattened thallus with smooth margins or irregular lobes. In many species, each photosynthetic cell contains a single large chloroplast, often with a pyrenoid. This is a useful feature in representative Anthoceros, but chloroplast number and pyrenoid occurrence vary within hornwort diversity. A pyrenoid is a chloroplast-associated structure involved in concentrating carbon dioxide around the carbon-fixing enzyme Rubisco in relevant systems. It is not itself a nucleus, despite appearing conspicuous under a microscope.</p><p class="teaching-prose">Mucilage cavities within some hornwort thalli house cyanobacteria, often Nostoc. A partner capable of nitrogen fixation can contribute biologically available nitrogen to a host under suitable conditions, while the host supplies a favourable protected environment and resources. The association is not evidence that all hornwort chloroplasts fix nitrogen. Cyanobacterial cells remain distinct organisms, whereas chloroplasts are inherited cellular organelles. Comparing plants with and without the partner under controlled nitrogen conditions can test a nutritional benefit, but observational association alone cannot establish its magnitude or demonstrate that the host depends absolutely on the partner.</p><p class="teaching-prose">The characteristic horn-like structure is the sporophyte. Unlike a typical moss sporophyte with an elongated seta and discrete terminal capsule, the hornwort sporophyte has a basal meristem above its embedded foot and a long spore-producing region. Persistent division near the base adds new tissue while older regions mature towards the tip. The sporophyte therefore contains different developmental stages along its length simultaneously. This spatial organisation is not merely a difference in shape. It affects the timing of spore production and dispersal: the upper region may split and release mature spores while lower regions continue developing.</p><p class="teaching-prose">A longitudinal section of a representative Anthoceros sporophyte shows an outer photosynthetic tissue, a central sterile columella, and a spore-producing region between the two. Meiosis in sporogenous cells yields haploid spores. Sterile pseudoelaters are associated with spore dispersal; their structures differ from the regularly spiral-thickened true elaters of many liverworts. Mature sporophyte walls may split longitudinally. Many hornwort species possess sporophyte stomata, but their absence in some lineages is an important exception. The gametophyte generally does not have such stomata. Green sporophyte tissue can contribute fixed carbon without removing its physical and physiological dependence on the gametophyte.</p><p class="teaching-prose">A student examining an unknown bryophyte should not identify it as Anthoceros on the sole basis of a green elongated sporophyte. A moss seta may also be green and elongate. The decisive evidence is the arrangement of tissues and growth regions: in the hornwort, continued growth at a basal meristem produces a gradient of spore maturation along a horn-shaped capsule, whereas the typical Funaria sporophyte has a distinguishable stalk and apical capsule with finite development. A developmental series and a longitudinal section offer a stronger diagnosis than a single external photograph.</p><p class="teaching-prose">One way to study this organisation is to mark several points at different distances from the foot of a living growing sporophyte and measure their relative displacement over time. If growth is concentrated basally, newly formed tissue should appear near the base and older marked tissue should be displaced away from the foot. A simple measurement of total length alone cannot localise the growth region. A control for shrinkage during dehydration is necessary, because changes in water content may alter the apparent length without cell division. Histological evidence of dividing cells provides an independent test of the location of meristematic activity.</p><figure class="figure-panel"><svg id="horn-meristem" role="img" aria-labelledby="horn-meristem-t horn-meristem-d" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;color:var(--ink)"><title id="horn-meristem-t">Hornwort sporophyte growth</title><desc id="horn-meristem-d">A basal meristem generates tissue above an embedded foot; mature spores occur near the splitting tip.</desc><g font-family="Arial,sans-serif" font-size="16" fill="currentColor"><path d="M20 245Q150 205 300 245T580 245L580 270H20Z" fill="#739b65" stroke="currentColor"/><path d="M260 245L245 45Q300 5 355 45L340 245Z" fill="#b1c8a0" stroke="currentColor" stroke-width="2"/><path d="M300 30V219" stroke="#59675a" stroke-width="12"/><g fill="#8d6946"><circle cx="265" cy="53" r="6"/><circle cx="335" cy="53" r="6"/><circle cx="267" cy="83" r="6"/><circle cx="333" cy="83" r="6"/><circle cx="270" cy="114" r="4"/><circle cx="330" cy="114" r="4"/><circle cx="276" cy="153" r="3"/><circle cx="324" cy="153" r="3"/></g><rect x="263" y="205" width="74" height="16" fill="#f0b95b" stroke="currentColor"/><ellipse cx="300" cy="241" rx="35" ry="17" fill="#927454"/><path d="M355 58H400 M341 213H400 M335 240H400 M245 115H175 M200 250H130" stroke="currentColor" fill="none"/><text x="405" y="62">Mature spores</text><text x="405" y="217">Basal meristem</text><text x="405" y="244">Foot</text><text x="45" y="120">Spore region</text><text x="25" y="255">Thallus (n)</text></g></svg><figcaption>Young tissue is generated near the base; progressively older tissue lies towards the tip.</figcaption></figure></section>
+<section id="mosses"><h2>Mosses: Funaria, protonemal development and Sphagnum</h2><p class="teaching-prose">True mosses constitute Bryophyta in the narrow taxonomic sense. In broader traditional usage, bryophytes includes liverworts and hornworts as well. Moss gametophytes typically comprise leafy shoots, often arising from a filamentous protonema after spore germination. The distinction between a juvenile protonema and a mature leafy shoot is a developmental distinction within the haploid generation. A protonema may produce multiple buds, so the number of mature shoots emerging on a culture plate need not equal the number of spores that germinated.</p><p class="teaching-prose">In Funaria, spore germination first produces a growing filamentous network. Chloronemal filaments contain many chloroplasts and are important for photosynthetic establishment. Caulonemal filaments in many mosses have a different pattern of elongation and cell differentiation and are associated with colonisation and bud formation. Environmental conditions and developmental regulators influence the relative extent of these tissues. A protonemal bud undergoes organised divisions and develops into a leafy gametophore. The mature shoot bears rhizoids that are usually multicellular and possess oblique cross walls. Its leaf-like appendages are commonly called phyllids when the distinction from the vascular plant leaf needs emphasis.</p><p class="teaching-prose">A typical Funaria sporophyte has an embedded foot, a long seta and a terminal capsule. Its foot contacts maternal tissue, while elongation of the seta elevates the capsule. Elevation can change air exposure and dispersal opportunities. The capsule contains a sterile central columella and a surrounding spore-producing region. In Funaria the capsule can be described in terms of its basal apophysis, central theca and apical operculum. These regions have different functions. The apophysis is often photosynthetic and bears stomata. The theca contains tissues associated with spore development. The operculum covers the mouth of the developing capsule and is shed when the capsule is mature.</p><p class="teaching-prose">After the lid is removed, the peristome teeth surrounding the mouth help regulate the release of spores in many mosses. They are hygroscopic: their movement depends on changes in moisture rather than active swimming or muscular contraction. This behaviour can favour the release of spores under conditions conducive to dispersal, but peristome types and responses differ among species. Not all mosses have a peristome, and its absence is not sufficient to classify a specimen as a liverwort. Funaria and Sphagnum both belong to moss lineages, despite substantial differences in their capsule release mechanisms.</p><p class="teaching-prose">Some mosses possess specialised water-conducting hydroids and food-conducting leptoids, notably in more anatomically differentiated groups such as Polytrichum. These cells provide an important comparison with vascular tissue. Their function is analogous in part to transport functions of xylem and phloem, yet they must not be identified uncritically as the true lignified tracheary elements and sieve elements of tracheophytes. The statement that bryophytes are nonvascular does not mean no internal transport occurs. Water can move along surfaces, through capillary spaces, between cells and through specialised cell systems depending on the lineage.</p><p class="teaching-prose">Sphagnum, commonly called peat moss, differs conspicuously from the usual Funaria example. Its stems carry clusters of branches and the shoot apex forms a compact capitulum. Leaves contain narrow living chlorophyllous cells interspersed with large empty hyaline cells that are dead at maturity and have pores and supporting wall thickenings. The arrangement stores water while maintaining pathways for photosynthesis. External capillary spaces between branches and leaves also contribute to water retention, so total water-holding capacity cannot be assigned exclusively to the hyaline cells.</p><p class="teaching-prose">Sphagnum sporophytes have short setae and capsules elevated by a gametophyte-derived pseudopodium rather than by a long diploid seta. The pseudopodium is haploid. The capsule may release spores explosively through the loss of its lid as it dries; it lacks the ordinary Funaria-style peristome. This example is especially valuable for examination reasoning because two visually similar elevated capsules can be supported by structures with different developmental origins and different chromosome numbers. The correct approach is to trace the tissue back to its originating generation.</p><p class="teaching-prose">Sphagnum can influence peatland development through water retention and alteration of chemical conditions. Saturation restricts oxygen diffusion into underlying material and can slow decomposition. Accumulated plant remains form peat when production exceeds decomposition over long periods. Acidic conditions, low nutrient availability, temperature and water-table dynamics can all influence this balance. A living Sphagnum mat is not identical to peat, which includes accumulated partly decomposed organic material. Nor is every bryophyte mat a peat-forming ecosystem.</p><figure class="figure-panel"><svg id="moss-capsule" role="img" aria-labelledby="moss-capsule-t moss-capsule-d" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;color:var(--ink)"><title id="moss-capsule-t">Funaria sporophyte and maternal tissues</title><desc id="moss-capsule-d">A haploid leafy gametophyte supports the diploid foot, seta and capsule; the calyptra is maternal.</desc><g font-family="Arial,sans-serif" font-size="16" fill="currentColor"><g fill="#72965e" stroke="currentColor"><path d="M260 267V180" stroke-width="5"/><path d="M260 240Q205 200 220 245Z M260 220Q315 180 305 228Z M260 200Q215 160 225 207Z"/></g><path d="M260 253Q275 135 300 105" stroke="#986b44" stroke-width="7" fill="none"/><path d="M300 105Q269 75 290 43Q330 18 350 61Q360 100 300 105Z" fill="#bba36f" stroke="currentColor" stroke-width="2"/><path d="M285 43Q315 10 350 55L349 69Q325 39 285 58Z" fill="#a8bd91" stroke="currentColor"/><g stroke="currentColor" fill="none"><path d="M350 48H395 M346 90H395 M278 150H395 M260 248H395 M225 210H135"/></g><text x="400" y="52">Calyptra (n)</text><text x="400" y="94">Capsule (2n)</text><text x="400" y="154">Seta (2n)</text><text x="400" y="252">Foot (2n)</text><text x="20" y="205">Leafy shoot (n)</text></g></svg><figcaption>The calyptra and leafy shoot originate from the gametophyte; the capsule, seta and foot originate from the zygote.</figcaption></figure></section>
+<section id="comparison"><h2>Comparative interpretation and ecological function</h2><p class="teaching-prose">Bryophyte diversity is best learned through several independent diagnostic features. A Marchantia thallus with air pores and gemma cups points to a complex thalloid liverwort. A hornwort with a persistent basal sporophyte meristem and a long spore-bearing axis differs developmentally from a moss. A leafy moss with protonema and a capsule borne on a seta offers another characteristic combination. Yet each group contains exceptions. A careful key begins with characters that can actually be observed and does not demand a reproductive feature when a specimen lacks reproductive structures.</p><p class="teaching-prose">All three bryophyte lineages lack the typical vascular systems of tracheophytes and share a dominant gametophyte. Recent molecular analyses support a clade uniting mosses, liverworts and hornworts as the sister group of tracheophytes. Some older textbooks presented successive bryophyte branches along a grade leading to vascular plants. The distinction between grade and clade matters: a grade groups organisms by a similar level of organisation, while a clade comprises an ancestor and all its descendants. The modern interpretation of bryophyte monophyly means that vascular plants did not descend from a modern moss, modern liverwort or modern hornwort. Early land plant character evolution can still be studied by comparing these distinct lineages and reconstructing ancestral conditions.</p><p class="teaching-prose">Bryophytes are often called poikilohydric because the water content of their bodies can follow environmental hydration more directly than in many vascular plants. This is not an assertion that all bryophytes tolerate extreme desiccation or lack all mechanisms of water regulation. Species differ strongly in the extent of water loss they survive, the rate of drying they tolerate and their recovery on rewetting. Desiccation tolerance is a physiological ability to survive substantial water loss; avoidance reduces the severity of that loss. A compact cushion may retain moisture by changing the boundary layer, while an individual cell may survive dehydration through protective molecules and controlled metabolic shutdown. These mechanisms can operate together.</p><p class="teaching-prose">In exposed habitats bryophytes can intercept rainfall, stabilise small soil particles and modify moisture near the substrate. Their mats can create microsites for microorganisms and germinating plants. The effect on other plants is context dependent: a mat may facilitate establishment by buffering moisture or inhibit it by occupying space and changing light or nutrient conditions. The association of bryophytes with early stages of succession does not imply they occur only in disturbed environments. Many persist in mature forest canopies, shaded rocks and wetlands.</p><p class="teaching-prose">Because bryophytes can take up substances across exposed surfaces, some are used in biomonitoring of atmospheric deposition. Moss tissue concentration integrates uptake, retention and loss over time, but it is not a direct measurement of a single day's air concentration. Species identity, age, rainfall, dust deposition and local substrate contamination can influence measurements. Comparisons should standardise sampling and analytical preparation, include replicates and use reference locations. A causal claim that a particular industrial source produced the observed tissue concentrations requires additional spatial or chemical evidence.</p><p class="teaching-prose">A quantitative ecological example can clarify the difference between storage and flux. Suppose a dry moss sample weighs 2 g, and after saturation and standard drainage it weighs 14 g. Water retained is 12 g, and gravimetric water content relative to dry mass is 12 divided by 2, or 6 g water per gram dry moss. If another 2 g sample retains 8 g water under the same procedure, its capacity is 4 g per gram. The former retains 50 percent more water on this basis. Neither value alone determines how quickly water evaporates; that requires repeated mass measurements under controlled humidity, temperature and air movement. These numbers are hypothetical and illustrate calculation only.</p><p class="teaching-prose">The next step in the Academy curriculum concerns the evolution of conducting tissues in seedless vascular plants. The conceptual bridge is not an evolutionary ladder but a change in how growth, transport and reproduction are organised. A large, branching, independently growing sporophyte with internal vascular tissues opens different ecological possibilities from a sporophyte that remains attached to its parental gametophyte. Ferns and lycophytes retain spores and usually motile sperm, making them particularly useful comparisons for separating the emergence of vascular tissues from the later evolution of seeds.</p></section><section id="references"><h2>References</h2><ol><li><a href="https://openstax.org/books/biology-2e/pages/25-1-early-plant-life">OpenStax Biology 2e, Early Plant Life</a></li><li><a href="https://openstax.org/books/biology-2e/pages/25-3-bryophytes">OpenStax Biology 2e, Bryophytes</a></li><li><a href="https://doi.org/10.1038/s41586-019-1693-2">One Thousand Plant Transcriptomes Initiative (2019), Nature</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8321542/">Su et al. (2021), Large-Scale Phylogenomic Analyses Reveal the Monophyly of Bryophytes and Neoproterozoic Origin of Land Plants</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/10905606/">Wellman and Gray (2000), The microfossil record of early land plants</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9630106/">Divergent evolutionary trajectories of bryophytes and tracheophytes from a complex common ancestor of land plants (2022)</a></li></ol></section></div></article>
+        <nav class="node-navigation" aria-label="Curriculum navigation" id="chapter-navigation"><a href="./">← Unit 9 curriculum</a></nav>
+      </div>
+    </div>
+    <footer class="site-footer">Life Science Academy · Unit 9 · Evolution and Diversity of Life Forms</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog");
+      // Resolve adjacent chapters only from published curriculum links.
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");const nav=byId("chapter-navigation");for(const [code,id,label] of [["9.E.05","previous-node","← "],["9.F.02","next-node",""]]){const entry=Array.from(menu.querySelectorAll(".topic-code")).find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.addEventListener("click",()=>location.href=href);const a=document.createElement("a");a.href=href;a.textContent=label+code+" "+link.textContent+(id==="next-node"?" →":"");nav.append(a)}}).catch(()=>{});
+
+
+      document.querySelectorAll(".diagram-zoom").forEach(btn=>btn.addEventListener("click",()=>{
+        if(typeof dialog.showModal!=="function"){inform("Diagram enlargement is unavailable in this browser.");return;}
+        const figure=byId(btn.dataset.figure),copy=figure.cloneNode(true);
+        copy.removeAttribute("id");
+        const labels=copy.getAttribute("aria-labelledby").split(" ");
+        copy.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);
+        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" "));
+        byId("diagram-dialog-title").textContent=figure.querySelector("title").textContent;
+        byId("zoom-art").replaceChildren(copy);dialog.showModal();
+      }));
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

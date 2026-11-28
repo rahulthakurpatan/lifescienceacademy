@@ -124,3 +124,11 @@ Compare the structural, evolutionary and metabolic diversity of bacteria and arc
 - 14,092 qualifying teaching words; 144 distinct paragraphs; 11 original SVGs (1 graph), 5 tables, 12 worked quantitative comparisons, 55 explained questions (25 B, 25 C, 5 other), 19 misconceptions, 14 recall, 17 references; internal static QA 95/100.
 - Reconciled source progress: Academy 464/723; Unit 09 13/43; Subunit 9.C 4/6. Concurrent publications preserved. Earliest pending Unit 09: 9.A.07; earliest pending 9.C: 9.C.01.
 - Audit: `curriculum/qa/9.C.04-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.C.01
+
+- [9.C.01 — Bacterial Diversity and Classification](https://rahulthakurpatan.github.io/lifescienceacademy/bacterial-diversity-and-classification.html) — source publication; Pages/live verification pending.
+- 13,945 qualifying teaching words; 166 paragraphs; 13 SVGs (1 graph), 4 tables; 55 explained questions (25 B, 25 C, 5 SET), 20 misconceptions, 14 recall prompts, 18 references; internal static QA 95/100.
+- Reconciled source progress: Academy 465/723; Unit 09 14/43; Subunit 9.C 5/6. Earliest pending in 9.C: 9.C.06 — Economic, Agricultural and Medical Importance of Microorganisms.
+- Audit: `curriculum/qa/9.C.01-publication-audit.md`.

@@ -408,3 +408,12 @@ Mendelian foundations → modified inheritance and linkage → gene function and
 - Reconciled source progress: Academy 448/723; Unit 08 33/36; Subunit 8.F 3/6.
 - Earliest pending: 8.F.04 — Chromosomal Translocations and Genetic Rearrangements.
 - Audit: `curriculum/qa/8.F.03-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 8.F.05
+
+- [8.F.05 — Aneuploidy and Chromosomal Nondisjunction](https://rahulthakurpatan.github.io/lifescienceacademy/aneuploidy-and-chromosomal-nondisjunction.html) — production source publication; Pages/live verification pending.
+- 13,985 lexical teaching words (13,813 whitespace-based; 13,539 alphabetic), 12 original SVGs (2 graphs), 5 tables, 50 explained questions (20 B, 22 C, 8 SET/integrated), 18 misconceptions, 12 recall prompts, 13 reference entries; internal static QA 95/100.
+- Reconciled source progress: Academy 449/723; Unit 08 34/36; Subunit 8.F 4/6.
+- Earliest pending in 8.F: 8.F.04 — Chromosomal Translocations and Genetic Rearrangements; global: 8.F.04 — Chromosomal Translocations and Genetic Rearrangements.
+- Audit: `curriculum/qa/8.F.05-publication-audit.md`.

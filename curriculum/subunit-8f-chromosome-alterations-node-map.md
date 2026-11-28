@@ -95,3 +95,12 @@ Explain recombination and transposition as sources of genome change, then trace 
 - Preserve official scope and conceptual balance, not forced identical word counts. Use examples to explain mechanisms rather than catalogue every disorder or marker.
 - Unit 2 owns chromosome structure and meiosis; Unit 3 owns DNA replication/repair/recombination biochemistry; Unit 4 signalling and cancer; Unit 5 development; Unit 7 endocrine/reproductive physiology; Unit 9 detailed evolution; Unit 11 computational workflows; Units 13–14 specialist techniques. Unit 8 owns transmission, inference, mapping and genetic consequences. Use brief prerequisite previews where the official sequence introduces a later topic early (e.g. cytogenetics before detailed chromosome rearrangements).
 - No personal genetic diagnosis, treatment, or operational mutagenesis/gene-transfer protocols. Comparative historical and experimental analysis is educational.
+
+
+## Publication checkpoint — 2026-11-28 — 8.F.01
+
+- [8.F.01 — Genetic Recombination and Transposition](https://rahulthakurpatan.github.io/lifescienceacademy/genetic-recombination-and-transposition.html) — production source publication; Pages/live verification pending.
+- 14,175 genuine teaching words; 11 original SVGs (1 graph), 4 tables, 54 explained questions (20 B, 20 C, 14 SET/integrated), 17 misconceptions, 12 recall prompts, 14 references; internal static QA 95/100.
+- Reconciled source progress: Academy 446/723; Unit 08 31/36; Subunit 8.F 1/6.
+- Earliest pending: 8.F.02 — Chromosomal Deletions and Duplications.
+- Audit: `curriculum/qa/8.F.01-publication-audit.md`.

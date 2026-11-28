@@ -381,3 +381,12 @@ Mendelian foundations → modified inheritance and linkage → gene function and
 - Reconciled counts: Academy 445/723; Unit 08 30/36; 8.E 5/5 (complete in source).
 - Earliest pending: 8.F.01 — Genetic Recombination and Transposition; Unit 08: 8.F.01 — Genetic Recombination and Transposition.
 - Audit: [publication audit](qa/8.E.05-publication-audit.md).
+
+
+## Publication checkpoint — 2026-11-28 — 8.F.01
+
+- [8.F.01 — Genetic Recombination and Transposition](https://rahulthakurpatan.github.io/lifescienceacademy/genetic-recombination-and-transposition.html) — production source publication; Pages/live verification pending.
+- 14,175 genuine teaching words; 11 original SVGs (1 graph), 4 tables, 54 explained questions (20 B, 20 C, 14 SET/integrated), 17 misconceptions, 12 recall prompts, 14 references; internal static QA 95/100.
+- Reconciled source progress: Academy 446/723; Unit 08 31/36; Subunit 8.F 1/6.
+- Earliest pending: 8.F.02 — Chromosomal Deletions and Duplications.
+- Audit: `curriculum/qa/8.F.01-publication-audit.md`.

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f6">
+  <meta name="description" content="Learn phenetic character coding, similarity coefficients, distance matrices, UPGMA, dendrograms, ordination and reproducible quantitative classification of organisms.">
+  <meta name="robots" content="index,follow"><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/numerical-taxonomy-and-quantitative-classification.html">
+  <title>Numerical Taxonomy and Quantitative Classification | CSIR-NET Life Sciences | Life Science Academy</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+.source-note{font-size:.78em;color:var(--muted)} .figure-panel svg{width:100%;max-width:700px} .article-content details ol{margin:0.65em 0 0.8em;padding-inline-start:1.6em} .article-content details summary{cursor:pointer} .practice-question{margin:1.5em 0;padding-bottom:1em;border-bottom:1px solid var(--border)}.practice-question h3{font-size:1.03em;margin:0 0 .5em}.practice-question ol{padding-inline-start:1.8em}.practice-question details{margin:.7em 0} .question-block{padding:16px 0;border-bottom:1px solid var(--border)}.question-block h3{font-size:1rem}.question-block details,.article-content details{margin:.7rem 0;padding:.6rem .8rem;background:var(--panel);border:1px solid var(--border);border-radius:8px}.article-content summary{cursor:pointer;font-weight:700}.section-sources{color:var(--muted);font-size:.85em}.table-scroll{overflow-x:auto}.table-scroll table{width:100%;border-collapse:collapse}.table-scroll th,.table-scroll td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}.table-scroll th{background:var(--panel)}.figure-panel,.zoom-art{--reg-green:#116746;--reg-orange:#a45316;--reg-blue:#315f9b}body[data-theme="dark"] .figure-panel,body[data-theme="dark"] .zoom-art{--reg-green:#8be5bb;--reg-orange:#ffc388;--reg-blue:#aec7ff}.figure-panel svg,.zoom-art svg{color:var(--ink)}
+.article-content .question{padding:1em 1.1em;margin:1.2em 0;border:1px solid var(--border);border-radius:12px;background:var(--panel)} .article-content .question h3{margin:0 0 .5em}.article-content .question details{margin-top:.8em}.article-content figure{margin:1.5em 0;padding:1em;border:1px solid var(--border);border-radius:14px;background:var(--panel)}.article-content figure svg{display:block;margin:auto;width:100%;height:auto}.article-content figcaption{font-size:.88em;color:var(--muted);margin-top:.7em}.table-scroll{max-width:100%;overflow-x:auto}.table-scroll table{width:100%;border-collapse:collapse}.table-scroll td,.table-scroll th{padding:.55em;border:1px solid var(--border);text-align:left}.table-scroll caption{font-weight:700;text-align:left;margin:.5em 0}.diagram-zoom{display:block;margin:.5em auto} </style>
+</head>
+<body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>›</span><span>Study Notes</span><span>›</span><span>Unit 9</span><span>›</span><span>Sub-unit 9.B</span><span>›</span><strong>Node 9.B.04</strong></nav>
+    <div class="overview"><div class="meta-row"><span class="pill">Node 9.B.04</span><span>Unit 9 · CSIR-NET &amp; SET Life Sciences</span></div><h1>Numerical Taxonomy and Quantitative Classification</h1><p class="subtitle">Learn phenetic character coding, similarity coefficients, distance matrices, UPGMA, dendrograms, ordination and reproducible quantitative classification of organisms.</p></div>
+    <div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous curriculum node">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next curriculum node">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <div class="toc-list"><a href="#problem">The problem of overall biological resemblance</a><a href="#otu">Operational taxonomic units and sampling design</a><a href="#coding">Characters, states and the data matrix</a><a href="#quality">Missing values, dependence and measurement quality</a><a href="#scaling">Scaling quantitative observations and assigning weights</a></div><p class="toc-hint">Jump directly to a section.</p></aside><div class="note-wrap"><article class="reading-paper" aria-label="Numerical Taxonomy and Quantitative Classification study notes"><div class="article-content" id="article"><section id="problem"><h2>The problem of overall biological resemblance</h2><p class="teaching-prose">Consider a botanist examining four populations of a wild herb. Plants in two populations have nearly identical flowers but different leaf shapes. A third population has leaves like the first and flowers like the fourth. If the botanist looks only at flowers, one arrangement of populations seems reasonable; if the leaves are given priority, a different arrangement becomes plausible. An observer who writes that one plant resembles another must therefore explain the observations on which the claim rests. Numerical taxonomy is an approach to this problem in which specified biological characters are recorded, resemblance among the units is calculated, and patterns of resemblance are used to construct or evaluate groups. Numerical classification makes an implicit judgment explicit, but does not remove the need for biological knowledge.</p>
+<p class="teaching-prose">Taxonomy is concerned with recognizing, describing, naming and classifying organisms. Numerical taxonomy concentrates on the comparative and classificatory aspects; it does not itself prescribe the nomenclatural acts that establish a valid scientific name. The categories obtained from an analysis may serve as a provisional guide to identification or as evidence relevant to delimitation of taxa. A mathematical group is not automatically a species, a genus or an evolutionary lineage. The same collection might be grouped for identification, investigation of variation within populations or study of evolutionary relationships, and these are different questions. Before choosing any algorithm, decide which question the pattern should answer.</p>
+<p class="teaching-prose">The term phenetics refers to grouping by overall observable resemblance, without requiring that the grouping represent shared derived characters or an explicit model of historical descent. A phenogram displays such resemblance in a branching arrangement. A phylogenetic tree, in contrast, is a hypothesis about evolutionary relationships. These two objects may have similar appearances, and related organisms often resemble one another, yet their interpretations differ. When distantly related organisms evolve similar responses to the same environment, resemblance can be high without recent shared ancestry. Phenetic groups are therefore particularly useful when the purpose is practical comparison of observed traits rather than direct reconstruction of history.</p>
+<p class="teaching-prose">The historical challenge was not a shortage of observations but the difficulty of combining many of them consistently. Adanson advocated broad comparison of characters in botanical classification. With the development of statistical techniques and computers, Sokal and Michener published a statistical treatment of systematic relationships in 1958; Sneath and Sokal subsequently developed the principles of numerical taxonomy in influential books. These contributions helped move comparative reasoning from an investigator's private impression toward an explicit numerical procedure that others could inspect. It was an important methodological shift, not the invention of classification itself or a proof that all numerical approaches recover evolution.</p>
+<p class="teaching-prose">Classical phenetic practice often begins with many characters from different parts or functions of the organism, initially giving them equal weight rather than assigning priority solely by tradition. The rationale is that no single familiar attribute should determine a whole grouping without justification. However, equal numerical weights do not guarantee equal biological information. A conspicuous organ can contribute several highly correlated measurements, while an equally important physiological process contributes just one. The organ then has greater influence even though every column has weight one. Modern quantitative practice makes the selection, coding, scaling and weighting decisions explicit and checks whether the conclusions are robust to reasonable alternatives.</p>
+<p class="teaching-prose">Resemblance also depends on the comparison set. A collection consisting only of closely related species may contain subtle features that are highly informative at that level. The same features may be meaningless or absent in a broader sample of organisms. A character such as the number of stamens applies to flowering plants but not to fungi or nonflowering algae. Combining very different groups in a single undifferentiated matrix creates many inapplicable entries and may make distance values uninformative. Numerical taxonomy should begin with a comparison of biologically meaningful units that share enough comparable characters to support an analysis.</p>
+<p class="teaching-prose">A useful numerical study is reproducible in a specific sense. Another observer given the same character definitions, data, treatment of missing entries, coefficient, clustering method and tie rules should be able to obtain the same numerical result. The scientific inference is a separate matter: a reproducible result may still reflect a biased sample or inaccurate observations. Independent collections and repeated observations test whether the result describes biology beyond the particular matrix. A student should distinguish computational repeatability, measurement reproducibility and biological generalizability; neither is guaranteed merely because software prints many decimal places.</p>
+<p class="teaching-prose">The sequence of work in this chapter follows the movement from an organism to a group: choose operational units, define and code comparable characters, prepare the matrix, calculate similarities or distances, find clusters or gradients, and evaluate the resulting biological interpretation. Each step transforms the data and can introduce assumptions. Keeping the original observations alongside the derived representation allows a researcher to revisit a decision when an unexpected cluster appears. A well-designed analysis is therefore iterative rather than a mechanical conversion of a specimen list into a definitive classification.</p><figure class="figure-panel"><svg id="fig-workflow" viewBox="0 0 480 240" role="img" aria-labelledby="fig-workflow-title fig-workflow-desc" xmlns="http://www.w3.org/2000/svg"><title id="fig-workflow-title">From specimens to biological interpretation</title><desc id="fig-workflow-desc">Six boxes connected by arrows: specimens, coding, matrix, distances, grouping, validation.</desc><g fill="currentColor" font-family="system-ui,sans-serif" font-size="14"><rect x="12" y="12" width="205" height="48" rx="8" fill="var(--surface)" stroke="currentColor"/><text x="114" y="41" text-anchor="middle">Specimens</text><rect x="247" y="12" width="205" height="48" rx="8" fill="var(--surface)" stroke="currentColor"/><text x="349" y="41" text-anchor="middle">Character coding</text><rect x="12" y="88" width="205" height="48" rx="8" fill="var(--surface)" stroke="currentColor"/><text x="114" y="117" text-anchor="middle">Data matrix</text><rect x="247" y="88" width="205" height="48" rx="8" fill="var(--surface)" stroke="currentColor"/><text x="349" y="117" text-anchor="middle">Distances</text><rect x="12" y="164" width="205" height="48" rx="8" fill="var(--surface)" stroke="currentColor"/><text x="114" y="193" text-anchor="middle">Grouping</text><rect x="247" y="164" width="205" height="48" rx="8" fill="var(--surface)" stroke="currentColor"/><text x="349" y="193" text-anchor="middle">Validation</text><path d="M217 36H247 M349 60V72H115V88 M217 112H247 M349 136V148H115V164 M217 188H247" fill="none" stroke="currentColor" stroke-width="2"/><path d="M240 31L247 36L240 41 M110 81L115 88L120 81 M240 107L247 112L240 117 M110 157L115 164L120 157 M240 183L247 188L240 193" stroke="currentColor" fill="none"/></g></svg><figcaption>The reproducible workflow separates observation, numerical transformation and biological interpretation.</figcaption><button class="tool-btn diagram-zoom" type="button" data-figure="fig-workflow">Enlarge diagram</button></figure></section>
+<section id="otu"><h2>Operational taxonomic units and sampling design</h2><p class="teaching-prose">An operational taxonomic unit, abbreviated OTU, is an entity selected as one row of a numerical comparison. The word operational emphasizes how the entity is defined for the study. It might be a single preserved specimen, an individual living organism, a microbial isolate, a population summarized by measurements, or an already recognized taxon. These levels are not interchangeable. If each row is one isolate, the matrix describes relationships of the tested isolates. If each row summarizes a species, then the analysis describes differences among the supplied species summaries and cannot independently show variation among individuals of the same species.</p>
+<p class="teaching-prose">Suppose a study includes ten specimens of each of three suspected plant species. The botanist could analyze thirty individual OTUs to investigate whether specimens separate into recognizable groups without using prior identifications in the clustering. Alternatively, the botanist could average the measurements within each suspected species and analyze three OTUs to compare their mean phenotypes. The second approach is simpler, but it assumes the original assignments are meaningful and suppresses within-species variation. If one species contains two geographically separated forms, the mean may represent no actual specimen. The first approach preserves variation but needs a sufficiently representative sample.</p>
+<p class="teaching-prose">An isolate in microbiology is a sample of microorganisms obtained and maintained as a distinct culture, ideally representing a single microbial lineage under controlled conditions. The measured phenotype of an isolate may include cell morphology, staining response, enzyme activity and growth under specified conditions. Two isolates with identical results on a selected test panel are indistinguishable by that panel, not necessarily genetically identical. Repeating the same isolate across several cultures estimates measurement and expression variability; it does not substitute for collecting independent isolates from different environments. Technical replicates and biological replicates must be distinguished.</p>
+<p class="teaching-prose">Sampling should be informed by the question. A study of geographically variable plants needs coverage of multiple locations, and a study of sexually dimorphic animals should consider both sexes. A comparison across developmental stages may discover stage rather than taxon. Insects sampled as larvae in one group and adults in another would be separated by many stage-dependent features; a computationally strong cluster would then answer the wrong biological question. Where stage is part of the question, record it explicitly and compare appropriately matched observations. Where stage is a nuisance variable, control it through sampling or examine its effects separately.</p>
+<p class="teaching-prose">The most common shortcut in small teaching examples is to equate one individual with one species. This is acceptable only as a simplified illustration of how coefficients are calculated; it is a poor design for species delimitation. Individual phenotypes reflect inherited variation, development, nutrition, environmental history and measurement conditions. Broadly overlapping phenotypes can coexist in reproductively isolated species, while members of the same species can differ substantially. Adequate coverage of individuals and populations provides a way to evaluate overlap before proposing a taxonomic distinction.</p>
+<p class="teaching-prose">Voucher material supports reproducibility. A voucher specimen, photograph with documented diagnostic views, or properly archived reference culture preserves a connection between a matrix row and material that can be re-examined. Unique identifiers must be maintained even if names change. An entry labelled simply as species A without information about origin or identity cannot be interpreted reliably later. Numerical analyses are more valuable when a suspicious measurement can be traced back to a specimen, image, laboratory record or standardized observation sheet.</p>
+<p class="teaching-prose">Care is also needed with unequal representation. If one population supplies fifty rows and another supplies only five, the dense sample may form several small clusters simply because variation has been sampled more finely. In average-linkage clustering, the many pairwise comparisons contribute to cluster distances, whereas a population-level analysis might intentionally give each population one row. Neither choice is intrinsically superior. The scientist should choose a sampling unit appropriate to the inference and consider whether analyses at different levels give consistent results. When duplicate technical measurements are treated as independent rows, apparent support can be misleading.</p>
+<p class="teaching-prose">A practical collection strategy begins with a pilot sample. A pilot establishes whether the proposed character states can be recognized, whether continuous variables can be measured with sufficient precision, and which classes of specimen are likely to be incomplete. If the pilot reveals that one planned trait varies primarily with preparation method, the investigator can standardize preparation before collecting the full dataset. Pilot observations can help select procedures, but the final sample should not be designed only to reproduce a pattern already discovered in a small collection. Testing new specimens limits this circularity.</p>
+<p class="teaching-prose">An important boundary is the use of the term OTU in sequence-based ecology, where units can be constructed by clustering sequences at a chosen similarity criterion. That use shares the idea of operationally defined objects, but it is not the same as beginning a phenetic matrix with individual organisms or isolates. In this chapter, OTU always refers to a specified comparison row unless a different meaning is explicitly stated. Molecular classification and phylogenetic markers are treated in the next chapter. The question here is how one converts measured organismal characteristics into a defensible numerical description of resemblance.</p><figure class="figure-panel"><svg id="fig-otu" viewBox="0 0 480 240" role="img" aria-labelledby="fig-otu-title fig-otu-desc" xmlns="http://www.w3.org/2000/svg"><title id="fig-otu-title">Alternative levels of operational units</title><desc id="fig-otu-desc">Four individuals in two populations can become four rows or two population summaries.</desc><g fill="currentColor" font-family="system-ui,sans-serif" font-size="14"><text x="120" y="24" text-anchor="middle">Population P</text><text x="360" y="24" text-anchor="middle">Population Q</text><circle cx="70" cy="62" r="19" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><text x="70" y="67" text-anchor="middle">1</text><path d="M70 82V110" stroke="currentColor"/><rect x="34" y="111" width="72" height="30" rx="4" fill="var(--surface)" stroke="currentColor"/><text x="70" y="131" text-anchor="middle">OTU 1</text><circle cx="170" cy="62" r="19" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><text x="170" y="67" text-anchor="middle">2</text><path d="M170 82V110" stroke="currentColor"/><rect x="134" y="111" width="72" height="30" rx="4" fill="var(--surface)" stroke="currentColor"/><text x="170" y="131" text-anchor="middle">OTU 2</text><circle cx="310" cy="62" r="19" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><text x="310" y="67" text-anchor="middle">3</text><path d="M310 82V110" stroke="currentColor"/><rect x="274" y="111" width="72" height="30" rx="4" fill="var(--surface)" stroke="currentColor"/><text x="310" y="131" text-anchor="middle">OTU 3</text><circle cx="410" cy="62" r="19" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><text x="410" y="67" text-anchor="middle">4</text><path d="M410 82V110" stroke="currentColor"/><rect x="374" y="111" width="72" height="30" rx="4" fill="var(--surface)" stroke="currentColor"/><text x="410" y="131" text-anchor="middle">OTU 4</text><path d="M70 144V163H170V144 M120 163V181 M310 144V163H410V144 M360 163V181" fill="none" stroke="currentColor"/><rect x="50" y="182" width="140" height="38" rx="6" fill="var(--surface)" stroke="currentColor"/><rect x="290" y="182" width="140" height="38" rx="6" fill="var(--surface)" stroke="currentColor"/><text x="120" y="206" text-anchor="middle">P summary</text><text x="360" y="206" text-anchor="middle">Q summary</text></g></svg><figcaption>Each individual can be a separate OTU, or population-level summaries can serve as OTUs. The latter conceal within-population variation.</figcaption><button class="tool-btn diagram-zoom" type="button" data-figure="fig-otu">Enlarge diagram</button></figure></section>
+<section id="coding"><h2>Characters, states and the data matrix</h2><p class="teaching-prose">A character is a defined property that can be compared among OTUs; a state is its observed value or category. The character leaf margin may have states entire, serrate and lobed. The character leaf length has a numerical measurement rather than a small list of states. In microbiology, catalase activity under specified assay conditions is a character with positive and negative results, provided the test has worked. A matrix places the OTUs in rows and the characters in columns. Every entry has meaning only through the corresponding character definition, unit and observation protocol.</p>
+<p class="teaching-prose">Binary characters have two possible states. In an insect comparison, a clearly defined structure might be present, coded 1, or absent, coded 0. Binary coding does not imply that the presence is evolutionarily derived, beneficial or rare. The numbers are labels unless the analysis deliberately treats their difference as a numerical quantity. For a nominal character such as red versus blue coloration, 1 and 0 could be exchanged without changing ordinary matching, because it is equality rather than magnitude that matters. Asymmetric binary coding, discussed later, deliberately distinguishes meaningful presences from joint absences.</p>
+<p class="teaching-prose">A nominal multistate character has categories without an intrinsic ordering. Consider three pollen aperture arrangements labelled A, B and C. Assigning them the codes 0, 1 and 2 is convenient for storage, but using Euclidean distance directly on those codes would assert that arrangement A is twice as far from arrangement C as from arrangement B. The biological observation establishes no such ordering. A nominal matching rule instead gives zero dissimilarity for identical categories and one for different categories. Changing category labels then leaves the analysis unchanged.</p>
+<p class="teaching-prose">Ordinal states have an ordering but not necessarily equal intervals. A morphological feature may be classified as weakly, moderately or strongly developed. Coding these as ranks preserves the order, but the interval between weak and moderate development need not equal the interval between moderate and strong development. If the ranks are converted to numerical distances, this assumption should be acknowledged. When it is possible to measure a feature directly with reliable units, the measurement often retains more information than an arbitrary ordinal division. When direct measurement is unreliable, well-defined ordinal scoring by trained observers may be preferable.</p>
+<p class="teaching-prose">Counts such as the number of fin rays or flower parts are discrete quantitative characters. They differ from nominal categories because arithmetic differences have an interpretable meaning. A count of nine rays differs from eight by one additional ray. However, a difference of one may be biologically important in one context and ordinary individual variation in another. Continuous variables such as length, diameter and mass can take values over a range, subject to measurement resolution. Their natural units must be recorded, and measurement uncertainty should be considered when differences are small.</p>
+<p class="teaching-prose">The temptation to convert all continuous data into binary categories is understandable. A leaf longer than five centimetres can be called large and everything else small, simplifying calculations. But a plant with a leaf length of 4.99 centimetres becomes different from one with length 5.01 centimetres, while 5.01 and 12 centimetres are treated as equivalent. The coding discards the continuity of the measurement and can manufacture boundaries near the threshold. Discretization may be justified when a biologically meaningful threshold exists or the original measurement is not comparably precise across specimens. An arbitrary threshold should not silently determine a classification.</p>
+<p class="teaching-prose">Indicator coding transforms a nominal multistate variable into several binary columns. For instance, colour classes red, blue and yellow become red-present, blue-present and yellow-present. Exactly one indicator is true for each fully observed specimen. Under unweighted simple matching across these three indicators, two differently coloured specimens match on one shared zero and differ on two indicators. Their dissimilarity becomes two thirds, not one. If a character with more categories is represented by more indicator columns, it can acquire a different influence relative to other characters. A single nominal mismatch coefficient or explicit block weighting avoids treating such coding conventions as extra independent evidence.</p>
+<p class="teaching-prose">Characters should be comparable biologically. The concept of homology concerns shared origin of structures, while analogy can reflect similar function or appearance without the same evolutionary origin. In phenetic studies, analogous features can be informative about functional resemblance, but their inclusion must match the question. Comparing the length of the wing of a bird with a similarly named wing-like outgrowth in an unrelated organism may produce a numeric result without an equivalent anatomical measurement. Before computing distances, establish what structure is being measured and whether the comparison has a defensible interpretation.</p>
+<p class="teaching-prose">Character definitions should be sufficiently precise for a second observer to reproduce them. Rather than record leaf size without explanation, define the blade length from its basal junction with the petiole to its apex, specify whether the material is fresh or preserved, and document how curved blades are measured. An enzyme reaction should specify assay endpoint and criteria for positive and negative readings. Such details are not merely laboratory formalities. If two observers disagree systematically, the resulting matrix may form groups by observer rather than by organism. Repeated independent scoring of a subset is a direct way to discover this problem.</p>
+<p class="teaching-prose">The raw matrix and the analysis matrix should remain distinct. Raw entries preserve observations such as a length of 18 millimetres, an unscored test, or a qualitative annotation about an unusual specimen. The analysis matrix may contain standardized values, transformed variables or exclusion masks. Keeping both makes the process auditable. If a distance is unexpectedly large, the researcher can identify whether it arises from genuine differences, a transcription error, a choice of scale or a coding rule. A table of numbers detached from the original observation record is difficult to repair and can give unwarranted confidence in its apparent precision.</p><figure class="figure-panel"><svg id="fig-threshold" viewBox="0 0 480 240" role="img" aria-labelledby="fig-threshold-title fig-threshold-desc" xmlns="http://www.w3.org/2000/svg"><title id="fig-threshold-title">Information lost at an arbitrary threshold</title><desc id="fig-threshold-desc">Four measured leaves at 3, 4.9, 5.1, 8 centimetres and a threshold at 5 centimetres.</desc><g fill="currentColor" font-family="system-ui,sans-serif" font-size="14"><path d="M45 140H435" stroke="currentColor" stroke-width="2"/><path d="M240 35V170" stroke="#b47732" stroke-width="2" stroke-dasharray="5 4"/><text x="240" y="25" text-anchor="middle">Threshold: 5 cm</text><path d="M110 106V140" stroke="currentColor"/><circle cx="110" cy="100" r="5" fill="var(--accent)" stroke="currentColor"/><text x="110" y="90" text-anchor="middle">3</text><path d="M233 76V140" stroke="currentColor"/><circle cx="233" cy="70" r="5" fill="var(--accent)" stroke="currentColor"/><text x="233" y="60" text-anchor="middle">4.9</text><path d="M247 111V140" stroke="currentColor"/><circle cx="247" cy="105" r="5" fill="var(--accent)" stroke="currentColor"/><text x="247" y="95" text-anchor="middle">5.1</text><path d="M435 76V140" stroke="currentColor"/><circle cx="435" cy="70" r="5" fill="var(--accent)" stroke="currentColor"/><text x="435" y="60" text-anchor="middle">8</text><text x="120" y="194" text-anchor="middle">Small (0)</text><text x="355" y="194" text-anchor="middle">Large (1)</text></g></svg><figcaption>The nearly equal measurements 4.9 and 5.1 fall into opposite classes. Values 5.1 and 8 become identical under the binary coding.</figcaption><button class="tool-btn diagram-zoom" type="button" data-figure="fig-threshold">Enlarge diagram</button></figure><div class="table-scroll"><table class="compare-table"><caption>Character types and suitable comparisons</caption><thead><tr><th scope="col">Type</th><th scope="col">Example</th><th scope="col">Comparison</th></tr></thead><tbody><tr><td>Binary symmetric</td><td>Two mutually exclusive states</td><td>Match or mismatch</td></tr><tr><td>Binary asymmetric</td><td>Presence of a rare structure</td><td>Presence match; omit joint absence where appropriate</td></tr><tr><td>Nominal</td><td>Pollen aperture class</td><td>Equal or different category</td></tr><tr><td>Ordinal</td><td>Weak, moderate, strong</td><td>Rank-based difference with stated assumptions</td></tr><tr><td>Quantitative</td><td>Leaf length in mm</td><td>Scaled numerical difference</td></tr></tbody></table></div></section>
+<section id="quality"><h2>Missing values, dependence and measurement quality</h2><p class="teaching-prose">The zero in a binary matrix is an observed state, not a universal symbol for lack of information. If a leaf is missing from a specimen, the observer cannot score whether its margin is serrated. Recording 0 for serration would imply that an appropriate leaf was observed and did not have serrations. An unknown entry must instead be represented by a separate missing-value code. This distinction affects both numerator and denominator of a similarity coefficient. If missing entries are recoded as absences, incomplete specimens may become artificially similar to each other or artificially distant from well-preserved specimens.</p>
+<p class="teaching-prose">Inapplicable entries pose a related but conceptually different problem. A character describing petal fusion cannot be scored for a plant that does not produce petals. This is not simply uncertainty about a feature whose state exists but has not yet been examined. The character depends on the presence of another structure. In a broad comparison, the presence of petals may be scored as a character, while fusion is evaluated only among specimens possessing petals. Coding all petal-less taxa as having separate petals would introduce a biologically meaningless match. A missing or inapplicable entry may both be excluded from a particular comparison, but their distinction should remain in the original records.</p>
+<p class="teaching-prose">Pairwise deletion compares two OTUs using only the characters valid for both. It can retain more specimens than deleting every row with any missing data, particularly in studies of damaged museum material. Its limitation is that different pairs may be assessed on different subsets of characters. A perfect match over two observations is not equivalent evidence to a perfect match over eighty observations. For example, specimens A and B may match on a single colour state, B and C on one leaf shape, while A and C are compared on a different set of characters and disagree. The three distances can then fail the triangle inequality. Report the number or weight of comparable characters for each pair.</p>
+<p class="teaching-prose">Listwise deletion uses a common subset, retaining only rows or columns satisfying a predetermined completeness rule. It makes distances more directly comparable but may remove informative observations and can bias results if missingness is not random. In fossil studies, fragile structures may be absent preferentially in one geological deposit, so excluding incomplete specimens could preferentially remove one habitat or age. Imputation, replacing missing values with an estimated state, adds assumptions and may pull unusual organisms toward common patterns. An imputed value is not an observed character; sensitivity to alternative treatments should be checked when missingness is substantial.</p>
+<p class="teaching-prose">Dependence among characters is another source of hidden weighting. Consider three measurements of the same leaf: length, perimeter and area. All tend to increase with overall leaf size. A comparison using all three plus one reproductive character may be dominated by size, although the investigator intended equal emphasis on vegetative and reproductive evidence. Correlation among quantitative columns can reveal redundancy, and examination of developmental or functional relationships can reveal dependency even when the sample is too small to estimate correlations reliably. Removing duplicate variables, choosing representative measurements or assigning a total weight to a biological block are reasonable approaches when justified.</p>
+<p class="teaching-prose">Repeated measurements improve estimates of precision. Measuring the same structure several times with the same instrument reveals repeatability of the method. Comparing the measurements of different trained observers tests an additional source of variation. Instrument calibration addresses systematic error; repeated measurements alone cannot correct an instrument that always reads ten percent too high. Suppose all specimens from one locality are measured with one uncalibrated device and all from another locality with another. A cluster corresponding to locality could simply reflect instrumental differences. Randomizing measurement order and including shared calibration standards reduce such confounding.</p>
+<p class="teaching-prose">Phenotypic plasticity describes the capacity of an organism to express different phenotypes under different environmental conditions. A leaf grown in shade may differ in size or thickness from a leaf of the same genotype grown in strong light. If investigators compare populations from habitats that differ systematically, the analysis may capture environmental responses rather than genetic differentiation. A common-garden experiment raises individuals from different populations under comparable conditions, helping separate persistent population differences from environmental effects. It does not automatically prove a genetic cause because maternal and other persistent effects can remain; additional experimental evidence may be required.</p>
+<p class="teaching-prose">Microbial phenotypes require similar control. A negative biochemical reaction can arise because an isolate lacks the relevant activity, because growth conditions did not permit expression, or because the assay failed. A positive control demonstrates that the test can detect the intended reaction under the conditions used, whereas a negative control helps reveal nonspecific signals or contamination. Replicate cultures and standardized timing distinguish reproducible differences from transient variation. The appropriate response to a failed assay control is to mark affected scores invalid, not to classify every negative-looking result as absence.</p>
+<p class="teaching-prose">A character with no variation among the selected OTUs cannot separate them in an unweighted comparison. In simple matching, a constant character adds a shared match to every pair and raises absolute similarities; if every pair has the same complete data, the ordering of pairs is unchanged. Under asymmetric coefficients, constant presences may affect pairs in less uniform ways because denominators vary. In a broader sample the same character might become useful. Selection of informative characters should therefore reflect the chosen comparison scope, and removal of invariant columns should be documented because it affects interpretation of numerical cutoffs.</p>
+<p class="teaching-prose">Good data preparation is not an attempt to make the groups look attractive. It is a set of transparent decisions to make comparisons meaningful. The researcher should establish coding rules and acceptable missingness before examining clusters when possible, preserve the original data, and record changes rather than repeatedly adjusting weights until a preferred grouping appears. A numerical result can be unexpected and biologically useful; the purpose of quality control is to distinguish unexpected evidence from avoidable artifacts.</p><figure class="figure-panel"><svg id="fig-missing" viewBox="0 0 480 240" role="img" aria-labelledby="fig-missing-title fig-missing-desc" xmlns="http://www.w3.org/2000/svg"><title id="fig-missing-title">Comparison masks for missing entries</title><desc id="fig-missing-desc">A and B compare only columns 1 and 3 because column 2 and 4 have unknown observations.</desc><g fill="currentColor" font-family="system-ui,sans-serif" font-size="14"><text x="30" y="30">OTU</text><text x="118" y="30" text-anchor="middle">C1</text><text x="204" y="30" text-anchor="middle">C2</text><text x="290" y="30" text-anchor="middle">C3</text><text x="376" y="30" text-anchor="middle">C4</text><text x="35" y="76">A</text><rect x="85" y="50" width="65" height="40" rx="5" fill="var(--surface)" stroke="currentColor"/><text x="118" y="76" text-anchor="middle">1</text><rect x="171" y="50" width="65" height="40" rx="5" fill="var(--panel)" stroke="currentColor"/><text x="204" y="76" text-anchor="middle">?</text><rect x="257" y="50" width="65" height="40" rx="5" fill="var(--surface)" stroke="currentColor"/><text x="290" y="76" text-anchor="middle">0</text><rect x="343" y="50" width="65" height="40" rx="5" fill="var(--surface)" stroke="currentColor"/><text x="376" y="76" text-anchor="middle">1</text><text x="35" y="124">B</text><rect x="85" y="98" width="65" height="40" rx="5" fill="var(--surface)" stroke="currentColor"/><text x="118" y="124" text-anchor="middle">1</text><rect x="171" y="98" width="65" height="40" rx="5" fill="var(--surface)" stroke="currentColor"/><text x="204" y="124" text-anchor="middle">0</text><rect x="257" y="98" width="65" height="40" rx="5" fill="var(--surface)" stroke="currentColor"/><text x="290" y="124" text-anchor="middle">1</text><rect x="343" y="98" width="65" height="40" rx="5" fill="var(--panel)" stroke="currentColor"/><text x="376" y="124" text-anchor="middle">?</text><text x="118" y="173" text-anchor="middle">Match</text><text x="204" y="173" text-anchor="middle">Skip</text><text x="290" y="173" text-anchor="middle">Mismatch</text><text x="376" y="173" text-anchor="middle">Skip</text><text x="240" y="212" text-anchor="middle">Similarity = 1 / 2 = 0.50</text></g></svg><figcaption>A question mark represents an unknown entry. Pairwise simple matching uses one match and one mismatch, not four characters.</figcaption><button class="tool-btn diagram-zoom" type="button" data-figure="fig-missing">Enlarge diagram</button></figure></section>
+<section id="scaling"><h2>Scaling quantitative observations and assigning weights</h2><p class="teaching-prose">Distance calculations compare numerical differences, so the choice of measurement scale matters. Imagine two plant OTUs differing by two centimetres in leaf length and two millimetres in petiole thickness. If both variables are entered in their recorded units, an unscaled Euclidean calculation treats the two numerical differences as equal. Converting leaf length to millimetres changes its difference to twenty while thickness remains two. Nothing biological has changed, yet the numerical distance increases sharply. Any classification that changes merely because the unit of length was renamed requires a deliberate scaling policy.</p>
+<p class="teaching-prose">One option is range standardization. For a variable x with observed minimum m and maximum M, the standardized value is (x − m)/(M − m). If all observed values lie within the specified range and M exceeds m, the transformed values lie between zero and one. Pairwise differences become fractions of the variable's range. For leaf lengths of 4, 6 and 8 centimetres, the standardized values are 0, 0.5 and 1. Converting to millimetres multiplies both numerator and denominator by ten, leaving the standardized values unchanged. A constant variable has M equal to m and cannot be divided by its range; it should be excluded or handled according to a documented rule.</p>
+<p class="teaching-prose">The range may be chosen from the observed collection or from a biologically justified external reference. A range estimated from the collection is sensitive to extreme observations. If one unusually large specimen is introduced, the original specimens' standardized differences shrink even though their actual measurements have not changed. An outlier may be a genuine extreme or a recording error; investigation should precede exclusion. Fixed reference ranges are useful when comparing new specimens with an established collection because the scaling does not change at every addition. Values outside the reference range need an explicit policy rather than an unnoticed truncation.</p>
+<p class="teaching-prose">A second common transformation is the z-score, z = (x − mean)/standard deviation. It expresses how far an observation lies above or below the mean in units of the standard deviation. Variables that were measured in different units can then be compared on a shared scale. For a trait with mean 12 and standard deviation 3, an observation of 18 has z = 2; an observation of 9 has z = −1. Their standardized difference is three. Subtracting the mean does not change pairwise differences within a variable; dividing by the standard deviation is what changes relative contributions across variables.</p>
+<p class="teaching-prose">The z-score is not constrained to zero and one, and a small standard deviation can magnify small absolute differences. A character whose natural variation is small but whose measurement error is comparable to that variation may receive more influence than intended. Conversely, a highly variable character may be downweighted by its large standard deviation. Standardization is therefore not an automatic guarantee that all useful biological features have equal influence. When comparing different features, consider variation, precision and the intended role of each. The standard deviation is a sample statistic and must not be confused with the standard error of a mean.</p>
+<p class="teaching-prose">Size correction addresses a different issue from changing units. In many animals, several anatomical dimensions increase as the animal grows. Even after each column is standardized, all of these dimensions may vary together, producing a dominant size gradient. Ratios such as limb length divided by body length can help examine shape independent of size when proportional growth is a reasonable approximation. But if a feature scales allometrically, for example with body length raised to a power different from one, a simple ratio can still vary with size. Comparing residuals from an appropriate size relationship or comparing developmentally matched specimens may be more defensible. Such correction must not remove size when size itself is biologically relevant to the question.</p>
+<p class="teaching-prose">Transformations can be useful for highly skewed variables. A log transformation turns multiplicative differences into additive differences, so the contrast between 1 and 2 has the same log difference as that between 10 and 20. This is appropriate if a fold change, rather than an absolute difference, carries the meaning of interest. Logs are undefined for zero and negative values on the real scale; a zero measurement should not be replaced with an arbitrary small number without considering the detection limit or biological meaning. A transformation modifies the interpretation of distances and should be explained with that interpretation in mind.</p>
+<p class="teaching-prose">Weights specify how strongly characters contribute to the comparison. If w denotes a nonnegative character weight, a weighted matching similarity is the sum of weights of matching characters divided by the sum of weights of characters compared. Multiplying every weight by the same positive factor leaves this ratio unchanged. Doubling just one weight gives that character twice the contribution relative to a unit-weight character. Assigning weight zero excludes the character. Negative weights do not have the usual interpretation as contributions to resemblance and are inappropriate in this basic formulation.</p>
+<p class="teaching-prose">Equal weights are a sensible starting point when no strong basis exists for preferential treatment and the selected characters represent diverse information. However, equal weight per recorded column can implicitly favor character blocks with many correlated columns. One strategy assigns equal total weight to each biologically motivated block, then divides the block weight among its constituent characters. In a matrix with four measurements of vegetative form and two measurements of reproductive form, giving each block total weight one means weights of one quarter and one half respectively. Whether these blocks should be equal is a scientific choice, not an algebraic necessity.</p>
+<p class="teaching-prose">A good analysis distinguishes a priori weights based on the intended comparison or measurement quality from a posteriori weights selected after examining the result. Changing a weight because a character has demonstrably poor repeatability is defensible if the reliability evidence is documented. Choosing weights because the resulting tree looks like an expected classification is circular when the purpose was to test that classification. Compare several plausible schemes and report stable and unstable features. The next step is to convert the prepared matrix into similarities or distances, carrying these choices forward into every calculation.</p><figure class="figure-panel"><svg id="fig-scale" viewBox="0 0 480 240" role="img" aria-labelledby="fig-scale-title fig-scale-desc" xmlns="http://www.w3.org/2000/svg"><title id="fig-scale-title">Range standardization</title><desc id="fig-scale-desc">Two measured variables map from different units to a shared zero-to-one range.</desc><g fill="currentColor" font-family="system-ui,sans-serif" font-size="14"><text x="20" y="25">Leaf length (cm)</text><path d="M60 55H420" stroke="currentColor" stroke-width="2"/><text x="20" y="103">Petiole diameter (mm)</text><path d="M60 133H420" stroke="currentColor" stroke-width="2"/><path d="M60 172H420" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="55" r="5" fill="var(--accent)"/><text x="60" y="78" text-anchor="middle">4</text><circle cx="60" cy="133" r="5" fill="var(--accent)"/><text x="60" y="121" text-anchor="middle">1</text><path d="M60 140V165" stroke="currentColor" stroke-dasharray="3 3"/><text x="60" y="195" text-anchor="middle">0</text><circle cx="240" cy="55" r="5" fill="var(--accent)"/><text x="240" y="78" text-anchor="middle">6</text><circle cx="240" cy="133" r="5" fill="var(--accent)"/><text x="240" y="121" text-anchor="middle">2</text><path d="M240 140V165" stroke="currentColor" stroke-dasharray="3 3"/><text x="240" y="195" text-anchor="middle">0.5</text><circle cx="420" cy="55" r="5" fill="var(--accent)"/><text x="420" y="78" text-anchor="middle">8</text><circle cx="420" cy="133" r="5" fill="var(--accent)"/><text x="420" y="121" text-anchor="middle">3</text><path d="M420 140V165" stroke="currentColor" stroke-dasharray="3 3"/><text x="420" y="195" text-anchor="middle">1</text><text x="240" y="226" text-anchor="middle">Standardized range</text></g></svg><figcaption>Each trait is expressed as its fraction of its own observed range. Equal fractions need not correspond to equal physical measurements.</figcaption><button class="tool-btn diagram-zoom" type="button" data-figure="fig-scale">Enlarge diagram</button></figure></section></div></article>
+        <nav class="node-navigation" aria-label="Curriculum navigation" id="chapter-navigation"><a href="./">← Unit 9 curriculum</a></nav>
+      </div>
+    </div>
+    <footer class="site-footer">Life Science Academy · Unit 9 · Evolution and Diversity of Life Forms</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog");
+      // Resolve adjacent chapters only from published curriculum links.
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");const nav=byId("chapter-navigation");for(const [code,id,label] of [["9.B.03","previous-node","← "],["9.B.05","next-node",""]]){const entry=Array.from(menu.querySelectorAll(".topic-code")).find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.addEventListener("click",()=>location.href=href);const a=document.createElement("a");a.href=href;a.textContent=label+code+" "+link.textContent+(id==="next-node"?" →":"");nav.append(a)}}).catch(()=>{});
+
+
+      document.querySelectorAll(".diagram-zoom").forEach(btn=>btn.addEventListener("click",()=>{
+        if(typeof dialog.showModal!=="function"){inform("Diagram enlargement is unavailable in this browser.");return;}
+        const figure=byId(btn.dataset.figure),copy=figure.cloneNode(true);
+        copy.removeAttribute("id");
+        const labels=copy.getAttribute("aria-labelledby").split(" ");
+        copy.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);
+        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" "));
+        byId("diagram-dialog-title").textContent=figure.querySelector("title").textContent;
+        byId("zoom-art").replaceChildren(copy);dialog.showModal();
+      }));
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

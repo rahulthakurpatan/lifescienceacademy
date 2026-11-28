@@ -131,3 +131,12 @@ Explain recombination and transposition as sources of genome change, then trace 
 - Reconciled source progress: Academy 449/723; Unit 08 34/36; Subunit 8.F 4/6.
 - Earliest pending in 8.F: 8.F.04 — Chromosomal Translocations and Genetic Rearrangements; global: 8.F.04 — Chromosomal Translocations and Genetic Rearrangements.
 - Audit: `curriculum/qa/8.F.05-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 8.F.04
+
+- [8.F.04 — Chromosomal Translocations and Genetic Rearrangements](https://rahulthakurpatan.github.io/lifescienceacademy/chromosomal-translocations-and-genetic-rearrangements.html) — production source publication; Pages/live verification pending.
+- 14,381 genuine teaching words; 13 original SVGs (1 graph), 5 tables, 50 explained questions (20 B, 20 C, 10 SET/integrated), 18 misconceptions, 14 recall prompts, 15 reference entries; internal static QA 95/100.
+- Reconciled source progress: Academy 450/723; Unit 08 35/36; Subunit 8.F 5/6.
+- Earliest pending in 8.F: 8.F.06 — Euploidy, Polyploidy and Genome-Level Inheritance; global: 8.F.06 — Euploidy, Polyploidy and Genome-Level Inheritance.
+- Audit: `curriculum/qa/8.F.04-publication-audit.md`.

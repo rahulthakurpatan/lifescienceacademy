@@ -123,3 +123,9 @@ Trace plant evolution from aquatic ancestors to diverse land plants, comparing m
 - Source progress: 1/8; deployment verification pending.
 - Next planned node: 9.F.02 — Seedless Vascular Plants and Evolution of Conducting Tissues.
 - [Publication audit](qa/9.F.01-publication-audit.md).
+
+## Publication checkpoint — 2026-11-28 — 9.F.02
+- [9.F.02 — Seedless Vascular Plants and Evolution of Conducting Tissues](https://rahulthakurpatan.github.io/lifescienceacademy/seedless-vascular-plants-and-evolution-of-conducting-tissues.html) — production source publication; Pages/live verification pending.
+- 14,459 genuine teaching words; 151 unique paragraphs; 15 theory sections; 17 SVGs including one graph; 4 tables; 8 worked examples; 55 explained questions (25 B, 25 C, 5 SET); 18 misconceptions; 14 recall prompts; 12 references; internal static QA 95/100.
+- Reconciled source progress: Academy 478/723; Unit 09 27/43; Subunit 9.F 2/8. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; next pending 9.F: 9.F.03 — Gymnosperm Diversity and Evolution of Seeds. All existing linked nodes preserved.
+- Audit: `curriculum/qa/9.F.02-publication-audit.md`.

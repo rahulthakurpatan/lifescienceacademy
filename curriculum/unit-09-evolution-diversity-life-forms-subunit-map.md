@@ -327,3 +327,10 @@ Evolutionary history and mechanisms → taxonomy and phylogenetic inference → 
 - 13,892 qualifying teaching words; 135 unique paragraphs; 19 theory sections; 12 original SVGs (1 graph); 5 tables; 55 explained original questions (25 B, 25 C, 5 SET); 18 misconceptions; 15 recall prompts; 15 bibliography entries; internal static QA 95/100.
 - Reconciled source progress: Academy 475/723; Unit 09 24/43; Subunit 9.E 4/5. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; next pending 9.E: 9.E.05 — Fungal Ecology, Symbiosis and Pathological Importance. All existing linked nodes preserved.
 - Audit: `curriculum/qa/9.E.04-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-28 — 9.E.05
+
+- [9.E.05 — Fungal Ecology, Symbiosis and Pathological Importance](https://rahulthakurpatan.github.io/lifescienceacademy/fungal-ecology-symbiosis-and-pathological-importance.html) — production source publication; Pages/live verification pending.
+- 14,273 qualifying teaching words; 124 unique paragraphs; 12 theory sections; 12 original SVGs (3 graphs); 3 tables; 9 worked examples; 54 explained questions (22 B, 28 C, 4 SET); 17 misconceptions; 13 recall prompts; 26 bibliography entries; internal static QA 95/100.
+- Reconciled source progress: Academy 476/723; Unit 09 25/43; Subunit 9.E 5/5 (source complete). Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution. Next curriculum subunit 9.F remains planned. All existing published nodes preserved.
+- Audit: `curriculum/qa/9.E.05-publication-audit.md`.

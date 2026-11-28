@@ -69,7 +69,8 @@ Understand how organisms are identified, named and classified using species conc
 ## Chapter publication
 
 - 9.B.05 — [Molecular Taxonomy, Cladistics and Phylogenetic Analysis](../molecular-taxonomy-cladistics-and-phylogenetic-analysis.html) — production publication; deployment verification separate.
-- Published: 2/5. Earliest pending: 9.B.01.
+- 9.B.01 — [Foundations of Taxonomy, Systematics and Species Concepts](../foundations-of-taxonomy-systematics-and-species-concepts.html) — production source publication; deployment verification separate.
+- Published: 4/5. Earliest pending: 9.B.04.
 
 ## Revised coverage audit
 
@@ -102,3 +103,11 @@ Understand how organisms are identified, named and classified using species conc
 - 14,120 qualifying teaching words; 10 original SVGs (1 graph), 6 tables, 6 worked examples, 60 explained questions (28 B, 28 C, 4 integrated), 15 misconceptions, 12 recall prompts, 29 references; internal static QA 95/100.
 - Reconciled source progress: Academy 460/723; Unit 09 9/43; Subunit 9.B 3/5. Earliest pending in 9.B: 9.B.01 — Foundations of Taxonomy, Systematics and Species Concepts.
 - Audit: `curriculum/qa/9.B.02-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.B.01
+
+- [9.B.01 — Foundations of Taxonomy, Systematics and Species Concepts](https://rahulthakurpatan.github.io/lifescienceacademy/foundations-of-taxonomy-systematics-and-species-concepts.html) — production source publication; Pages/live verification pending.
+- 13,849 qualifying teaching words; 147 distinct teaching paragraphs; 12 original SVGs (3 graphs); 5 tables; 7 worked examples; 52 explained questions (24 B, 24 C, 4 SET); 18 misconceptions; 15 recall prompts; 13 reference entries; internal static QA 95/100.
+- Reconciled source progress: Academy 472/723; Unit 09 21/43; Subunit 9.B 4/5. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.B: 9.B.04 — Numerical Taxonomy and Quantitative Classification.
+- Audit: `curriculum/qa/9.B.01-publication-audit.md`.

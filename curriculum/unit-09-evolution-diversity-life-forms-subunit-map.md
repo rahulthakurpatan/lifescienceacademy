@@ -296,3 +296,11 @@ Evolutionary history and mechanisms → taxonomy and phylogenetic inference → 
 - 14,113 teaching words; 159 distinct paragraphs; 15 original SVGs (1 graph); 4 tables; 9 worked quantitative examples; 52 explained questions (22 B, 22 C, 8 integrated/SET); 16 misconceptions; 12 recall prompts; 15 references; internal static QA 95/100.
 - Reconciled source progress: Academy 471/723; Unit 09 20/43; Subunit 9.D 4/5. Concurrent publications preserved. Earliest pending Unit 09: 9.A.07; earliest pending 9.D: 9.D.05 — Slime Molds, Water Molds and Protist Ecology.
 - Audit: `curriculum/qa/9.D.02-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.B.01
+
+- [9.B.01 — Foundations of Taxonomy, Systematics and Species Concepts](https://rahulthakurpatan.github.io/lifescienceacademy/foundations-of-taxonomy-systematics-and-species-concepts.html) — production source publication; Pages/live verification pending.
+- 13,849 qualifying teaching words; 147 distinct teaching paragraphs; 12 original SVGs (3 graphs); 5 tables; 7 worked examples; 52 explained questions (24 B, 24 C, 4 SET); 18 misconceptions; 15 recall prompts; 13 reference entries; internal static QA 95/100.
+- Reconciled source progress: Academy 472/723; Unit 09 21/43; Subunit 9.B 4/5. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.B: 9.B.04 — Numerical Taxonomy and Quantitative Classification.
+- Audit: `curriculum/qa/9.B.01-publication-audit.md`.

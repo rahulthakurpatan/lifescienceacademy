@@ -90,3 +90,11 @@ Understand fungal organisation, nutrition, reproduction and evolutionary relatio
 - 13,607 qualifying teaching words; 117 unique paragraphs; 20 theory sections; 11 SVGs (2 graphs); 4 tables; 11 worked numerical examples; 56 explained questions (25 B, 25 C, 6 SET); 18 misconceptions; 15 active-recall prompts; 12 references; internal static QA 95/100.
 - Reconciled source progress: Academy 468/723; Unit 09 17/43; Subunit 9.E 1/5. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.E: 9.E.01 — Foundations of Fungal Biology and Classification.
 - Audit: `curriculum/qa/9.E.03-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.E.02
+
+- [9.E.02 — Chytrids, Zygomycete Lineages and Glomeromycetes](https://rahulthakurpatan.github.io/lifescienceacademy/chytrids-zygomycete-lineages-and-glomeromycetes.html) — production source publication; Pages/live verification pending.
+- 14,470 qualifying teaching words; 153 unique paragraphs; 13 SVGs (1 graph); 6 tables; 55 explained questions (24 B, 24 C, 7 SET), 18 misconceptions, 16 recall prompts, 21 bibliography entries; internal static QA 95/100.
+- Reconciled source progress: Academy 470/723; Unit 09 19/43; Subunit 9.E 2/5. Earliest pending Unit 09: 9.A.07; earliest pending in 9.E: 9.E.01 — Foundations of Fungal Biology and Classification.
+- Audit: `curriculum/qa/9.E.02-publication-audit.md`.

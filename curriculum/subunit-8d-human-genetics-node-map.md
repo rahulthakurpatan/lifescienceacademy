@@ -101,3 +101,12 @@ Use family data, statistical linkage and cytogenetic evidence to understand huma
 - Reconciled counts: academy 442/723; Unit 08 27/36; Subunit 8.D 3/4.
 - Earliest pending in 8.D: 8.D.02 — Human Linkage Analysis and LOD Scores; global checkpoint: 8.D.02 — Human Linkage Analysis and LOD Scores.
 - Audit: `curriculum/qa/8.D.03-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 8.D.02
+
+- [8.D.02 — Human Linkage Analysis and LOD Scores](https://rahulthakurpatan.github.io/lifescienceacademy/human-linkage-analysis-and-lod-scores.html) — production source; Pages/live verification pending.
+- Teaching words: 13,762; 13 original SVGs (3 graphs), 7 tables, 56 explained questions (21 B, 26 C, 9 SET), 18 misconceptions, 15 recall prompts, 11 references. Internal static QA 95/100.
+- Reconciled counts: academy 443/723; Unit 08 28/36; Subunit 8.D 4/4 (complete in source).
+- Next unpublished Unit 08: 8.E.01 — Population Genetics and Hardy–Weinberg Equilibrium; global earliest pending: 8.E.01 — Population Genetics and Hardy–Weinberg Equilibrium.
+- Audit: `curriculum/qa/8.D.02-publication-audit.md`.

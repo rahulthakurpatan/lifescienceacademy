@@ -82,3 +82,11 @@ Understand fungal organisation, nutrition, reproduction and evolutionary relatio
 - Retain all approved topic scopes, particularly merged 9.A and 9.G nodes. Organise dense chapters using internal sections; do not reduce breadth to equalise word counts. Compare traditional exam terminology with modern evidence and taxonomic uncertainty. Branching descent, not a ladder of modern organisms.
 - Boundaries: Unit 1 biochemical pathways, Unit 2 cellular structure and microbial physiology, Unit 3 molecular mechanisms, Unit 4 pathogen/immune interactions, Unit 5 detailed development, Unit 6 plant physiology, Unit 7 animal physiology, Unit 8 inheritance and population-genetic prerequisites, Unit 10 detailed ecology/conservation/behaviour, Unit 11 computational algorithms, Unit 12 industrial biotechnology. Focus on evolutionary inference, diagnostic diversity, life cycles and comparative organisation.
 - No clinical prescriptions or operational pathogen manipulation. Future lessons must distinguish established findings, models and hypotheses, and verify conservation status from authoritative sources.
+
+
+## Publication checkpoint — 2026-11-28 — 9.E.03
+
+- [9.E.03 — Ascomycetes and Their Reproductive Diversity](https://rahulthakurpatan.github.io/lifescienceacademy/ascomycetes-and-their-reproductive-diversity.html) — production source publication; Pages/live verification pending.
+- 13,607 qualifying teaching words; 117 unique paragraphs; 20 theory sections; 11 SVGs (2 graphs); 4 tables; 11 worked numerical examples; 56 explained questions (25 B, 25 C, 6 SET); 18 misconceptions; 15 active-recall prompts; 12 references; internal static QA 95/100.
+- Reconciled source progress: Academy 468/723; Unit 09 17/43; Subunit 9.E 1/5. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.E: 9.E.01 — Foundations of Fungal Biology and Classification.
+- Audit: `curriculum/qa/9.E.03-publication-audit.md`.

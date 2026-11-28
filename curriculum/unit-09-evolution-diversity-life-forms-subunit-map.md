@@ -265,3 +265,11 @@ Evolutionary history and mechanisms → taxonomy and phylogenetic inference → 
 - 14,074 qualifying teaching words; 159 unique paragraphs; 14 SVGs (1 graph); 4 tables; 55 explained questions (25 B, 26 C, 4 SET); 17 misconceptions; 13 recall prompts; 19 references; internal static QA 95/100.
 - Reconciled source progress: Academy 467/723; Unit 09 16/43; Subunit 9.D 2/5. Concurrent 9.D.01 publication preserved. Earliest pending in 9.D: 9.D.02 — Green Algae, Red Algae and Primary Plastid Lineages.
 - Audit: `curriculum/qa/9.D.03-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.E.03
+
+- [9.E.03 — Ascomycetes and Their Reproductive Diversity](https://rahulthakurpatan.github.io/lifescienceacademy/ascomycetes-and-their-reproductive-diversity.html) — production source publication; Pages/live verification pending.
+- 13,607 qualifying teaching words; 117 unique paragraphs; 20 theory sections; 11 SVGs (2 graphs); 4 tables; 11 worked numerical examples; 56 explained questions (25 B, 25 C, 6 SET); 18 misconceptions; 15 active-recall prompts; 12 references; internal static QA 95/100.
+- Reconciled source progress: Academy 468/723; Unit 09 17/43; Subunit 9.E 1/5. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.E: 9.E.01 — Foundations of Fungal Biology and Classification.
+- Audit: `curriculum/qa/9.E.03-publication-audit.md`.

@@ -113,3 +113,12 @@ Explain recombination and transposition as sources of genome change, then trace 
 - Reconciled source progress: Academy 447/723; Unit 08 32/36; Subunit 8.F 2/6.
 - Earliest pending in 8.F: 8.F.03 — Chromosomal Inversions and Meiotic Consequences.
 - Audit: `curriculum/qa/8.F.02-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 8.F.03
+
+- [8.F.03 — Chromosomal Inversions and Meiotic Consequences](https://rahulthakurpatan.github.io/lifescienceacademy/chromosomal-inversions-and-meiotic-consequences.html) — production source publication; Pages/live verification pending.
+- 13,474 genuine teaching words; 13 original SVGs (4 graphs), 4 tables, 50 explained questions (20 B, 20 C, 10 SET/integrated), 18 misconceptions, 12 recall prompts, 11 references; internal static QA 95/100.
+- Reconciled source progress: Academy 448/723; Unit 08 33/36; Subunit 8.F 3/6.
+- Earliest pending: 8.F.04 — Chromosomal Translocations and Genetic Rearrangements.
+- Audit: `curriculum/qa/8.F.03-publication-audit.md`.

@@ -64,3 +64,44 @@ Curriculum menu last checked: 9.C.01–05 linked, 9.C.06 unlinked; 9.D.01 linked
 - Editorial static review: no identical teaching paragraphs, new prose placed in corresponding sections, expanded revision and correct question counts, no missing fragment/ARIA targets. No browser-rendered mobile/dark-theme SVG review, complete HTML parser validation or full source-by-source academic review performed. Exact complete reference availability not established.
 - Prior checkpoint and roadmap retrieval blockers are resolved. Remaining publication blockers: full final academic/editorial review and reference verification, rendered reader/figure checks, supported 95/100 score, full production integration reconciliation and deployment/live verification. No main write, no sitemap/menu/counter change, no branch merge. Retain noindex on this nonproduction draft until clearance.
 - Status: COMMITTED TO WORKING BRANCH. This record supersedes the prior metrics and checkpoint/roadmap retrieval limitations above; previous draft audit retained as history.
+
+
+## Further recovery and static re-audit — 2026-11-28
+
+- Entry and last observed main: 151f80682cee9f61f39a4c858b8fc053135fc4b0. Production chapter absent from root inventory, index entry unlinked, and sitemap entry absent. Latest observed main Pages build succeeded (run 46171288866); this does not deploy this draft. Target live URL could not be opened by the web retrieval tool; no HTTP status asserted.
+- Recovered current academy-progress.json blob 44e0f7c67ffced8f424bcebb343f619119157b0e: quality_hold false, published_node_count 482. Home menu inspection: Unit 9 linked 31/43, 9.C linked 5/6; first unlinked Unit 9 node 9.A.07, first unlinked after 9.C.06 is 9.D.05. No production counters altered.
+- Inspected AGENTS.md, editorial gate, exact unit/subunit maps, both existing drafts. Selected the more advanced draft on this branch, preserved the alternate branch. Reconfirmed official merged syllabus p.10 visually; MP SET 2024 archived copy found, not independently retrieved from MPPSC host.
+- Changes: B7 replaced off-scope oomycete recall with rice bacterial blight reasoning; C8, C9, C10 and C20 replaced elementary calculations with multi-endpoint interpretation, mass balance, competing production objectives, matched controls and distinction between viability and chemical persistence. Arithmetic and distractors checked on authoring. Improved anaerobic digestion diagram (hydrolysis, acidogenesis, acetogenesis and methanogenesis, with limitations in caption). Normalized B24/B25/C24/C25 question wrappers. Corrected syllabus and TB reference links, added verified review and WHO cholera reference. Chapter commits d90bb9a1617ded261dfd3a68983ddb3a4784cc87 and 56b88745ffa2a57dfdbc27bc472a55cdd56f53a8.
+- Current saved-HTML static metrics (re-read from branch):
+
+```json
+{
+  "blob": "9f84be4a538424d5c2ca36163b915528b51e8da9",
+  "teachingWords": 14532,
+  "paragraphs": 164,
+  "duplicateParagraphs": 0,
+  "svg": 10,
+  "svgAccessible": true,
+  "tables": 5,
+  "graphs": 2,
+  "questions": 56,
+  "partB": 25,
+  "partC": 25,
+  "other": 6,
+  "answerBlocks": 56,
+  "uniqueQuestionIDs": 56,
+  "duplicateIds": [],
+  "missingAnchors": [],
+  "missingAria": [],
+  "headingJumps": [],
+  "h1": 1,
+  "referenceEntries": 25,
+  "misconceptions": 17,
+  "recall": 12,
+  "placeholder": false,
+  "canonical": "https://rahulthakurpatan.github.io/lifescienceacademy/economic-agricultural-and-medical-importance-of-microorganisms.html",
+  "noindex": true
+}
+```
+
+- Checked selected source claims using OpenStax fermentation and antibiotic mechanisms, WHO TB/cholera, IRRI rice diseases, WOAH FMD, and the peer-reviewed anaerobic digestion review PMC4841157. This is not full verification of every cited reference or every unchanged prose claim. Prior review observations still apply; full academic/editorial sign-off and supported final quality score outstanding. Container cannot resolve raw.githubusercontent.com, so no local browser/mobile/dark-mode render or parser audit of this saved file performed. No production write or noindex removal; strict P15/P21 gate not certified. Status: COMMITTED TO WORKING BRANCH.

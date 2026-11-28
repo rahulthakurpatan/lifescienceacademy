@@ -52,7 +52,7 @@ Understand how organisms are identified, named and classified using species conc
 Compare the structural, evolutionary and metabolic diversity of bacteria and archaea, explore viral organisation and replication, and explain the ecological, economic, agricultural and pathological significance of microorganisms.
 
 - 9.C.01 — **Bacterial Diversity and Classification:** Compare bacterial morphology, cell-envelope organisation, major bacterial lineages and representative diagnostic criteria, relating traditional names to modern phylogenetic classification.
-- 9.C.02 — **Archaeal Diversity and Evolutionary Significance:** Explore archaeal cellular organisation, membrane chemistry and diversity, from methanogens and extremophiles to widely distributed archaea and their relationships with eukaryotes.
+- 9.C.02 — **[Archaeal Diversity and Evolutionary Significance](https://rahulthakurpatan.github.io/lifescienceacademy/archaeal-diversity-and-evolutionary-significance.html):** Explore archaeal cellular organisation, membrane chemistry and diversity, from methanogens and extremophiles to widely distributed archaea and their relationships with eukaryotes.
 - 9.C.03 — **[Microbial Metabolic Diversity and Ecological Roles](../microbial-metabolic-diversity-and-ecological-roles.html):** Relate microbial nutritional and metabolic strategies to nitrogen and sulfur transformations, methanogenesis, decomposition, symbiosis and biogeochemical cycling.
 - 9.C.04 — **Virus Structure, Diversity and Classification:** Compare viral genomes, capsid and envelope organisation, bacteriophages, Baltimore groups and ICTV taxonomy, distinguishing viruses from viroids, satellite agents and prions.
 - 9.C.05 — **[Viral Replication and Evolutionary Impact](../viral-replication-and-evolutionary-impact.html):** Trace attachment, entry, genome expression, replication, assembly and release, comparing lytic and lysogenic cycles, retroviruses, viral variation and effects on host evolution and ecosystems.
@@ -225,3 +225,11 @@ Evolutionary history and mechanisms → taxonomy and phylogenetic inference → 
 - [9.C.05 — Viral Replication and Evolutionary Impact](https://rahulthakurpatan.github.io/lifescienceacademy/viral-replication-and-evolutionary-impact.html) — production source publication; Pages/live verification pending.
 - Reconciled source progress: Academy 462/723; Unit 09 11/43; Subunit 9.C 2/6. Earliest pending in 9.C: 9.C.01 — Bacterial Diversity and Classification.
 - Audit: `curriculum/qa/9.C.05-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.C.02
+
+- [9.C.02 — Archaeal Diversity and Evolutionary Significance](https://rahulthakurpatan.github.io/lifescienceacademy/archaeal-diversity-and-evolutionary-significance.html) — source publication; Pages/live verification pending.
+- 13,598 genuine teaching words; 14 SVGs (2 graphs); 4 tables; 10 worked examples; 56 explained questions (25 B, 27 C, 4 SET); 15 misconceptions; 12 recall; 33 bibliography entries; internal static QA 95/100.
+- Reconciled source progress: Academy 463/723; Unit 09 12/43; Subunit 9.C 3/6. Earliest pending in 9.C: 9.C.01 — Bacterial Diversity and Classification.
+- Audit: `curriculum/qa/9.C.02-publication-audit.md`.

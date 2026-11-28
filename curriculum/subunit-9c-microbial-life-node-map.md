@@ -28,6 +28,8 @@ Compare the structural, evolutionary and metabolic diversity of bacteria and arc
 
 ### 9.C.02 — Archaeal Diversity and Evolutionary Significance
 
+**Source publication:** [Chapter](https://rahulthakurpatan.github.io/lifescienceacademy/archaeal-diversity-and-evolutionary-significance.html) · deployment verification pending.
+
 **Student-facing description:** Explore archaeal cellular organisation, membrane chemistry and diversity, from methanogens and extremophiles to widely distributed archaea and their relationships with eukaryotes.
 
 **Core scope:** Ether-linked isoprenoid membranes, cell walls and S-layers, absence of bacterial peptidoglycan, information-processing features, methanogens, extreme halophiles, thermophiles, ammonia oxidisers and non-extremophilic archaea; representative traditional and modern archaeal lineages including Asgard, evidence for archaeal ancestry of eukaryotic nuclear lineage, unresolved branches and nomenclature, comparative ecology.
@@ -106,3 +108,11 @@ Compare the structural, evolutionary and metabolic diversity of bacteria and arc
 - [9.C.05 — Viral Replication and Evolutionary Impact](https://rahulthakurpatan.github.io/lifescienceacademy/viral-replication-and-evolutionary-impact.html) — production source publication; Pages/live verification pending.
 - Reconciled source progress: Academy 462/723; Unit 09 11/43; Subunit 9.C 2/6. Earliest pending in 9.C: 9.C.01 — Bacterial Diversity and Classification.
 - Audit: `curriculum/qa/9.C.05-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.C.02
+
+- [9.C.02 — Archaeal Diversity and Evolutionary Significance](https://rahulthakurpatan.github.io/lifescienceacademy/archaeal-diversity-and-evolutionary-significance.html) — source publication; Pages/live verification pending.
+- 13,598 genuine teaching words; 14 SVGs (2 graphs); 4 tables; 10 worked examples; 56 explained questions (25 B, 27 C, 4 SET); 15 misconceptions; 12 recall; 33 bibliography entries; internal static QA 95/100.
+- Reconciled source progress: Academy 463/723; Unit 09 12/43; Subunit 9.C 3/6. Earliest pending in 9.C: 9.C.01 — Bacterial Diversity and Classification.
+- Audit: `curriculum/qa/9.C.02-publication-audit.md`.

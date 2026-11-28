@@ -124,3 +124,11 @@ Explore animal evolutionary relationships through comparative body plans, embryo
 - Saved academic QA: 14,676 genuine teaching words; 14 SVGs; 4 tables; 8 worked examples; 54 explained questions (24 B, 24 C, 6 SET); 18 misconceptions; 15 recall prompts; 95/100 internal gate.
 - Repository integration: Academy 485/723; Unit 09 34/43; Subunit 9.G 3/7. Next subunit node: 9.G.03 — Ecdysozoan Diversity and Arthropod Evolution. Earliest unpublished Unit 09 node: 9.A.07 — Primate and Human Evolution.
 - Audit: [saved-HTML and review record](qa/9.G.05-publication-audit.md). Pages deployment/live verification pending at publication.
+
+
+## Publication checkpoint — 2026-11-28 — 9.G.07
+
+- Chapter: [Animal Parasites, Biological Importance and Indian Faunal Diversity](../animal-parasites-biological-importance-and-indian-faunal-diversity.html).
+- Saved academic QA: 14,042 teaching words; 12 SVGs (2 graphs); 4 tables; 6 worked examples; 50 explained questions (20 B, 24 C, 6 SET); 18 misconceptions; 15 active recall prompts; 31 references; internal gate 95/100.
+- Repository integration: Academy 486/723; Unit 09 35/43; Subunit 9.G 4/7. Next subunit node: 9.G.03 — Ecdysozoan Diversity and Arthropod Evolution. Earliest unpublished Unit 09 node: 9.A.07.
+- Audit: [saved-HTML and review record](qa/9.G.07-publication-audit.md). Pages deployment/live verification pending at publication.

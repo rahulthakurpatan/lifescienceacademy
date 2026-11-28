@@ -94,3 +94,11 @@ Understand how organisms are identified, named and classified using species conc
 - Source publication: Academy 458/723; Unit 09 7/43; Subunit 9.B 1/5.
 - 14,211 teaching words; 12 SVGs; 56 explained questions (24 B, 24 C, 8 other); internal QA 95/100.
 - [Publication audit](qa/9.B.03-publication-audit.md). Pages verification pending.
+
+
+## Publication checkpoint — 2026-11-28 — 9.B.02
+
+- [9.B.02 — Biological Nomenclature and Taxonomic Documentation](https://rahulthakurpatan.github.io/lifescienceacademy/biological-nomenclature-and-taxonomic-documentation.html) — production source publication; Pages/live verification pending.
+- 14,120 qualifying teaching words; 10 original SVGs (1 graph), 6 tables, 6 worked examples, 60 explained questions (28 B, 28 C, 4 integrated), 15 misconceptions, 12 recall prompts, 29 references; internal static QA 95/100.
+- Reconciled source progress: Academy 460/723; Unit 09 9/43; Subunit 9.B 3/5. Earliest pending in 9.B: 9.B.01 — Foundations of Taxonomy, Systematics and Species Concepts.
+- Audit: `curriculum/qa/9.B.02-publication-audit.md`.

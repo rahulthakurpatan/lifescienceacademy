@@ -98,7 +98,7 @@ Explore animal evolutionary relationships through comparative body plans, embryo
 - 9.G.01 — **[Origin of Animals, Fundamental Body Plans and Early Animal Diversity](../origin-of-animals-fundamental-body-plans-and-early-animal-diversity.html):** Connect animal origins and choanoflagellate relationships with symmetry, germ layers, body cavities, segmentation and the diversity of Porifera, Placozoa, Cnidaria and Ctenophora.
 - 9.G.02 — **[Spiralian Diversity and Comparative Organisation](../spiralian-diversity-and-comparative-organisation.html):** Compare Platyhelminthes, Rotifera, Nemertea, Annelida, Mollusca and lophophorate lineages, relating body organisation, reproduction, larvae and evolutionary relationships.
 - 9.G.03 — **Ecdysozoan Diversity and Arthropod Evolution:** Relate moulting and cuticular organisation to Nematoda, Nematomorpha, Onychophora, Tardigrada and Arthropoda, comparing major arthropod lineages and insect metamorphosis.
-- 9.G.04 — **Deuterostome Diversity, Chordate Origins and Evolution of Fishes:** Compare echinoderms, hemichordates, tunicates, cephalochordates, jawless and jawed fishes, connecting deuterostome relationships with vertebrate innovations.
+- 9.G.04 — **[Deuterostome Diversity, Chordate Origins and Evolution of Fishes](../deuterostome-diversity-chordate-origins-and-evolution-of-fishes.html):** Compare echinoderms, hemichordates, tunicates, cephalochordates, jawless and jawed fishes, connecting deuterostome relationships with vertebrate innovations.
 - 9.G.05 — **[Tetrapod Evolution and Diversity of Amphibians and Reptiles](../tetrapod-evolution-and-diversity-of-amphibians-and-reptiles.html):** Trace the transition to land, amphibian diversification, metamorphosis and the amniotic egg, comparing turtles, lepidosaurs, crocodilians and extinct archosaurs.
 - 9.G.06 — **Avian and Mammalian Diversity and Evolutionary Specialisations:** Compare dinosaur–bird relationships and avian flight adaptations with synapsid ancestry, mammalian characteristics and the diversification of monotremes, marsupials and placental mammals.
 - 9.G.07 — **[Animal Parasites, Biological Importance and Indian Faunal Diversity](../animal-parasites-biological-importance-and-indian-faunal-diversity.html):** Connect animal parasite and vector life cycles with biological importance, then survey Indian fauna, habitats, migration, seasonality, phenology, endemism and conservation concern.
@@ -412,3 +412,11 @@ Published source: [Origin of Land Plants and Diversity of Bryophytes](../origin-
 - Saved academic QA: 14,852 teaching words; 15 SVGs; 54 explained questions (24 B, 24 C, 6 SET); 22 misconceptions; 18 active recall prompts; internal gate 95/100.
 - Repository integration: Academy 487/723; Unit 09 36/43; Subunit 9.G 5/7. Next subunit node: 9.G.04 — Deuterostome Diversity, Chordate Origins and Evolution of Fishes. Earliest unpublished Unit 09 node: 9.A.07 — Primate and Human Evolution.
 - Audit: [saved-HTML and review record](qa/9.G.03-publication-audit.md). Pages deployment/live verification pending at publication.
+
+
+## Publication checkpoint — 2026-11-28 — 9.G.04
+
+- Chapter: [Deuterostome Diversity, Chordate Origins and Evolution of Fishes](../deuterostome-diversity-chordate-origins-and-evolution-of-fishes.html).
+- Saved academic QA: 14,204 genuine teaching words; 14 SVGs (1 graph); 3 tables; 7 worked examples; 54 explained questions (24 B, 24 C, 6 SET); 22 misconceptions; 16 active recall prompts; 15 references; internal gate 95/100.
+- Repository integration: Academy 488/723; Unit 09 37/43; Subunit 9.G 6/7. Next subunit node: 9.G.06 — Avian and Mammalian Diversity and Evolutionary Specialisations. Earliest unpublished Unit 09 node: 9.A.07. Concurrent publications preserved.
+- Audit: [saved-HTML and review record](qa/9.G.04-publication-audit.md). Pages deployment/live verification pending at publication.

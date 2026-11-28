@@ -363,3 +363,12 @@ Mendelian foundations → modified inheritance and linkage → gene function and
 - Reconciled counts: academy 443/723; Unit 08 28/36; Subunit 8.D 4/4 (complete in source).
 - Next unpublished Unit 08: 8.E.01 — Population Genetics and Hardy–Weinberg Equilibrium; global earliest pending: 8.E.01 — Population Genetics and Hardy–Weinberg Equilibrium.
 - Audit: `curriculum/qa/8.D.02-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 8.E.01
+
+- [8.E.01 — Population Genetics and Hardy–Weinberg Equilibrium](https://rahulthakurpatan.github.io/lifescienceacademy/population-genetics-and-hardy-weinberg-equilibrium.html) — production source publication; Pages/live verification pending.
+- Teaching words: 13,582 (13,959 lexical); 10 original SVGs (8 graphs), 5 tables, 53 explained questions (21 B, 24 C, 8 SET/integrated), 16 misconceptions, 12 recall prompts, 10 references; internal static QA 95/100.
+- Reconciled source progress: Academy 444/723; Unit 08 29/36; Subunit 8.E 4/5.
+- Earliest pending 8.E: 8.E.05 — Quantitative Trait Loci and Molecular Mapping; Unit 08: 8.E.05 — Quantitative Trait Loci and Molecular Mapping; global: 8.E.05 — Quantitative Trait Loci and Molecular Mapping.
+- Audit: `curriculum/qa/8.E.01-publication-audit.md`.

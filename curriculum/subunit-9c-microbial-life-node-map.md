@@ -92,3 +92,11 @@ Compare the structural, evolutionary and metabolic diversity of bacteria and arc
 - Retain all approved topic scopes, particularly merged 9.A and 9.G nodes. Organise dense chapters using internal sections; do not reduce breadth to equalise word counts. Compare traditional exam terminology with modern evidence and taxonomic uncertainty. Branching descent, not a ladder of modern organisms.
 - Boundaries: Unit 1 biochemical pathways, Unit 2 cellular structure and microbial physiology, Unit 3 molecular mechanisms, Unit 4 pathogen/immune interactions, Unit 5 detailed development, Unit 6 plant physiology, Unit 7 animal physiology, Unit 8 inheritance and population-genetic prerequisites, Unit 10 detailed ecology/conservation/behaviour, Unit 11 computational algorithms, Unit 12 industrial biotechnology. Focus on evolutionary inference, diagnostic diversity, life cycles and comparative organisation.
 - No clinical prescriptions or operational pathogen manipulation. Future lessons must distinguish established findings, models and hypotheses, and verify conservation status from authoritative sources.
+
+
+## Publication checkpoint — 2026-11-28 — 9.C.03
+
+- [9.C.03 — Microbial Metabolic Diversity and Ecological Roles](https://rahulthakurpatan.github.io/lifescienceacademy/microbial-metabolic-diversity-and-ecological-roles.html) — production source publication; Pages/live verification pending.
+- 14,760 qualifying teaching words; 180 paragraphs; 11 SVGs (one schematic graph); 5 tables; 54 explained questions (22 B, 22 C, 10 integrated/SET); 17 misconceptions; 13 recall prompts; 9 references; internal static QA 95/100.
+- Reconciled source progress: Academy 461/723; Unit 09 10/43; Subunit 9.C 1/6. Earliest pending in 9.C: 9.C.01 — Bacterial Diversity and Classification.
+- Audit: `curriculum/qa/9.C.03-publication-audit.md`.

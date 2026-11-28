@@ -53,7 +53,7 @@ Compare the structural, evolutionary and metabolic diversity of bacteria and arc
 
 - 9.C.01 — **Bacterial Diversity and Classification:** Compare bacterial morphology, cell-envelope organisation, major bacterial lineages and representative diagnostic criteria, relating traditional names to modern phylogenetic classification.
 - 9.C.02 — **Archaeal Diversity and Evolutionary Significance:** Explore archaeal cellular organisation, membrane chemistry and diversity, from methanogens and extremophiles to widely distributed archaea and their relationships with eukaryotes.
-- 9.C.03 — **Microbial Metabolic Diversity and Ecological Roles:** Relate microbial nutritional and metabolic strategies to nitrogen and sulfur transformations, methanogenesis, decomposition, symbiosis and biogeochemical cycling.
+- 9.C.03 — **[Microbial Metabolic Diversity and Ecological Roles](../microbial-metabolic-diversity-and-ecological-roles.html):** Relate microbial nutritional and metabolic strategies to nitrogen and sulfur transformations, methanogenesis, decomposition, symbiosis and biogeochemical cycling.
 - 9.C.04 — **Virus Structure, Diversity and Classification:** Compare viral genomes, capsid and envelope organisation, bacteriophages, Baltimore groups and ICTV taxonomy, distinguishing viruses from viroids, satellite agents and prions.
 - 9.C.05 — **Viral Replication and Evolutionary Impact:** Trace attachment, entry, genome expression, replication, assembly and release, comparing lytic and lysogenic cycles, retroviruses, viral variation and effects on host evolution and ecosystems.
 - 9.C.06 — **Economic, Agricultural and Medical Importance of Microorganisms:** Connect beneficial and harmful microbes with fermentation, biofertilisers, antibiotics, bioremediation, spoilage and representative pathogens of humans, domestic animals and crops.
@@ -211,3 +211,11 @@ Evolutionary history and mechanisms → taxonomy and phylogenetic inference → 
 - 14,120 qualifying teaching words; 10 original SVGs (1 graph), 6 tables, 6 worked examples, 60 explained questions (28 B, 28 C, 4 integrated), 15 misconceptions, 12 recall prompts, 29 references; internal static QA 95/100.
 - Reconciled source progress: Academy 460/723; Unit 09 9/43; Subunit 9.B 3/5. Earliest pending in 9.B: 9.B.01 — Foundations of Taxonomy, Systematics and Species Concepts.
 - Audit: `curriculum/qa/9.B.02-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.C.03
+
+- [9.C.03 — Microbial Metabolic Diversity and Ecological Roles](https://rahulthakurpatan.github.io/lifescienceacademy/microbial-metabolic-diversity-and-ecological-roles.html) — production source publication; Pages/live verification pending.
+- 14,760 qualifying teaching words; 180 paragraphs; 11 SVGs (one schematic graph); 5 tables; 54 explained questions (22 B, 22 C, 10 integrated/SET); 17 misconceptions; 13 recall prompts; 9 references; internal static QA 95/100.
+- Reconciled source progress: Academy 461/723; Unit 09 10/43; Subunit 9.C 1/6. Earliest pending in 9.C: 9.C.01 — Bacterial Diversity and Classification.
+- Audit: `curriculum/qa/9.C.03-publication-audit.md`.

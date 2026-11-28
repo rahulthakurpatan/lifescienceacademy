@@ -319,3 +319,11 @@ Evolutionary history and mechanisms → taxonomy and phylogenetic inference → 
 - 14,279 qualifying teaching words; 140 unique paragraphs; 9 theory sections; 11 SVGs (1 graph); 6 tables; 11 worked quantitative examples; 53 explained questions (24 B, 25 C, 4 SET); 17 misconceptions; 12 active recall prompts; 12 reference entries; internal static QA 95/100.
 - Reconciled source progress: Academy 474/723; Unit 09 23/43; Subunit 9.E 3/5. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.E: 9.E.04 — Basidiomycetes and Complex Fungal Life Cycles.
 - Audit: `curriculum/qa/9.E.01-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-28 — 9.E.04
+
+- [9.E.04 — Basidiomycetes and Complex Fungal Life Cycles](https://rahulthakurpatan.github.io/lifescienceacademy/basidiomycetes-and-complex-fungal-life-cycles.html) — production source publication; Pages/live verification pending.
+- 13,892 qualifying teaching words; 135 unique paragraphs; 19 theory sections; 12 original SVGs (1 graph); 5 tables; 55 explained original questions (25 B, 25 C, 5 SET); 18 misconceptions; 15 recall prompts; 15 bibliography entries; internal static QA 95/100.
+- Reconciled source progress: Academy 475/723; Unit 09 24/43; Subunit 9.E 4/5. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; next pending 9.E: 9.E.05 — Fungal Ecology, Symbiosis and Pathological Importance. All existing linked nodes preserved.
+- Audit: `curriculum/qa/9.E.04-publication-audit.md`.

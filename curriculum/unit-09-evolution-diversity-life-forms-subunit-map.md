@@ -45,7 +45,7 @@ Understand how organisms are identified, named and classified using species conc
 - 9.B.02 — **Biological Nomenclature and Taxonomic Documentation:** Explain binomial nomenclature, typification, priority, synonyms, homonyms, author citation and the roles of taxonomic codes, herbaria, museums and reference collections.
 - 9.B.03 — **Classical Taxonomy and Organismal Identification:** Compare morphological, anatomical, embryological, cytological, chemical and serological characters and microbial phenotypes, then use diagnostic characters and identification keys.
 - 9.B.04 — **Numerical Taxonomy and Quantitative Classification:** Apply phenetic character coding, operational taxonomic units, similarity coefficients, cluster analysis, dendrograms and ordination to quantitative classification.
-- 9.B.05 — **Molecular Taxonomy, Cladistics and Phylogenetic Analysis:** Connect DNA barcoding, rRNA and ITS markers, genomic similarity and sequence comparison with cladistics, monophyly, tree construction and support assessment.
+- 9.B.05 — **[Molecular Taxonomy, Cladistics and Phylogenetic Analysis](../molecular-taxonomy-cladistics-and-phylogenetic-analysis.html):** Connect DNA barcoding, rRNA and ITS markers, genomic similarity and sequence comparison with cladistics, monophyly, tree construction and support assessment.
 
 ### 9.C — Microbial Life
 

@@ -66,6 +66,11 @@ Understand how organisms are identified, named and classified using species conc
 
 **Progression:** Build on 9.B.04. Bridge to subunit 9.C.
 
+## Chapter publication
+
+- 9.B.05 — [Molecular Taxonomy, Cladistics and Phylogenetic Analysis](../molecular-taxonomy-cladistics-and-phylogenetic-analysis.html) — production publication; deployment verification separate.
+- Published: 2/5. Earliest pending: 9.B.01.
+
 ## Revised coverage audit
 
 | Topic | Assigned nodes |

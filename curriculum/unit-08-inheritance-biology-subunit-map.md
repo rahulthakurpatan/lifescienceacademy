@@ -426,3 +426,11 @@ Mendelian foundations → modified inheritance and linkage → gene function and
 - Reconciled source progress: Academy 450/723; Unit 08 35/36; Subunit 8.F 5/6.
 - Earliest pending in 8.F: 8.F.06 — Euploidy, Polyploidy and Genome-Level Inheritance; global: 8.F.06 — Euploidy, Polyploidy and Genome-Level Inheritance.
 - Audit: `curriculum/qa/8.F.04-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-28 — 8.F.06
+
+- [8.F.06 — Euploidy, Polyploidy and Genome-Level Inheritance](https://rahulthakurpatan.github.io/lifescienceacademy/euploidy-polyploidy-and-genome-level-inheritance.html) — production source publication; Pages/live verification pending.
+- 13,300 whitespace-based genuine teaching words (13,356 lexical); 23 teaching sections, 13 original SVGs (2 graphs), 5 tables, 10 worked examples, 56 explained questions (24 B, 24 C, 8 SET/integrated), 20 misconceptions, 15 recall prompts, 15 reference entries; internal static QA 95/100.
+- Reconciled source progress: Academy 451/723; Unit 08 36/36; Subunit 8.F 6/6 (source complete; deployment verification separate).
+- Next pending globally: 9.A.01 — Foundations and Historical Development of Evolutionary Biology; planned and non-clickable until ready.
+- Audit: `curriculum/qa/8.F.06-publication-audit.md`.

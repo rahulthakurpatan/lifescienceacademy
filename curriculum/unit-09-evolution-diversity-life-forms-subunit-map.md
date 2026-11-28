@@ -87,7 +87,7 @@ Trace plant evolution from aquatic ancestors to diverse land plants, comparing m
 - 9.F.03 — **[Gymnosperm Diversity and Evolution of Seeds](../gymnosperm-diversity-and-evolution-of-seeds.html):** Explain pollen, ovules and seed evolution through comparative study of cycads, Ginkgo, conifers and gnetophytes, connecting reproductive cycles with terrestrial adaptations.
 - 9.F.04 — **Angiosperm Diversity and Evolutionary Classification:** Compare early-diverging angiosperms, magnoliids, monocots and eudicots, interpreting flowering-plant diversification, APG classification and diagnostic characters of representative families.
 - 9.F.05 — **Plant Morphology and Adaptive Modifications:** Compare roots, stems, leaves, inflorescences, flowers, fruits and seeds, using floral diagrams and formulae to explain structural diversity and adaptive modifications.
-- 9.F.06 — **Plant Anatomy and Structural Organisation:** Trace meristems, tissues and vascular organisation in roots, stems and leaves, connecting primary and secondary growth, wood, periderm and anomalous growth with plant structure.
+- 9.F.06 — **[Plant Anatomy and Structural Organisation](../plant-anatomy-and-structural-organisation.html):** Trace meristems, tissues and vascular organisation in roots, stems and leaves, connecting primary and secondary growth, wood, periderm and anomalous growth with plant structure.
 - 9.F.07 — **[Plant Reproduction and Comparative Life Cycles](../plant-reproduction-and-comparative-life-cycles.html):** Integrate vegetative reproduction and alternation of generations with pollination, fertilisation, seed and fruit formation, apomixis and reproductive adaptations.
 - 9.F.08 — **Indian Plant Diversity, Phenology and Economic Importance:** Explore representative Indian flora and habitats, geographic origins, seasonal flowering and fruiting, monsoon-linked phenology, economically important plants and conservation concern.
 
@@ -373,3 +373,10 @@ Published source: [Origin of Land Plants and Diversity of Bryophytes](../origin-
 - Academic gate: 14,221 genuine teaching words; 14 SVGs; 5 tables; 8 worked examples; 54 explained questions (24 Part B, 24 Part C, 6 SET); 19 misconceptions; 16 recall prompts; 95/100 internal QA.
 - Repository integration: Academy 482/723; Unit 09 31/43; Subunit 9.G 1/7. Next subunit node: 9.G.02 — Spiralian Diversity and Comparative Organisation. Earliest unpublished Unit 09 node: 9.A.07.
 - Audit: [saved-HTML and review record](qa/9.G.01-publication-audit.md). Pages deployment/live verification pending at publication.
+
+
+## Publication checkpoint — 2026-11-28 — 9.F.06
+- [9.F.06 — Plant Anatomy and Structural Organisation](https://rahulthakurpatan.github.io/lifescienceacademy/plant-anatomy-and-structural-organisation.html) — production source publication; Pages/live verification pending.
+- 14,349 genuine teaching words; 117 unique paragraphs; 10 theory sections; 13 SVGs (1 graph); 4 tables; 8 worked examples; 54 explained questions (24 B, 24 C, 6 SET); 16 misconceptions; 14 recall prompts; 12 references; internal static QA 95/100.
+- Reconciled source progress: Academy 483/723; Unit 09 32/43; Subunit 9.F 6/8. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.F: 9.F.04 — Angiosperm Diversity and Evolutionary Classification. All existing linked nodes preserved.
+- Audit: `curriculum/qa/9.F.06-publication-audit.md`.

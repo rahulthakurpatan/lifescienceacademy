@@ -84,3 +84,9 @@ Develop field sampling and observation literacy for plant and animal populations
 - Unit 13 owns biotechnology application and conceptual comparison; Unit 14 owns measurement principles, experimental evidence, instrumentation, statistical interpretation and ethical governance. Unit 3 owns molecular mechanisms, Unit 4 immunology, Unit 5 development, Unit 8 inheritance, Unit 10 ecology, Unit 11 algorithms and Unit 12 industrial engineering. Preview later methods when needed without duplicating full chapters.
 - Use benign educational examples, abstract models and published high-level evidence. No actionable pathogen culture or engineering, harmful genetic modification, production recipes, invasive experimentation, radioisotope handling or medical treatment instructions. Research involving biological hazards, animals, humans or radiation requires trained personnel and authorised oversight.
 - Verify current laws, biosafety rules, regulatory bodies and journal AI policies at actual publication; distinguish prediction from experimental or clinical validation. Maintain provenance and research integrity.
+
+## Publication record — 14.H.01 (2026-11-29)
+
+- [14.H.01 — Field Study Design and Ecological Sampling](https://rahulthakurpatan.github.io/lifescienceacademy/field-study-design-and-ecological-sampling.html) — production source publication; Pages/live verification separate.
+- 14,297 genuine teaching words; 11 SVGs (2 graphs), 3 tables, 55 explained questions (20 B/30 C/5 other), 16 misconceptions, 12 recall prompts, 9 references, 30 numerical checks; internal static QA 95/100.
+- Reconciled source progress: Academy 583/723; Unit 14 44/60; Subunit 14.H 3/5. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.H 14.H.03. Audit: `curriculum/qa/14.H.01-publication-audit.md`.

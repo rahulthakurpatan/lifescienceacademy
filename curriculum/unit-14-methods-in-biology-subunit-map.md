@@ -456,3 +456,9 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - [14.G.06 — PET, MRI, fMRI and Computed Tomography](https://rahulthakurpatan.github.io/lifescienceacademy/pet-mri-fmri-and-computed-tomography.html) — production source publication; Pages/live verification separate.
 - 13,452 genuine teaching words; 11 SVGs (6 graphs), 4 tables, 24 worked-example passages, 50 explained questions (25 B/25 C), 15 misconceptions, 12 recall prompts, 17 reference entries, 42 numerical checks; internal static QA 95/100.
 - Reconciled source progress: Academy 582/723; Unit 14 43/60; Subunit 14.G 5/6. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.G 14.G.03. Audit: `curriculum/qa/14.G.06-publication-audit.md`.
+
+## Publication record — 14.H.01 (2026-11-29)
+
+- [14.H.01 — Field Study Design and Ecological Sampling](https://rahulthakurpatan.github.io/lifescienceacademy/field-study-design-and-ecological-sampling.html) — production source publication; Pages/live verification separate.
+- 14,297 genuine teaching words; 11 SVGs (2 graphs), 3 tables, 55 explained questions (20 B/30 C/5 other), 16 misconceptions, 12 recall prompts, 9 references, 30 numerical checks; internal static QA 95/100.
+- Reconciled source progress: Academy 583/723; Unit 14 44/60; Subunit 14.H 3/5. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.H 14.H.03. Audit: `curriculum/qa/14.H.01-publication-audit.md`.

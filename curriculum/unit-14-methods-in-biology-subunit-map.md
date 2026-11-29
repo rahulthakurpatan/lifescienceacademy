@@ -477,3 +477,8 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - [14.I.02 — Probability and Biological Probability Distributions](https://rahulthakurpatan.github.io/lifescienceacademy/probability-and-biological-probability-distributions.html) — production source publication; Pages/live verification separate.
 - 14,258 genuine teaching words; 12 SVGs (8 graphs), 5 tables, 9 explicitly labelled worked numerical examples, 50 explained questions (25 B/25 C), 18 misconceptions, 14 recall prompts, 13 reference entries, 49 numerical checks; internal static QA 95/100.
 - Reconciled source progress: Academy 585/723; Unit 14 46/60; Subunit 14.I 2/7. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.I 14.I.01. Audit: `curriculum/qa/14.I.02-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-29 — 14.I.01
+
+- [14.I.01 — Measurement Quality, Experimental Error and Descriptive Statistics](https://rahulthakurpatan.github.io/lifescienceacademy/measurement-quality-experimental-error-and-descriptive-statistics.html) — academic QA 95/100; 14,327 teaching words, 10 SVGs, 54 questions (20 B, 28 C, 6 SET); production and live deployment verification are separate.
+- Audit: [14.I.01-publication-audit.md](qa/14.I.01-publication-audit.md).

@@ -76,7 +76,7 @@ Analyse how human activities modify ecological systems through habitat transform
 
 - 10.E.01 — **Land Use Change, Habitat Loss and Ecosystem Fragmentation:** Compare deforestation, agriculture, urbanisation, mining and other land-use and land-cover changes, tracing habitat loss, degradation, fragmentation and desertification.
 - 10.E.02 — **[Climate Change and Global Ecological Responses](../climate-change-and-global-ecological-responses.html):** Explain greenhouse forcing and anthropogenic warming, linking climate and ocean changes to range shifts, phenological mismatch, extreme events and ecosystem responses.
-- 10.E.03 — **Environmental Pollution and Ecotoxicology:** Compare air, water and soil pollutants, acid rain, ozone depletion, eutrophication and ecotoxicological processes, using BOD, COD, dissolved oxygen and bioaccumulation evidence.
+- 10.E.03 — **[Environmental Pollution and Ecotoxicology](../environmental-pollution-and-ecotoxicology.html):** Compare air, water and soil pollutants, acid rain, ozone depletion, eutrophication and ecotoxicological processes, using BOD, COD, dissolved oxygen and bioaccumulation evidence.
 - 10.E.04 — **[Biological Invasions and Invasive Species Ecology](../biological-invasions-and-invasive-species-ecology.html):** Trace introduction, establishment and spread of alien species, explaining propagule pressure, invasion hypotheses, ecological impacts and prevention through representative Indian examples.
 - 10.E.05 — **Applied Ecology, Environmental Monitoring and Restoration:** Evaluate ecological indicators, biomonitoring, environmental impact assessment, remote sensing, GIS, pollution-control principles, bioremediation and ecological restoration.
 
@@ -310,3 +310,10 @@ Organism–environment relations → population dynamics → community interacti
 - [10.E.02 — Climate Change and Global Ecological Responses](../climate-change-and-global-ecological-responses.html) — published on main, deployment/live verification pending.
 - [Publication audit](qa/10.E.02-publication-audit.md): 13,699 teaching words, 12 SVGs, 50 explained questions, internal QA 95/100.
 - Academy 518/723; Unit 10 27/49; Subunit 10.E 2/5. Next unpublished subunit node: 10.E.01 — Land Use Change, Habitat Loss and Ecosystem Fragmentation. Concurrent published entries preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.E.03
+
+- [10.E.03 — Environmental Pollution and Ecotoxicology](../environmental-pollution-and-ecotoxicology.html) — published on main; deployment/live verification pending.
+- 14,408 genuine teaching words; 13 original SVGs (4 graphs); 6 tables; 54 explained questions (22 B, 26 C, 6 other); 20 misconceptions; 15 recall prompts; 21 references; 26 numerical checks; internal QA 95/100. [Audit](qa/10.E.03-publication-audit.md).
+- Academy 519/723; Unit 10 28/49; Subunit 10.E 3/5. Next unpublished: 10.E.01 — Land Use Change, Habitat Loss and Ecosystem Fragmentation. Concurrent publications preserved.

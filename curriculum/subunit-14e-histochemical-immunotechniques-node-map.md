@@ -102,3 +102,10 @@ Connect antibody and staining principles with quantitative detection, protein id
 - 14,014 teaching words, 11 SVGs (7 graphs), 4 tables, 10 worked examples, 55 explained questions (25 B/25 C/5 other), 15 misconceptions, 14 recall prompts, 7 references; internal static QA 95/100.
 - Reconciled source progress: Academy 554/723; Unit 14 25/60; Subunit 14.E 1/6. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.E 14.E.01.
 - Audit: `curriculum/qa/14.E.04-publication-audit.md`.
+
+
+## Publication record — 14.E.01 (2026-11-29)
+
+- [14.E.01 — Histochemistry and Antibody Generation](https://rahulthakurpatan.github.io/lifescienceacademy/histochemistry-and-antibody-generation.html) — production source; Pages/live verification separate.
+- 13,213 genuine teaching words, 10 SVGs (3 graphs), 3 tables, 53 explained questions (24 B/29 C), 15 misconceptions, 12 recall prompts, 12 references; recovered internal static QA 95/100.
+- Reconciled source progress: Academy 575/723; Unit 14 36/60; Subunit 14.E 4/6. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.E 14.E.02. Audit: `curriculum/qa/14.E.01-publication-audit.md`.

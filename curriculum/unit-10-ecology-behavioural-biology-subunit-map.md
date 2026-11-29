@@ -97,7 +97,7 @@ Understand the value, distribution and vulnerability of biological diversity, us
 Examine agricultural biodiversity and plant genetic resources through germplasm conservation, climate-resilient strategies, international treaties, Indian biodiversity legislation and the protection of plant varieties and farmers' rights.
 
 - 10.G.01 — **Agricultural Biodiversity and Plant Genetic Resources:** Relate crop diversity, Vavilov's centres of origin and diversity, landraces, crop wild relatives and germplasm to genetic erosion, sustainable agriculture and food security.
-- 10.G.02 — **Seed Gene Banks and Climate-Resilient Germplasm Conservation:** Trace germplasm exploration, accessions, seed viability, base and active collections, regeneration, field and in-vitro banks, cryopreservation and climate-resilient conservation.
+- 10.G.02 — **[Seed Gene Banks and Climate-Resilient Germplasm Conservation](../seed-gene-banks-and-climate-resilient-germplasm-conservation.html):** Trace germplasm exploration, accessions, seed viability, base and active collections, regeneration, field and in-vitro banks, cryopreservation and climate-resilient conservation.
 - 10.G.03 — **International Treaty on Plant Genetic Resources for Food and Agriculture:** Explain ITPGRFA conservation and sustainable-use objectives, the Multilateral System, Annex I crops, SMTA, access and benefit sharing, Farmers' Rights and germplasm exchange.
 - 10.G.04 — **Biological Diversity Act 2002 and Biodiversity Governance in India:** Examine India's Biological Diversity Act, subsequent amendments and rules, NBA, SBBs, BMCs, People's Biodiversity Registers, access and benefit sharing and traditional knowledge.
 - 10.G.05 — **Protection of Plant Varieties and Farmers' Rights and Integrated Conservation Policies:** Compare breeders', farmers' and researchers' rights under the PPV&FR framework, plant variety registration, DUS criteria, benefit sharing and the National Gene Fund.
@@ -353,3 +353,10 @@ Organism–environment relations → population dynamics → community interacti
 - [10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment](../biodiversity-threats-and-iucn-extinction-risk-assessment.html) — published on main, deployment/live verification pending.
 - [Publication audit](qa/10.F.02-publication-audit.md): 14,416 teaching words; 12 SVGs; 56 explained questions (26 B, 26 C, 4 other); internal QA 95/100.
 - Academy 526/723; Unit 10 35/49; Subunit 10.F 6/7. Next unpublished subunit node: 10.F.04 — Population Viability Analysis and Extinction Risk Modelling. Existing concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.G.02
+
+- [10.G.02 — Seed Gene Banks and Climate-Resilient Germplasm Conservation](../seed-gene-banks-and-climate-resilient-germplasm-conservation.html) — published on main; deployment/live verification pending.
+- [Publication audit](qa/10.G.02-publication-audit.md): 14,845 teaching words; 12 SVGs; 56 explained questions (26 B, 26 C, 4 other); internal QA 95/100.
+- Academy 528/723; Unit 10 37/49; Subunit 10.G 1/5. Next unpublished subunit node: 10.G.01 — Agricultural Biodiversity and Plant Genetic Resources. Prior publications preserved.

@@ -29,6 +29,8 @@ Examine agricultural biodiversity and plant genetic resources through germplasm 
 
 ### 10.G.02 — Seed Gene Banks and Climate-Resilient Germplasm Conservation
 
+**Published chapter:** [Read 10.G.02](../seed-gene-banks-and-climate-resilient-germplasm-conservation.html).
+
 **Student-facing description:** Trace germplasm exploration, accessions, seed viability, base and active collections, regeneration, field and in-vitro banks, cryopreservation and climate-resilient conservation.
 
 **Core scope:** Collection and accession documentation, passport and characterisation data, orthodox, intermediate and recalcitrant seed behaviour, viability and genetic integrity, base/active collections, regeneration and sampling bottlenecks, field banks, in-vitro and cryopreservation principles, safety duplication, NBPGR and Svalbard Global Seed Vault as distinct institutions/functions, climate threats to PGR and complementary in-situ/on-farm/ex-situ strategies; no operational storage protocol.
@@ -84,3 +86,10 @@ Examine agricultural biodiversity and plant genetic resources through germplasm 
 - Preserve all approved topics; 5–7 nodes per subunit, balanced conceptual workload rather than forced equal word counts. Use cross-links for overlap and retain each chapter's distinct focus.
 - Unit 6/7 own detailed physiological adaptations and neural/hormonal mechanisms; Unit 8 owns inheritance and population-genetic foundations; Unit 9 owns evolutionary mechanisms, taxonomy and organismal diversity; Unit 11 owns computational algorithms; Unit 12/13 own specialist biotechnology and applied methods. Unit 10 owns ecological and behavioural inference, ecological models, conservation and governance.
 - Distinguish observation from causation, historical models from modern evidence, and current conservation/legal status from stable scientific principles. Recheck current primary policy sources before publication; no clinical, legal or unsafe field/laboratory procedural advice.
+
+
+## Publication checkpoint — 2026-11-29 — 10.G.02
+
+- [10.G.02 — Seed Gene Banks and Climate-Resilient Germplasm Conservation](../seed-gene-banks-and-climate-resilient-germplasm-conservation.html) — published on main; deployment/live verification pending.
+- [Publication audit](qa/10.G.02-publication-audit.md): 14,845 teaching words; 12 SVGs; 56 explained questions (26 B, 26 C, 4 other); internal QA 95/100.
+- Academy 528/723; Unit 10 37/49; Subunit 10.G 1/5. Next unpublished subunit node: 10.G.01 — Agricultural Biodiversity and Plant Genetic Resources. Prior publications preserved.

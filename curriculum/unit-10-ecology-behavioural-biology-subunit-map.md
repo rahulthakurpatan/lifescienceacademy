@@ -107,10 +107,10 @@ Examine agricultural biodiversity and plant genetic resources through germplasm 
 Understand animal behaviour through its developmental, neural, ecological and evolutionary foundations, progressing from individual decision-making and communication to navigation, social organisation, sexual selection and parental investment.
 
 - 10.H.01 — **Foundations, Development and Methods of Studying Animal Behaviour:** Distinguish proximate and ultimate explanations using Tinbergen's four questions, innate and learned behaviour, fixed action patterns, sign stimuli, ethograms and sampling methods.
-- 10.H.02 — **Neural Basis of Behaviour, Learning and Biological Rhythms:** Connect neural and endocrine regulation with habituation, sensitisation, conditioning, imprinting, cognition, memory, sleep, arousal, circadian and seasonal rhythms and domestication.
+- 10.H.02 — **[Neural Basis of Behaviour, Learning and Biological Rhythms](../neural-basis-of-behaviour-learning-and-biological-rhythms.html):** Connect neural and endocrine regulation with habituation, sensitisation, conditioning, imprinting, cognition, memory, sleep, arousal, circadian and seasonal rhythms and domestication.
 - 10.H.03 — **[Foraging Behaviour and Habitat Selection](../foraging-behaviour-and-habitat-selection.html):** Apply optimal foraging, prey choice, handling/search times, marginal value theorem, patch selection, risk-sensitive decisions and ideal free distribution to behavioural trade-offs.
 - 10.H.04 — **[Animal Communication, Conflict and Territorial Behaviour](../animal-communication-conflict-and-territorial-behaviour.html):** Compare visual, acoustic, chemical, tactile and electrical signals, honesty and deception, bee dances, dominance, aggression, territories and evolutionary game theory.
-- 10.H.05 — **Migration, Dispersal, Orientation and Navigation:** Compare seasonal migration, natal and breeding dispersal, taxis, kinesis, compass orientation, landmark use, homing and biological timing.
+- 10.H.05 — **[Migration, Dispersal, Orientation and Navigation](../migration-dispersal-orientation-and-navigation.html):** Compare seasonal migration, natal and breeding dispersal, taxis, kinesis, compass orientation, landmark use, homing and biological timing.
 - 10.H.06 — **[Social Behaviour, Cooperation and Evolution of Altruism](../social-behaviour-cooperation-and-evolution-of-altruism.html):** Explain group living, cooperation, kin selection, inclusive fitness, Hamilton's rule, reciprocal altruism, multilevel selection, eusociality and social conflict.
 - 10.H.07 — **[Sexual Selection, Mating Systems and Parental Investment](../sexual-selection-mating-systems-and-parental-investment.html):** Connect mate competition and choice, sexual dimorphism, mating systems, sperm competition, parental care, parental investment, parent–offspring conflict and reproductive success.
 
@@ -393,3 +393,9 @@ Organism–environment relations → population dynamics → community interacti
 - [10.F.04 — Population Viability Analysis and Extinction Risk Modelling](../population-viability-analysis-and-extinction-risk-modelling.html) — production publication; Pages/live verification pending.
 - 13,377 genuine lexical teaching words; 13 SVGs (8 graphs); 5 tables; 52 explained questions (24 B, 24 C, 4 other); 15 misconceptions; 12 recall prompts; 14 references; 59 numerical checks; internal QA 95/100. [Audit](qa/10.F.04-publication-audit.md).
 - Academy 546/723; Unit 10 45/49; Subunit 10.F 7/7 (complete). No unpublished 10.F node remains. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.H.02
+- [Neural Basis of Behaviour, Learning and Biological Rhythms](../neural-basis-of-behaviour-learning-and-biological-rhythms.html) — production publication; deployment/live verification pending.
+- 14,258 teaching words; 14 SVGs; 6 tables; 58 explained questions (24 B, 28 C, 6 other); 20 misconceptions; 15 recall prompts; 19 references; internal QA 95/100. [Audit](qa/10.H.02-publication-audit.md).
+- Academy 549/723; Unit 10 46/49; Subunit 10.H 7/7 complete. Next unpublished Unit 10 node: 10.E.05. Concurrent publications preserved.

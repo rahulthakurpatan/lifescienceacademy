@@ -31,6 +31,8 @@ Understand animal behaviour through its developmental, neural, ecological and ev
 
 ### 10.H.02 — Neural Basis of Behaviour, Learning and Biological Rhythms
 
+**Published chapter:** [Read 10.H.02](../neural-basis-of-behaviour-learning-and-biological-rhythms.html).
+
 **Student-facing description:** Connect neural and endocrine regulation with habituation, sensitisation, conditioning, imprinting, cognition, memory, sleep, arousal, circadian and seasonal rhythms and domestication.
 
 **Core scope:** Neural circuits and hormones as proximate mechanisms, habituation/sensitisation, classical/operant conditioning, imprinting and sensitive periods, learning, memory and cognition across species, sleep and arousal as comparative phenomena, endogenous clocks, entrainment, zeitgebers, free-running period, circadian and seasonal timing, photoperiod and domestication-associated behavioural changes, gene–environment interactions and evidence; detailed neurophysiology Unit 7.D/J.
@@ -64,6 +66,8 @@ Understand animal behaviour through its developmental, neural, ecological and ev
 **Progression:** Build on 10.H.03. Prepare 10.H.05.
 
 ### 10.H.05 — Migration, Dispersal, Orientation and Navigation
+
+**Published chapter:** [Read 10.H.05](../migration-dispersal-orientation-and-navigation.html).
 
 **Student-facing description:** Compare seasonal migration, natal and breeding dispersal, taxis, kinesis, compass orientation, landmark use, homing and biological timing.
 
@@ -143,3 +147,9 @@ Understand animal behaviour through its developmental, neural, ecological and ev
 
 
 **Publication checkpoint (2026-11-29):** 10.H.07 — [Sexual Selection, Mating Systems and Parental Investment](../sexual-selection-mating-systems-and-parental-investment.html) published to main; deployment verification pending. 14,000 teaching words; 12 SVGs; 56 explained questions; QA 95/100. Academy 536/723; Unit 10 44/49; Subunit 10.H 6/7. Next unpublished 10.H node: 10.H.02 — Neural Basis of Behaviour, Learning and Biological Rhythms.
+
+
+## Publication checkpoint — 2026-11-29 — 10.H.02
+- [Neural Basis of Behaviour, Learning and Biological Rhythms](../neural-basis-of-behaviour-learning-and-biological-rhythms.html) — production publication; deployment/live verification pending.
+- 14,258 teaching words; 14 SVGs; 6 tables; 58 explained questions (24 B, 28 C, 6 other); 20 misconceptions; 15 recall prompts; 19 references; internal QA 95/100. [Audit](qa/10.H.02-publication-audit.md).
+- Academy 549/723; Unit 10 46/49; Subunit 10.H 7/7 complete. Next unpublished Unit 10 node: 10.E.05. Concurrent publications preserved.

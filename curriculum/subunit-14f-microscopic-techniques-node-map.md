@@ -95,3 +95,10 @@ Develop microscopy literacy from optical resolution and specimen contrast to adv
 - Unit 13 owns biotechnology application and conceptual comparison; Unit 14 owns measurement principles, experimental evidence, instrumentation, statistical interpretation and ethical governance. Unit 3 owns molecular mechanisms, Unit 4 immunology, Unit 5 development, Unit 8 inheritance, Unit 10 ecology, Unit 11 algorithms and Unit 12 industrial engineering. Preview later methods when needed without duplicating full chapters.
 - Use benign educational examples, abstract models and published high-level evidence. No actionable pathogen culture or engineering, harmful genetic modification, production recipes, invasive experimentation, radioisotope handling or medical treatment instructions. Research involving biological hazards, animals, humans or radiation requires trained personnel and authorised oversight.
 - Verify current laws, biosafety rules, regulatory bodies and journal AI policies at actual publication; distinguish prediction from experimental or clinical validation. Maintain provenance and research integrity.
+
+
+## Publication record — 14.F.04 (2026-11-29)
+
+- [14.F.04 — Transmission and Scanning Electron Microscopy](https://rahulthakurpatan.github.io/lifescienceacademy/transmission-and-scanning-electron-microscopy.html) — production source publication; Pages deployment/live verification separate.
+- 14,079 teaching words, 16 original SVGs, 4 tables, 55 explained questions (20 B/30 C/5 integrated), 15 misconceptions, 10 recall prompts, 11 references; 33 numerical recomputations; internal static QA 95/100. [Audit](qa/14.F.04-publication-audit.md).
+- Reconciled source progress: Academy 556/723; Unit 14 27/60; Subunit 14.F 2/6. Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.D.01 — Radioisotopes and Principles of Biological Tracing; Subunit 14.F: 14.F.01 — Optical Foundations and Resolving Power of Microscopes. Current progress is authoritative in `academy-progress.json`.

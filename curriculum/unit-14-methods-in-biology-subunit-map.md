@@ -399,3 +399,10 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - [14.D.05 — Radiation Safety and Responsible Radioisotope Research](https://rahulthakurpatan.github.io/lifescienceacademy/radiation-safety-and-responsible-radioisotope-research.html) — production source publication; Pages deployment/live verification pending.
 - 14,101 genuine teaching words, 12 original SVGs, 7 tables, 50 explained questions (20 B, 25 C, 5 other), 18 misconceptions, 14 recall prompts, 12 references. Internal static QA 95/100.
 - Reconciled source progress: Academy 555/723; Unit 14 26/60; Subunit 14.D 4/5. Earliest pending 14.D: 14.D.01; Unit 14: 14.D.01; global: 9.F.04. Audit: `qa/14.D.05-publication-audit.md`.
+
+
+## Publication record — 14.F.04 (2026-11-29)
+
+- [14.F.04 — Transmission and Scanning Electron Microscopy](https://rahulthakurpatan.github.io/lifescienceacademy/transmission-and-scanning-electron-microscopy.html) — production source publication; Pages deployment/live verification separate.
+- 14,079 teaching words, 16 original SVGs, 4 tables, 55 explained questions (20 B/30 C/5 integrated), 15 misconceptions, 10 recall prompts, 11 references; 33 numerical recomputations; internal static QA 95/100. [Audit](qa/14.F.04-publication-audit.md).
+- Reconciled source progress: Academy 556/723; Unit 14 27/60; Subunit 14.F 2/6. Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.D.01 — Radioisotopes and Principles of Biological Tracing; Subunit 14.F: 14.F.01 — Optical Foundations and Resolving Power of Microscopes. Current progress is authoritative in `academy-progress.json`.

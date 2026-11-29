@@ -29,6 +29,8 @@ Investigate ecosystem structure and functioning through biological productivity,
 
 ### 10.D.02 — Ecological Productivity and Energy Flow
 
+**Published reading:** [Ecological Productivity and Energy Flow](../ecological-productivity-and-energy-flow.html).
+
 **Student-facing description:** Quantify primary and secondary production, ecosystem respiration, ecological efficiencies and Lindeman's trophic dynamics using productivity measurements and ecological pyramids.
 
 **Core scope:** GPP, autotrophic respiration, NPP=GPP-Ra, heterotrophic respiration and NEP, units per area/time, biomass versus production, light/dark bottle and biomass/eddy covariance conceptual methods with caveats, secondary production, consumption/assimilation/production efficiency, trophic transfer, Lindeman and non-universal ten-percent heuristic, pyramids of number/biomass/energy.

@@ -121,3 +121,11 @@ Connect genome-level measurements, molecular identity, expression, protein inter
 - 13,521 teaching words, 13 SVGs (5 graphs/spectra), 4 tables, 55 explained questions (23 B/27 C/5 mixed), 15 misconceptions, 12 recall prompts, 13 reference entries; 22 numerical checks; internal QA 95/100.
 - Reconciled source snapshot: Academy 544/723; Unit 14 18/60; Subunit 14.C 6/7. Next global checkpoint: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.B.07 — Light Scattering and Surface Plasmon Resonance; 14.C: 14.C.07 — Single-Cell Sequencing and Integrated Single-Cell Omics.
 - Audit: `curriculum/qa/14.C.04-publication-audit.md`.
+
+
+## Publication record — 2026-11-29 — 14.C.07
+
+- [14.C.07 — Single-Cell Sequencing and Integrated Single-Cell Omics](https://rahulthakurpatan.github.io/lifescienceacademy/single-cell-sequencing-and-integrated-single-cell-omics.html) — production source; Pages deployment/live verification pending.
+- 14,628 teaching words, 13 SVGs (2 graphs), 3 tables, 55 explained questions (25 B/30 C), 17 misconceptions, 12 recall prompts, 14 references; 32 numerical checks; internal static QA 95/100.
+- Reconciled source snapshot: Academy 548/723; Unit 14 21/60; Subunit 14.C 7/7 (complete). Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.B.07 — Light Scattering and Surface Plasmon Resonance.
+- Audit: `curriculum/qa/14.C.07-publication-audit.md`.

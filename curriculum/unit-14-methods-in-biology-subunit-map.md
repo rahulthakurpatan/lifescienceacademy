@@ -363,3 +363,11 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - 13,846 teaching words, 12 SVGs (2 graphs), 5 tables, 50 explained questions (20 B/20 C/10 other), 16 misconceptions, 13 recall prompts, 16 references; 56 numerical checks; internal QA 95/100.
 - Reconciled source snapshot: Academy 541/723; Unit 14 15/60; Subunit 14.C 3/7. Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.B.07 — Light Scattering and Surface Plasmon Resonance; 14.C: 14.C.03 — Global Gene Expression and Comparative Transcriptomics.
 - Audit: `curriculum/qa/14.C.02-publication-audit.md`.
+
+
+## Publication record — 2026-11-29 — 14.C.07
+
+- [14.C.07 — Single-Cell Sequencing and Integrated Single-Cell Omics](https://rahulthakurpatan.github.io/lifescienceacademy/single-cell-sequencing-and-integrated-single-cell-omics.html) — production source; Pages deployment/live verification pending.
+- 14,628 teaching words, 13 SVGs (2 graphs), 3 tables, 55 explained questions (25 B/30 C), 17 misconceptions, 12 recall prompts, 14 references; 32 numerical checks; internal static QA 95/100.
+- Reconciled source snapshot: Academy 548/723; Unit 14 21/60; Subunit 14.C 7/7 (complete). Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.B.07 — Light Scattering and Surface Plasmon Resonance.
+- Audit: `curriculum/qa/14.C.07-publication-audit.md`.

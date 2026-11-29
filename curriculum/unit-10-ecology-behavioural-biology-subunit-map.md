@@ -51,7 +51,7 @@ Understand how populations are organised, measured and regulated, using demograp
 
 Examine the structure and diversity of ecological communities, progressing from community attributes and trophic networks to species interactions, coexistence, succession and ecological stability.
 
-- 10.C.01 — **Community Organisation, Structure and Attributes:** Describe species composition, abundance, dominance, stratification, zonation, guilds, functional groups, ecotones, edge effects and community assembly.
+- 10.C.01 — **[Community Organisation, Structure and Attributes](../community-organisation-structure-and-attributes.html):** Describe species composition, abundance, dominance, stratification, zonation, guilds, functional groups, ecotones, edge effects and community assembly.
 - 10.C.02 — **Species Diversity and Quantitative Community Analysis:** Measure richness, evenness, alpha, beta and gamma diversity using Shannon and Simpson indices, rank–abundance curves, species accumulation and similarity measures.
 - 10.C.03 — **Food Webs, Trophic Structure and Keystone Species:** Connect grazing and detrital chains, trophic levels, food-web connectivity, omnivory, keystone and foundation species, ecosystem engineers and trophic cascades.
 - 10.C.04 — **Competition, Coexistence and Resource Partitioning:** Explain intra- and interspecific competition, competitive exclusion, exploitation and interference, Gause's experiments and Lotka–Volterra competition models.
@@ -281,3 +281,9 @@ Organism–environment relations → population dynamics → community interacti
 - [10.D.06 — Ecosystem Services and Integrated Ecosystem Functioning](../ecosystem-services-and-integrated-ecosystem-functioning.html) — published on main, deployment and live verification pending.
 - Academic QA: 13,722 teaching words; 12 SVGs; 6 tables; 15 worked examples; 52 explained questions (24 B, 24 C, 4 other); 95/100 internal quality score. [Audit](qa/10.D.06-publication-audit.md).
 - Academy: 513/723; Unit 10: 22/49; Subunit 10.D: 6/6. Subunit complete. Concurrent published entries preserved.
+
+
+### Publication checkpoint — 2026-11-29 — 10.C.01
+- [10.C.01 — Community Organisation, Structure and Attributes](../community-organisation-structure-and-attributes.html) — published on main, deployment/live verification pending.
+- Saved HTML: 13,681 teaching words, 12 SVGs, 5 tables, 50 explained questions (22 B, 22 C, 6 other), 20 misconceptions, 15 recall prompts; 95/100 internal source-level QA. [Audit](qa/10.C.01-publication-audit.md).
+- Academy 514/723; Unit 10 23/49; Subunit 10.C 6/7. Concurrent publications preserved. Next unpublished subunit node: 10.C.07 — Ecological Succession and Community Stability.

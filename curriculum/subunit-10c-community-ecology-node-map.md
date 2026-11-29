@@ -17,7 +17,7 @@ Examine the structure and diversity of ecological communities, progressing from 
 
 ## Node contracts
 
-### 10.C.01 — Community Organisation, Structure and Attributes
+### 10.C.01 — [Community Organisation, Structure and Attributes](../community-organisation-structure-and-attributes.html)
 
 **Student-facing description:** Describe species composition, abundance, dominance, stratification, zonation, guilds, functional groups, ecotones, edge effects and community assembly.
 
@@ -123,3 +123,9 @@ Examine the structure and diversity of ecological communities, progressing from 
 - [Chapter](../mutualism-parasitism-and-other-species-interactions.html) — 14,070 teaching words; 13 SVGs; 6 tables; 55 explained questions (24 B, 26 C, 5 SET); 15 misconceptions; 12 recall prompts; internal QA 95/100.
 - Academy 505/723; Unit 10 15/49; Subunit 10.C 4/7. Concurrent publications preserved. Earliest unpublished subunit node: 10.C.01 — Community Organisation, Structure and Attributes.
 - [Audit](qa/10.C.06-publication-audit.md). Deployment/live verification pending.
+
+
+### Publication checkpoint — 2026-11-29 — 10.C.01
+- [10.C.01 — Community Organisation, Structure and Attributes](../community-organisation-structure-and-attributes.html) — published on main, deployment/live verification pending.
+- Saved HTML: 13,681 teaching words, 12 SVGs, 5 tables, 50 explained questions (22 B, 22 C, 6 other), 20 misconceptions, 15 recall prompts; 95/100 internal source-level QA. [Audit](qa/10.C.01-publication-audit.md).
+- Academy 514/723; Unit 10 23/49; Subunit 10.C 6/7. Concurrent publications preserved. Next unpublished subunit node: 10.C.07 — Ecological Succession and Community Stability.

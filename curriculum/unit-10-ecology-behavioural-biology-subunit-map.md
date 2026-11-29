@@ -237,3 +237,10 @@ Organism–environment relations → population dynamics → community interacti
 - Academic QA: 14,256 genuine teaching words; 12 SVGs (5 quantitative graphs); 4 tables; 52 explained questions (22 B, 26 C, 4 SET); 15 misconceptions; 12 recall prompts; 14 references; internal gate 95/100.
 - Academy 497/723; Unit 10 7/49; Subunit 10.B 2/7. Next subunit node: 10.B.02 — Population Growth Models and Carrying Capacity. Earliest unpublished academy node: 9.A.07. Concurrent publications preserved.
 - Audit: [saved-HTML and review record](qa/10.B.05-publication-audit.md). Pages deployment/live verification pending at publication.
+
+## Publication checkpoint — 2026-11-29 — 10.B.04
+
+- Chapter: [Life Tables, Survivorship and Reproductive Parameters](../life-tables-survivorship-and-reproductive-parameters.html).
+- Academic QA: 14,008 teaching words; 10 SVGs; 3 tables; 7 worked examples; 50 explained questions (22 B, 22 C, 6 SET); 16 misconceptions; 12 recall prompts; 7 references; internal 95/100.
+- Academy 502/723; Unit 10 12/49; Subunit 10.B 6/7. Next unpublished subunit node: 10.B.02 — Population Growth Models and Carrying Capacity. All concurrent publications preserved.
+- [Audit](qa/10.B.04-publication-audit.md). Deployment/live verification pending.

@@ -90,3 +90,8 @@ Analyse how human activities modify ecological systems through habitat transform
 - Chapter: [Biological Invasions and Invasive Species Ecology](../biological-invasions-and-invasive-species-ecology.html); internal source-level QA 95/100 ([audit](qa/10.E.04-publication-audit.md)).
 - 13,577 teaching words; 13 SVGs; 59 original explained questions (22 B, 22 C, 15 integrated); 16 misconceptions; 12 recall prompts.
 - Reconciled publication counts: academy 517/723, Unit 10 26/49, 10.E 1/5. Next unpublished in 10.E: 10.E.01 — Land Use Change, Habitat Loss and Ecosystem Fragmentation. Deployment/live verification pending.
+
+## Publication checkpoint — 2026-11-29 — 10.E.02
+- [10.E.02 — Climate Change and Global Ecological Responses](../climate-change-and-global-ecological-responses.html) — published on main, deployment/live verification pending.
+- [Publication audit](qa/10.E.02-publication-audit.md): 13,699 teaching words, 12 SVGs, 50 explained questions, internal QA 95/100.
+- Academy 518/723; Unit 10 27/49; Subunit 10.E 2/5. Next unpublished subunit node: 10.E.01 — Land Use Change, Habitat Loss and Ecosystem Fragmentation. Concurrent published entries preserved.

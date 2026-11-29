@@ -114,3 +114,10 @@ Connect genome-level measurements, molecular identity, expression, protein inter
 - 13,846 teaching words, 12 SVGs (2 graphs), 5 tables, 50 explained questions (20 B/20 C/10 other), 16 misconceptions, 13 recall prompts, 16 references; 56 numerical checks; internal QA 95/100.
 - Reconciled source snapshot: Academy 541/723; Unit 14 15/60; Subunit 14.C 3/7. Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.B.07 — Light Scattering and Surface Plasmon Resonance; 14.C: 14.C.03 — Global Gene Expression and Comparative Transcriptomics.
 - Audit: `curriculum/qa/14.C.02-publication-audit.md`.
+
+## Publication record — 2026-11-29 — 14.C.04
+
+- [14.C.04 — Proteomics and Post-Translational Modification Analysis](https://rahulthakurpatan.github.io/lifescienceacademy/proteomics-and-post-translational-modification-analysis.html) — production source; Pages deployment/live verification pending.
+- 13,521 teaching words, 13 SVGs (5 graphs/spectra), 4 tables, 55 explained questions (23 B/27 C/5 mixed), 15 misconceptions, 12 recall prompts, 13 reference entries; 22 numerical checks; internal QA 95/100.
+- Reconciled source snapshot: Academy 544/723; Unit 14 18/60; Subunit 14.C 6/7. Next global checkpoint: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.B.07 — Light Scattering and Surface Plasmon Resonance; 14.C: 14.C.07 — Single-Cell Sequencing and Integrated Single-Cell Omics.
+- Audit: `curriculum/qa/14.C.04-publication-audit.md`.

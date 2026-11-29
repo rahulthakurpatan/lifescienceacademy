@@ -41,6 +41,8 @@ Understand animal behaviour through its developmental, neural, ecological and ev
 
 ### 10.H.03 — Foraging Behaviour and Habitat Selection
 
+**Published chapter:** [Read Foraging Behaviour and Habitat Selection](../foraging-behaviour-and-habitat-selection.html).
+
 **Student-facing description:** Apply optimal foraging, prey choice, handling/search times, marginal value theorem, patch selection, risk-sensitive decisions and ideal free distribution to behavioural trade-offs.
 
 **Core scope:** Fitness proxies and model assumptions, energy gain per time, prey profitability and diet breadth, search/handling time, patch depletion and travel time, marginal value theorem, risk-sensitive foraging and predation risk, habitat selection, ideal free distribution and interference/territorial constraints, behavioural plasticity and constraints on optimisation.
@@ -122,3 +124,9 @@ Understand animal behaviour through its developmental, neural, ecological and ev
 - [10.H.01 — Foundations, Development and Methods of Studying Animal Behaviour](../foundations-development-and-methods-of-studying-animal-behaviour.html) — production publication; Pages/live verification pending.
 - 14,022 teaching words; 13 SVGs; 9 tables; 55 explained questions (25 B, 25 C, 5 other); 20 misconceptions; 15 recall prompts; 10 references; internal QA 95/100. [Audit](qa/10.H.01-publication-audit.md).
 - Academy 532/723; Unit 10 41/49; Subunit 10.H 3/7. Next unpublished subunit node: 10.H.02. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.H.03
+- [10.H.03 — Foraging Behaviour and Habitat Selection](../foraging-behaviour-and-habitat-selection.html) — production publication; Pages/live verification pending.
+- 14,102 teaching words; 10 original SVGs; 5 tables; 56 explained questions (20 B, 26 C, 10 SET); 15 misconceptions; 10 recall prompts; 12 references; 39 numerical checks; internal QA 95/100. [Audit](qa/10.H.03-publication-audit.md).
+- Academy 534/723; Unit 10 42/49; Subunit 10.H 4/7. Next unpublished subunit node: 10.H.02. Concurrent publications preserved.

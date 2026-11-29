@@ -108,7 +108,7 @@ Understand animal behaviour through its developmental, neural, ecological and ev
 
 - 10.H.01 — **Foundations, Development and Methods of Studying Animal Behaviour:** Distinguish proximate and ultimate explanations using Tinbergen's four questions, innate and learned behaviour, fixed action patterns, sign stimuli, ethograms and sampling methods.
 - 10.H.02 — **Neural Basis of Behaviour, Learning and Biological Rhythms:** Connect neural and endocrine regulation with habituation, sensitisation, conditioning, imprinting, cognition, memory, sleep, arousal, circadian and seasonal rhythms and domestication.
-- 10.H.03 — **Foraging Behaviour and Habitat Selection:** Apply optimal foraging, prey choice, handling/search times, marginal value theorem, patch selection, risk-sensitive decisions and ideal free distribution to behavioural trade-offs.
+- 10.H.03 — **[Foraging Behaviour and Habitat Selection](../foraging-behaviour-and-habitat-selection.html):** Apply optimal foraging, prey choice, handling/search times, marginal value theorem, patch selection, risk-sensitive decisions and ideal free distribution to behavioural trade-offs.
 - 10.H.04 — **[Animal Communication, Conflict and Territorial Behaviour](../animal-communication-conflict-and-territorial-behaviour.html):** Compare visual, acoustic, chemical, tactile and electrical signals, honesty and deception, bee dances, dominance, aggression, territories and evolutionary game theory.
 - 10.H.05 — **Migration, Dispersal, Orientation and Navigation:** Compare seasonal migration, natal and breeding dispersal, taxis, kinesis, compass orientation, landmark use, homing and biological timing.
 - 10.H.06 — **Social Behaviour, Cooperation and Evolution of Altruism:** Explain group living, cooperation, kin selection, inclusive fitness, Hamilton's rule, reciprocal altruism, multilevel selection, eusociality and social conflict.
@@ -372,3 +372,9 @@ Organism–environment relations → population dynamics → community interacti
 - [10.H.01 — Foundations, Development and Methods of Studying Animal Behaviour](../foundations-development-and-methods-of-studying-animal-behaviour.html) — production publication; Pages/live verification pending.
 - 14,022 teaching words; 13 SVGs; 9 tables; 55 explained questions (25 B, 25 C, 5 other); 20 misconceptions; 15 recall prompts; 10 references; internal QA 95/100. [Audit](qa/10.H.01-publication-audit.md).
 - Academy 532/723; Unit 10 41/49; Subunit 10.H 3/7. Next unpublished subunit node: 10.H.02. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.H.03
+- [10.H.03 — Foraging Behaviour and Habitat Selection](../foraging-behaviour-and-habitat-selection.html) — production publication; Pages/live verification pending.
+- 14,102 teaching words; 10 original SVGs; 5 tables; 56 explained questions (20 B, 26 C, 10 SET); 15 misconceptions; 10 recall prompts; 12 references; 39 numerical checks; internal QA 95/100. [Audit](qa/10.H.03-publication-audit.md).
+- Academy 534/723; Unit 10 42/49; Subunit 10.H 4/7. Next unpublished subunit node: 10.H.02. Concurrent publications preserved.

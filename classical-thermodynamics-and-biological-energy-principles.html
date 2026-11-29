@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f6">
+  <meta name="description" content="Classical thermodynamics, energy balances, entropy, Gibbs and Helmholtz potentials, and chemical potential in biological systems.">
+  <meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/classical-thermodynamics-and-biological-energy-principles.html">
+  <title>Classical Thermodynamics and Biological Energy Principles | CSIR-NET Life Sciences | Life Science Academy</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+   .article-content details{border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin:14px 0} .article-content summary{cursor:pointer;font-weight:600} .article-content svg{display:block;margin:auto} 
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+.toc{max-height:calc(100vh - 125px);overflow-y:auto;overscroll-behavior:contain}.article-content details summary{cursor:pointer}.compare-table caption{text-align:left;margin-bottom:8px}.figure-panel svg{display:block;margin:auto}.article-content .keybox{overflow-wrap:anywhere}@media(max-width:940px){.toc{max-height:none;overflow:visible}}
+</style>
+</head>
+<body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="./">Home</a><span>›</span><span>Study Notes</span><span>›</span><span>Unit 12</span><span>›</span><span>Sub-unit 12.C</span><span>›</span><strong>Node 12.C.01</strong>
+    </nav>
+    <div class="overview">
+      <div class="meta-row"><span class="pill">Node 12.C.01</span><span>Unit 12 · Thermodynamics in Biological Systems</span></div>
+      <h1>Classical Thermodynamics and Biological Energy Principles</h1>
+      <p class="subtitle">From the laws of thermodynamics to the equilibrium criteria and energy accounting used in biological systems.</p>
+    </div>
+    
+    <div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous node not yet linked">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next node not linked">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <div class="toc-list"><a href="#boundary">1. Energy accounting begins with a boundary</a>
+<a href="#first-law">2. The first law and internal energy</a>
+<a href="#enthalpy">3. Enthalpy and calorimetry at constant pressure</a>
+<a href="#entropy">4. Entropy, irreversibility and the second law</a>
+<a href="#potentials">5. Choosing Gibbs or Helmholtz free energy</a>
+<a href="#chemical-potential">6. Chemical potential and equilibrium</a>
+<a href="#examples">7. Worked numerical examples</a>
+<a href="#traps">8. Examination traps</a>
+<a href="#recall">9. Active recall</a>
+<a href="#references">References</a></div>
+        <p class="toc-hint">Jump directly to a section. Reading progress appears at the top of the screen.</p>
+      </aside>
+      <div class="note-wrap">
+        <article class="reading-paper" aria-label="Classical Thermodynamics and Biological Energy Principles lesson"><div class="article-content" id="article"><section id="boundary"><h2>1. Energy accounting begins with a boundary</h2><p class="teaching-prose">A suspension of yeast consumes sugar and releases heat even when no visible movement takes place. A contracting muscle delivers mechanical work while its temperature may increase. A membrane separates solutions whose ion concentrations differ. These examples require two distinct explanations: where the energy comes from, and why one direction of change is preferred. The first law supplies the accounting rule. The second supplies a constraint on direction and the possibility of extracting work. Neither law by itself specifies the rate of a metabolic reaction. This distinction is especially useful when we move from the chemical foundations of Unit 1 to biochemical engineering, where measured energy transfers must be related to a physical boundary and an operational constraint.</p><p class="teaching-prose">A thermodynamic system is the portion of the physical world selected for analysis. Everything outside its boundary is the surroundings. The boundary can coincide with a real wall, such as a calorimeter vessel, or be an imaginary surface around a reactor. The same experiment can be described with different boundaries, but a calculation cannot mix the energy account for one boundary with the heat or work crossing another. For example, if the contents of a vessel are the system, heat transferred into its metal wall is heat leaving the system. If the vessel and its contents together are the system, that transfer is internal and should not be counted as an external heat loss.</p><p class="teaching-prose">A closed system exchanges energy but not matter with its surroundings. An isolated system exchanges neither. A living cell is usually open, because substrates and wastes cross its boundary, but some individual cellular processes can be approximated as changes in closed subsystems. Classical equilibrium thermodynamics remains valuable for specifying the limiting direction of these processes, even when a whole cell is far from equilibrium. The full description of an open cell requires additional balances and is developed in the following node.</p><p class="teaching-prose">Temperature, pressure, volume and composition characterize a macroscopic state. Temperature is intensive: combining two identical samples at the same temperature does not double their temperature. Volume and internal energy are extensive: combining identical noninteracting samples doubles their values. A molar property is obtained by dividing an extensive quantity by amount of substance. Amount is measured in moles, and a molar energy in joules per mole. Do not confuse a change in the energy of a finite culture, expressed in joules, with the molar reaction energy of its substrate conversion. The conversion between these quantities involves the reaction extent and the stoichiometric equation.</p><p class="teaching-prose">A state function depends on the state rather than the route by which it was reached. A state description must be adequate: identical temperatures and pressures do not guarantee identical states when composition differs. Energy, entropy and the thermodynamic potentials introduced below are state functions. Heat and work are not stored properties. They are names for energy crossing a boundary by different mechanisms during a process. Two routes between the same initial and final equilibrium states can exchange different amounts of heat and work while giving identical changes of internal energy. This fact makes indirect thermodynamic measurements possible.</p></section>
+<section id="first-law"><h2>2. The first law and internal energy</h2><p class="teaching-prose">Use the chemistry sign convention throughout this chapter: heat supplied to the system is positive, and work done on the system is positive. For a closed stationary system whose bulk kinetic and gravitational potential energies do not change, the first law reads ΔU = q + w. Internal energy U includes microscopic contributions from molecular motion and molecular interactions. It excludes the kinetic energy of translation of the entire vessel and the potential energy associated with its elevation. Those macroscopic terms must be restored when they are appreciable. A different textbook may use work delivered by the system as positive and write ΔU = q − W. The physical statement is identical after the convention is translated.</p><p class="teaching-prose">Compression is a familiar form of work. A piston that pushes inward decreases the system volume. If the opposing pressure is p_ext, the mechanical boundary work in the chemistry convention is δw = −p_ext dV. Expansion against a positive external pressure therefore makes w negative. Work is zero in free expansion against vacuum even if the volume increases substantially. The pressure in the system and the opposing external pressure are not interchangeable in an irreversible expansion. In a mechanically reversible limit they approach each other, allowing the system pressure to be used in the integral.</p><p class="teaching-prose">A rigid closed container performs no pressure-volume work. If it also performs no other kind of work, then the measured heat at constant volume equals ΔU. Electrical work, stirring and other work modes are distinct; rigidity does not eliminate them. In a calorimeter with a stirrer delivering energy, the first law requires that shaft work be included. Likewise, insulation makes q approximately zero, but does not prevent compression work. Adiabatic is not synonymous with isothermal. Compressing an insulated gas can raise its temperature precisely because work increases its internal energy.</p><p class="teaching-prose">Historically, the equivalence of mechanical work and heating was established by experiments such as Joule's paddle-wheel measurements. Mechanical energy delivered through the rotating shaft raised the temperature of the contained fluid. The significant inference is not that all warming comes from heat entering a vessel; it is that mechanical input can alter the same internal energy that heating alters. In biological energy accounting a motor protein may deliver work to its surroundings, while chemical transformations and heat exchange maintain the energy balance. Tracking only its temperature cannot determine the energy used in movement.</p><p class="teaching-prose">For a cyclic closed process, the final state equals the initial state and ΔU is zero. Consequently the net heat input equals the net work delivered, if these are the only transfers. A cycle that produces work without receiving compensating energy is impossible. A device that absorbs heat from a single thermal reservoir and converts all of it to net cyclic work would nevertheless satisfy this energy balance; it is the second law, not the first, that forbids such a device.</p><figure class="figure-panel"><svg id="fig-pv" viewBox="0 0 480 240" role="img" aria-labelledby="fig-pv-title fig-pv-desc" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink)"><title id="fig-pv-title">Pressure-volume work</title><desc id="fig-pv-desc">For expansion from V₁ to V₂ against constant external pressure, the shaded area is the magnitude of work delivered.</desc><path d="M65 25V195H440" fill="none" stroke="currentColor" stroke-width="2"/><rect x="145" y="85" width="220" height="110" fill="var(--accent)" opacity=".22"/><path d="M145 85H365" stroke="var(--accent)" stroke-width="4"/><g fill="currentColor" font-size="16"><text x="12" y="25">p</text><text x="443" y="216">V</text><text x="125" y="216">V₁</text><text x="350" y="216">V₂</text><text x="75" y="79">p ext</text><text x="175" y="145">p ext × ΔV</text></g></svg><figcaption>For expansion from V₁ to V₂ against constant external pressure, the shaded area is the magnitude of work delivered.</figcaption><button type="button" class="tool-btn diagram-zoom" data-figure="fig-pv">Enlarge diagram</button></figure></section>
+<section id="enthalpy"><h2>3. Enthalpy and calorimetry at constant pressure</h2><p class="teaching-prose">Most laboratory reactions occur in a liquid at approximately constant atmospheric pressure. A portion of their energy change can be associated with expansion or contraction against the atmosphere. Enthalpy packages the internal energy and pressure-volume term into a useful state function, H = U + pV. For a closed system with constant pressure and only pressure-volume work, ΔH = ΔU + pΔV = q_p, assuming the boundary pressure equals the constant system pressure at the endpoints and the work is against that pressure. This identity is not a definition of heat as a property. Enthalpy is a state function, while heat is the path-dependent energy transfer that equals its change under these conditions.</p><p class="teaching-prose">In a simple reaction calorimeter the change in temperature of a known thermal mass provides an estimate of the energy transferred. If the surrounding solution and instrument have effective heat capacity C_cal, an idealized balance is q_rxn = −C_cal ΔT. An observed warming of the calorimeter indicates release of heat from the reacting material. Heat capacity has units of joules per kelvin; specific heat capacity is divided by mass, and molar heat capacity by amount. A blank experiment controls for temperature changes caused by mixing, dilution, or instrumental effects. Calibration using a known input establishes the effective heat capacity rather than assuming it is that of water alone.</p><p class="teaching-prose">A constant-volume bomb calorimeter measures a different thermodynamic quantity from a constant-pressure reaction calorimeter. When gas participants behave ideally at the same initial and final temperature, the relation ΔH = ΔU + Δn_g RT applies if condensed-phase volume changes are negligible. Here Δn_g is the stoichiometric change in gas amount per mole of reaction. Water formed as liquid is not counted as gaseous water. The phase must be specified, since forming water vapor rather than liquid changes the measured reaction enthalpy. The correction is frequently small for aqueous biochemistry, but whether it is small follows from the physical assumptions rather than the word biological.</p><p class="teaching-prose">Hess's law follows directly from the state-function character of enthalpy. If a chemical conversion is decomposed into a sequence of reactions whose stoichiometric sum equals the desired conversion, their enthalpies add. Reversing a reaction reverses its enthalpy change, and multiplying the stoichiometric coefficients multiplies the reaction enthalpy. A standard enthalpy of formation refers to a compound formed from elements in their specified reference states. These quantities permit estimation of reaction enthalpies even when the corresponding single reaction is experimentally inconvenient. They do not reveal the mechanistic sequence that the reaction actually follows.</p><p class="teaching-prose">In biochemistry it is important to distinguish a measured reaction enthalpy from the free energy available for useful work. A binding event might release heat because new interactions form yet still be unfavorable overall if the accompanying entropy penalty is larger. Conversely, an endothermic binding event can be favorable if solvent reorganization provides a sufficiently favorable entropy change. Calorimetry reports heat, and equilibrium measurements establish the affinity; interpreting both together gives information about the enthalpic and entropic contributions to binding.</p></section>
+<section id="entropy"><h2>4. Entropy, irreversibility and the second law</h2><p class="teaching-prose">Energy conservation does not explain why a warm object cools in contact with a cooler one instead of spontaneously becoming warmer at its expense. Both directions can be written with energy conserved. Entropy supplies the missing restriction. For a reversible heat transfer along a path between equilibrium states, dS = δq_rev/T. Absolute temperature must be expressed in kelvin. The entropy change is a state function, so a reversible calculation route may be used even if the actual transformation is irreversible. Substituting the heat measured during an arbitrary irreversible process into this equality is incorrect.</p><p class="teaching-prose">Consider two bodies at fixed temperatures T_h and T_c with T_h greater than T_c. If a positive quantity of heat Q moves from the hot body to the cold body, the hot body's entropy change is −Q/T_h and the cold body's change is +Q/T_c. Their sum is positive. Moving the same heat in the opposite direction without any other changes would make the sum negative. A refrigerator can transfer heat from cold to hot only by consuming work and rejecting additional heat; the complete account remains consistent with the second law.</p><p class="teaching-prose">The inequality for the combined system and surroundings is ΔS_total ≥ 0. Equality applies to an ideal reversible process; strict inequality indicates entropy production. The system alone can have a negative entropy change. A solution freezing, a protein folding, or a cell synthesizing an ordered polymer may reduce some contributions to entropy, but the surroundings and all other participating degrees of freedom must also be counted. The slogan that life resists entropy is misleading if interpreted as a violation of the second law. Organisms exchange energy and matter in ways that permit maintenance of their internal organization while the full entropy account remains nonnegative.</p><p class="teaching-prose">The statistical expression S = k_B ln Ω is useful for an equilibrium macrostate with Ω equally probable microscopic configurations. The Boltzmann constant converts the dimensionless logarithm into joules per kelvin. More generally, probabilities enter the entropy through −k_B Σ p_i ln p_i. The term disorder can be a helpful mnemonic for some idealized examples, but it is not a quantitative definition and can fail when water reorganizes around a solute or when internal and translational degrees of freedom compete. A protein structure may be geometrically ordered, while the solvent released during folding gains accessible configurations. The sign of the total entropy change cannot be established by looking at the protein image alone.</p><p class="teaching-prose">A reversible process is an ideal limiting process whose direction can be reversed by an infinitesimal change in conditions without leaving a net change in the surroundings. A slowly executed process is not necessarily reversible if friction, diffusion down finite gradients, or viscous dissipation remains. Conversely, a reaction described as reversible in an enzyme pathway need not be proceeding thermodynamically reversibly at the actual cellular composition. The biochemical word reversible often means that both directions are kinetically accessible. Whether the net process produces entropy depends on its driving force and rate, not solely on the arrow drawn in a pathway diagram.</p><figure class="figure-panel"><svg id="fig-heat" viewBox="0 0 480 240" role="img" aria-labelledby="fig-heat-title fig-heat-desc" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink)"><title id="fig-heat-title">Entropy of heat transfer</title><desc id="fig-heat-desc">An equal amount of heat leaves a hot reservoir and enters a cold reservoir; the magnitude of entropy gain on the cold side is larger.</desc><g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="35" width="150" height="120" rx="9"/><rect x="310" y="35" width="150" height="120" rx="9"/><path d="M180 95H300l-12 -8m12 8 -12 8"/></g><g fill="currentColor" text-anchor="middle" font-size="17"><text x="95" y="65">330 K</text><text x="95" y="120">−Q/330</text><text x="385" y="65">300 K</text><text x="385" y="120">+Q/300</text><text x="240" y="79">Q</text><text x="240" y="202">ΔS total &gt; 0</text></g></svg><figcaption>An equal amount of heat leaves a hot reservoir and enters a cold reservoir; the magnitude of entropy gain on the cold side is larger.</figcaption><button type="button" class="tool-btn diagram-zoom" data-figure="fig-heat">Enlarge diagram</button></figure></section>
+<section id="potentials"><h2>5. Choosing Gibbs or Helmholtz free energy</h2><p class="teaching-prose">The second law refers to the entropy change of the system and surroundings together. Under useful experimental constraints, it can be rewritten in terms of a potential of the system. Suppose a closed system is in contact with a large thermal reservoir at absolute temperature T and a pressure reservoir at constant p. When only pressure-volume work occurs and the initial and final states are at the reservoir temperature and pressure, the heat received by the system is ΔH. The thermal reservoir loses the same heat, giving ΔS_total = ΔS − ΔH/T. Multiplication by −T shows why G = H − TS is useful: at fixed T and p, ΔG = −TΔS_total. A negative ΔG permits spontaneous progress under these constraints, positive ΔG excludes that direction without compensating changes, and zero ΔG characterizes equilibrium with respect to the allowed variation.</p><p class="teaching-prose">For a system held at constant temperature and volume, with no non-volume work, heat is ΔU. The corresponding potential is Helmholtz energy A = U − TS, also denoted F. Its change is −TΔS_total under these constraints. It is A rather than G that naturally decreases at fixed T and V. The two potentials differ by pV, so they are not numerically identical in general. The Gibbs form is particularly convenient for chemical solutions held at approximately constant atmospheric pressure. The Helmholtz form is useful for models of a fixed-volume chamber or an equilibrium system in a rigid enclosure.</p><p class="teaching-prose">When useful non-volume work is extracted, the decrease in G at constant temperature and pressure sets the maximum such work delivered in the reversible limit. At constant temperature and volume the analogous limit involves A. Real devices deliver less because irreversible processes generate entropy. The distinction matters in molecular energy conversion: a reaction with a large negative ΔG has the thermodynamic capacity to support work, but merely allowing that reaction to occur in solution does not guarantee useful mechanical or transport work. A physical coupling mechanism must connect the transformations.</p><p class="teaching-prose">At fixed temperature the expression ΔG = ΔH − TΔS is often used to classify possible reaction directions. Negative ΔH and positive ΔS favor the forward transformation at every positive temperature for which these signs apply. Positive ΔH and negative ΔS oppose it. When both changes are positive, increasing temperature can favor the process; when both are negative, increasing temperature can oppose it. These temperature predictions assume the quantities remain approximately constant over the range considered. Heat-capacity differences can make ΔH and ΔS temperature dependent. The expression is not a license to extrapolate a protein stability measurement across a phase transition or a large temperature interval.</p><p class="teaching-prose">The thermodynamic criterion also does not predict how quickly a process occurs. A large negative free-energy change may coexist with a high activation barrier. A catalyst changes the accessible pathway and its rates but not the free-energy difference between the same reactant and product states. This is why an enzyme can permit a favorable reaction to occur at a useful rate without changing its equilibrium constant.</p></section>
+<section id="chemical-potential"><h2>6. Chemical potential and equilibrium</h2><p class="teaching-prose">In a multicomponent system the Gibbs energy depends not just on temperature and pressure but on the amounts of the components. The chemical potential of species i is its partial molar Gibbs energy, μ_i = (∂G/∂n_i) at fixed T, p and all other component amounts. It has units of joules per mole. For a simple compressible equilibrium system with variable composition, the differential is dG = −S dT + V dp + Σ μ_i dn_i. This relation organizes the different ways in which temperature, pressure and composition can change the thermodynamic potential. In a chemical reaction, the amounts cannot change independently because stoichiometry constrains them.</p><p class="teaching-prose">The chemical potential in a mixture can be represented as μ_i = μ_i° + RT ln a_i. Activity a_i is dimensionless and describes the effective thermodynamic concentration relative to the chosen standard state. For an ideally dilute solute it is approximated by c_i/c°, where c° is normally one mole per litre. In real electrolyte solutions the activity coefficient accounts for deviations from ideality, and concentration alone need not give the correct potential. The logarithm cannot be applied to a quantity carrying units. These details explain why the numerical value of an equilibrium constant depends on the definitions of the activities and reaction standard states.</p><p class="teaching-prose">Define a reaction extent ξ so that dn_i = ν_i dξ, with ν_i negative for reactants and positive for products. At constant T and p, differentiation gives Δ_rG = Σ ν_i μ_i. Inserting the activity expressions yields Δ_rG = Δ_rG° + RT ln Q, where Q = Π a_i raised to the respective stoichiometric coefficients. The quotient describes the current composition, not necessarily the equilibrium composition. At an accessible interior equilibrium the derivative of G with respect to reaction extent is zero, giving Δ_rG° = −RT ln K and Δ_rG = RT ln(Q/K). A forward reaction is thermodynamically favored when Q is smaller than K; the reverse is favored when Q exceeds K.</p><p class="teaching-prose">Consider two compartments containing an uncharged permeable solute in dilute solution. At the same temperature and pressure, moving an amount dn from compartment 1 to compartment 2 changes G by (μ_2 − μ_1)dn. If the concentration in compartment 1 is larger, μ_2 is smaller and the transfer reduces G. Equal chemical potentials describe equilibrium with respect to permeation. For nonideal solutions, equal concentrations are not always required. If the solute is charged, an electrical potential contribution zFψ must also be included; ions can therefore distribute unequally at electrochemical equilibrium. The detailed energetics of membrane energy conversion are reserved for the later oxidative phosphorylation chapter.</p><p class="teaching-prose">Biochemical standard free energies often use transformed conventions in which pH is buffered at a specified value, commonly pH 7, and the proton balance is treated consistently with that reservoir. These are identified using a prime, for example Δ_rG°′. A student should not combine a transformed standard free energy with a quotient that independently includes the same buffered proton factor. Other conditions, including magnesium binding and ionic strength, can influence numerical values. A reported value without its conventions is inadequate for a precise biological calculation.</p><p class="teaching-prose">At equilibrium molecules continue to collide and reactions can continue in both directions; the macroscopic net reaction rate is zero. A steady concentration during active metabolism is not evidence of this equilibrium. Continuous supply of reactants and removal of products can maintain a constant concentration with nonzero flux. The classical equilibrium result remains useful as a local reference for reaction direction, but it does not specify the time course or the maintained flux in an open biological system.</p><figure class="figure-panel"><svg id="fig-min" viewBox="0 0 480 240" role="img" aria-labelledby="fig-min-title fig-min-desc" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink)"><title id="fig-min-title">Gibbs energy minimum</title><desc id="fig-min-desc">Illustrative smooth Gibbs-energy curve at fixed T and p. Forward reaction lowers G to the minimum; beyond it, the reverse direction lowers G.</desc><path d="M65 25V195H440" fill="none" stroke="currentColor" stroke-width="2"/><path d="M80 40 Q245 270 420 40" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="M250 155V195" stroke="currentColor" stroke-dasharray="4 4"/><g fill="currentColor" font-size="16"><text x="36" y="22">G</text><text x="440" y="220">ξ</text><text x="220" y="218">equilibrium</text><text x="95" y="115">forward →</text><text x="300" y="115">← reverse</text></g></svg><figcaption>Illustrative smooth Gibbs-energy curve at fixed T and p. Forward reaction lowers G to the minimum; beyond it, the reverse direction lowers G.</figcaption><button type="button" class="tool-btn diagram-zoom" data-figure="fig-min">Enlarge diagram</button></figure></section><section id="examples"><h2>7. Worked numerical examples</h2><p>All numerical data below are illustrative teaching values.</p><h3>First-law balance</h3><p>A sealed stationary system absorbs 180 J and delivers 65 J of work. With q = +180 J and w = −65 J, ΔU = +115 J. The energy increase is smaller than the heat input because energy also leaves as work.</p><h3>Compression</h3><p>A constant external pressure of 200 kPa compresses a sample by 0.50 L. Since 1 kPa L = 1 J, w = −200 × (−0.50) = +100 J. If 25 J of heat escapes, ΔU = 75 J.</p><h3>Calorimeter</h3><p>An illustrative calibrated calorimeter has C = 400 J K⁻¹ and warms by 1.5 K. Its heat gain is 600 J. If 0.020 mol reacts at constant pressure and no other heat transfer occurs, ΔH = −600/0.020 = −30 kJ mol⁻¹.</p><h3>Gas correction</h3><p>For an ideal gas reaction with Δn_g = −2 per mole of reaction at 298 K, ΔH − ΔU ≈ −2 × 8.314 × 298 = −4.96 kJ mol⁻¹, assuming negligible condensed-phase volume change.</p><h3>Entropy of heat transfer</h3><p>Transfer 600 J from a reservoir at 330 K to one at 300 K. ΔS_total = 600/300 − 600/330 = 0.182 J K⁻¹. The entropy production is positive although total energy is unchanged.</p><h3>Temperature dependence</h3><p>For ΔH = +30 kJ mol⁻¹ and ΔS = +100 J mol⁻¹ K⁻¹, ΔG at 310 K is 30 − 310(0.100) = −1 kJ mol⁻¹. Assuming constant ΔH and ΔS, the sign changes at 300 K.</p><h3>Reaction direction</h3><p>At 298 K, K = 100 and Q = 10. Δ_rG = RT ln(0.1) = −5.71 kJ mol⁻¹. The forward direction is favorable despite Q being greater than one.</p><h3>Chemical potential difference</h3><p>An ideal neutral solute transfers from 10 mM to 1 mM at 310 K. Δμ = RT ln(1/10) = −5.93 kJ mol⁻¹. This is a molar driving force, not the total energy transferred by an unspecified amount.</p></section><section id="traps"><h2>8. Examination traps</h2><dl><dt><strong>Heat is a state function</strong></dt><dd>Heat crosses a boundary; U is a state function. Compare alternative routes with identical endpoints.</dd><dt><strong>Adiabatic means constant temperature</strong></dt><dd>No heat exchange does not prevent a temperature change due to work.</dd><dt><strong>A rigid vessel performs no work</strong></dt><dd>Only volume work vanishes. Electrical and shaft work can still occur.</dd><dt><strong>Expansion always does work</strong></dt><dd>Free expansion against zero opposing pressure delivers no boundary work.</dd><dt><strong>ΔH always equals heat</strong></dt><dd>This equality requires constant pressure and the relevant work restrictions.</dd><dt><strong>Exothermic means spontaneous</strong></dt><dd>Entropy and temperature contribute to ΔG.</dd><dt><strong>Entropy of a system cannot decrease</strong></dt><dd>The combined entropy of system and surroundings is constrained.</dd><dt><strong>Slow means reversible</strong></dt><dd>Friction can persist at small rates; reversibility requires absence of net entropy generation.</dd><dt><strong>G always decreases</strong></dt><dd>Choose the correct thermodynamic constraints; at constant T,V the appropriate potential is A.</dd><dt><strong>Negative ΔG implies a rapid reaction</strong></dt><dd>Activation barriers determine rates independently of reaction free energy.</dd><dt><strong>Equilibrium means no molecular reaction</strong></dt><dd>Forward and reverse rates balance.</dd><dt><strong>Standard free energy equals actual free energy</strong></dt><dd>Composition contributes RT ln Q.</dd><dt><strong>Q greater than one implies reverse direction</strong></dt><dd>Compare Q with K, not with one.</dd><dt><strong>Activities have concentration units</strong></dt><dd>Activities are dimensionless; dilute concentrations must be normalized.</dd><dt><strong>Steady state is equilibrium</strong></dt><dd>Open systems may sustain flux at constant composition.</dd></dl></section><section id="recall"><h2>9. Active recall</h2><ol><li>Explain why a boundary must be declared before writing the first law.</li><li>Distinguish intensive and extensive properties.</li><li>Translate between two sign conventions for work.</li><li>Explain why constant volume is not sufficient for q = ΔU.</li><li>Derive the constant-pressure heat relation.</li><li>Explain why irreversible heat transfer produces entropy.</li><li>Derive the Gibbs criterion from the total entropy change.</li><li>State the constraints for Helmholtz energy minimization.</li><li>Derive Δ_rG = RT ln(Q/K).</li><li>Distinguish chemical equilibrium from a non-equilibrium steady state.</li></ol></section><section id="references"><h2>References</h2><ul><li><a href="https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf">Official merged CSIR–UGC–DBT syllabus, January 2026, Unit 12.C</a></li><li><a href="https://cdn-images.prepp.in/public/image/mp-set-paper-2-life-scinces-1760795800.pdf">MPPSC SET 2024 Life Sciences Paper II, archived copy, Unit 1.D–E</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/16-4-free-energy">OpenStax Chemistry 2e, Free Energy</a></li><li><a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK9903/">Cooper, The Cell: A Molecular Approach, Metabolic Energy</a></li></ul></section></div></article>
+        <nav class="node-navigation" aria-label="Study navigation"><a href="thermodynamics-chemical-equilibrium-and-redox-principles.html">Review Unit 1 thermodynamic foundations</a><a href="./">Return to curriculum</a></nav>
+      </div>
+    </div>
+    <footer class="site-footer">Life Science Academy · Unit 12 · Thermodynamics in Biological Systems</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog");
+      // Previous node navigation will be enabled when its page is published.
+      document.querySelectorAll(".diagram-zoom").forEach(btn=>btn.addEventListener("click",()=>{
+        if(typeof dialog.showModal!=="function"){inform("Diagram enlargement is unavailable in this browser.");return;}
+        const figure=byId(btn.dataset.figure),copy=figure.cloneNode(true);
+        copy.removeAttribute("id");
+        const labels=copy.getAttribute("aria-labelledby").split(" ");
+        copy.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);
+        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" "));
+        byId("diagram-dialog-title").textContent=figure.querySelector("title").textContent;
+        byId("zoom-art").replaceChildren(copy);dialog.showModal();
+      }));
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

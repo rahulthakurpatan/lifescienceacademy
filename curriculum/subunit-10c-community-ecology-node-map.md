@@ -111,3 +111,8 @@ Examine the structure and diversity of ecological communities, progressing from 
 
 - [Chapter](../food-webs-trophic-structure-and-keystone-species.html) — 14,021 teaching words; 13 SVGs; 50 explained questions; internal QA 95/100.
 - [Audit](qa/10.C.03-publication-audit.md). Deployment/live verification pending.
+
+## Publication checkpoint — 2026-11-29 — 10.C.04
+
+- [Chapter](../competition-coexistence-and-resource-partitioning.html) — 13,968 teaching words; 13 SVGs; 54 explained questions; internal QA 95/100.
+- [Audit](qa/10.C.04-publication-audit.md). Deployment/live verification pending.

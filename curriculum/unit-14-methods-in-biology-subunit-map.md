@@ -509,3 +509,10 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - [14.H.03 — Animal Population Density and Abundance Estimation](https://rahulthakurpatan.github.io/lifescienceacademy/animal-population-density-and-abundance-estimation.html) — production source publication; Pages/live verification separate.
 - 14,308 genuine whitespace teaching words, 135 teaching paragraphs, 10 SVGs including 2 graphs, 2 tables, 52 explained original questions (25 B/27 C), 16 misconceptions, 12 recall prompts, 14 reference entries; 30 numerical checks; internal static QA 95/100.
 - Reconciled source progress: Academy 596/723; Unit 14 57/60; Subunit 14.H 5/5 (source complete). Next global 9.F.04; Unit 14 14.D.01. Audit: `curriculum/qa/14.H.03-publication-audit.md`.
+
+
+## Publication record — 14.J.05 (2026-11-29)
+
+- [14.J.05 — Responsible Use of AI and Reproducible Scientific Practice](https://rahulthakurpatan.github.io/lifescienceacademy/responsible-use-of-ai-and-reproducible-scientific-practice.html) — production source publication; Pages/live verification separate.
+- 13,854 genuine teaching words, 120 paragraphs, 11 SVGs including 1 graph, 5 tables, 54 explained questions (25 B, 25 C, 4 other), 15 misconceptions, 12 recall prompts, 12 reference entries and 28 numerical checks; internal static QA 95/100.
+- Reconciled source progress: Academy 598/723; Unit 14 58/60; Subunit 14.J 4/5. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.J 14.J.02. Audit: [14.J.05-publication-audit.md](qa/14.J.05-publication-audit.md).

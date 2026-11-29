@@ -140,3 +140,11 @@ Progress from electromagnetic and optical measurements to structural determinati
 - 13,779 genuine teaching words, 12 SVGs (3 graphs), 5 tables, 55 explained questions (20 B, 25 C, 10 additional), 18 misconceptions, 15 recall prompts, 14 references; internal static QA 95/100.
 - Academy 439/723; Unit 14 10/60; Subunit 14.B 5/7. Earliest pending in 14.B: 14.B.06 — Mass Spectrometry and Molecular Identification. Global: 7.L.04 — Adipose Tissue–Skeletal Muscle Communication and Energy Expenditure.
 - Audit: `curriculum/qa/14.B.05-publication-audit.md`.
+
+
+## Publication record — 2026-11-29 — 14.B.06
+
+- [14.B.06 — Mass Spectrometry and Molecular Identification](https://rahulthakurpatan.github.io/lifescienceacademy/mass-spectrometry-and-molecular-identification.html) — production source publication; Pages deployment and live verification pending.
+- 14,045 lexical teaching words (13,866 alternate whitespace words), 13 SVGs (6 graphs), 6 tables, 55 explained questions (22 B, 26 C, 7 other), 19 misconceptions, 18 recall prompts, 12 references; 38 numerical checks; internal static QA 95/100.
+- Reconciled source snapshot: Academy 538/723; Unit 14 12/60; Subunit 14.B 6/7. Earliest pending subunit and Unit 14: 14.B.07 — Light Scattering and Surface Plasmon Resonance; earliest global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification.
+- Audit: `curriculum/qa/14.B.06-publication-audit.md`.

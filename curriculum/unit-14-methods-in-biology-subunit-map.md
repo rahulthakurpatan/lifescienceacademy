@@ -489,3 +489,10 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - [14.I.06 — ANOVA, Chi-Square and Categorical Data Analysis](https://rahulthakurpatan.github.io/lifescienceacademy/anova-chi-square-and-categorical-data-analysis.html) — source publication; deployment and live verification separate.
 - 14,451 teaching words; 12 SVGs; 9 tables; 56 explained questions (24 B, 28 C, 4 SET); 20 misconceptions; 15 recall prompts; 12 references; internal static QA 95/100.
 - Reconciled counts: Academy 590/723; Unit 14 51/60; Subunit 14.I 6/7. Audit: [14.I.06-publication-audit.md](qa/14.I.06-publication-audit.md).
+
+
+## Publication record — 14.G.03 (2026-11-29)
+
+- [14.G.03 — ECG and Integrated Physiological Recording](https://rahulthakurpatan.github.io/lifescienceacademy/ecg-and-integrated-physiological-recording.html) — recovered validated working-branch chapter; production source publication; Pages/live verification separate.
+- 13,610 genuine teaching words, 13 SVGs (8 graphs), 4 tables, 8 worked examples, 50 explained questions (25 B/25 C), 15 misconceptions, 12 recall prompts, 11 references, 45 numerical checks recorded; internal static QA 95/100. Audit: `curriculum/qa/14.G.03-publication-audit.md`.
+- Reconciled source progress: Academy 591/723; Unit 14 52/60; Subunit 14.G 6/6 (complete). Next global 9.F.04; Unit 14 14.D.01; no pending node in 14.G.

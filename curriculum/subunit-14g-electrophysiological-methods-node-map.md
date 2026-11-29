@@ -109,3 +109,10 @@ Relate electrical recordings, neural perturbation evidence and brain imaging to 
 - [14.G.06 — PET, MRI, fMRI and Computed Tomography](https://rahulthakurpatan.github.io/lifescienceacademy/pet-mri-fmri-and-computed-tomography.html) — production source publication; Pages/live verification separate.
 - 13,452 genuine teaching words; 11 SVGs (6 graphs), 4 tables, 24 worked-example passages, 50 explained questions (25 B/25 C), 15 misconceptions, 12 recall prompts, 17 reference entries, 42 numerical checks; internal static QA 95/100.
 - Reconciled source progress: Academy 582/723; Unit 14 43/60; Subunit 14.G 5/6. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.G 14.G.03. Audit: `curriculum/qa/14.G.06-publication-audit.md`.
+
+
+## Publication record — 14.G.03 (2026-11-29)
+
+- [14.G.03 — ECG and Integrated Physiological Recording](https://rahulthakurpatan.github.io/lifescienceacademy/ecg-and-integrated-physiological-recording.html) — recovered validated working-branch chapter; production source publication; Pages/live verification separate.
+- 13,610 genuine teaching words, 13 SVGs (8 graphs), 4 tables, 8 worked examples, 50 explained questions (25 B/25 C), 15 misconceptions, 12 recall prompts, 11 references, 45 numerical checks recorded; internal static QA 95/100. Audit: `curriculum/qa/14.G.03-publication-audit.md`.
+- Reconciled source progress: Academy 591/723; Unit 14 52/60; Subunit 14.G 6/6 (complete). Next global 9.F.04; Unit 14 14.D.01; no pending node in 14.G.

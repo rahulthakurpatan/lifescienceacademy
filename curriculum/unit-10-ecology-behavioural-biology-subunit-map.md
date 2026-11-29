@@ -99,7 +99,7 @@ Examine agricultural biodiversity and plant genetic resources through germplasm 
 - 10.G.01 — **Agricultural Biodiversity and Plant Genetic Resources:** Relate crop diversity, Vavilov's centres of origin and diversity, landraces, crop wild relatives and germplasm to genetic erosion, sustainable agriculture and food security.
 - 10.G.02 — **[Seed Gene Banks and Climate-Resilient Germplasm Conservation](../seed-gene-banks-and-climate-resilient-germplasm-conservation.html):** Trace germplasm exploration, accessions, seed viability, base and active collections, regeneration, field and in-vitro banks, cryopreservation and climate-resilient conservation.
 - 10.G.03 — **International Treaty on Plant Genetic Resources for Food and Agriculture:** Explain ITPGRFA conservation and sustainable-use objectives, the Multilateral System, Annex I crops, SMTA, access and benefit sharing, Farmers' Rights and germplasm exchange.
-- 10.G.04 — **Biological Diversity Act 2002 and Biodiversity Governance in India:** Examine India's Biological Diversity Act, subsequent amendments and rules, NBA, SBBs, BMCs, People's Biodiversity Registers, access and benefit sharing and traditional knowledge.
+- 10.G.04 — **[Biological Diversity Act 2002 and Biodiversity Governance in India](../biological-diversity-act-2002-and-biodiversity-governance-in-india.html):** Examine India's Biological Diversity Act, subsequent amendments and rules, NBA, SBBs, BMCs, People's Biodiversity Registers, access and benefit sharing and traditional knowledge.
 - 10.G.05 — **Protection of Plant Varieties and Farmers' Rights and Integrated Conservation Policies:** Compare breeders', farmers' and researchers' rights under the PPV&FR framework, plant variety registration, DUS criteria, benefit sharing and the National Gene Fund.
 
 ### 10.H — Behavioural Ecology
@@ -360,3 +360,9 @@ Organism–environment relations → population dynamics → community interacti
 - [10.G.02 — Seed Gene Banks and Climate-Resilient Germplasm Conservation](../seed-gene-banks-and-climate-resilient-germplasm-conservation.html) — published on main; deployment/live verification pending.
 - [Publication audit](qa/10.G.02-publication-audit.md): 14,845 teaching words; 12 SVGs; 56 explained questions (26 B, 26 C, 4 other); internal QA 95/100.
 - Academy 528/723; Unit 10 37/49; Subunit 10.G 2/5 at publication. Next unpublished subunit node at publication: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture. Concurrent 10.G.01 publication preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.G.04
+- [10.G.04 — Biological Diversity Act 2002 and Biodiversity Governance in India](../biological-diversity-act-2002-and-biodiversity-governance-in-india.html) — published on main, deployment/live verification pending.
+- [Publication audit](qa/10.G.04-publication-audit.md): 14,141 teaching words; 12 SVGs; 52 explained questions (24 B, 24 C, 4 other); internal QA 95/100.
+- Academy 530/723; Unit 10 39/49; Subunit 10.G 3/5. Next unpublished subunit node: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture. Concurrent publications preserved.

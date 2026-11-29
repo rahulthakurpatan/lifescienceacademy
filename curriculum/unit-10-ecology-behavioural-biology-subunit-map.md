@@ -43,7 +43,7 @@ Understand how populations are organised, measured and regulated, using demograp
 - 10.B.02 — **Population Growth Models and Carrying Capacity:** Compare geometric, exponential and logistic growth, intrinsic and finite rates of increase, doubling time, carrying capacity and mathematical population projections.
 - 10.B.03 — **Population Regulation and Dynamic Fluctuations:** Explain density-dependent and density-independent effects, delayed feedback, environmental variability, population cycles, overshooting, crashes and Allee effects.
 - 10.B.04 — **Life Tables, Survivorship and Reproductive Parameters:** Construct cohort and static life tables, comparing survival, mortality, fecundity, survivorship curves, life expectancy, net reproductive rate and generation time.
-- 10.B.05 — **Age Structure, Sex Ratio and Population Projection:** Relate age pyramids, sex ratios and reproductive value to age-structured models, Leslie matrices and long-term demographic projections.
+- 10.B.05 — **[Age Structure, Sex Ratio and Population Projection](../age-structure-sex-ratio-and-population-projection.html):** Relate age pyramids, sex ratios and reproductive value to age-structured models, Leslie matrices and long-term demographic projections.
 - 10.B.06 — **Life History Strategies and Evolutionary Trade-offs:** Compare classical r/K models with modern life history theory, reproductive timing, semelparity, iteroparity, offspring size–number trade-offs and allocation.
 - 10.B.07 — **Metapopulation Dynamics and Spatial Population Ecology:** Connect demes and habitat patches with colonisation, local extinction, dispersal, Levins models, source–sink dynamics, rescue effects and landscape connectivity.
 
@@ -229,3 +229,11 @@ Organism–environment relations → population dynamics → community interacti
 - [10.A.01 — Foundations and Levels of Ecological Organisation](../foundations-and-levels-of-ecological-organisation.html): production chapter; Pages/live verification pending.
 - Academic QA: 95/100; 13,911 genuine teaching words; 12 SVGs; 52 questions (22 B, 24 C, 6 SET); 18 misconceptions; 14 recall prompts. [Audit](qa/10.A.01-publication-audit.md).
 - Academy 493/723; Unit 10 3/49; Subunit 10.A 3/5. All concurrent publications preserved. Next Unit 10.A node 10.A.03 — Habitat, Ecological Niche and Resource Utilisation (planned).
+
+
+## Publication checkpoint — 2026-11-29 — 10.B.05
+
+- Chapter: [Age Structure, Sex Ratio and Population Projection](../age-structure-sex-ratio-and-population-projection.html).
+- Academic QA: 14,256 genuine teaching words; 12 SVGs (5 quantitative graphs); 4 tables; 52 explained questions (22 B, 26 C, 4 SET); 15 misconceptions; 12 recall prompts; 14 references; internal gate 95/100.
+- Academy 497/723; Unit 10 7/49; Subunit 10.B 2/7. Next subunit node: 10.B.02 — Population Growth Models and Carrying Capacity. Earliest unpublished academy node: 9.A.07. Concurrent publications preserved.
+- Audit: [saved-HTML and review record](qa/10.B.05-publication-audit.md). Pages deployment/live verification pending at publication.

@@ -114,3 +114,11 @@ Understand how populations are organised, measured and regulated, using demograp
 - Saved academic QA: 14,328 genuine teaching words; 11 SVGs (3 graphs); 5 tables; 60 explained questions (24 B, 30 C, 6 SET); 17 misconceptions; 12 recall prompts; 10 references; internal gate 95/100.
 - Repository integration: Academy 496/723; Unit 10 6/49; Subunit 10.B 1/7. Next subunit node: 10.B.02 — Population Growth Models and Carrying Capacity. Earliest unpublished academy node: 9.A.07. Concurrent publications preserved.
 - Audit: [saved-HTML and review record](qa/10.B.01-publication-audit.md). Pages deployment/live verification pending at publication.
+
+
+## Publication checkpoint — 2026-11-29 — 10.B.05
+
+- Chapter: [Age Structure, Sex Ratio and Population Projection](../age-structure-sex-ratio-and-population-projection.html).
+- Academic QA: 14,256 genuine teaching words; 12 SVGs (5 quantitative graphs); 4 tables; 52 explained questions (22 B, 26 C, 4 SET); 15 misconceptions; 12 recall prompts; 14 references; internal gate 95/100.
+- Academy 497/723; Unit 10 7/49; Subunit 10.B 2/7. Next subunit node: 10.B.02 — Population Growth Models and Carrying Capacity. Earliest unpublished academy node: 9.A.07. Concurrent publications preserved.
+- Audit: [saved-HTML and review record](qa/10.B.05-publication-audit.md). Pages deployment/live verification pending at publication.

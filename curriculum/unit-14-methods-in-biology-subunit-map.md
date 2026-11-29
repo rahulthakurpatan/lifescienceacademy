@@ -339,3 +339,11 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - 13,779 genuine teaching words, 12 SVGs (3 graphs), 5 tables, 55 explained questions (20 B, 25 C, 10 additional), 18 misconceptions, 15 recall prompts, 14 references; internal static QA 95/100.
 - Academy 439/723; Unit 14 10/60; Subunit 14.B 5/7. Earliest pending in 14.B: 14.B.06 — Mass Spectrometry and Molecular Identification. Global: 7.L.04 — Adipose Tissue–Skeletal Muscle Communication and Energy Expenditure.
 - Audit: `curriculum/qa/14.B.05-publication-audit.md`.
+
+
+## Recovery publication checkpoint — 2026-11-29 — 14.A.05
+
+- [14.A.05 — Chromatographic Separation and Analytical Interpretation](https://rahulthakurpatan.github.io/lifescienceacademy/chromatographic-separation-and-analytical-interpretation.html) — production source recovery; live verification pending.
+- Existing audited chapter retained unchanged: 13,978 teaching words, 13 SVGs (5 graphs), 4 tables, 55 questions (20 B, 25 C, 10 other), 18 misconceptions, 15 recall prompts, 14 references; prior internal QA 95/100. Recovery static counts and answer mappings rechecked.
+- Reconciled source snapshot: Academy 537/723; Unit 14 11/60; Subunit 14.A 6/6 complete. Next Unit 14: 14.B.06 — Mass Spectrometry and Molecular Identification; earliest global from menu: 9.F.04 — Angiosperm Diversity and Evolutionary Classification.
+- Audit: `curriculum/qa/14.A.05-publication-audit.md`.

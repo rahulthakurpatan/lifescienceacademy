@@ -449,3 +449,10 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - [14.E.02 — ELISA, Radioimmunoassay and Quantitative Immunodetection](https://rahulthakurpatan.github.io/lifescienceacademy/elisa-radioimmunoassay-and-quantitative-immunodetection.html) — production source publication; Pages/live verification separate.
 - 13,819 genuine teaching words, 12 SVGs (7 graphs), 3 tables, at least 18 worked quantitative examples, 55 explained questions (25 B/25 C/5 other), 16 misconceptions, 14 recall prompts, 8 references; 31 numerical assertions; internal static QA 95/100.
 - Reconciled source progress: Academy 578/723; Unit 14 39/60; Subunit 14.E 6/6 (complete). Next global 9.F.04; Unit 14 14.D.01; Subunit 14.E complete. Audit: `curriculum/qa/14.E.02-publication-audit.md`.
+
+
+## Publication record — 14.G.06 (2026-11-29)
+
+- [14.G.06 — PET, MRI, fMRI and Computed Tomography](https://rahulthakurpatan.github.io/lifescienceacademy/pet-mri-fmri-and-computed-tomography.html) — production source publication; Pages/live verification separate.
+- 13,452 genuine teaching words; 11 SVGs (6 graphs), 4 tables, 24 worked-example passages, 50 explained questions (25 B/25 C), 15 misconceptions, 12 recall prompts, 17 reference entries, 42 numerical checks; internal static QA 95/100.
+- Reconciled source progress: Academy 582/723; Unit 14 43/60; Subunit 14.G 5/6. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.G 14.G.03. Audit: `curriculum/qa/14.G.06-publication-audit.md`.

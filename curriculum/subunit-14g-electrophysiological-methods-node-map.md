@@ -102,3 +102,10 @@ Relate electrical recordings, neural perturbation evidence and brain imaging to 
 - [14.G.02 — Patch-Clamp Recording and Ion Channel Analysis](https://rahulthakurpatan.github.io/lifescienceacademy/patch-clamp-recording-and-ion-channel-analysis.html) — production source publication; Pages/live verification separate.
 - 13,482 genuine teaching words, 12 SVGs (8 graphs), 4 tables, 8 worked examples, 50 explained questions (25 B/25 C), 15 misconceptions, 12 recall, 12 references, 30 numerical assertions; internal static QA 95/100.
 - Reconciled source progress: Academy 562/723; Unit 14 33/60; Subunit 14.G 2/6. Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.D.01 — Radioisotopes and Principles of Biological Tracing; Subunit 14.G: 14.G.03 — ECG and Integrated Physiological Recording. Audit: `curriculum/qa/14.G.02-publication-audit.md`.
+
+
+## Publication record — 14.G.06 (2026-11-29)
+
+- [14.G.06 — PET, MRI, fMRI and Computed Tomography](https://rahulthakurpatan.github.io/lifescienceacademy/pet-mri-fmri-and-computed-tomography.html) — production source publication; Pages/live verification separate.
+- 13,452 genuine teaching words; 11 SVGs (6 graphs), 4 tables, 24 worked-example passages, 50 explained questions (25 B/25 C), 15 misconceptions, 12 recall prompts, 17 reference entries, 42 numerical checks; internal static QA 95/100.
+- Reconciled source progress: Academy 582/723; Unit 14 43/60; Subunit 14.G 5/6. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.G 14.G.03. Audit: `curriculum/qa/14.G.06-publication-audit.md`.

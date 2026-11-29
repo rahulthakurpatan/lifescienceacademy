@@ -77,7 +77,7 @@ Analyse how human activities modify ecological systems through habitat transform
 - 10.E.01 — **Land Use Change, Habitat Loss and Ecosystem Fragmentation:** Compare deforestation, agriculture, urbanisation, mining and other land-use and land-cover changes, tracing habitat loss, degradation, fragmentation and desertification.
 - 10.E.02 — **Climate Change and Global Ecological Responses:** Explain greenhouse forcing and anthropogenic warming, linking climate and ocean changes to range shifts, phenological mismatch, extreme events and ecosystem responses.
 - 10.E.03 — **Environmental Pollution and Ecotoxicology:** Compare air, water and soil pollutants, acid rain, ozone depletion, eutrophication and ecotoxicological processes, using BOD, COD, dissolved oxygen and bioaccumulation evidence.
-- 10.E.04 — **Biological Invasions and Invasive Species Ecology:** Trace introduction, establishment and spread of alien species, explaining propagule pressure, invasion hypotheses, ecological impacts and prevention through representative Indian examples.
+- 10.E.04 — **[Biological Invasions and Invasive Species Ecology](../biological-invasions-and-invasive-species-ecology.html):** Trace introduction, establishment and spread of alien species, explaining propagule pressure, invasion hypotheses, ecological impacts and prevention through representative Indian examples.
 - 10.E.05 — **Applied Ecology, Environmental Monitoring and Restoration:** Evaluate ecological indicators, biomonitoring, environmental impact assessment, remote sensing, GIS, pollution-control principles, bioremediation and ecological restoration.
 
 ### 10.F — Biodiversity and Conservation
@@ -299,3 +299,9 @@ Organism–environment relations → population dynamics → community interacti
 - [10.C.07 — Ecological Succession and Community Stability](../ecological-succession-and-community-stability.html) — published on main, deployment/live verification pending.
 - Academic QA: 14,479 teaching words; 10 SVGs (7 graphs); 5 tables; 54 explained questions (24 B, 25 C, 5 SET); 15 misconceptions; 12 recall prompts; 12 references; internal QA 95/100. [Audit](qa/10.C.07-publication-audit.md).
 - Academy 516/723; Unit 10 25/49; Subunit 10.C 7/7 — complete. Next Unit 10 node: 10.E.01 — Land Use Change, Habitat Loss and Ecosystem Fragmentation. Earliest unpublished Academy node: 9.A.07 — Primate and Human Evolution. Concurrent publications preserved.
+
+### Publication checkpoint — 10.E.04 (2026-11-29)
+
+- Chapter: [Biological Invasions and Invasive Species Ecology](../biological-invasions-and-invasive-species-ecology.html); internal source-level QA 95/100 ([audit](qa/10.E.04-publication-audit.md)).
+- 13,577 teaching words; 13 SVGs; 59 original explained questions (22 B, 22 C, 15 integrated); 16 misconceptions; 12 recall prompts.
+- Reconciled publication counts: academy 517/723, Unit 10 26/49, 10.E 1/5. Next unpublished in 10.E: 10.E.01 — Land Use Change, Habitat Loss and Ecosystem Fragmentation. Deployment/live verification pending.

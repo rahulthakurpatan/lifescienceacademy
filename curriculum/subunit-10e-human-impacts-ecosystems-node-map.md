@@ -47,7 +47,7 @@ Analyse how human activities modify ecological systems through habitat transform
 
 **Progression:** Build on 10.E.02. Prepare 10.E.04.
 
-### 10.E.04 — Biological Invasions and Invasive Species Ecology
+### 10.E.04 — [Biological Invasions and Invasive Species Ecology](../biological-invasions-and-invasive-species-ecology.html)
 
 **Student-facing description:** Trace introduction, establishment and spread of alien species, explaining propagule pressure, invasion hypotheses, ecological impacts and prevention through representative Indian examples.
 
@@ -84,3 +84,9 @@ Analyse how human activities modify ecological systems through habitat transform
 - Preserve all approved topics; 5–7 nodes per subunit, balanced conceptual workload rather than forced equal word counts. Use cross-links for overlap and retain each chapter's distinct focus.
 - Unit 6/7 own detailed physiological adaptations and neural/hormonal mechanisms; Unit 8 owns inheritance and population-genetic foundations; Unit 9 owns evolutionary mechanisms, taxonomy and organismal diversity; Unit 11 owns computational algorithms; Unit 12/13 own specialist biotechnology and applied methods. Unit 10 owns ecological and behavioural inference, ecological models, conservation and governance.
 - Distinguish observation from causation, historical models from modern evidence, and current conservation/legal status from stable scientific principles. Recheck current primary policy sources before publication; no clinical, legal or unsafe field/laboratory procedural advice.
+
+### Publication checkpoint — 10.E.04 (2026-11-29)
+
+- Chapter: [Biological Invasions and Invasive Species Ecology](../biological-invasions-and-invasive-species-ecology.html); internal source-level QA 95/100 ([audit](qa/10.E.04-publication-audit.md)).
+- 13,577 teaching words; 13 SVGs; 59 original explained questions (22 B, 22 C, 15 integrated); 16 misconceptions; 12 recall prompts.
+- Reconciled publication counts: academy 517/723, Unit 10 26/49, 10.E 1/5. Next unpublished in 10.E: 10.E.01 — Land Use Change, Habitat Loss and Ecosystem Fragmentation. Deployment/live verification pending.

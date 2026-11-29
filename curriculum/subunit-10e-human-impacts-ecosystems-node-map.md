@@ -19,6 +19,8 @@ Analyse how human activities modify ecological systems through habitat transform
 
 ### 10.E.01 — Land Use Change, Habitat Loss and Ecosystem Fragmentation
 
+**Published chapter:** [Read 10.E.01](../land-use-change-habitat-loss-and-ecosystem-fragmentation.html).
+
 **Student-facing description:** Compare deforestation, agriculture, urbanisation, mining and other land-use and land-cover changes, tracing habitat loss, degradation, fragmentation and desertification.
 
 **Core scope:** Land-use versus land-cover classification, conversion and intensification, habitat amount versus configuration, patch size/isolation and edge effects, soil degradation and desertification, urban and mining impacts, ecological footprint concept and limits, landscape connectivity and ecosystem consequences, Indian case-study selection with evidence.
@@ -102,3 +104,9 @@ Analyse how human activities modify ecological systems through habitat transform
 - [10.E.03 — Environmental Pollution and Ecotoxicology](../environmental-pollution-and-ecotoxicology.html) — published on main; deployment/live verification pending.
 - 14,408 genuine teaching words; 13 original SVGs (4 graphs); 6 tables; 54 explained questions (22 B, 26 C, 6 other); 20 misconceptions; 15 recall prompts; 21 references; 26 numerical checks; internal QA 95/100. [Audit](qa/10.E.03-publication-audit.md).
 - Academy 519/723; Unit 10 28/49; Subunit 10.E 3/5. Next unpublished: 10.E.01 — Land Use Change, Habitat Loss and Ecosystem Fragmentation. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.E.01
+- [10.E.01 — Land Use Change, Habitat Loss and Ecosystem Fragmentation](../land-use-change-habitat-loss-and-ecosystem-fragmentation.html) — published on main, deployment/live verification pending.
+- [Publication audit](qa/10.E.01-publication-audit.md): 14,151 teaching words; 16 SVGs; 52 explained questions (24 B, 24 C, 4 other); internal QA 95/100.
+- Academy 520/723; Unit 10 29/49; Subunit 10.E 4/5. Next unpublished subunit node: 10.E.05 — Applied Ecology, Environmental Monitoring and Restoration. Concurrent publications preserved.

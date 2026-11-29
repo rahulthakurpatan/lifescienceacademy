@@ -114,3 +114,10 @@ Build statistical reasoning from measurement quality and probability to sampling
 - Internal saved-HTML QA: 95/100; 13,838 teaching words, 10 SVGs, 4 tables, 55 questions (23 B / 32 C), 15 misconceptions, 12 recall prompts.
 - [Audit](qa/14-i-05-publication-audit.md).
 - At publication: Academy 584/723, Unit 14 45/60, Subunit 14.I 1/7. Next unpublished in subunit: 14.I.01 — Measurement Quality, Experimental Error and Descriptive Statistics.
+
+
+## Publication record — 14.I.02 (2026-11-29)
+
+- [14.I.02 — Probability and Biological Probability Distributions](https://rahulthakurpatan.github.io/lifescienceacademy/probability-and-biological-probability-distributions.html) — production source publication; Pages/live verification separate.
+- 14,258 genuine teaching words; 12 SVGs (8 graphs), 5 tables, 9 explicitly labelled worked numerical examples, 50 explained questions (25 B/25 C), 18 misconceptions, 14 recall prompts, 13 reference entries, 49 numerical checks; internal static QA 95/100.
+- Reconciled source progress: Academy 585/723; Unit 14 46/60; Subunit 14.I 2/7. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.I 14.I.01. Audit: `curriculum/qa/14.I.02-publication-audit.md`.

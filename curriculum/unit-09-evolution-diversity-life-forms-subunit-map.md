@@ -451,3 +451,11 @@ Published source: [Origin of Land Plants and Diversity of Bryophytes](../origin-
 - 14,756 teaching words; 106 unique paragraphs; 11 SVGs (2 graphs), 5 tables; 50 explained questions (20 B, 25 C, 5 SET), 16 misconceptions, 14 recall prompts, 25 references; internal static QA 95/100.
 - Reconciled source progress: Academy 533/723; Unit 09 41/43; Subunit 9.A 7/7 (source complete). Next pending 9.F.04 — Angiosperm Diversity and Evolutionary Classification.
 - Audit: `curriculum/qa/9.A.07-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-30 — 9.F.04
+
+- [9.F.04 — Angiosperm Diversity and Evolutionary Classification](https://rahulthakurpatan.github.io/lifescienceacademy/angiosperm-diversity-and-evolutionary-classification.html) — source publication; Pages/live verification pending.
+- 14,785 genuine teaching words; 122 unique paragraphs; 20 theory sections; 20 SVGs (2 graphs); 5 tables; at least 8 worked numerical examples; 55 explained questions (25 B, 26 C, 4 SET); 17 misconceptions; 12 active recall prompts; 18 references; internal QA 95/100.
+- Reconciled source progress: Academy 623/723; Unit 09 42/43; Subunit 9.F 7/8. Next pending 9.F.05 — Plant Morphology and Adaptive Modifications. Prior published entries preserved.
+- Audit: `curriculum/qa/9.F.04-publication-audit.md`.

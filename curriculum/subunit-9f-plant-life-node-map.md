@@ -156,3 +156,11 @@ Trace plant evolution from aquatic ancestors to diverse land plants, comparing m
 - 14,349 genuine teaching words; 117 unique paragraphs; 10 theory sections; 13 SVGs (1 graph); 4 tables; 8 worked examples; 54 explained questions (24 B, 24 C, 6 SET); 16 misconceptions; 14 recall prompts; 12 references; internal static QA 95/100.
 - Reconciled source progress: Academy 483/723; Unit 09 32/43; Subunit 9.F 6/8. Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution; earliest pending 9.F: 9.F.04 — Angiosperm Diversity and Evolutionary Classification. All existing linked nodes preserved.
 - Audit: `curriculum/qa/9.F.06-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-30 — 9.F.04
+
+- [9.F.04 — Angiosperm Diversity and Evolutionary Classification](https://rahulthakurpatan.github.io/lifescienceacademy/angiosperm-diversity-and-evolutionary-classification.html) — source publication; Pages/live verification pending.
+- 14,785 genuine teaching words; 122 unique paragraphs; 20 theory sections; 20 SVGs (2 graphs); 5 tables; at least 8 worked numerical examples; 55 explained questions (25 B, 26 C, 4 SET); 17 misconceptions; 12 active recall prompts; 18 references; internal QA 95/100.
+- Reconciled source progress: Academy 623/723; Unit 09 42/43; Subunit 9.F 7/8. Next pending 9.F.05 — Plant Morphology and Adaptive Modifications. Prior published entries preserved.
+- Audit: `curriculum/qa/9.F.04-publication-audit.md`.

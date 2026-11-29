@@ -262,3 +262,9 @@ Organism–environment relations → population dynamics → community interacti
 - [Chapter](../mutualism-parasitism-and-other-species-interactions.html) — 14,070 teaching words; 13 SVGs; 6 tables; 55 explained questions (24 B, 26 C, 5 SET); 15 misconceptions; 12 recall prompts; internal QA 95/100.
 - Academy 505/723; Unit 10 15/49; Subunit 10.C 4/7. Concurrent publications preserved. Earliest unpublished subunit node: 10.C.01 — Community Organisation, Structure and Attributes.
 - [Audit](qa/10.C.06-publication-audit.md). Deployment/live verification pending.
+
+### Publication checkpoint — 2026-11-29 — 10.D.05
+
+- [10.D.05 — Water Cycling and Comparative Ecosystems of India](../water-cycling-and-comparative-ecosystems-of-india.html) — published on main, deployment and live verification pending.
+- Academic QA: 13,902 teaching words; 12 SVGs; 2 tables; 8 worked examples; 55 explained questions (24 B, 26 C, 5 other); 95/100 internal quality score. [Audit](qa/10.D.05-publication-audit.md).
+- Academy: 510/723; Unit 10: 20/49; Subunit 10.D: 4/6. Next unpublished in subunit: 10.D.04 — Nitrogen, Phosphorus and Mineral Cycling. Concurrent published entries preserved.

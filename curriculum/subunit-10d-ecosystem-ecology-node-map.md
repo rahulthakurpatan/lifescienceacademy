@@ -101,3 +101,9 @@ Investigate ecosystem structure and functioning through biological productivity,
 ## Publication checkpoint — 2026-11-29 — 10.D.01
 
 - [Chapter](../ecosystem-structure-function-and-functional-organisation.html) and [publication audit](qa/10.D.01-publication-audit.md). Deployment/live verification pending.
+
+### Publication checkpoint — 2026-11-29 — 10.D.05
+
+- [10.D.05 — Water Cycling and Comparative Ecosystems of India](../water-cycling-and-comparative-ecosystems-of-india.html) — published on main, deployment and live verification pending.
+- Academic QA: 13,902 teaching words; 12 SVGs; 2 tables; 8 worked examples; 55 explained questions (24 B, 26 C, 5 other); 95/100 internal quality score. [Audit](qa/10.D.05-publication-audit.md).
+- Academy: 510/723; Unit 10: 20/49; Subunit 10.D: 4/6. Next unpublished in subunit: 10.D.04 — Nitrogen, Phosphorus and Mineral Cycling. Concurrent published entries preserved.

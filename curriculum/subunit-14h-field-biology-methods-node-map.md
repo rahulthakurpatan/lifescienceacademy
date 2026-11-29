@@ -90,3 +90,10 @@ Develop field sampling and observation literacy for plant and animal populations
 - [14.H.01 — Field Study Design and Ecological Sampling](https://rahulthakurpatan.github.io/lifescienceacademy/field-study-design-and-ecological-sampling.html) — production source publication; Pages/live verification separate.
 - 14,297 genuine teaching words; 11 SVGs (2 graphs), 3 tables, 55 explained questions (20 B/30 C/5 other), 16 misconceptions, 12 recall prompts, 9 references, 30 numerical checks; internal static QA 95/100.
 - Reconciled source progress: Academy 583/723; Unit 14 44/60; Subunit 14.H 3/5. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.H 14.H.03. Audit: `curriculum/qa/14.H.01-publication-audit.md`.
+
+
+## Publication record — 14.H.05 (2026-11-29)
+
+- [14.H.05 — Habitat Characterisation, Remote Sensing and GIS](https://rahulthakurpatan.github.io/lifescienceacademy/habitat-characterisation-remote-sensing-and-gis.html) — source publication; Pages/live verification separate.
+- 14,804 genuine lexical teaching words (14,707 whitespace words); 10 SVGs including 2 graphs, 3 tables, 10 labelled worked examples, 50 explained original questions (20 B/25 C/5 other), 18 misconceptions, 17 recall prompts, 11 reference entries and 41 numerical checks; internal static QA 95/100.
+- Reconciled source progress: Academy 593/723; Unit 14 54/60; Subunit 14.H 4/5. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.H 14.H.03. Audit: `curriculum/qa/14.H.05-publication-audit.md`.

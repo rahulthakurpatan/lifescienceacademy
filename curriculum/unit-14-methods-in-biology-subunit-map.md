@@ -496,3 +496,10 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - [14.G.03 — ECG and Integrated Physiological Recording](https://rahulthakurpatan.github.io/lifescienceacademy/ecg-and-integrated-physiological-recording.html) — recovered validated working-branch chapter; production source publication; Pages/live verification separate.
 - 13,610 genuine teaching words, 13 SVGs (8 graphs), 4 tables, 8 worked examples, 50 explained questions (25 B/25 C), 15 misconceptions, 12 recall prompts, 11 references, 45 numerical checks recorded; internal static QA 95/100. Audit: `curriculum/qa/14.G.03-publication-audit.md`.
 - Reconciled source progress: Academy 591/723; Unit 14 52/60; Subunit 14.G 6/6 (complete). Next global 9.F.04; Unit 14 14.D.01; no pending node in 14.G.
+
+
+## Publication record — 14.H.05 (2026-11-29)
+
+- [14.H.05 — Habitat Characterisation, Remote Sensing and GIS](https://rahulthakurpatan.github.io/lifescienceacademy/habitat-characterisation-remote-sensing-and-gis.html) — source publication; Pages/live verification separate.
+- 14,804 genuine lexical teaching words (14,707 whitespace words); 10 SVGs including 2 graphs, 3 tables, 10 labelled worked examples, 50 explained original questions (20 B/25 C/5 other), 18 misconceptions, 17 recall prompts, 11 reference entries and 41 numerical checks; internal static QA 95/100.
+- Reconciled source progress: Academy 593/723; Unit 14 54/60; Subunit 14.H 4/5. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.H 14.H.03. Audit: `curriculum/qa/14.H.05-publication-audit.md`.

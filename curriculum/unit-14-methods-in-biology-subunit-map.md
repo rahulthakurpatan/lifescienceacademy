@@ -421,3 +421,10 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - 14,019 teaching words, 14 SVGs (6 graphs), 4 tables, at least 20 worked numerical examples, 55 explained questions (20 B/25 C/10 additional), 15 misconceptions, 12 recall prompts, 15 references; 24 numerical assertions; internal static QA 95/100.
 - Reconciled source snapshot: Academy 561/723; Unit 14 32/60; Subunit 14.F 4/6. Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.D.01 — Radioisotopes and Principles of Biological Tracing; 14.F: 14.F.02 — Light Microscopy and Contrast Methods.
 - Audit: `curriculum/qa/14.F.03-publication-audit.md`.
+
+
+## Publication record — 14.G.02 (2026-11-29)
+
+- [14.G.02 — Patch-Clamp Recording and Ion Channel Analysis](https://rahulthakurpatan.github.io/lifescienceacademy/patch-clamp-recording-and-ion-channel-analysis.html) — production source publication; Pages/live verification separate.
+- 13,482 genuine teaching words, 12 SVGs (8 graphs), 4 tables, 8 worked examples, 50 explained questions (25 B/25 C), 15 misconceptions, 12 recall, 12 references, 30 numerical assertions; internal static QA 95/100.
+- Reconciled source progress: Academy 562/723; Unit 14 33/60; Subunit 14.G 2/6. Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.D.01 — Radioisotopes and Principles of Biological Tracing; Subunit 14.G: 14.G.03 — ECG and Integrated Physiological Recording. Audit: `curriculum/qa/14.G.02-publication-audit.md`.

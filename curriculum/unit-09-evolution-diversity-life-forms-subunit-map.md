@@ -56,7 +56,7 @@ Compare the structural, evolutionary and metabolic diversity of bacteria and arc
 - 9.C.03 — **[Microbial Metabolic Diversity and Ecological Roles](../microbial-metabolic-diversity-and-ecological-roles.html):** Relate microbial nutritional and metabolic strategies to nitrogen and sulfur transformations, methanogenesis, decomposition, symbiosis and biogeochemical cycling.
 - 9.C.04 — **[Virus Structure, Diversity and Classification](../virus-structure-diversity-and-classification.html):** Compare viral genomes, capsid and envelope organisation, bacteriophages, Baltimore groups and ICTV taxonomy, distinguishing viruses from viroids, satellite agents and prions.
 - 9.C.05 — **[Viral Replication and Evolutionary Impact](../viral-replication-and-evolutionary-impact.html):** Trace attachment, entry, genome expression, replication, assembly and release, comparing lytic and lysogenic cycles, retroviruses, viral variation and effects on host evolution and ecosystems.
-- 9.C.06 — **Economic, Agricultural and Medical Importance of Microorganisms:** Connect beneficial and harmful microbes with fermentation, biofertilisers, antibiotics, bioremediation, spoilage and representative pathogens of humans, domestic animals and crops.
+- 9.C.06 — **[Economic, Agricultural and Medical Importance of Microorganisms](../economic-agricultural-and-medical-importance-of-microorganisms.html):** Connect beneficial and harmful microbes with fermentation, biofertilisers, antibiotics, bioremediation, spoilage and representative pathogens of humans, domestic animals and crops.
 
 ### 9.D — Protists
 
@@ -420,3 +420,11 @@ Published source: [Origin of Land Plants and Diversity of Bryophytes](../origin-
 - Saved academic QA: 14,204 genuine teaching words; 14 SVGs (1 graph); 3 tables; 7 worked examples; 54 explained questions (24 B, 24 C, 6 SET); 22 misconceptions; 16 active recall prompts; 15 references; internal gate 95/100.
 - Repository integration: Academy 488/723; Unit 09 37/43; Subunit 9.G 6/7. Next subunit node: 9.G.06 — Avian and Mammalian Diversity and Evolutionary Specialisations. Earliest unpublished Unit 09 node: 9.A.07. Concurrent publications preserved.
 - Audit: [saved-HTML and review record](qa/9.G.04-publication-audit.md). Pages deployment/live verification pending at publication.
+
+
+## Publication checkpoint — 2026-11-29 — 9.C.06
+
+- [9.C.06 — Economic, Agricultural and Medical Importance of Microorganisms](https://rahulthakurpatan.github.io/lifescienceacademy/economic-agricultural-and-medical-importance-of-microorganisms.html) — production source publication; Pages/live verification pending.
+- 14,219 genuine teaching words; 139 unique teaching paragraphs; 12 SVGs (2 graphs); 4 tables; 54 explained questions (22 B, 27 C, 5 SET); 15 misconceptions; 12 recall prompts; 21 references; internal gate 95/100.
+- Reconciled source progress: Academy 489/723; Unit 09 38/43; Subunit 9.C 6/6 (source complete). Earliest unpublished Unit 09: 9.A.07 — Primate and Human Evolution. Concurrent publications preserved.
+- Audit: `curriculum/qa/9.C.06-publication-audit.md`.

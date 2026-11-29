@@ -132,3 +132,11 @@ Compare the structural, evolutionary and metabolic diversity of bacteria and arc
 - 13,945 qualifying teaching words; 166 paragraphs; 13 SVGs (1 graph), 4 tables; 55 explained questions (25 B, 25 C, 5 SET), 20 misconceptions, 14 recall prompts, 18 references; internal static QA 95/100.
 - Reconciled source progress: Academy 465/723; Unit 09 14/43; Subunit 9.C 5/6. Earliest pending in 9.C: 9.C.06 — Economic, Agricultural and Medical Importance of Microorganisms.
 - Audit: `curriculum/qa/9.C.01-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-29 — 9.C.06
+
+- [9.C.06 — Economic, Agricultural and Medical Importance of Microorganisms](https://rahulthakurpatan.github.io/lifescienceacademy/economic-agricultural-and-medical-importance-of-microorganisms.html) — production source publication; Pages/live verification pending.
+- 14,219 genuine teaching words; 139 unique teaching paragraphs; 12 SVGs (2 graphs); 4 tables; 54 explained questions (22 B, 27 C, 5 SET); 15 misconceptions; 12 recall prompts; 21 references; internal gate 95/100.
+- Reconciled source progress: Academy 489/723; Unit 09 38/43; Subunit 9.C 6/6 (source complete). Earliest unpublished Unit 09: 9.A.07 — Primate and Human Evolution. Concurrent publications preserved.
+- Audit: `curriculum/qa/9.C.06-publication-audit.md`.

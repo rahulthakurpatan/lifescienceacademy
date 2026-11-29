@@ -228,4 +228,4 @@ Organism–environment relations → population dynamics → community interacti
 
 - [10.A.01 — Foundations and Levels of Ecological Organisation](../foundations-and-levels-of-ecological-organisation.html): production chapter; Pages/live verification pending.
 - Academic QA: 95/100; 13,911 genuine teaching words; 12 SVGs; 52 questions (22 B, 24 C, 6 SET); 18 misconceptions; 14 recall prompts. [Audit](qa/10.A.01-publication-audit.md).
-- Academy 493/723; Unit 10 3/49; Subunit 10.A 3/5. All concurrent publications preserved. Next Unit 10.A node 10.A.03 — Habitat and Ecological Niche (planned).
+- Academy 493/723; Unit 10 3/49; Subunit 10.A 3/5. All concurrent publications preserved. Next Unit 10.A node 10.A.03 — Habitat, Ecological Niche and Resource Utilisation (planned).

@@ -66,7 +66,7 @@ Explore the diverse eukaryotic lineages traditionally grouped as protists, compa
 - 9.D.02 — **[Green Algae, Red Algae and Primary Plastid Lineages](../green-algae-red-algae-and-primary-plastid-lineages.html):** Compare chlorophytes, streptophyte algae, red algae and glaucophytes through pigments, storage products, thallus organisation, reproduction and relationships with land plants.
 - 9.D.03 — **[Diatoms, Brown Algae and Other Photosynthetic Protists](../diatoms-brown-algae-and-other-photosynthetic-protists.html):** Explore stramenopile algae, diatoms, brown algae, dinoflagellates, euglenids, haptophytes and cryptophytes, relating plastid diversity and life cycles to aquatic productivity and blooms.
 - 9.D.04 — **[Protozoan Diversity, Life Cycles and Parasitism](../protozoan-diversity-life-cycles-and-parasitism.html):** Compare amoeboid, ciliate, kinetoplastid, apicomplexan and diplomonad diversity, examining locomotion, reproduction and representative free-living and parasitic life cycles.
-- 9.D.05 — **Slime Molds, Water Molds and Protist Ecology:** Compare cellular and plasmodial slime molds with oomycetes, explaining developmental life cycles, decomposition, aquatic food webs, symbiosis and agricultural significance.
+- 9.D.05 — **[Slime Molds, Water Molds and Protist Ecology](../slime-molds-water-molds-and-protist-ecology.html):** Compare cellular and plasmodial slime molds with oomycetes, explaining developmental life cycles, decomposition, aquatic food webs, symbiosis and agricultural significance.
 
 ### 9.E — Fungi
 
@@ -435,3 +435,11 @@ Published source: [Origin of Land Plants and Diversity of Bryophytes](../origin-
 - Saved academic QA: 14,334 genuine teaching words; 12 SVGs (1 graph); 3 tables; 7 worked examples; 50 explained questions (22 B, 22 C, 6 SET); 18 misconceptions; 12 recall prompts; 13 references; internal gate 95/100.
 - Repository integration: Academy 490/723; Unit 09 39/43; Subunit 9.G 7/7 (source complete). Earliest unpublished Unit 09 node: 9.A.07 — Primate and Human Evolution. All prior published menu entries and sitemap entries preserved.
 - Audit: [saved-HTML and review record](qa/9.G.06-publication-audit.md). Pages deployment/live verification pending at publication.
+
+
+## Publication checkpoint — 2026-11-29 — 9.D.05
+
+- [9.D.05 — Slime Molds, Water Molds and Protist Ecology](https://rahulthakurpatan.github.io/lifescienceacademy/slime-molds-water-molds-and-protist-ecology.html) — production source publication; Pages/live verification pending.
+- 14,409 teaching words; 155 unique paragraphs; 13 original SVGs (1 graph), 4 tables; 52 explained questions (20 B, 22 C, 10 SET/integrated); 15 misconceptions; 12 recall prompts; 16 references; static internal QA 95/100.
+- Reconciled source progress: Academy 511/723; Unit 09 40/43; Subunit 9.D 5/5 (complete). Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution.
+- Audit: `curriculum/qa/9.D.05-publication-audit.md`.

@@ -56,7 +56,7 @@ Explore the diverse eukaryotic lineages traditionally grouped as protists, compa
 
 **Progression:** Build on 9.D.03. Prepare 9.D.05.
 
-### 9.D.05 — Slime Molds, Water Molds and Protist Ecology
+### 9.D.05 — [Slime Molds, Water Molds and Protist Ecology](../slime-molds-water-molds-and-protist-ecology.html)
 
 **Student-facing description:** Compare cellular and plasmodial slime molds with oomycetes, explaining developmental life cycles, decomposition, aquatic food webs, symbiosis and agricultural significance.
 
@@ -113,3 +113,11 @@ Explore the diverse eukaryotic lineages traditionally grouped as protists, compa
 - 14,113 teaching words; 159 distinct paragraphs; 15 original SVGs (1 graph); 4 tables; 9 worked quantitative examples; 52 explained questions (22 B, 22 C, 8 integrated/SET); 16 misconceptions; 12 recall prompts; 15 references; internal static QA 95/100.
 - Reconciled source progress: Academy 471/723; Unit 09 20/43; Subunit 9.D 4/5. Concurrent publications preserved. Earliest pending Unit 09: 9.A.07; earliest pending 9.D: 9.D.05 — Slime Molds, Water Molds and Protist Ecology.
 - Audit: `curriculum/qa/9.D.02-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-29 — 9.D.05
+
+- [9.D.05 — Slime Molds, Water Molds and Protist Ecology](https://rahulthakurpatan.github.io/lifescienceacademy/slime-molds-water-molds-and-protist-ecology.html) — production source publication; Pages/live verification pending.
+- 14,409 teaching words; 155 unique paragraphs; 13 original SVGs (1 graph), 4 tables; 52 explained questions (20 B, 22 C, 10 SET/integrated); 15 misconceptions; 12 recall prompts; 16 references; static internal QA 95/100.
+- Reconciled source progress: Academy 511/723; Unit 09 40/43; Subunit 9.D 5/5 (complete). Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution.
+- Audit: `curriculum/qa/9.D.05-publication-audit.md`.

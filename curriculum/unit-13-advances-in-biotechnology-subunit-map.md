@@ -200,3 +200,8 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 - [13.A.01 — Foundations of Recombinant DNA and Molecular Cloning](../foundations-of-recombinant-dna-and-molecular-cloning.html) — production publication; deployment/live verification pending.
 - [Publication audit](qa/13.A.01-publication-audit.md): 14,527 genuine teaching words, 14 SVGs (1 graph), 4 tables, 8 worked examples, 52 explained questions (24 B, 28 C), 15 misconceptions, 10 recall prompts; internal QA 95/100.
 - Academy 602/723; Unit 13 4/40; Subunit 13.A 1/7. Next unpublished Unit 13 and Subunit 13.A: 13.A.02 — Genomic and cDNA Libraries and Gene Retrieval. Global next: 9.F.04 — Angiosperm Diversity and Evolutionary Classification. Concurrent publications preserved.
+
+## Publication checkpoint — 2026-11-29 — 13.B.05
+- [13.B.05 — Cell Therapy and Stem Cell Technology](../cell-therapy-and-stem-cell-technology.html) — production publication; deployment/live verification pending.
+- [Publication audit](qa/13.B.05-publication-audit.md): 14,059 teaching words; 12 original SVGs (4 graphs); 6 tables; 50 explained questions (25 B, 25 C); 18 misconceptions; 14 recall prompts; 17 references; internal QA 95/100.
+- Academy 603/723; Unit 13 5/40; Subunit 13.B 3/8. Next unpublished subunit node: 13.B.01 — Applied Immunology and Transplantation Biology. Concurrent publications preserved.

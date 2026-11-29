@@ -123,3 +123,8 @@ Apply immunology, molecular medicine, regenerative biology, neural research and 
 - [13.B.02 — Vaccines, Adjuvants and Immunodiagnostics](../vaccines-adjuvants-and-immunodiagnostics.html) — production publication; deployment/live verification pending.
 - [Publication audit](qa/13.B.02-publication-audit.md): 13,790 lexical teaching words (13,728 whitespace-delimited); 15 original SVGs (3 graphs); 6 tables; 14 worked numerical examples; 55 explained questions (24 B, 29 C, 2 other); 15 misconceptions; 12 recall prompts; 18 references; 33 numerical checks; internal QA 95/100.
 - Academy 599/723; Unit 13 1/40; Subunit 13.B 1/8. Next unpublished subunit node: 13.B.01 — Applied Immunology and Transplantation Biology. Concurrent publications preserved.
+
+## Publication checkpoint — 2026-11-29 — 13.B.05
+- [13.B.05 — Cell Therapy and Stem Cell Technology](../cell-therapy-and-stem-cell-technology.html) — production publication; deployment/live verification pending.
+- [Publication audit](qa/13.B.05-publication-audit.md): 14,059 teaching words; 12 original SVGs (4 graphs); 6 tables; 50 explained questions (25 B, 25 C); 18 misconceptions; 14 recall prompts; 17 references; internal QA 95/100.
+- Academy 603/723; Unit 13 5/40; Subunit 13.B 3/8. Next unpublished subunit node: 13.B.01 — Applied Immunology and Transplantation Biology. Concurrent publications preserved.

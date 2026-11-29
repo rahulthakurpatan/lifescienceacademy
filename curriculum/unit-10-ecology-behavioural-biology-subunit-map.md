@@ -359,4 +359,4 @@ Organism–environment relations → population dynamics → community interacti
 
 - [10.G.02 — Seed Gene Banks and Climate-Resilient Germplasm Conservation](../seed-gene-banks-and-climate-resilient-germplasm-conservation.html) — published on main; deployment/live verification pending.
 - [Publication audit](qa/10.G.02-publication-audit.md): 14,845 teaching words; 12 SVGs; 56 explained questions (26 B, 26 C, 4 other); internal QA 95/100.
-- Academy 528/723; Unit 10 37/49; Subunit 10.G 1/5. Next unpublished subunit node: 10.G.01 — Agricultural Biodiversity and Plant Genetic Resources. Prior publications preserved.
+- Academy 528/723; Unit 10 37/49; Subunit 10.G 2/5 at publication. Next unpublished subunit node at publication: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture. Concurrent 10.G.01 publication preserved.

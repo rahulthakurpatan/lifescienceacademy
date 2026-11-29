@@ -178,3 +178,7 @@ Biological data and database records → sequence comparison and search → gene
 ## Publication record — 2026-11-30
 
 - 11.D.06 — [Molecular Dynamics Analysis and Model Validation](../molecular-dynamics-analysis-and-model-validation.html): academically reviewed, saved-HTML gate passed; production publication record, deployment and live verification pending. See [saved-HTML QA](qa/11.D.06-publication-audit.md).
+
+## Publication record — 2026-11-30
+
+- 11.E.02 — [Protein Structure Classification, Comparison and Alignment](../protein-structure-classification-comparison-and-alignment.html): academically reviewed; [saved-HTML QA](qa/11.E.02-publication-audit.md). Production deployment and live verification remain separate. Subunit 11.E: 3/6 linked chapters after integration.

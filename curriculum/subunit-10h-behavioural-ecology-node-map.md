@@ -49,6 +49,8 @@ Understand animal behaviour through its developmental, neural, ecological and ev
 
 ### 10.H.04 — Animal Communication, Conflict and Territorial Behaviour
 
+**Published chapter:** [Read 10.H.04](../animal-communication-conflict-and-territorial-behaviour.html).
+
 **Student-facing description:** Compare visual, acoustic, chemical, tactile and electrical signals, honesty and deception, bee dances, dominance, aggression, territories and evolutionary game theory.
 
 **Core scope:** Signal versus cue, sender/receiver and sensory ecology, multimodal communication, pheromones, signal reliability, costs and indices, deception and receiver responses, honeybee waggle dance orientation/distance context, dominance hierarchies, aggression, ritualisation, home range versus territory, resource defence, game payoffs, ESS and hawk–dove mixed equilibrium assumptions, frequency dependence.
@@ -106,3 +108,9 @@ Understand animal behaviour through its developmental, neural, ecological and ev
 - Preserve all approved topics; 5–7 nodes per subunit, balanced conceptual workload rather than forced equal word counts. Use cross-links for overlap and retain each chapter's distinct focus.
 - Unit 6/7 own detailed physiological adaptations and neural/hormonal mechanisms; Unit 8 owns inheritance and population-genetic foundations; Unit 9 owns evolutionary mechanisms, taxonomy and organismal diversity; Unit 11 owns computational algorithms; Unit 12/13 own specialist biotechnology and applied methods. Unit 10 owns ecological and behavioural inference, ecological models, conservation and governance.
 - Distinguish observation from causation, historical models from modern evidence, and current conservation/legal status from stable scientific principles. Recheck current primary policy sources before publication; no clinical, legal or unsafe field/laboratory procedural advice.
+
+
+## Publication checkpoint — 2026-11-29 — 10.H.04
+- [10.H.04 — Animal Communication, Conflict and Territorial Behaviour](../animal-communication-conflict-and-territorial-behaviour.html) — production publication package; Pages/live verification pending.
+- 14,186 teaching words; 12 original SVGs; 6 tables; 56 explained questions (24 B, 28 C, 4 other); 15 misconceptions; 10 recall prompts; 14 references; 20 numerical checks; internal QA 95/100. [Audit](qa/10.H.04-publication-audit.md).
+- Academy 527/723; Unit 10 36/49; Subunit 10.H 1/7. Next unpublished subunit node: 10.H.01.

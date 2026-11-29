@@ -133,3 +133,11 @@ Explore the origin and diversification of life, from prebiotic chemical evolutio
 - Reconciled source progress: Academy 457/723; Unit 09 6/43; Subunit 9.A 6/7. Preserved concurrent publications 9.A.02, 9.A.03, 9.A.04, 9.A.05, 9.A.06.
 - Earliest pending: 9.A.07 — Primate and Human Evolution.
 - Audit: `curriculum/qa/9.A.01-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-29 — 9.A.07
+
+- [9.A.07 — Primate and Human Evolution](https://rahulthakurpatan.github.io/lifescienceacademy/primate-and-human-evolution.html) — source publication; Pages/live verification pending.
+- 14,756 teaching words; 106 unique paragraphs; 11 SVGs (2 graphs), 5 tables; 50 explained questions (20 B, 25 C, 5 SET), 16 misconceptions, 14 recall prompts, 25 references; internal static QA 95/100.
+- Reconciled source progress: Academy 533/723; Unit 09 41/43; Subunit 9.A 7/7 (source complete). Next pending 9.F.04 — Angiosperm Diversity and Evolutionary Classification.
+- Audit: `curriculum/qa/9.A.07-publication-audit.md`.

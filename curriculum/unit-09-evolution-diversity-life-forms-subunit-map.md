@@ -443,3 +443,11 @@ Published source: [Origin of Land Plants and Diversity of Bryophytes](../origin-
 - 14,409 teaching words; 155 unique paragraphs; 13 original SVGs (1 graph), 4 tables; 52 explained questions (20 B, 22 C, 10 SET/integrated); 15 misconceptions; 12 recall prompts; 16 references; static internal QA 95/100.
 - Reconciled source progress: Academy 511/723; Unit 09 40/43; Subunit 9.D 5/5 (complete). Earliest pending Unit 09: 9.A.07 — Primate and Human Evolution.
 - Audit: `curriculum/qa/9.D.05-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-11-29 — 9.A.07
+
+- [9.A.07 — Primate and Human Evolution](https://rahulthakurpatan.github.io/lifescienceacademy/primate-and-human-evolution.html) — source publication; Pages/live verification pending.
+- 14,756 teaching words; 106 unique paragraphs; 11 SVGs (2 graphs), 5 tables; 50 explained questions (20 B, 25 C, 5 SET), 16 misconceptions, 14 recall prompts, 25 references; internal static QA 95/100.
+- Reconciled source progress: Academy 533/723; Unit 09 41/43; Subunit 9.A 7/7 (source complete). Next pending 9.F.04 — Angiosperm Diversity and Evolutionary Classification.
+- Audit: `curriculum/qa/9.A.07-publication-audit.md`.

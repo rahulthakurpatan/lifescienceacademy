@@ -1,29 +1,46 @@
 {
   "node": "12.B.06",
   "branch": "draft/12-b-06-mass-transfer-20261130",
-  "status": "DRAFT — quality gate not yet approved",
+  "status": "COMMITTED TO WORKING BRANCH — production gate not passed",
   "metrics": {
-    "teaching_words": 13988,
-    "svg_count": 13,
+    "words": 13988,
+    "svg": 13,
     "questions": 50,
     "part_b": 20,
     "part_c": 20,
     "other": 10,
     "misconceptions": 18,
     "recall": 14,
-    "worked_examples": 8,
-    "references": 8,
-    "tables": 3,
+    "examples": 8,
+    "tables": 4,
+    "refs": 8,
+    "answer_mismatch": 0,
+    "answer_distribution": {
+      "A": 13,
+      "B": 12,
+      "C": 12,
+      "D": 13
+    },
     "duplicate_ids": [],
-    "broken_anchors": [],
-    "duplicate_paragraphs": 0,
-    "answers": 50
+    "bad_anchors": [],
+    "duplicate_paragraphs": 0
+  },
+  "checks": {
+    "planar": 0.000008,
+    "variance": 9.999999999999999e-10,
+    "film_ratio": 1.0526315789473684,
+    "dimensionless": 0.00001,
+    "area": 120,
+    "stage": 0.0325,
+    "time": 34.657359027997266,
+    "volumetric": 0.014384103622589045,
+    "absorber_bottom": -0.008999999999999994,
+    "second_uptake": 5
   },
   "syllabus": {
-    "version": "Revised 21 January 2026, December 2026 cycle",
+    "version": "Revised 21 January 2026, intended December 2026 cycle",
     "source": "https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf",
     "page": 13,
-    "unit": "12.B",
     "scope_map": [
       [
         "Molecular diffusion and diffusivity",
@@ -61,16 +78,18 @@
         "Profile and measurement interpretation",
         "evidence, examples"
       ]
-    ]
+    ],
+    "mp_set": "Legacy 2024 syllabus catalog verified at NDLI; underlying syllabus not fully inspected. No standalone legacy engineering unit claimed."
   },
   "review": {
-    "scientific": "Internal formula and worked-example checks underway; no final pass asserted.",
-    "editorial": "Redundancy trimmed and misleading diagram geometry corrected; browser/mobile and accessibility runtime review outstanding."
+    "scientific": "Reviewed formula signs, units, derivations, 50 answer blocks and numerical results; corrected ambiguous Part C stem and strengthened 12 applied questions. Not an external peer review.",
+    "editorial": "Trimmed repeated explanations, inspected heading/anchor hierarchy, expanded misconceptions, added illustrative data table and answer-position distribution. Static review only; browser rendering unavailable."
   },
-  "publication_blockers": [
-    "Full academic answer-by-answer and rendered reader review not complete",
-    "Full official SET reconciliation outstanding",
-    "Progress checkpoint file retrieval returned empty; shared integration untouched",
-    "No supported 95/100 score assigned"
-  ]
+  "blockers": [
+    "No supported final 95/100 rating",
+    "Browser rendering, mobile and interactive controls not verified; raw URL unavailable from browser-test environment",
+    "Full MP SET syllabus comparison still not independently complete",
+    "Progress checkpoint recovered through Git blob, quality_hold false; production integration intentionally unchanged pending mandatory quality gate"
+  ],
+  "publication": "No production publication or deployment attempted for target."
 }

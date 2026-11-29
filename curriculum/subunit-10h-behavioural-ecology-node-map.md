@@ -19,6 +19,8 @@ Understand animal behaviour through its developmental, neural, ecological and ev
 
 ### 10.H.01 — Foundations, Development and Methods of Studying Animal Behaviour
 
+**Published chapter:** [Read 10.H.01](../foundations-development-and-methods-of-studying-animal-behaviour.html).
+
 **Student-facing description:** Distinguish proximate and ultimate explanations using Tinbergen's four questions, innate and learned behaviour, fixed action patterns, sign stimuli, ethograms and sampling methods.
 
 **Core scope:** Ethology and behavioural ecology, causation, ontogeny, adaptive function and phylogeny, innate/learned interaction and developmental plasticity, fixed/modal action patterns, sign/releasing stimuli and supernormal stimuli, sensitive periods, ethograms, focal, scan and all-occurrence sampling, observation bias, experimental controls and ethical study design, classical Lorenz/Tinbergen examples with limitations.
@@ -114,3 +116,9 @@ Understand animal behaviour through its developmental, neural, ecological and ev
 - [10.H.04 — Animal Communication, Conflict and Territorial Behaviour](../animal-communication-conflict-and-territorial-behaviour.html) — production publication; Pages/live verification pending.
 - 14,186 teaching words; 12 original SVGs; 6 tables; 56 explained questions (24 B, 28 C, 4 other); 15 misconceptions; 10 recall prompts; 14 references; 20 numerical checks; internal QA 95/100. [Audit](qa/10.H.04-publication-audit.md).
 - Academy 531/723; Unit 10 40/49; Subunit 10.H 2/7. Next unpublished subunit node: 10.H.01. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.H.01
+- [10.H.01 — Foundations, Development and Methods of Studying Animal Behaviour](../foundations-development-and-methods-of-studying-animal-behaviour.html) — production publication; Pages/live verification pending.
+- 14,022 teaching words; 13 SVGs; 9 tables; 55 explained questions (25 B, 25 C, 5 other); 20 misconceptions; 15 recall prompts; 10 references; internal QA 95/100. [Audit](qa/10.H.01-publication-audit.md).
+- Academy 532/723; Unit 10 41/49; Subunit 10.H 3/7. Next unpublished subunit node: 10.H.02. Concurrent publications preserved.

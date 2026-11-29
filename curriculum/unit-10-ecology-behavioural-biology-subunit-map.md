@@ -366,3 +366,9 @@ Organism–environment relations → population dynamics → community interacti
 - [10.G.04 — Biological Diversity Act 2002 and Biodiversity Governance in India](../biological-diversity-act-2002-and-biodiversity-governance-in-india.html) — published on main, deployment/live verification pending.
 - [Publication audit](qa/10.G.04-publication-audit.md): 14,141 teaching words; 12 SVGs; 52 explained questions (24 B, 24 C, 4 other); internal QA 95/100.
 - Academy 530/723; Unit 10 39/49; Subunit 10.G 3/5. Next unpublished subunit node: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.H.01
+- [10.H.01 — Foundations, Development and Methods of Studying Animal Behaviour](../foundations-development-and-methods-of-studying-animal-behaviour.html) — production publication; Pages/live verification pending.
+- 14,022 teaching words; 13 SVGs; 9 tables; 55 explained questions (25 B, 25 C, 5 other); 20 misconceptions; 15 recall prompts; 10 references; internal QA 95/100. [Audit](qa/10.H.01-publication-audit.md).
+- Academy 532/723; Unit 10 41/49; Subunit 10.H 3/7. Next unpublished subunit node: 10.H.02. Concurrent publications preserved.

@@ -1,0 +1,436 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="Learn Western blotting, protein transfer, antibody detection, loading controls, quantitative interpretation, immunoprecipitation and co-IP evidence."><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/western-blotting-and-immunoprecipitation.html"><title>Western Blotting and Immunoprecipitation | CSIR-NET Life Sciences | Life Science Academy</title><style>
+    .exam-question { border-bottom: 1px solid var(--border); padding: 0.8em 0 1.2em; } .exam-question details { background: var(--panel); border-radius: 10px; padding: 0.65em 0.9em; } .exam-question summary { cursor: pointer; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: .84em; } .source-note { color: var(--muted); } .figure-panel svg { overflow: visible; }
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+.article-content svg{width:100%;height:auto;max-width:640px;display:block;margin:auto}.article-content figure{margin:1.5rem 0;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:12px}.article-content figcaption{font-size:.9rem;line-height:1.55}.table-wrap{overflow-x:auto}.article-content .question,.article-content .misconception{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:1rem;margin:1rem 0}.article-content table{width:100%;border-collapse:collapse}.article-content th,.article-content td{padding:.5rem;border:1px solid var(--border)}.article-content caption{font-weight:700;text-align:left;padding:.5rem}.article-content a{overflow-wrap:anywhere}.node-navigation span{color:var(--muted);padding:.5rem}.article-content summary{cursor:pointer}.article-content .question,.article-content .trap{background:var(--panel);border:1px solid var(--border);padding:1rem;margin:1rem 0;border-radius:12px}.article-content .answer{border-top:1px solid var(--border);padding-top:.5rem}.article-content .figure-panel svg{width:100%;max-width:720px}.article-content .figure-panel{overflow-x:auto}.article-content .figure-panel svg text{font-family:system-ui,sans-serif}.article-content .table-scroll table{min-width:360px}.article-content figure{margin:1.5em 0;padding:1em;border:1px solid var(--border);border-radius:12px}.article-content figure svg{width:100%;height:auto;display:block}.article-content figcaption{font-size:.85em;color:var(--muted)}.article-content dt{margin-top:1em}.article-content dd{margin-left:0}.diagram-zoom{margin:.5rem 0;padding:.4rem .8rem;border:1px solid var(--border);background:var(--panel);color:var(--ink);border-radius:6px;cursor:pointer}
+</style></head><body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="./">Home</a><span>›</span><span>Study Notes</span><span>›</span><span>Unit 14</span><span>›</span><span>Sub-unit 14.E</span><span>›</span><strong>Node 03</strong>
+    </nav>
+    <div class="overview">
+      <div class="meta-row"><span class="pill">Node 14.E.03</span><span>Unit 14 · CSIR-NET &amp; SET Life Sciences</span></div><h1>Western Blotting and Immunoprecipitation</h1><p class="subtitle">Protein separation, immunodetection, quantitative blot interpretation and antibody-based enrichment.</p>
+    </div>
+    
+    <div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous curriculum node: ELISA, Radioimmunoassay and Quantitative Immunodetection">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next curriculum node: Flow Cytometry and Fluorescence-Activated Cell Analysis">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page"><h2>On this page</h2><div class="toc-list"><a href="#foundation">The biological question: identifying a protein in a mixture</a><a href="#separation">Protein preparation, separation and molecular mass</a><a href="#transfer">Transfer to a membrane and transfer controls</a><a href="#recognition">Antibody recognition, blocking and signal generation</a><a href="#quantification">Quantitative Western blot interpretation</a><a href="#interpretation">Identity, molecular processing and troubleshooting</a><a href="#ip">Immunoprecipitation: selective molecular enrichment</a><a href="#coip">Co-immunoprecipitation and the evidence for association</a><a href="#references">References</a></div><p class="toc-hint">Jump directly to a section. Reading progress appears at the top of the screen.</p></aside><div class="note-wrap"><article data-node-id="14.E.03" class="reading-paper" aria-label="Western Blotting and Immunoprecipitation study notes"><div class="article-content" id="article"><section id="foundation"><h2>The biological question: identifying a protein in a mixture</h2><p class="teaching-prose">Consider two extracts of the same plant tissue, one collected before a light treatment and one afterwards. A researcher suspects that a regulatory protein becomes more abundant after treatment. A general protein assay can estimate the total mass of protein in each extract, but cannot tell which individual proteins contribute to that mass. Measuring messenger RNA provides useful information about gene expression, yet the amount of a protein depends on translation, degradation and cellular distribution as well as the abundance of the corresponding transcript. An antibody that recognises the regulatory protein offers a way to investigate the molecule itself. Western blotting combines this recognition with physical separation so that the investigator obtains information about both identity and apparent molecular mass.</p>
+<p class="teaching-prose">The term immunoblot describes detection of an immobilised antigen by an immunological reagent. In a conventional Western blot the proteins first migrate through a gel, then move onto a membrane while retaining their relative positions, and finally react with a suitable antibody. An image records where the detection reagent has accumulated. A dark band in a conventional chemiluminescent display or a bright band in a fluorescence display therefore represents a local signal, not a photograph of individual protein molecules. This distinction is essential when asking whether the protein is present, whether it is more abundant in one sample, or whether it has undergone molecular processing. Each conclusion requires a different combination of observations and controls.</p>
+<p class="teaching-prose">Immunoprecipitation, abbreviated IP, addresses a different problem. Instead of separating the entire protein mixture and identifying a target on a membrane, the investigator uses an antibody to enrich a selected antigen from a solution. Many unrelated components remain in the unbound fraction. In co-immunoprecipitation, abbreviated co-IP, the target acts as a bait and additional proteins associated with it can be examined in the recovered material. The two methods often work together: an IP enriches selected material, and a subsequent Western blot examines the bait or a suspected partner. The capture and detection antibodies need not be the same because a native protein in solution and a denatured protein on a membrane can present very different molecular surfaces.</p>
+<p class="teaching-prose">The word blot has a historical connection to the transfer of separated molecules to solid supports. Edwin Southern developed a DNA detection approach that gave Southern blotting its name; Northern blotting became associated with RNA detection, and Western blotting with protein detection. Towbin, Staehelin and Gordon reported electrophoretic transfer of proteins from polyacrylamide gels to nitrocellulose in 1979, showing that transferred material could be examined with immunological reagents. Burnette's 1981 paper used the name Western blotting. These historical studies established a broadly useful measurement strategy rather than a single universal set of conditions. In modern experiments fluorescent and enzyme-based labels commonly replace the radioactive detection used in some early methods. See the original papers in the references.</p>
+<p class="teaching-prose">The two techniques are complementary, not interchangeable. A Western blot of a whole extract showing two proteins in separate bands establishes neither binding nor functional cooperation. A co-IP in which both proteins are detected in a captured fraction supports association under the conditions of the experiment, but does not by itself prove direct contact inside a living cell. Learning to distinguish an observation from the conclusion it licenses is the central objective of this chapter.</p></section>
+<section id="separation"><h2>Protein preparation, separation and molecular mass</h2><p class="teaching-prose">A protein sample contains a population of molecules with diverse sizes, shapes, charges and solubilities. Before an antibody signal can be interpreted quantitatively, the sample must represent the biological material that the question concerns. A soluble extract may adequately represent cytosolic enzymes but underestimate integral membrane proteins. A nuclear preparation may be enriched in nuclear factors while retaining some cytoplasmic material. The term lysate refers to material released when cells or tissues are disrupted, not necessarily to every molecule originally present. Consequently, equal total protein in two extracts does not imply that equal numbers of cells contributed to them or that all cellular proteins were extracted equally.</p>
+<p class="teaching-prose">Protein degradation and enzymatic modification can continue after a sample is collected. Proteases can generate fragments and phosphatases can remove phosphate groups, obscuring the state that existed in the living material. When researchers compare conditions, they therefore seek equivalent handling and suitable preservation of the molecular feature of interest. The scientific principle is that a biological difference should not be confounded with a difference in collection, extraction or measurement. For example, a lower band representing a fragment could be authentic processing or degradation during sample preparation. Comparing sample integrity and using an independent antibody directed against another region helps distinguish these explanations.</p>
+<p class="teaching-prose">In sodium dodecyl sulfate polyacrylamide gel electrophoresis, or SDS-PAGE, the detergent SDS disrupts many noncovalent interactions and binds to polypeptides. Under ordinary denaturing conditions it tends to give different polypeptides broadly similar negative charge per unit mass. Migration through the gel then depends predominantly on molecular size because the polymer network impedes larger molecules more strongly. The electric field drives negatively charged SDS-protein complexes towards the positive electrode, called the anode. Smaller polypeptides usually travel farther in a given separation. This is an approximation, not an exact universal law: unusual detergent binding, hydrophobicity, glycosylation and residual structure can change migration.</p>
+<p class="teaching-prose">Reducing conditions introduce a separate chemical effect. Disulfide bonds are covalent links between cysteine residues and can join portions of the same polypeptide or different polypeptide chains. Detergent and heat can unfold many proteins without necessarily reducing those bonds. A reducing agent converts disulfides to thiols, permitting covalently linked subunits to separate. A protein made of two 35 kDa polypeptides connected by an intermolecular disulfide might migrate near 70 kDa in a nonreducing SDS gel and near 35 kDa in a reducing gel. If the two chains are held only by noncovalent contacts, denaturing SDS conditions can dissociate them even without a reducing agent. Native PAGE is different: charge, conformation and size jointly influence mobility, so its migration cannot generally be interpreted using a simple SDS mass calibration.</p>
+<p class="teaching-prose">A molecular mass marker contains molecules with assigned masses. It provides a migration reference, not an independent antibody-specific identity test. Within a suitable region of an SDS gel, a plot of the logarithm of molecular mass against relative migration can be approximately linear. Let relative mobility Rf be the distance travelled by a band divided by the distance travelled by the tracking dye from the same origin. Both distances use the same units, so Rf is dimensionless. If marker bands at Rf 0.30 and 0.60 correspond to 100 and 25 kDa, respectively, a band halfway between them at Rf 0.45 has an estimated mass of 50 kDa: log10 mass is halfway between 2.000 and 1.398, giving 1.699. Taking ten to that power yields 50. This is the geometric mean, not the arithmetic mean of 62.5. A gel's calibration should not be extrapolated far outside the marker range, and apparent molecular mass must not be treated as a sequence determination.</p>
+<p class="teaching-prose">The stacking and resolving regions in many discontinuous gel systems serve different functions. The stacking region concentrates migrating proteins into a comparatively narrow starting zone; the resolving region separates them according to their different mobilities. A narrow zone improves resolution because bands that start broad can overlap even when their average migration velocities differ. A denser resolving network generally favours separation of smaller proteins while making movement of very large molecules more difficult. The same principle explains why no gel is optimal for every molecular mass range. A student should reason from the size distribution and desired resolution rather than assume that the gel with the smallest pores is always superior.</p></section>
+<section id="transfer"><h2>Transfer to a membrane and transfer controls</h2><p class="teaching-prose">Gel electrophoresis establishes a spatial pattern. However, proteins embedded in a thick polymer network are inconvenient targets for antibodies: the large detection molecules must penetrate the matrix, and repeated staining can disturb the separated pattern. Transferring the proteins to a thin support provides a more accessible surface while retaining the two-dimensional lane and migration coordinates. This is the conceptual innovation of electroblotting. Transfer changes the location of the molecules, not the original identity of the bands.</p>
+<p class="teaching-prose">In a typical electrotransfer arrangement the gel and membrane touch each other between layers of supporting material. The electric field is directed through their thickness rather than down the length of the separation gel. For SDS-coated proteins that retain net negative charge, the membrane is placed on the anode side of the gel so that proteins migrate towards and encounter the membrane. Reversing the gel and membrane can direct the proteins away from the intended capture surface. An air bubble between the gel and membrane interrupts local contact and can produce a pale circular area in a total-protein stain or an immunoblot. An isolated blank region across multiple lanes therefore suggests a technical defect rather than simultaneous absence of numerous proteins.</p>
+<p class="teaching-prose">Nitrocellulose and polyvinylidene difluoride (PVDF) are two common protein-binding membranes. Both immobilise proteins largely through noncovalent surface interactions, although their handling and binding properties differ. Nitrocellulose is widely used for immunodetection but can be mechanically fragile; PVDF is mechanically robust and hydrophobic. Membrane pore size affects retention of small proteins. The correct membrane depends on the size of the analyte, the detection chemistry and the planned subsequent analysis. A greater nominal binding capacity cannot compensate for a failed transfer, an incompatible buffer or an unrecognisable epitope.</p>
+<p class="teaching-prose">Wet and semi-dry electrotransfer use different arrangements to maintain ionic conduction and physical contact. Wet transfer places the assembly in a buffer reservoir; semi-dry designs use buffer-containing layers close to the electrodes. Their relative suitability depends on the apparatus, protein mass range, and conditions selected. Large proteins can remain trapped in a gel when transfer is inadequate, whereas small proteins may pass through or fail to be retained. Changes to solvent composition can improve membrane retention while impairing the exit of larger proteins from the gel. The essential experimental trade-off is between release from the gel and capture at the receiving surface.</p>
+<p class="teaching-prose">A prestained marker can provide a quick indication of migration and transfer, but a marker is not a substitute for inspecting the transferred sample. A reversible total-protein stain can show whether lane-wide material arrived uniformly. Comparing a stain of the gel before transfer, the membrane after transfer, and residual material in the gel helps localise a problem to separation or transfer. If the membrane has little signal at high molecular masses while the post-transfer gel retains substantial material there, the evidence supports inefficient transfer of larger molecules. A target-specific absence cannot be inferred until transfer and antibody detection controls have been examined.</p>
+<p class="teaching-prose">Transfer efficiency can be thought of as a fraction t of the amount that was present in the gel and becomes immobilised at the corresponding membrane position. When two samples differ in t, their membrane signals can differ even if the gel originally contained the same amount of target. A lane-wide reference helps correct some overall loading or transfer variation, but cannot guarantee correction for selective loss of a particular molecular species. This is why an internal reference that transfers reproducibly in the relevant mass region can be informative alongside a membrane-wide stain.</p></section>
+<section id="recognition"><h2>Antibody recognition, blocking and signal generation</h2><p class="teaching-prose">A protein on a membrane exposes chemical features that an antibody may recognise. The particular region recognised by its antigen-binding site is an epitope. Some epitopes consist mainly of a contiguous amino acid sequence; others depend on residues brought together by protein folding. Denaturing electrophoresis often destroys conformational epitopes while exposing formerly buried linear ones. An antibody that works in an immunoprecipitation of a folded protein may therefore fail in a Western blot, and one that detects the unfolded protein may not capture its native counterpart. Validation is application-specific.</p>
+<p class="teaching-prose">The membrane has vacant binding sites in addition to sites occupied by transferred proteins. Antibodies and other detection reagents can adsorb nonspecifically to these areas. Blocking fills or masks many of the unoccupied sites with suitable material so that subsequent signal is concentrated at antigen-containing positions. Washing removes loosely associated reagents and reduces background. Neither blocking nor washing makes an intrinsically cross-reactive antibody specific. If the antibody recognises an unrelated protein with a similar epitope, a real antigen-antibody interaction can occur at the wrong target even when the surrounding membrane looks clean.</p>
+<p class="teaching-prose">Direct detection uses a labelled primary antibody that recognises the target. Indirect detection uses an unlabelled target-binding primary antibody followed by a labelled secondary antibody that recognises immunoglobulin from the host species of the primary reagent. The host species and antibody isotype matter because the secondary must bind the primary. For example, an anti-rabbit secondary is selected for a suitable rabbit primary, not merely because the sample was obtained from a rabbit. Several secondary antibody molecules can potentially associate with a primary reagent, and enzyme conjugates can produce many product molecules, increasing signal. This amplification increases sensitivity but also creates opportunities for nonlinearity and background.</p>
+<p class="teaching-prose">Horseradish peroxidase is a widely used enzyme label in chemiluminescent detection. A suitable substrate system generates light through chemical reactions catalysed by the enzyme, and the instrument records this emission. Fluorescent labels instead absorb excitation light and emit at a longer wavelength; spectrally distinct fluorophores can permit simultaneous detection of two targets if spectral separation and detection linearity are adequate. Chromogenic substrates generate a coloured product. These detection modes differ in signal kinetics, dynamic range and opportunities for multiplexing. Chemiluminescent signals can change over time after addition of substrate; fluorescent images can be affected by background fluorescence, spectral bleed-through and detector saturation.</p>
+<p class="teaching-prose">An antibody's affinity describes the strength of binding to a particular antigen under defined conditions, whereas selectivity concerns its preference for the desired antigen over competing molecules. Strong binding to a contaminant does not become useful merely because the affinity is high. In a simplified equilibrium model with one binding site, fractional occupancy equals free ligand concentration divided by the sum of that concentration and the dissociation constant. At ligand concentration equal to the dissociation constant, occupancy is one half. Real membrane assays may depart from this simple model because epitopes are immobilised, antibody molecules can be multivalent, and binding or washing may not reach equilibrium. The model is useful for understanding why signal does not increase without limit as antibody concentration rises; it is not a complete calibration equation for blot intensity.</p>
+<p class="teaching-prose">Polyclonal antibodies contain populations recognising several epitopes of an antigen, while a monoclonal reagent recognises one defined epitope specificity. Polyclonal reagents may retain detection when one epitope is masked but can produce additional bands; monoclonals may provide more consistent specificity yet lose detection if their epitope is absent or altered. Neither type guarantees a correct result. Independent antibodies directed at distinct parts of the same protein, an antigen-deficient sample, a suitably validated tagged form or an antibody-independent protein measurement can provide convergent evidence. The antibody validation framework of Uhlén and colleagues emphasises applying validation to the intended assay rather than assuming one successful application establishes all others.</p></section>
+<section id="quantification"><h2>Quantitative Western blot interpretation</h2><p class="teaching-prose">A blot image contains spatial information, intensity information and noise. The position of a band suggests apparent mass, its intensity reflects detected signal, and its width reflects separation and imaging characteristics. Densitometry converts an image region into a numerical measurement. For a fluorescence-like image where larger pixel values denote stronger signal, the background-corrected integrated density can be expressed as the sum of the pixels in the region minus the number of pixels multiplied by an estimate of local background per pixel. For a dark-on-light image the intensity convention must first be handled consistently. A narrow region can omit real signal, whereas an excessively wide region can include neighbouring bands. Equal-size regions with appropriate local background estimates are often useful when comparing similar bands.</p>
+<p class="teaching-prose">Suppose the integrated pixel intensity of a band is 15,000 arbitrary units over 100 pixels, and the estimated local background is 30 units per pixel. The corrected signal is 15,000 minus 3,000, or 12,000 units. Another band has raw intensity 18,000 over 100 pixels but a local background of 60 per pixel. Its corrected intensity is also 12,000. The raw brightness difference does not represent a difference in target signal in this example. Both values remain arbitrary instrumental units rather than concentrations or counts of molecules.</p>
+<p class="teaching-prose">The working approximation for comparative quantification is S = kM within a validated linear range, where S denotes corrected signal, M the membrane-associated mass of the target, and k a constant for the detection system. The approximation fails if binding sites, the substrate reaction or the detector approach saturation. Consider an illustrative dilution series containing 5, 10, 20 and 40 micrograms of total extract, with corrected target signals 100, 200, 400 and 510 arbitrary units. If the target fraction remains fixed, doubling sample mass should double target signal within the linear range. The final point falls far below the predicted 800 units. A comparison that includes the 40 microgram lane will compress true biological differences. Decreasing exposure can resolve detector saturation but cannot necessarily correct saturation that has already occurred at the membrane or antibody binding stage.</p>
+<p class="teaching-prose">Loading controls are references used to assess and adjust sample differences. Common examples include actin, tubulin and GAPDH, but each must be shown to be stable under the biological conditions and measured within its own linear range. A treatment affecting metabolism may alter GAPDH, a treatment affecting the cytoskeleton may alter actin or tubulin, and highly abundant proteins may saturate even when the target remains linear. A total-protein stain integrates a broader population of proteins and can provide a useful alternative for many questions. Neither approach defines absolute protein per cell unless that is the quantity the reference represents. The denominator must match the scientific question.</p>
+<p class="teaching-prose">For two lanes, define R = T/L, where T is the corrected target signal and L the corrected reference signal in that lane. Suppose control T = 240 and L = 120, giving R = 2.0. Treated T = 360 and L = 240, giving R = 1.5. The raw target band is 1.5 times stronger, yet the target relative to the reference is 1.5/2.0 = 0.75, a 25 percent decrease. The numerical correction changes the biological interpretation because the second lane also contains twice the reference signal. These ratios have meaning only if the references are appropriate and both signals are within the validated linear ranges. Dividing one saturated number by another cannot repair the measurement.</p>
+<p class="teaching-prose">For phosphorylation studies, antibodies to a phospho-specific epitope and to the total protein address different questions. The ratio of phospho-specific signal to total target signal estimates relative modification state under appropriate assay conditions; it does not directly measure absolute phosphorylation occupancy unless the different antibody responses are calibrated. If the phospho-band doubles while total target also doubles, a proportional change in modification state has not been demonstrated. Conversely, if the phospho-band remains constant while total protein decreases by half, the relative phosphorylation proxy doubles. Total-protein normalisation can help assess loading, but total target is the relevant denominator when asking about modification of that target.</p>
+<p class="teaching-prose">Biological replicates represent independent biological units, whereas technical replicates measure repeated observations of the same material. Repeated exposures of one membrane do not create new biological replicates. Calculate target-to-reference ratios for each valid independent sample before summarising the groups. Averaging raw numerators and denominators separately can weight samples differently, especially when reference intensities vary. Where multiple membranes are necessary, a common reference sample can help relate measurements across blots, but only under compatible calibration conditions. Reporting the complete data distribution and uncertainty is stronger than selecting a visually dramatic representative lane.</p></section>
+<section id="interpretation"><h2>Identity, molecular processing and troubleshooting</h2><p class="teaching-prose">A band at the predicted mass is a useful observation, not decisive proof of identity. Different proteins may have the same apparent mass, and a genuine target may migrate anomalously. Alternative splicing, proteolytic cleavage, glycosylation and other modifications can produce multiple authentic bands. Conversely, cross-reactivity and degradation can produce additional bands that do not represent biologically meaningful isoforms. A band that disappears in a genetically validated target-deficient sample provides stronger identity evidence, provided the biological manipulation has not indirectly removed an unrelated protein that the antibody recognises. Concordance between independent antibodies against different epitopes strengthens the interpretation.</p>
+<p class="teaching-prose">Consider a precursor protein with a predicted mass of 80 kDa and a cleavage product of 55 kDa. An antibody against the retained domain detects both bands in a tissue extract; an antibody against the removed segment detects only the precursor. After a treatment, the 80 kDa signal decreases and the 55 kDa signal increases. With stable loading and verified antibody recognition, the pattern is consistent with processing, but it does not by itself show that every molecule lost from the precursor became the product. New synthesis, differential degradation and changes in extraction may influence the two quantities. A time course and independent evidence about the cleavage site can distinguish competing explanations.</p>
+<p class="teaching-prose">Glycosylation can produce diffuse bands or migration shifts because heterogeneous carbohydrate structures add mass and affect migration. Phosphorylation adds a comparatively small chemical mass per site, although mobility shifts can occur in some proteins through altered properties or specialised separation. A large shift should not automatically be attributed to one phosphate. Ubiquitin conjugation can generate a ladder or smear of higher apparent mass, but aggregation or nonspecific staining can create similar patterns. An appropriate modification-specific assay, controlled comparison and independent target identification are required to make a molecular assignment.</p>
+<p class="teaching-prose">A blot with no detectable target signal is not automatically evidence that the target is absent. First determine whether a positive control containing the antigen gives a signal. If neither positive nor unknown sample yields a band, failed detection or transfer is plausible. If the positive control works, inspect whether the unknown material was extracted and loaded adequately, whether its epitope matches the antibody and whether the amount lies above the detection limit. A negative conclusion should be phrased relative to the assay's sensitivity. Absence of detectable signal and demonstrated absence of all molecules are fundamentally different claims.</p>
+<p class="teaching-prose">High uniform background suggests broadly distributed detector binding or detection chemistry rather than a single additional antigen. Discrete unexpected bands suggest cross-reactivity or actual molecular species; lane smearing can originate in overloaded, degraded or aggregated material or poor separation. Edge effects and local blank areas suggest nonuniform transfer or exposure. A troubleshooting decision should be based on the pattern across the entire membrane and independent controls, not a single symptom. Changing many variables together makes it difficult to identify the cause of improvement.</p>
+<p class="teaching-prose">Scientific image integrity is part of the validity of the measurement. Cropping may improve presentation, but relevant surrounding bands, markers and controls must remain available for interpretation. Any display adjustment must preserve the relative signals and avoid hiding inconvenient observations. Combining nonadjacent lanes without disclosure can create a false impression of direct comparison. Quantification should use suitable original unsaturated image data rather than a screenshot of a figure. An attractive image is not the same thing as an accurate measurement.</p></section>
+<section id="ip"><h2>Immunoprecipitation: selective molecular enrichment</h2><p class="teaching-prose">Immunoprecipitation uses a target-selective antibody to separate a component of a complex mixture from material that does not remain associated with the capture system. The classical meaning of precipitation relates to immune complexes that can form insoluble aggregates. In many modern analytical applications, solid beads provide a convenient physical support rather than relying on formation of a visible precipitate. The antigen is recovered because it is associated with the immobilised antibody, not because its intrinsic solubility suddenly changes.</p>
+<p class="teaching-prose">An immunoglobulin contains antigen-binding Fab regions and an Fc region. Protein A and Protein G, commonly used as antibody-binding reagents, recognise Fc regions of various immunoglobulins. Their binding depends on the species and subclass of the antibody. A support bearing Protein A, Protein G or a combination can therefore retain suitable antibodies while leaving their antigen-binding regions available. Alternatively, an antibody can be immobilised by other coupling chemistry. Magnetic and nonmagnetic supports provide different physical means of separating the bound fraction from the surrounding liquid. These physical choices do not change the fundamental requirement for selective antigen recognition.</p>
+<p class="teaching-prose">The conceptual workflow begins with an extract containing the target. A portion is retained as the input, representing the starting mixture. Target-specific antibody associates with accessible antigen, and the antibody-containing complexes are recovered on a support. Washing reduces loosely associated contaminants, and the retained fraction is examined by a downstream method such as electrophoresis and immunoblotting. The material that remains unbound is also informative because it can reveal whether the target was largely captured or remained in the supernatant. Enrichment and recovery are distinct: a recovered fraction can be very pure even when it contains only a small portion of the starting target.</p>
+<p class="teaching-prose">Specific capture is limited by the amount of antibody, accessibility of the epitope, affinity of antibody-antigen binding and capacity of the support. In a simplified mass-balance model, 100 arbitrary mass units of target in the input might yield 60 units recovered, 30 unbound and 10 lost during handling. The recovery is 60 percent, while depletion from the measured unbound fraction is 70 percent. Those values are not identical because depletion includes material that did not enter the final recovered fraction. If total protein in the initial mixture is 10,000 units and the recovered material contains 200 total units including the 60 target units, the target fraction rises from 1 percent to 30 percent, a 30-fold enrichment. Recovery still remains 60 percent. An examination question can ask separately for purity, enrichment or recovery.</p>
+<p class="teaching-prose">An isotype-matched irrelevant antibody control measures retention attributable to nonspecific interactions with the antibody and capture system rather than the intended recognition. A bead-only control measures retention by the support in the absence of the specific antibody. Neither is a perfect mimic of every nonspecific interaction, and both can be valuable. Input establishes that the target was present and detectable at the beginning. A target-deficient sample can test antibody-dependent specificity. In a successful capture, the specific fraction shows a target signal that exceeds appropriate negative controls. If the same target band is equally intense in the bead-only and specific IP fractions, the observed enrichment cannot confidently be assigned to target-specific recognition.</p>
+<p class="teaching-prose">A characteristic problem in IP followed by reducing SDS-PAGE is the appearance of the capture immunoglobulin's own polypeptide chains. Typical IgG heavy and light chains migrate near 50 and 25 kDa respectively, with variation between antibodies. If the secondary reagent recognises the capture antibody, these bands can obscure an antigen of similar mass. For example, a strong 50 kDa band in both irrelevant-IgG and specific-IP lanes may be antibody heavy chain rather than the bait. Comparing with a control containing capture antibody but no sample and using an assay that distinguishes detection antibody from capture antibody can resolve the ambiguity. The key is recognising the origin of the signal before drawing a biological conclusion.</p></section>
+<section id="coip"><h2>Co-immunoprecipitation and the evidence for association</h2><p class="teaching-prose">Many cell functions depend on molecular assemblies rather than isolated proteins. A regulatory enzyme can bind a substrate, an adaptor can bridge a receptor and an effector, and multiple subunits can form a stable complex. Co-IP examines whether a particular partner is recovered along with a specifically captured bait. For example, suppose protein A is a plant regulatory kinase and protein B is a candidate associated scaffold. Capture of A followed by Western blotting for B tests whether B is present in the material associated with A. Blotting for A itself confirms that bait capture occurred. Blotting the input for both proteins establishes that each was detectable before enrichment.</p>
+<p class="teaching-prose">The crucial condition is preservation of molecular associations during extraction and capture. Denaturation appropriate for the final SDS-PAGE step may disrupt the very noncovalent interactions that the capture is intended to examine. A native or relatively mild extraction seeks to balance solubilisation of proteins with retention of complexes. Interactions differ in stability: a strongly associated soluble assembly may survive extraction readily, whereas transient, membrane-dependent or weak associations may be lost. An antibody directed against an interaction interface can interfere with binding. Thus failure to co-recover a partner does not necessarily exclude association in the original cell.</p>
+<p class="teaching-prose">Co-IP also does not prove that two recovered proteins touch each other. If A binds C and C binds B, capture of A can recover B through C. A nucleic acid or other molecular component can bridge proteins; proteins may also join assemblies after cells have been disrupted. The appropriate claim from a controlled positive co-IP is that the proteins are associated in material recovered under the specified conditions. Direct molecular contact requires further evidence, such as a suitable experiment with independently purified proteins or a structural approach. Reciprocal capture of B followed by detection of A strengthens the association claim but can still recover an indirect complex.</p>
+<p class="teaching-prose">Compare two illustrative conditions. In untreated samples, bait IP signal is 200 and partner signal 80. In treated samples, bait IP signal is 400 and partner signal 160. The absolute recovered partner signal doubles, but the partner-to-bait ratio is 0.40 in both cases. The result does not by itself establish increased association per recovered bait. If bait input also doubled, increased bait abundance may account for the larger recovered signal. If the partner input independently increased, that change may influence association and nonspecific retention. To distinguish expression changes from complex recovery, examine input, recovered bait, recovered partner and negative controls together.</p>
+<p class="teaching-prose">The fraction of input represented in a gel lane matters when estimating recovery. Suppose an input lane represents 5 percent of the total starting extract and yields a corrected target signal of 50 units. A lane containing the entire recovered IP fraction gives 300 units. Under the assumption of matched linear detection and comparable matrix effects, the full input corresponds to 50/0.05 = 1,000 units; the recovered fraction represents 300/1,000 = 30 percent. Dividing 300 by 50 would incorrectly suggest 600 percent recovery. If only half of the recovered fraction was loaded, its full signal would correspond to 600 units and recovery would be 60 percent. Document lane fractions before calculating enrichment.</p>
+<p class="teaching-prose">Interpretation becomes stronger when changes are predicted in advance. If a treatment is expected to disrupt an adaptor-mediated assembly, the predicted pattern is normal recovery of the bait with decreased partner recovery relative to bait, provided partner expression is unchanged and controls remain low. If both bait and partner recovery decline, poor capture or loss of extractable bait remains plausible. If unrelated IgG also begins to recover the partner after treatment, increased nonspecific retention is another explanation. A well-designed experiment distinguishes these possibilities rather than using a single band as proof of a mechanism.</p>
+<p class="teaching-prose">Orthogonal methods interrogate related questions through different physical principles. An affinity pull-down using purified molecules can test association without all cellular components, though purification can alter folding or modification state. Yeast two-hybrid tests whether a reporter responds to association in its assay context. Microscopy can reveal spatial overlap without establishing contact. The Academy's protein interaction analysis chapter treats these approaches in detail. Here the emphasis is on interpreting the capture fractions and immunoblot readout, and on recognising when additional measurements are required.</p></section><section id="references"><h2>References</h2><ol><li><a href="https://pubmed.ncbi.nlm.nih.gov/388439/">Towbin, Staehelin &amp; Gordon (1979). Electrophoretic transfer of proteins from polyacrylamide gels to nitrocellulose sheets.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/6266278/">Burnette (1981). Western blotting.</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3840294/">A Defined Methodology for Reliable Quantification of Western Blot Data.</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4360027/">Considerations when quantitating protein abundance by immunoblot.</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5138151/">An overview of technical considerations for Western blotting applications to physiological research.</a></li><li><a href="https://www.nature.com/articles/nmeth.3995">Uhlén et al. (2016). A proposal for validation of antibodies.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/28667615/">Protein-Protein Interactions: Co-immunoprecipitation.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/15064468/">Co-immunoprecipitation from transfected cells.</a></li></ol></section></div></article><nav class="node-navigation" aria-label="Curriculum navigation" id="chapter-navigation"><a href="./">← Unit 14 curriculum</a></nav></div></div><footer class="site-footer">Life Science Academy · Unit 14 · Methods in Biology</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      
+      
+      // Resolve adjacent chapters only from published curriculum links.
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");const nav=byId("chapter-navigation");for(const [code,id,label] of [["14.E.02","previous-node","← "],["14.E.04","next-node",""]]){const entry=Array.from(menu.querySelectorAll(".topic-code")).find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.addEventListener("click",()=>location.href=href);const a=document.createElement("a");a.href=href;a.textContent=label+code+" "+link.textContent+(id==="next-node"?" →":"");nav.append(a)}}).catch(()=>{});
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog");
+
+
+
+
+
+
+      document.querySelectorAll(".diagram-zoom").forEach(btn=>btn.addEventListener("click",()=>{
+        if(typeof dialog.showModal!=="function"){inform("Diagram enlargement is unavailable in this browser.");return;}
+        const figure=byId(btn.dataset.figure),copy=figure.cloneNode(true);
+        copy.removeAttribute("id");
+        const labels=copy.getAttribute("aria-labelledby").split(" ");
+        copy.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);
+        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" ")); copy.querySelectorAll("*").forEach(el=>Array.from(el.attributes).forEach(attr=>{if(attr.value.includes("url(#"))el.setAttribute(attr.name,attr.value.replace(/url\(#([^\)]+)\)/g,(_,id)=>"url(#zoom-"+id+")"))}));
+        byId("diagram-dialog-title").textContent=figure.querySelector("title").textContent;
+        byId("zoom-art").replaceChildren(copy);dialog.showModal();
+      }));
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

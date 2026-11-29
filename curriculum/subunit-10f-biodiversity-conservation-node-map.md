@@ -132,3 +132,9 @@ Understand the value, distribution and vulnerability of biological diversity, us
 - [10.F.06 — Ex-situ Conservation and Species Recovery Strategies](../ex-situ-conservation-and-species-recovery-strategies.html) — published on main, deployment/live verification pending.
 - [Publication audit](qa/10.F.06-publication-audit.md): 13,913 teaching words; 12 SVGs; 52 explained questions; internal QA 95/100.
 - Academy 525/723; Unit 10 34/49; Subunit 10.F 5/7. Next unpublished subunit node: 10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.F.02
+- [10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment](../biodiversity-threats-and-iucn-extinction-risk-assessment.html) — published on main, deployment/live verification pending.
+- [Publication audit](qa/10.F.02-publication-audit.md): 14,416 teaching words; 12 SVGs; 56 explained questions (26 B, 26 C, 4 other); internal QA 95/100.
+- Academy 526/723; Unit 10 35/49; Subunit 10.F 6/7. Next unpublished subunit node: 10.F.04 — Population Viability Analysis and Extinction Risk Modelling. Existing concurrent publications preserved.

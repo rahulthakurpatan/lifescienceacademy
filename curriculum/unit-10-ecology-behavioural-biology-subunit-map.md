@@ -85,7 +85,7 @@ Analyse how human activities modify ecological systems through habitat transform
 Understand the value, distribution and vulnerability of biological diversity, using conservation genetics, population viability analysis, protected areas, ex-situ conservation and community-based approaches to evaluate biodiversity protection.
 
 - 10.F.01 — **[Levels, Patterns and Importance of Biodiversity](../levels-patterns-and-importance-of-biodiversity.html):** Compare genetic, species, ecosystem, functional and phylogenetic diversity, biodiversity values, hotspots, endemism, inventories and global and Indian diversity patterns.
-- 10.F.02 — **Biodiversity Threats and IUCN Extinction Risk Assessment:** Connect habitat loss, exploitation, invasions, pollution and climate change with extinction processes, coextinction, rarity and IUCN Red List categories and criteria A–E.
+- 10.F.02 — **[Biodiversity Threats and IUCN Extinction Risk Assessment](../biodiversity-threats-and-iucn-extinction-risk-assessment.html):** Connect habitat loss, exploitation, invasions, pollution and climate change with extinction processes, coextinction, rarity and IUCN Red List categories and criteria A–E.
 - 10.F.03 — **[Conservation Genetics and Small-Population Biology](../conservation-genetics-and-small-population-biology.html):** Explain effective population size, genetic erosion, drift, inbreeding depression, loss of heterozygosity, genetic rescue and outbreeding risks in small populations.
 - 10.F.04 — **Population Viability Analysis and Extinction Risk Modelling:** Integrate demographic and environmental stochasticity, catastrophes, extinction vortices and minimum viable population concepts with population viability models and conservation decisions.
 - 10.F.05 — **[In-situ Conservation and Protected Area Management](../in-situ-conservation-and-protected-area-management.html):** Compare national parks, wildlife sanctuaries, biosphere reserves, conservation and community reserves, corridors, reserve design and Indian conservation programmes.
@@ -347,3 +347,9 @@ Organism–environment relations → population dynamics → community interacti
 - [10.F.06 — Ex-situ Conservation and Species Recovery Strategies](../ex-situ-conservation-and-species-recovery-strategies.html) — published on main, deployment/live verification pending.
 - [Publication audit](qa/10.F.06-publication-audit.md): 13,913 teaching words; 12 SVGs; 52 explained questions; internal QA 95/100.
 - Academy 525/723; Unit 10 34/49; Subunit 10.F 5/7. Next unpublished subunit node: 10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.F.02
+- [10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment](../biodiversity-threats-and-iucn-extinction-risk-assessment.html) — published on main, deployment/live verification pending.
+- [Publication audit](qa/10.F.02-publication-audit.md): 14,416 teaching words; 12 SVGs; 56 explained questions (26 B, 26 C, 4 other); internal QA 95/100.
+- Academy 526/723; Unit 10 35/49; Subunit 10.F 6/7. Next unpublished subunit node: 10.F.04 — Population Viability Analysis and Extinction Risk Modelling. Existing concurrent publications preserved.

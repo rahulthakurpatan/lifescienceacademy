@@ -126,3 +126,9 @@ Understand the value, distribution and vulnerability of biological diversity, us
 - [10.F.03 — Conservation Genetics and Small-Population Biology](../conservation-genetics-and-small-population-biology.html) — published on main, deployment/live verification pending.
 - [Publication audit](qa/10.F.03-publication-audit.md): 13,703 teaching words; 12 SVGs; 54 explained questions (22 B, 26 C, 6 other); internal QA 95/100.
 - Academy 524/723; Unit 10 33/49; Subunit 10.F 4/7. Next unpublished subunit node: 10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.F.06
+- [10.F.06 — Ex-situ Conservation and Species Recovery Strategies](../ex-situ-conservation-and-species-recovery-strategies.html) — published on main, deployment/live verification pending.
+- [Publication audit](qa/10.F.06-publication-audit.md): 13,913 teaching words; 12 SVGs; 52 explained questions; internal QA 95/100.
+- Academy 525/723; Unit 10 34/49; Subunit 10.F 5/7. Next unpublished subunit node: 10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment. Concurrent publications preserved.

@@ -111,7 +111,7 @@ Understand animal behaviour through its developmental, neural, ecological and ev
 - 10.H.03 — **[Foraging Behaviour and Habitat Selection](../foraging-behaviour-and-habitat-selection.html):** Apply optimal foraging, prey choice, handling/search times, marginal value theorem, patch selection, risk-sensitive decisions and ideal free distribution to behavioural trade-offs.
 - 10.H.04 — **[Animal Communication, Conflict and Territorial Behaviour](../animal-communication-conflict-and-territorial-behaviour.html):** Compare visual, acoustic, chemical, tactile and electrical signals, honesty and deception, bee dances, dominance, aggression, territories and evolutionary game theory.
 - 10.H.05 — **Migration, Dispersal, Orientation and Navigation:** Compare seasonal migration, natal and breeding dispersal, taxis, kinesis, compass orientation, landmark use, homing and biological timing.
-- 10.H.06 — **Social Behaviour, Cooperation and Evolution of Altruism:** Explain group living, cooperation, kin selection, inclusive fitness, Hamilton's rule, reciprocal altruism, multilevel selection, eusociality and social conflict.
+- 10.H.06 — **[Social Behaviour, Cooperation and Evolution of Altruism](../social-behaviour-cooperation-and-evolution-of-altruism.html):** Explain group living, cooperation, kin selection, inclusive fitness, Hamilton's rule, reciprocal altruism, multilevel selection, eusociality and social conflict.
 - 10.H.07 — **Sexual Selection, Mating Systems and Parental Investment:** Connect mate competition and choice, sexual dimorphism, mating systems, sperm competition, parental care, parental investment, parent–offspring conflict and reproductive success.
 
 ## Revised syllabus topic mapping
@@ -378,3 +378,9 @@ Organism–environment relations → population dynamics → community interacti
 - [10.H.03 — Foraging Behaviour and Habitat Selection](../foraging-behaviour-and-habitat-selection.html) — production publication; Pages/live verification pending.
 - 14,102 teaching words; 10 original SVGs; 5 tables; 56 explained questions (20 B, 26 C, 10 SET); 15 misconceptions; 10 recall prompts; 12 references; 39 numerical checks; internal QA 95/100. [Audit](qa/10.H.03-publication-audit.md).
 - Academy 534/723; Unit 10 42/49; Subunit 10.H 4/7. Next unpublished subunit node: 10.H.02. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.H.06
+- [10.H.06 — Social Behaviour, Cooperation and Evolution of Altruism](../social-behaviour-cooperation-and-evolution-of-altruism.html) — production publication; Pages/live verification pending.
+- 14,324 teaching words; 10 SVGs; 6 tables; 55 explained questions (25 B, 25 C, 5 other); 17 misconceptions; 15 recall prompts; 16 references; 36 numerical checks; internal QA 95/100. [Audit](qa/10.H.06-publication-audit.md).
+- Academy 535/723; Unit 10 43/49; Subunit 10.H 5/7. Next unpublished subunit node: 10.H.02 — Neural Basis of Behaviour, Learning and Biological Rhythms. Concurrent publications preserved.

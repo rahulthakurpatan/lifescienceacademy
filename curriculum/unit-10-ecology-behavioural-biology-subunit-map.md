@@ -66,7 +66,7 @@ Investigate ecosystem structure and functioning through biological productivity,
 - 10.D.01 — **[Ecosystem Structure, Function and Functional Organisation](../ecosystem-structure-function-and-functional-organisation.html):** Distinguish ecosystem components, producers, consumers, decomposers, standing crop, standing state, biomass, compartments, boundaries and material exchange.
 - 10.D.02 — **[Ecological Productivity and Energy Flow](../ecological-productivity-and-energy-flow.html):** Quantify primary and secondary production, ecosystem respiration, ecological efficiencies and Lindeman's trophic dynamics using productivity measurements and ecological pyramids.
 - 10.D.03 — **[Decomposition, Carbon Cycling and Ecosystem Metabolism](../decomposition-carbon-cycling-and-ecosystem-metabolism.html):** Connect detritus processing, fragmentation, leaching, catabolism, humification and mineralisation with carbon reservoirs, fluxes, sequestration and ecosystem budgets.
-- 10.D.04 — **Nitrogen, Phosphorus and Mineral Cycling:** Trace nitrogen fixation, ammonification, nitrification, denitrification, anammox and phosphorus cycling, relating nutrient limitation and stoichiometry to ecosystem productivity.
+- 10.D.04 — **[Nitrogen, Phosphorus and Mineral Cycling](../nitrogen-phosphorus-and-mineral-cycling.html):** Trace nitrogen fixation, ammonification, nitrification, denitrification, anammox and phosphorus cycling, relating nutrient limitation and stoichiometry to ecosystem productivity.
 - 10.D.05 — **Water Cycling and Comparative Ecosystems of India:** Explain precipitation, evapotranspiration, infiltration, runoff and watershed processes, comparing forests, grasslands, lakes, rivers, wetlands, estuaries, marine ecosystems and mangroves.
 - 10.D.06 — **Ecosystem Services and Integrated Ecosystem Functioning:** Link biodiversity and ecosystem functions to provisioning, regulating, cultural and supporting services, including pollination, soil, water, climate regulation and sustainability.
 
@@ -268,3 +268,9 @@ Organism–environment relations → population dynamics → community interacti
 - [10.D.05 — Water Cycling and Comparative Ecosystems of India](../water-cycling-and-comparative-ecosystems-of-india.html) — published on main, deployment and live verification pending.
 - Academic QA: 13,902 teaching words; 12 SVGs; 2 tables; 8 worked examples; 55 explained questions (24 B, 26 C, 5 other); 95/100 internal quality score. [Audit](qa/10.D.05-publication-audit.md).
 - Academy: 510/723; Unit 10: 20/49; Subunit 10.D: 4/6. Next unpublished in subunit: 10.D.04 — Nitrogen, Phosphorus and Mineral Cycling. Concurrent published entries preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.D.04
+
+- [Chapter](../nitrogen-phosphorus-and-mineral-cycling.html) and [publication audit](qa/10.D.04-publication-audit.md): 13,986 teaching words, 15 SVGs, 51 explained questions, 18 misconceptions, 15 recall prompts; internal QA 95/100.
+- Academy 512/723; Unit 10 21/49; Subunit 10.D 5/6. Concurrent publications preserved. Next subunit node: 10.D.06 — Ecosystem Services and Integrated Ecosystem Functioning. Deployment/live verification pending.

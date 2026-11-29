@@ -51,6 +51,8 @@ Investigate ecosystem structure and functioning through biological productivity,
 
 ### 10.D.04 — Nitrogen, Phosphorus and Mineral Cycling
 
+**Published chapter:** [Nitrogen, Phosphorus and Mineral Cycling](../nitrogen-phosphorus-and-mineral-cycling.html)
+
 **Student-facing description:** Trace nitrogen fixation, ammonification, nitrification, denitrification, anammox and phosphorus cycling, relating nutrient limitation and stoichiometry to ecosystem productivity.
 
 **Core scope:** Nitrogen reservoirs and microbial transformations, assimilation, mineralisation and gaseous losses, phosphorus weathering, sorption, biological uptake, sedimentation and geological return, sulfur cycle as supporting context, nutrient immobilisation, N/P co-limitation, ecological stoichiometry and Redfield ratio as context-dependent benchmark, nutrient additions and eutrophication link; microbial details Unit 9.
@@ -107,3 +109,9 @@ Investigate ecosystem structure and functioning through biological productivity,
 - [10.D.05 — Water Cycling and Comparative Ecosystems of India](../water-cycling-and-comparative-ecosystems-of-india.html) — published on main, deployment and live verification pending.
 - Academic QA: 13,902 teaching words; 12 SVGs; 2 tables; 8 worked examples; 55 explained questions (24 B, 26 C, 5 other); 95/100 internal quality score. [Audit](qa/10.D.05-publication-audit.md).
 - Academy: 510/723; Unit 10: 20/49; Subunit 10.D: 4/6. Next unpublished in subunit: 10.D.04 — Nitrogen, Phosphorus and Mineral Cycling. Concurrent published entries preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.D.04
+
+- [Chapter](../nitrogen-phosphorus-and-mineral-cycling.html) and [publication audit](qa/10.D.04-publication-audit.md): 13,986 teaching words, 15 SVGs, 51 explained questions, 18 misconceptions, 15 recall prompts; internal QA 95/100.
+- Academy 512/723; Unit 10 21/49; Subunit 10.D 5/6. Concurrent publications preserved. Next subunit node: 10.D.06 — Ecosystem Services and Integrated Ecosystem Functioning. Deployment/live verification pending.

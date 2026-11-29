@@ -116,3 +116,10 @@ Examine the structure and diversity of ecological communities, progressing from 
 
 - [Chapter](../competition-coexistence-and-resource-partitioning.html) — 13,968 teaching words; 13 SVGs; 54 explained questions; internal QA 95/100.
 - [Audit](qa/10.C.04-publication-audit.md). Deployment/live verification pending.
+
+
+## Publication checkpoint — 2026-11-29 — 10.C.06
+
+- [Chapter](../mutualism-parasitism-and-other-species-interactions.html) — 14,070 teaching words; 13 SVGs; 6 tables; 55 explained questions (24 B, 26 C, 5 SET); 15 misconceptions; 12 recall prompts; internal QA 95/100.
+- Academy 505/723; Unit 10 15/49; Subunit 10.C 4/7. Concurrent publications preserved. Earliest unpublished subunit node: 10.C.01 — Community Organisation, Structure and Attributes.
+- [Audit](qa/10.C.06-publication-audit.md). Deployment/live verification pending.

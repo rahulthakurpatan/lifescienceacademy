@@ -56,7 +56,7 @@ Examine the structure and diversity of ecological communities, progressing from 
 - 10.C.03 — **Food Webs, Trophic Structure and Keystone Species:** Connect grazing and detrital chains, trophic levels, food-web connectivity, omnivory, keystone and foundation species, ecosystem engineers and trophic cascades.
 - 10.C.04 — **Competition, Coexistence and Resource Partitioning:** Explain intra- and interspecific competition, competitive exclusion, exploitation and interference, Gause's experiments and Lotka–Volterra competition models.
 - 10.C.05 — **Predation, Herbivory and Consumer–Resource Dynamics:** Compare carnivory, herbivory and predator–prey dynamics using Lotka–Volterra models, Holling functional responses, numerical responses and prey defences.
-- 10.C.06 — **Mutualism, Parasitism and Other Species Interactions:** Compare mutualism, commensalism, amensalism, facilitation and parasitism, using pollination, seed dispersal, symbiosis and interaction networks to explain context-dependent outcomes.
+- 10.C.06 — **[Mutualism, Parasitism and Other Species Interactions](../mutualism-parasitism-and-other-species-interactions.html):** Compare mutualism, commensalism, amensalism, facilitation and parasitism, using pollination, seed dispersal, symbiosis and interaction networks to explain context-dependent outcomes.
 - 10.C.07 — **Ecological Succession and Community Stability:** Trace primary and secondary succession, autogenic and allogenic changes, facilitation, tolerance and inhibition, climax concepts, disturbance, resistance and resilience.
 
 ### 10.D — Ecosystem Ecology
@@ -255,3 +255,10 @@ Organism–environment relations → population dynamics → community interacti
 - [Chapter](../competition-coexistence-and-resource-partitioning.html) — 13,968 teaching words; 13 SVGs; 54 explained questions; internal QA 95/100.
 - [Audit](qa/10.C.04-publication-audit.md). Deployment/live verification pending.
 - Academy 504/723; Unit 10 14/49; Subunit 10.C 3/7. Next subunit node 10.C.01 — Community Organisation, Structure and Attributes. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.C.06
+
+- [Chapter](../mutualism-parasitism-and-other-species-interactions.html) — 14,070 teaching words; 13 SVGs; 6 tables; 55 explained questions (24 B, 26 C, 5 SET); 15 misconceptions; 12 recall prompts; internal QA 95/100.
+- Academy 505/723; Unit 10 15/49; Subunit 10.C 4/7. Concurrent publications preserved. Earliest unpublished subunit node: 10.C.01 — Community Organisation, Structure and Attributes.
+- [Audit](qa/10.C.06-publication-audit.md). Deployment/live verification pending.

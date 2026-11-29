@@ -57,7 +57,7 @@ Examine the structure and diversity of ecological communities, progressing from 
 - 10.C.04 — **Competition, Coexistence and Resource Partitioning:** Explain intra- and interspecific competition, competitive exclusion, exploitation and interference, Gause's experiments and Lotka–Volterra competition models.
 - 10.C.05 — **[Predation, Herbivory and Consumer–Resource Dynamics](../predation-herbivory-and-consumer-resource-dynamics.html):** Compare carnivory, herbivory and predator–prey dynamics using Lotka–Volterra models, Holling functional responses, numerical responses and prey defences.
 - 10.C.06 — **[Mutualism, Parasitism and Other Species Interactions](../mutualism-parasitism-and-other-species-interactions.html):** Compare mutualism, commensalism, amensalism, facilitation and parasitism, using pollination, seed dispersal, symbiosis and interaction networks to explain context-dependent outcomes.
-- 10.C.07 — **Ecological Succession and Community Stability:** Trace primary and secondary succession, autogenic and allogenic changes, facilitation, tolerance and inhibition, climax concepts, disturbance, resistance and resilience.
+- 10.C.07 — **[Ecological Succession and Community Stability](../ecological-succession-and-community-stability.html):** Trace primary and secondary succession, autogenic and allogenic changes, facilitation, tolerance and inhibition, climax concepts, disturbance, resistance and resilience.
 
 ### 10.D — Ecosystem Ecology
 
@@ -294,3 +294,8 @@ Organism–environment relations → population dynamics → community interacti
 - [10.B.02 — Population Growth Models and Carrying Capacity](../population-growth-models-and-carrying-capacity.html) — published on main, deployment/live verification pending.
 - Academic QA: 13,905 genuine teaching words; 12 SVGs (10 graphs); 5 tables; 52 explained questions (22 B, 26 C, 4 SET); 15 misconceptions; 12 recall prompts; 8 references; internal QA 95/100. [Saved-HTML audit](qa/10.B.02-publication-audit.md).
 - Academy 515/723; Unit 10 24/49; Subunit 10.B 7/7 — complete. Next Unit 10 node: 10.C.07 — Ecological Succession and Community Stability. Earliest unpublished Academy node: 9.A.07 — Primate and Human Evolution. Concurrent publications preserved.
+
+## Publication checkpoint — 2026-11-29 — 10.C.07
+- [10.C.07 — Ecological Succession and Community Stability](../ecological-succession-and-community-stability.html) — published on main, deployment/live verification pending.
+- Academic QA: 14,479 teaching words; 10 SVGs (7 graphs); 5 tables; 54 explained questions (24 B, 25 C, 5 SET); 15 misconceptions; 12 recall prompts; 12 references; internal QA 95/100. [Audit](qa/10.C.07-publication-audit.md).
+- Academy 516/723; Unit 10 25/49; Subunit 10.C 7/7 — complete. Next Unit 10 node: 10.E.01 — Land Use Change, Habitat Loss and Ecosystem Fragmentation. Earliest unpublished Academy node: 9.A.07 — Primate and Human Evolution. Concurrent publications preserved.

@@ -77,7 +77,7 @@ Examine the structure and diversity of ecological communities, progressing from 
 
 **Progression:** Build on 10.C.05. Prepare 10.C.07.
 
-### 10.C.07 — Ecological Succession and Community Stability
+### 10.C.07 — [Ecological Succession and Community Stability](../ecological-succession-and-community-stability.html)
 
 **Student-facing description:** Trace primary and secondary succession, autogenic and allogenic changes, facilitation, tolerance and inhibition, climax concepts, disturbance, resistance and resilience.
 
@@ -129,3 +129,8 @@ Examine the structure and diversity of ecological communities, progressing from 
 - [10.C.01 — Community Organisation, Structure and Attributes](../community-organisation-structure-and-attributes.html) — published on main, deployment/live verification pending.
 - Saved HTML: 13,681 teaching words, 12 SVGs, 5 tables, 50 explained questions (22 B, 22 C, 6 other), 20 misconceptions, 15 recall prompts; 95/100 internal source-level QA. [Audit](qa/10.C.01-publication-audit.md).
 - Academy 514/723; Unit 10 23/49; Subunit 10.C 6/7. Concurrent publications preserved. Next unpublished subunit node: 10.C.07 — Ecological Succession and Community Stability.
+
+## Publication checkpoint — 2026-11-29 — 10.C.07
+- [10.C.07 — Ecological Succession and Community Stability](../ecological-succession-and-community-stability.html) — published on main, deployment/live verification pending.
+- Academic QA: 14,479 teaching words; 10 SVGs (7 graphs); 5 tables; 54 explained questions (24 B, 25 C, 5 SET); 15 misconceptions; 12 recall prompts; 12 references; internal QA 95/100. [Audit](qa/10.C.07-publication-audit.md).
+- Academy 516/723; Unit 10 25/49; Subunit 10.C 7/7 — complete. Next Unit 10 node: 10.E.01 — Land Use Change, Habitat Loss and Ecosystem Fragmentation. Earliest unpublished Academy node: 9.A.07 — Primate and Human Evolution. Concurrent publications preserved.

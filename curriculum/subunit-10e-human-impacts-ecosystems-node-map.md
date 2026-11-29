@@ -59,7 +59,7 @@ Analyse how human activities modify ecological systems through habitat transform
 
 **Progression:** Build on 10.E.03. Prepare 10.E.05.
 
-### 10.E.05 — Applied Ecology, Environmental Monitoring and Restoration
+### 10.E.05 — [Applied Ecology, Environmental Monitoring and Restoration](../applied-ecology-environmental-monitoring-and-restoration.html)
 
 **Student-facing description:** Evaluate ecological indicators, biomonitoring, environmental impact assessment, remote sensing, GIS, pollution-control principles, bioremediation and ecological restoration.
 
@@ -110,3 +110,9 @@ Analyse how human activities modify ecological systems through habitat transform
 - [10.E.01 — Land Use Change, Habitat Loss and Ecosystem Fragmentation](../land-use-change-habitat-loss-and-ecosystem-fragmentation.html) — published on main, deployment/live verification pending.
 - [Publication audit](qa/10.E.01-publication-audit.md): 14,151 teaching words; 16 SVGs; 52 explained questions (24 B, 24 C, 4 other); internal QA 95/100.
 - Academy 520/723; Unit 10 29/49; Subunit 10.E 4/5. Next unpublished subunit node: 10.E.05 — Applied Ecology, Environmental Monitoring and Restoration. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.E.05
+- [10.E.05 — Applied Ecology, Environmental Monitoring and Restoration](../applied-ecology-environmental-monitoring-and-restoration.html) — production publication; Pages/live verification pending.
+- [Publication audit](qa/10.E.05-publication-audit.md): 14,418 genuine teaching words; 10 captioned SVGs (3 graphs); 6 tables; 8 worked examples; 50 explained questions (20 B, 20 C, 10 SET); 15 misconceptions; 12 recall prompts; 17 references; internal QA 95/100.
+- Academy 597/723; Unit 10 48/49; Subunit 10.E 5/5 (complete). Next unpublished Unit 10 node: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture. Concurrent publications preserved.

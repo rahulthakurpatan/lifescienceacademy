@@ -78,7 +78,7 @@ Analyse how human activities modify ecological systems through habitat transform
 - 10.E.02 — **[Climate Change and Global Ecological Responses](../climate-change-and-global-ecological-responses.html):** Explain greenhouse forcing and anthropogenic warming, linking climate and ocean changes to range shifts, phenological mismatch, extreme events and ecosystem responses.
 - 10.E.03 — **[Environmental Pollution and Ecotoxicology](../environmental-pollution-and-ecotoxicology.html):** Compare air, water and soil pollutants, acid rain, ozone depletion, eutrophication and ecotoxicological processes, using BOD, COD, dissolved oxygen and bioaccumulation evidence.
 - 10.E.04 — **[Biological Invasions and Invasive Species Ecology](../biological-invasions-and-invasive-species-ecology.html):** Trace introduction, establishment and spread of alien species, explaining propagule pressure, invasion hypotheses, ecological impacts and prevention through representative Indian examples.
-- 10.E.05 — **Applied Ecology, Environmental Monitoring and Restoration:** Evaluate ecological indicators, biomonitoring, environmental impact assessment, remote sensing, GIS, pollution-control principles, bioremediation and ecological restoration.
+- 10.E.05 — **[Applied Ecology, Environmental Monitoring and Restoration](../applied-ecology-environmental-monitoring-and-restoration.html):** Evaluate ecological indicators, biomonitoring, environmental impact assessment, remote sensing, GIS, pollution-control principles, bioremediation and ecological restoration.
 
 ### 10.F — Biodiversity and Conservation
 
@@ -405,3 +405,9 @@ Organism–environment relations → population dynamics → community interacti
 - [10.G.05 — Protection of Plant Varieties and Farmers' Rights and Integrated Conservation Policies](../protection-of-plant-varieties-and-farmers-rights-and-integrated-conservation-policies.html) — production publication; deployment/live verification pending.
 - [Publication audit](qa/10.G.05-publication-audit.md): 14,522 teaching words; 12 SVGs; 56 explained questions (22 B, 29 C, 5 other); internal QA 95/100.
 - Academy 550/723; Unit 10 47/49; Subunit 10.G 4/5. Next unpublished subunit node: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.E.05
+- [10.E.05 — Applied Ecology, Environmental Monitoring and Restoration](../applied-ecology-environmental-monitoring-and-restoration.html) — production publication; Pages/live verification pending.
+- [Publication audit](qa/10.E.05-publication-audit.md): 14,418 genuine teaching words; 10 captioned SVGs (3 graphs); 6 tables; 8 worked examples; 50 explained questions (20 B, 20 C, 10 SET); 15 misconceptions; 12 recall prompts; 17 references; internal QA 95/100.
+- Academy 597/723; Unit 10 48/49; Subunit 10.E 5/5 (complete). Next unpublished Unit 10 node: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture. Concurrent publications preserved.

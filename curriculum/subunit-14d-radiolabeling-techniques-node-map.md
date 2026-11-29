@@ -84,3 +84,9 @@ Understand biological tracer measurements, isotope detection, interpretation, mo
 - Unit 13 owns biotechnology application and conceptual comparison; Unit 14 owns measurement principles, experimental evidence, instrumentation, statistical interpretation and ethical governance. Unit 3 owns molecular mechanisms, Unit 4 immunology, Unit 5 development, Unit 8 inheritance, Unit 10 ecology, Unit 11 algorithms and Unit 12 industrial engineering. Preview later methods when needed without duplicating full chapters.
 - Use benign educational examples, abstract models and published high-level evidence. No actionable pathogen culture or engineering, harmful genetic modification, production recipes, invasive experimentation, radioisotope handling or medical treatment instructions. Research involving biological hazards, animals, humans or radiation requires trained personnel and authorised oversight.
 - Verify current laws, biosafety rules, regulatory bodies and journal AI policies at actual publication; distinguish prediction from experimental or clinical validation. Maintain provenance and research integrity.
+
+## Publication record — 14.D.04 (2026-11-29)
+
+- [14.D.04 — Autoradiography and Molecular Imaging](https://rahulthakurpatan.github.io/lifescienceacademy/autoradiography-and-molecular-imaging.html) — production source publication; live deployment verification separate.
+- Validated 14,251 teaching words, 13 SVGs, 55 questions; internal quality score 95/100. [Audit](qa/14.D.04-publication-audit.md).
+- Reconciled source progress: Academy 551/723; Unit 14 22/60; Subunit 14.D 3/5. Current progress is authoritative in `academy-progress.json`.

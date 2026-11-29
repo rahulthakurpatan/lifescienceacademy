@@ -68,7 +68,7 @@ Investigate ecosystem structure and functioning through biological productivity,
 - 10.D.03 — **[Decomposition, Carbon Cycling and Ecosystem Metabolism](../decomposition-carbon-cycling-and-ecosystem-metabolism.html):** Connect detritus processing, fragmentation, leaching, catabolism, humification and mineralisation with carbon reservoirs, fluxes, sequestration and ecosystem budgets.
 - 10.D.04 — **[Nitrogen, Phosphorus and Mineral Cycling](../nitrogen-phosphorus-and-mineral-cycling.html):** Trace nitrogen fixation, ammonification, nitrification, denitrification, anammox and phosphorus cycling, relating nutrient limitation and stoichiometry to ecosystem productivity.
 - 10.D.05 — **Water Cycling and Comparative Ecosystems of India:** Explain precipitation, evapotranspiration, infiltration, runoff and watershed processes, comparing forests, grasslands, lakes, rivers, wetlands, estuaries, marine ecosystems and mangroves.
-- 10.D.06 — **Ecosystem Services and Integrated Ecosystem Functioning:** Link biodiversity and ecosystem functions to provisioning, regulating, cultural and supporting services, including pollination, soil, water, climate regulation and sustainability.
+- 10.D.06 — **[Ecosystem Services and Integrated Ecosystem Functioning](../ecosystem-services-and-integrated-ecosystem-functioning.html):** Link biodiversity and ecosystem functions to provisioning, regulating, cultural and supporting services, including pollination, soil, water, climate regulation and sustainability.
 
 ### 10.E — Human Impacts on Ecosystems
 
@@ -274,3 +274,10 @@ Organism–environment relations → population dynamics → community interacti
 
 - [Chapter](../nitrogen-phosphorus-and-mineral-cycling.html) and [publication audit](qa/10.D.04-publication-audit.md): 13,986 teaching words, 15 SVGs, 51 explained questions, 18 misconceptions, 15 recall prompts; internal QA 95/100.
 - Academy 512/723; Unit 10 21/49; Subunit 10.D 5/6. Concurrent publications preserved. Next subunit node: 10.D.06 — Ecosystem Services and Integrated Ecosystem Functioning. Deployment/live verification pending.
+
+
+### Publication checkpoint — 2026-11-29 — 10.D.06
+
+- [10.D.06 — Ecosystem Services and Integrated Ecosystem Functioning](../ecosystem-services-and-integrated-ecosystem-functioning.html) — published on main, deployment and live verification pending.
+- Academic QA: 13,722 teaching words; 12 SVGs; 6 tables; 15 worked examples; 52 explained questions (24 B, 24 C, 4 other); 95/100 internal quality score. [Audit](qa/10.D.06-publication-audit.md).
+- Academy: 513/723; Unit 10: 22/49; Subunit 10.D: 6/6. Subunit complete. Concurrent published entries preserved.

@@ -482,3 +482,10 @@ Molecular sample preparation and separation → biophysical measurements → omi
 
 - [14.I.01 — Measurement Quality, Experimental Error and Descriptive Statistics](https://rahulthakurpatan.github.io/lifescienceacademy/measurement-quality-experimental-error-and-descriptive-statistics.html) — academic QA 95/100; 14,327 teaching words, 10 SVGs, 54 questions (20 B, 28 C, 6 SET); production and live deployment verification are separate.
 - Audit: [14.I.01-publication-audit.md](qa/14.I.01-publication-audit.md).
+
+
+## Publication record — 14.I.06 (2026-11-29)
+
+- [14.I.06 — ANOVA, Chi-Square and Categorical Data Analysis](https://rahulthakurpatan.github.io/lifescienceacademy/anova-chi-square-and-categorical-data-analysis.html) — source publication; deployment and live verification separate.
+- 14,451 teaching words; 12 SVGs; 9 tables; 56 explained questions (24 B, 28 C, 4 SET); 20 misconceptions; 15 recall prompts; 12 references; internal static QA 95/100.
+- Reconciled counts: Academy 590/723; Unit 14 51/60; Subunit 14.I 6/7. Audit: [14.I.06-publication-audit.md](qa/14.I.06-publication-audit.md).

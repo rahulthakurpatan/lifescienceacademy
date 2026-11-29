@@ -37,7 +37,7 @@ Investigate ecosystem structure and functioning through biological productivity,
 
 **Progression:** Build on 10.D.01. Prepare 10.D.03.
 
-### 10.D.03 — Decomposition, Carbon Cycling and Ecosystem Metabolism
+### 10.D.03 — [Decomposition, Carbon Cycling and Ecosystem Metabolism](../decomposition-carbon-cycling-and-ecosystem-metabolism.html)
 
 **Student-facing description:** Connect detritus processing, fragmentation, leaching, catabolism, humification and mineralisation with carbon reservoirs, fluxes, sequestration and ecosystem budgets.
 

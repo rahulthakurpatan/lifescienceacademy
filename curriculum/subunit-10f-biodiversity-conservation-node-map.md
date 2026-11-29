@@ -59,6 +59,8 @@ Understand the value, distribution and vulnerability of biological diversity, us
 
 ### 10.F.05 — In-situ Conservation and Protected Area Management
 
+**Published chapter:** [Read 10.F.05](../in-situ-conservation-and-protected-area-management.html).
+
 **Student-facing description:** Compare national parks, wildlife sanctuaries, biosphere reserves, conservation and community reserves, corridors, reserve design and Indian conservation programmes.
 
 **Core scope:** In-situ versus ex-situ principles, Indian protected-area categories and distinct biosphere-reserve framework, zoning and landscape approaches, SLOSS debate and context, area/shape/connectivity, corridors and stepping stones, ecological restoration, species and habitat management, Project Tiger and Project Elephant as case studies, monitoring, human dimensions and protected-area effectiveness; verify current legal categories and programme details at lesson stage.
@@ -112,3 +114,9 @@ Understand the value, distribution and vulnerability of biological diversity, us
 - [10.F.01 — Levels, Patterns and Importance of Biodiversity](../levels-patterns-and-importance-of-biodiversity.html) — published on main, deployment/live verification pending.
 - [Publication audit](qa/10.F.01-publication-audit.md): 14,081 teaching words; 13 SVGs; 54 explained questions (25 B, 25 C, 4 other); internal QA 95/100.
 - Academy 521/723; Unit 10 30/49; Subunit 10.F 1/7. Next unpublished subunit node: 10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment. Existing concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.F.05
+- [10.F.05 — In-situ Conservation and Protected Area Management](../in-situ-conservation-and-protected-area-management.html) — published on main; deployment/live verification pending.
+- 13,427 genuine teaching words; 13 SVGs (4 graphs); 6 tables; 52 explained questions (24 B, 24 C, 4 other); 18 misconceptions; 16 recall prompts; 16 references; 38 numerical checks; internal QA 95/100. [Audit](qa/10.F.05-publication-audit.md).
+- Academy 522/723; Unit 10 31/49; Subunit 10.F 2/7. Next unpublished subunit node: 10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment. Concurrent publication 10.F.01 preserved.

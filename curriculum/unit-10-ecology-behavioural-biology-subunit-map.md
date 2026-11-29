@@ -88,7 +88,7 @@ Understand the value, distribution and vulnerability of biological diversity, us
 - 10.F.02 — **Biodiversity Threats and IUCN Extinction Risk Assessment:** Connect habitat loss, exploitation, invasions, pollution and climate change with extinction processes, coextinction, rarity and IUCN Red List categories and criteria A–E.
 - 10.F.03 — **Conservation Genetics and Small-Population Biology:** Explain effective population size, genetic erosion, drift, inbreeding depression, loss of heterozygosity, genetic rescue and outbreeding risks in small populations.
 - 10.F.04 — **Population Viability Analysis and Extinction Risk Modelling:** Integrate demographic and environmental stochasticity, catastrophes, extinction vortices and minimum viable population concepts with population viability models and conservation decisions.
-- 10.F.05 — **In-situ Conservation and Protected Area Management:** Compare national parks, wildlife sanctuaries, biosphere reserves, conservation and community reserves, corridors, reserve design and Indian conservation programmes.
+- 10.F.05 — **[In-situ Conservation and Protected Area Management](../in-situ-conservation-and-protected-area-management.html):** Compare national parks, wildlife sanctuaries, biosphere reserves, conservation and community reserves, corridors, reserve design and Indian conservation programmes.
 - 10.F.06 — **Ex-situ Conservation and Species Recovery Strategies:** Connect botanical gardens, zoos, captive breeding, genetic resource banks, cryopreservation, reintroduction and translocation with integrated species recovery and monitoring.
 - 10.F.07 — **Community-Based Conservation and Global Conservation Governance:** Integrate local and Indigenous knowledge, sacred groves, participatory conservation and human–wildlife coexistence with international conventions and Indian conservation policy.
 
@@ -329,3 +329,9 @@ Organism–environment relations → population dynamics → community interacti
 - [10.F.01 — Levels, Patterns and Importance of Biodiversity](../levels-patterns-and-importance-of-biodiversity.html) — published on main, deployment/live verification pending.
 - [Publication audit](qa/10.F.01-publication-audit.md): 14,081 teaching words; 13 SVGs; 54 explained questions (25 B, 25 C, 4 other); internal QA 95/100.
 - Academy 521/723; Unit 10 30/49; Subunit 10.F 1/7. Next unpublished subunit node: 10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment. Existing concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.F.05
+- [10.F.05 — In-situ Conservation and Protected Area Management](../in-situ-conservation-and-protected-area-management.html) — published on main; deployment/live verification pending.
+- 13,427 genuine teaching words; 13 SVGs (4 graphs); 6 tables; 52 explained questions (24 B, 24 C, 4 other); 18 misconceptions; 16 recall prompts; 16 references; 38 numerical checks; internal QA 95/100. [Audit](qa/10.F.05-publication-audit.md).
+- Academy 522/723; Unit 10 31/49; Subunit 10.F 2/7. Next unpublished subunit node: 10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment. Concurrent publication 10.F.01 preserved.

@@ -100,7 +100,7 @@ Examine agricultural biodiversity and plant genetic resources through germplasm 
 - 10.G.02 — **[Seed Gene Banks and Climate-Resilient Germplasm Conservation](../seed-gene-banks-and-climate-resilient-germplasm-conservation.html):** Trace germplasm exploration, accessions, seed viability, base and active collections, regeneration, field and in-vitro banks, cryopreservation and climate-resilient conservation.
 - 10.G.03 — **International Treaty on Plant Genetic Resources for Food and Agriculture:** Explain ITPGRFA conservation and sustainable-use objectives, the Multilateral System, Annex I crops, SMTA, access and benefit sharing, Farmers' Rights and germplasm exchange.
 - 10.G.04 — **[Biological Diversity Act 2002 and Biodiversity Governance in India](../biological-diversity-act-2002-and-biodiversity-governance-in-india.html):** Examine India's Biological Diversity Act, subsequent amendments and rules, NBA, SBBs, BMCs, People's Biodiversity Registers, access and benefit sharing and traditional knowledge.
-- 10.G.05 — **Protection of Plant Varieties and Farmers' Rights and Integrated Conservation Policies:** Compare breeders', farmers' and researchers' rights under the PPV&FR framework, plant variety registration, DUS criteria, benefit sharing and the National Gene Fund.
+- 10.G.05 — **[Protection of Plant Varieties and Farmers' Rights and Integrated Conservation Policies](../protection-of-plant-varieties-and-farmers-rights-and-integrated-conservation-policies.html):** Compare breeders', farmers' and researchers' rights under the PPV&FR framework, plant variety registration, DUS criteria, benefit sharing and the National Gene Fund.
 
 ### 10.H — Behavioural Ecology
 
@@ -399,3 +399,9 @@ Organism–environment relations → population dynamics → community interacti
 - [Neural Basis of Behaviour, Learning and Biological Rhythms](../neural-basis-of-behaviour-learning-and-biological-rhythms.html) — production publication; deployment/live verification pending.
 - 14,258 teaching words; 14 SVGs; 6 tables; 58 explained questions (24 B, 28 C, 6 other); 20 misconceptions; 15 recall prompts; 19 references; internal QA 95/100. [Audit](qa/10.H.02-publication-audit.md).
 - Academy 549/723; Unit 10 46/49; Subunit 10.H 7/7 complete. Next unpublished Unit 10 node: 10.E.05. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.G.05
+- [10.G.05 — Protection of Plant Varieties and Farmers' Rights and Integrated Conservation Policies](../protection-of-plant-varieties-and-farmers-rights-and-integrated-conservation-policies.html) — production publication; deployment/live verification pending.
+- [Publication audit](qa/10.G.05-publication-audit.md): 14,522 teaching words; 12 SVGs; 56 explained questions (22 B, 29 C, 5 other); internal QA 95/100.
+- Academy 550/723; Unit 10 47/49; Subunit 10.G 4/5. Next unpublished subunit node: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture. Concurrent publications preserved.

@@ -99,3 +99,9 @@ Examine agricultural biodiversity and plant genetic resources through germplasm 
 - [10.G.04 — Biological Diversity Act 2002 and Biodiversity Governance in India](../biological-diversity-act-2002-and-biodiversity-governance-in-india.html) — published on main, deployment/live verification pending.
 - [Publication audit](qa/10.G.04-publication-audit.md): 14,141 teaching words; 12 SVGs; 52 explained questions (24 B, 24 C, 4 other); internal QA 95/100.
 - Academy 530/723; Unit 10 39/49; Subunit 10.G 3/5. Next unpublished subunit node: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.G.05
+- [10.G.05 — Protection of Plant Varieties and Farmers' Rights and Integrated Conservation Policies](../protection-of-plant-varieties-and-farmers-rights-and-integrated-conservation-policies.html) — production publication; deployment/live verification pending.
+- [Publication audit](qa/10.G.05-publication-audit.md): 14,522 teaching words; 12 SVGs; 56 explained questions (22 B, 29 C, 5 other); internal QA 95/100.
+- Academy 550/723; Unit 10 47/49; Subunit 10.G 4/5. Next unpublished subunit node: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture. Concurrent publications preserved.

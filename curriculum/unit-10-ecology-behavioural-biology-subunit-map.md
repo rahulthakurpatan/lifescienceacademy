@@ -84,7 +84,7 @@ Analyse how human activities modify ecological systems through habitat transform
 
 Understand the value, distribution and vulnerability of biological diversity, using conservation genetics, population viability analysis, protected areas, ex-situ conservation and community-based approaches to evaluate biodiversity protection.
 
-- 10.F.01 — **Levels, Patterns and Importance of Biodiversity:** Compare genetic, species, ecosystem, functional and phylogenetic diversity, biodiversity values, hotspots, endemism, inventories and global and Indian diversity patterns.
+- 10.F.01 — **[Levels, Patterns and Importance of Biodiversity](../levels-patterns-and-importance-of-biodiversity.html):** Compare genetic, species, ecosystem, functional and phylogenetic diversity, biodiversity values, hotspots, endemism, inventories and global and Indian diversity patterns.
 - 10.F.02 — **Biodiversity Threats and IUCN Extinction Risk Assessment:** Connect habitat loss, exploitation, invasions, pollution and climate change with extinction processes, coextinction, rarity and IUCN Red List categories and criteria A–E.
 - 10.F.03 — **Conservation Genetics and Small-Population Biology:** Explain effective population size, genetic erosion, drift, inbreeding depression, loss of heterozygosity, genetic rescue and outbreeding risks in small populations.
 - 10.F.04 — **Population Viability Analysis and Extinction Risk Modelling:** Integrate demographic and environmental stochasticity, catastrophes, extinction vortices and minimum viable population concepts with population viability models and conservation decisions.
@@ -323,3 +323,9 @@ Organism–environment relations → population dynamics → community interacti
 - [10.E.01 — Land Use Change, Habitat Loss and Ecosystem Fragmentation](../land-use-change-habitat-loss-and-ecosystem-fragmentation.html) — published on main, deployment/live verification pending.
 - [Publication audit](qa/10.E.01-publication-audit.md): 14,151 teaching words; 16 SVGs; 52 explained questions (24 B, 24 C, 4 other); internal QA 95/100.
 - Academy 520/723; Unit 10 29/49; Subunit 10.E 4/5. Next unpublished subunit node: 10.E.05 — Applied Ecology, Environmental Monitoring and Restoration. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.F.01
+- [10.F.01 — Levels, Patterns and Importance of Biodiversity](../levels-patterns-and-importance-of-biodiversity.html) — published on main, deployment/live verification pending.
+- [Publication audit](qa/10.F.01-publication-audit.md): 14,081 teaching words; 13 SVGs; 54 explained questions (25 B, 25 C, 4 other); internal QA 95/100.
+- Academy 521/723; Unit 10 30/49; Subunit 10.F 1/7. Next unpublished subunit node: 10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment. Existing concurrent publications preserved.

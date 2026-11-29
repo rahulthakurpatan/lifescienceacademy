@@ -106,3 +106,9 @@ Understand the value, distribution and vulnerability of biological diversity, us
 - Preserve all approved topics; 5–7 nodes per subunit, balanced conceptual workload rather than forced equal word counts. Use cross-links for overlap and retain each chapter's distinct focus.
 - Unit 6/7 own detailed physiological adaptations and neural/hormonal mechanisms; Unit 8 owns inheritance and population-genetic foundations; Unit 9 owns evolutionary mechanisms, taxonomy and organismal diversity; Unit 11 owns computational algorithms; Unit 12/13 own specialist biotechnology and applied methods. Unit 10 owns ecological and behavioural inference, ecological models, conservation and governance.
 - Distinguish observation from causation, historical models from modern evidence, and current conservation/legal status from stable scientific principles. Recheck current primary policy sources before publication; no clinical, legal or unsafe field/laboratory procedural advice.
+
+
+## Publication checkpoint — 2026-11-29 — 10.F.01
+- [10.F.01 — Levels, Patterns and Importance of Biodiversity](../levels-patterns-and-importance-of-biodiversity.html) — published on main, deployment/live verification pending.
+- [Publication audit](qa/10.F.01-publication-audit.md): 14,081 teaching words; 13 SVGs; 54 explained questions (25 B, 25 C, 4 other); internal QA 95/100.
+- Academy 521/723; Unit 10 30/49; Subunit 10.F 1/7. Next unpublished subunit node: 10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment. Existing concurrent publications preserved.

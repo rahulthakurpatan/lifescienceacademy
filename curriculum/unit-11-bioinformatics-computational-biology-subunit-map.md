@@ -170,3 +170,7 @@ Biological data and database records → sequence comparison and search → gene
 ## Publication record — 2026-11-29
 
 - 11.D.05 — [Principles of Molecular Dynamics Simulation](../principles-of-molecular-dynamics-simulation.html): academically reviewed; production publication record, deployment and live verification pending. See [saved-HTML QA](qa/11.D.05-publication-audit.md).
+
+## Publication record — 2026-11-30
+
+- 11.A.05 — [Sequence Pattern, Protein Family and Functional Databases](../sequence-pattern-protein-family-and-functional-databases.html): academically reviewed; [saved-HTML QA](qa/11.A.05-publication-audit.md). Production deployment and live verification remain separate. Subunit 11.A: 5/5 linked chapters after integration.

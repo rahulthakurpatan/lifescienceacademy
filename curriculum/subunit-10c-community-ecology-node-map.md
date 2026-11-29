@@ -57,7 +57,7 @@ Examine the structure and diversity of ecological communities, progressing from 
 
 **Progression:** Build on 10.C.03. Prepare 10.C.05.
 
-### 10.C.05 — Predation, Herbivory and Consumer–Resource Dynamics
+### 10.C.05 — [Predation, Herbivory and Consumer–Resource Dynamics](../predation-herbivory-and-consumer-resource-dynamics.html)
 
 **Student-facing description:** Compare carnivory, herbivory and predator–prey dynamics using Lotka–Volterra models, Holling functional responses, numerical responses and prey defences.
 

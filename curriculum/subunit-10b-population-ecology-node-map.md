@@ -129,3 +129,10 @@ Understand how populations are organised, measured and regulated, using demograp
 - Academic QA: 14,008 teaching words; 10 SVGs; 3 tables; 7 worked examples; 50 explained questions (22 B, 22 C, 6 SET); 16 misconceptions; 12 recall prompts; 7 references; internal 95/100.
 - Academy 502/723; Unit 10 12/49; Subunit 10.B 6/7. Next unpublished subunit node: 10.B.02 — Population Growth Models and Carrying Capacity. All concurrent publications preserved.
 - [Audit](qa/10.B.04-publication-audit.md). Deployment/live verification pending.
+
+
+## Publication checkpoint — 2026-11-29 — 10.B.02
+
+- [10.B.02 — Population Growth Models and Carrying Capacity](../population-growth-models-and-carrying-capacity.html) — published on main, deployment/live verification pending.
+- Academic QA: 13,905 genuine teaching words; 12 SVGs (10 graphs); 5 tables; 52 explained questions (22 B, 26 C, 4 SET); 15 misconceptions; 12 recall prompts; 8 references; internal QA 95/100. [Saved-HTML audit](qa/10.B.02-publication-audit.md).
+- Academy 515/723; Unit 10 24/49; Subunit 10.B 7/7 — complete. Next Unit 10 node: 10.C.07 — Ecological Succession and Community Stability. Earliest unpublished Academy node: 9.A.07 — Primate and Human Evolution. Concurrent publications preserved.

@@ -49,6 +49,8 @@ Understand the value, distribution and vulnerability of biological diversity, us
 
 ### 10.F.04 — Population Viability Analysis and Extinction Risk Modelling
 
+**Published chapter:** [Read the chapter](../population-viability-analysis-and-extinction-risk-modelling.html).
+
 **Student-facing description:** Integrate demographic and environmental stochasticity, catastrophes, extinction vortices and minimum viable population concepts with population viability models and conservation decisions.
 
 **Core scope:** Deterministic versus stochastic projection, demographic/environmental variability, catastrophes, density dependence and Allee effects, extinction vortex, minimum viable population as conditional on risk/time horizon, quasi-extinction thresholds, simulation concepts, model assumptions, sensitivity and uncertainty analysis, management scenarios and monitoring; no universal MVP number.
@@ -138,3 +140,9 @@ Understand the value, distribution and vulnerability of biological diversity, us
 - [10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment](../biodiversity-threats-and-iucn-extinction-risk-assessment.html) — published on main, deployment/live verification pending.
 - [Publication audit](qa/10.F.02-publication-audit.md): 14,416 teaching words; 12 SVGs; 56 explained questions (26 B, 26 C, 4 other); internal QA 95/100.
 - Academy 526/723; Unit 10 35/49; Subunit 10.F 6/7. Next unpublished subunit node: 10.F.04 — Population Viability Analysis and Extinction Risk Modelling. Existing concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.F.04
+- [10.F.04 — Population Viability Analysis and Extinction Risk Modelling](../population-viability-analysis-and-extinction-risk-modelling.html) — production publication; Pages/live verification pending.
+- 13,377 genuine lexical teaching words; 13 SVGs (8 graphs); 5 tables; 52 explained questions (24 B, 24 C, 4 other); 15 misconceptions; 12 recall prompts; 14 references; 59 numerical checks; internal QA 95/100. [Audit](qa/10.F.04-publication-audit.md).
+- Academy 546/723; Unit 10 45/49; Subunit 10.F 7/7 (complete). No unpublished 10.F node remains. Concurrent publications preserved.

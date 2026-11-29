@@ -87,7 +87,7 @@ Understand the value, distribution and vulnerability of biological diversity, us
 - 10.F.01 — **[Levels, Patterns and Importance of Biodiversity](../levels-patterns-and-importance-of-biodiversity.html):** Compare genetic, species, ecosystem, functional and phylogenetic diversity, biodiversity values, hotspots, endemism, inventories and global and Indian diversity patterns.
 - 10.F.02 — **[Biodiversity Threats and IUCN Extinction Risk Assessment](../biodiversity-threats-and-iucn-extinction-risk-assessment.html):** Connect habitat loss, exploitation, invasions, pollution and climate change with extinction processes, coextinction, rarity and IUCN Red List categories and criteria A–E.
 - 10.F.03 — **[Conservation Genetics and Small-Population Biology](../conservation-genetics-and-small-population-biology.html):** Explain effective population size, genetic erosion, drift, inbreeding depression, loss of heterozygosity, genetic rescue and outbreeding risks in small populations.
-- 10.F.04 — **Population Viability Analysis and Extinction Risk Modelling:** Integrate demographic and environmental stochasticity, catastrophes, extinction vortices and minimum viable population concepts with population viability models and conservation decisions.
+- 10.F.04 — **[Population Viability Analysis and Extinction Risk Modelling](../population-viability-analysis-and-extinction-risk-modelling.html):** Integrate demographic and environmental stochasticity, catastrophes, extinction vortices and minimum viable population concepts with population viability models and conservation decisions.
 - 10.F.05 — **[In-situ Conservation and Protected Area Management](../in-situ-conservation-and-protected-area-management.html):** Compare national parks, wildlife sanctuaries, biosphere reserves, conservation and community reserves, corridors, reserve design and Indian conservation programmes.
 - 10.F.06 — **Ex-situ Conservation and Species Recovery Strategies:** Connect botanical gardens, zoos, captive breeding, genetic resource banks, cryopreservation, reintroduction and translocation with integrated species recovery and monitoring.
 - 10.F.07 — **Community-Based Conservation and Global Conservation Governance:** Integrate local and Indigenous knowledge, sacred groves, participatory conservation and human–wildlife coexistence with international conventions and Indian conservation policy.
@@ -387,3 +387,9 @@ Organism–environment relations → population dynamics → community interacti
 
 
 **Publication checkpoint (2026-11-29):** 10.H.07 — [Sexual Selection, Mating Systems and Parental Investment](../sexual-selection-mating-systems-and-parental-investment.html) published to main; deployment verification pending. 14,000 teaching words; 12 SVGs; 56 explained questions; QA 95/100. Academy 536/723; Unit 10 44/49; Subunit 10.H 6/7. Next unpublished 10.H node: 10.H.02 — Neural Basis of Behaviour, Learning and Biological Rhythms.
+
+
+## Publication checkpoint — 2026-11-29 — 10.F.04
+- [10.F.04 — Population Viability Analysis and Extinction Risk Modelling](../population-viability-analysis-and-extinction-risk-modelling.html) — production publication; Pages/live verification pending.
+- 13,377 genuine lexical teaching words; 13 SVGs (8 graphs); 5 tables; 52 explained questions (24 B, 24 C, 4 other); 15 misconceptions; 12 recall prompts; 14 references; 59 numerical checks; internal QA 95/100. [Audit](qa/10.F.04-publication-audit.md).
+- Academy 546/723; Unit 10 45/49; Subunit 10.F 7/7 (complete). No unpublished 10.F node remains. Concurrent publications preserved.

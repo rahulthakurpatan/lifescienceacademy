@@ -95,3 +95,10 @@ Connect antibody and staining principles with quantitative detection, protein id
 - Unit 13 owns biotechnology application and conceptual comparison; Unit 14 owns measurement principles, experimental evidence, instrumentation, statistical interpretation and ethical governance. Unit 3 owns molecular mechanisms, Unit 4 immunology, Unit 5 development, Unit 8 inheritance, Unit 10 ecology, Unit 11 algorithms and Unit 12 industrial engineering. Preview later methods when needed without duplicating full chapters.
 - Use benign educational examples, abstract models and published high-level evidence. No actionable pathogen culture or engineering, harmful genetic modification, production recipes, invasive experimentation, radioisotope handling or medical treatment instructions. Research involving biological hazards, animals, humans or radiation requires trained personnel and authorised oversight.
 - Verify current laws, biosafety rules, regulatory bodies and journal AI policies at actual publication; distinguish prediction from experimental or clinical validation. Maintain provenance and research integrity.
+
+## Publication record — 14.E.04 (2026-11-29)
+
+- [14.E.04 — Flow Cytometry and Fluorescence-Activated Cell Analysis](https://rahulthakurpatan.github.io/lifescienceacademy/flow-cytometry-and-fluorescence-activated-cell-analysis.html) — production source; Pages/live verification separate.
+- 14,014 teaching words, 11 SVGs (7 graphs), 4 tables, 10 worked examples, 55 explained questions (25 B/25 C/5 other), 15 misconceptions, 14 recall prompts, 7 references; internal static QA 95/100.
+- Reconciled source progress: Academy 554/723; Unit 14 25/60; Subunit 14.E 1/6. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.E 14.E.01.
+- Audit: `curriculum/qa/14.E.04-publication-audit.md`.

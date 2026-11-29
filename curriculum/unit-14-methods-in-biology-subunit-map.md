@@ -385,3 +385,10 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - 14,113 lexical teaching words (13,991 whitespace), 13 SVGs (10 graphs), 5 tables, 6 dedicated worked examples, 55 explained questions (20 B/25 C/10 additional), 16 misconceptions, 12 recall prompts, 11 references; 50 numerical assertions; internal static QA 95/100.
 - Reconciled source snapshot: Academy 552/723; Unit 14 23/60; Subunit 14.B 7/7 (complete). Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.D.01 — Radioisotopes and Principles of Biological Tracing.
 - Audit: `curriculum/qa/14.B.07-publication-audit.md`.
+
+## Publication record — 14.E.04 (2026-11-29)
+
+- [14.E.04 — Flow Cytometry and Fluorescence-Activated Cell Analysis](https://rahulthakurpatan.github.io/lifescienceacademy/flow-cytometry-and-fluorescence-activated-cell-analysis.html) — production source; Pages/live verification separate.
+- 14,014 teaching words, 11 SVGs (7 graphs), 4 tables, 10 worked examples, 55 explained questions (25 B/25 C/5 other), 15 misconceptions, 14 recall prompts, 7 references; internal static QA 95/100.
+- Reconciled source progress: Academy 554/723; Unit 14 25/60; Subunit 14.E 1/6. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.E 14.E.01.
+- Audit: `curriculum/qa/14.E.04-publication-audit.md`.

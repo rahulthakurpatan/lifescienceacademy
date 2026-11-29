@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f6">
+  <meta name="description" content="Learn microbial growth stoichiometry, carbon and electron balances, respiratory quotient, oxygen demand, yields and energy balances for CSIR-NET Life Sciences and Biotechnology.">
+  <meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/material-and-energy-balances-in-microbial-processes.html">
+  <title>Material and Energy Balances in Microbial Processes | Life Science Academy</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+
+    .figure-panel svg { width:640px; max-width:100%; height:auto; }
+    .question { margin:1.2em 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .question h4 { margin:0 0 .5em; font-size:1em; }
+    .question .answer { margin-bottom:0; }
+    .question .answer p + p { margin-top:.6em; }
+    .article-content dt { font-weight:700; color:var(--ink); }
+    .article-content dd { margin:0 0 .8em 1em; }
+  .exam-question,.misconception{border-bottom:1px solid var(--border);padding:12px 0 20px}.exam-question h4{margin:0 0 10px}.exam-question ol{margin:10px 0 14px}.answer,.active-recall{border:1px solid var(--border);border-radius:9px;background:var(--panel);padding:12px 16px;margin:10px 0}.answer summary,.active-recall summary{cursor:pointer;font-weight:700}.table-wrap{overflow-x:auto;max-width:100%}.table-wrap caption{text-align:left;padding:10px;font-weight:700}svg{max-width:100%;height:auto}
+.table-wrap{overflow-x:auto;max-width:100%}.table-wrap table{width:100%;border-collapse:collapse}.table-wrap th,.table-wrap td{padding:.55em;border:1px solid var(--border);text-align:left}.table-wrap caption{font-weight:700;color:var(--muted);padding:.7em}.question{border-bottom:1px solid var(--border);padding:.5em 0 1em}.question details{background:var(--panel);padding:.7em;border-radius:8px}.question summary{cursor:pointer;font-weight:700}.misconception{margin-bottom:1em}
+ .exam-question{margin:1.25em 0;padding:1em;border:1px solid var(--border);border-radius:12px}.answer-explanation{background:var(--panel);padding:.7em;border-radius:8px}.answer-explanation summary{cursor:pointer;font-family:system-ui,sans-serif;font-weight:700}.misconception{border-left:3px solid var(--accent);padding-left:1em;margin:1.2em 0}.figure-panel [data-zoom]{margin:.5em auto;display:block}.figure-panel svg{color:var(--ink)} .compare-table caption{font-weight:700;text-align:left;margin-bottom:.5em}</style>
+</head>
+<body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>›</span><span>Unit 12</span><span>›</span><span>12.D · Bioprocess Engineering and Technology</span><span>›</span><strong>12.D.05</strong></nav>
+    <div class="overview"><div class="meta-row"><span class="pill">12.D.05</span><span>Biochemical Engineering and Industrial Biotechnology</span></div><h1>Material and Energy Balances in Microbial Processes</h1><p class="subtitle">Follow atoms, electrons and energy through microbial transformations and interpret quantitative evidence using conservation laws.</p></div><div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous node not yet available">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next node is not yet published">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <div class="toc-list"><a href="#boundary">1. From living cells to a measurable process</a><a href="#stoichiometry">2. Growth stoichiometry and the empirical formula of biomass</a><a href="#yields">3. Biomass, substrate and product yields</a><a href="#elements">4. Elemental closure and experimental evidence</a><a href="#reduction">5. Degree of reduction and electron bookkeeping</a><a href="#oxygen">6. Oxygen demand, gas exchange and respiratory quotient</a><a href="#heat">7. Metabolic heat and the first law</a><a href="#cooling">8. Cooling requirements and interpretation of heat balances</a><a href="#references">9. References</a></div>
+        <p class="toc-hint">Jump directly to a section. Reading progress appears at the top of the screen.</p>
+      </aside>
+      <div class="note-wrap">
+        <article class="reading-paper" aria-label="Material and Energy Balances in Microbial Processes"><div class="article-content" id="article"><section id="boundary"><h2>From living cells to a measurable process</h2><p class="teaching-prose">A culture of microorganisms is simultaneously a population of living cells and a chemical transformation system. The organisms assemble proteins, nucleic acids, membranes and other cellular constituents out of nutrients. They release metabolites and heat as a consequence of metabolism. The vessel surrounding the culture provides the physical environment in which these changes occur. If we compare the amount of carbon entering the vessel with the amount of carbon leaving it, we are asking a question that applies regardless of the molecular details of the organism. No metabolic pathway can create a carbon atom from an oxygen atom. Conservation therefore supplies a powerful starting point for understanding a biological process, even when the detailed sequence of enzyme reactions is incompletely known.</p><p class="teaching-prose">The measurement of gases was central to early quantitative studies of respiration. The recognition that respiration involves oxidation and heat release connected biological activity with chemical transformations rather than an undefined vital force. Fermentation later demonstrated another important point: organisms can release useful products without completely oxidising their organic nutrients. A material balance expresses these facts in a common language. Both respiration and fermentation obey conservation of elements, although the products and destinations of electrons are different. An energy balance then explains why two transformations involving the same quantity of sugar need not release the same quantity of heat.</p><p class="teaching-prose">Begin by drawing a system boundary. For a vessel-scale balance, the boundary surrounds the material that we agree to include, often the liquid and the gas space together. Matter can cross through nutrient inputs, gas inputs, liquid outlets, exhaust gas and sampling. Energy can cross as heat, work and enthalpy transported by flowing material. An internal transformation changes the chemical forms present inside the boundary but is not itself an input or output. The physical wall helps locate the boundary, but the mathematical choice of boundary need not coincide exactly with the wall. If the gas space is excluded, gas–liquid transfer becomes a boundary flux. If the gas space is included, that transfer is internal and cancels in the total balance.</p><p class="teaching-prose">The distinction between amount and concentration matters immediately. A concentration of 5 grams of dry biomass per litre describes the amount of biomass relative to the volume of liquid. If the volume is 2 litres, the amount is 10 grams. If additional water enters and the biomass amount remains unchanged, the concentration falls even though no biomass has been destroyed. When the volume varies, therefore, a derivative of concentration alone is generally not an accumulation rate. The product of concentration and volume is the inventory. This distinction underlies both nutrient balances and the interpretation of measured yield.</p><p class="teaching-prose">For a chemical species, the rate of accumulation equals the rate of entry minus the rate of exit plus the net rate of formation by reactions. Here formation is positive for a product and negative for a consumed substrate. All terms must have the same units, for example grams per hour. If a substance is measured as a molar concentration, multiplication by the liquid volume gives moles and its balance is written consistently on a molar basis. An elemental balance has no net chemical generation term. Atoms are rearranged, but their number is unchanged in the chemical and biological reactions being considered. This is why a carbon balance is stronger than a balance on glucose alone: glucose can disappear, but its carbon must still be accounted for.</p><p class="teaching-prose">For an ideal mixed liquid with volume V and substrate concentration S, the inventory is VS. A simple model with liquid input F_in at concentration S_in, liquid output F_out at the internal concentration S, and volumetric consumption r_S gives d(VS)/dt = F_in S_in − F_out S − r_S V. The last term represents the disappearance of substrate through the biological transformation. Multiplication by V is required because r_S is a consumption rate per volume. If V is constant, d(VS)/dt becomes V dS/dt. If V varies, it becomes V dS/dt + S dV/dt. Students should derive this identity rather than memorise different formulas for each vessel type.</p><p class="teaching-prose">A batch balance over an interval simplifies when there are no liquid input or output streams. A gas stream may nevertheless carry oxygen into or carbon dioxide out of the system. A fed-batch liquid receives material and its inventory changes with time even when a measured concentration appears constant. A continuous vessel may reach a state at which concentrations and volume are constant. Zero accumulation then implies equality between net sources and sinks, not zero metabolism. A cell population can remain at the same concentration because biomass generation is compensated by biomass leaving the system. The general conservation equation is unchanged; the boundary and the time dependence determine its simplified form.</p></section><section id="stoichiometry"><h2>Growth stoichiometry and the empirical formula of biomass</h2><p class="teaching-prose">A molecular equation for respiration can be written using the formulas of a small number of chemical compounds. Biomass is different. A cell contains thousands of molecular species, and there is no single molecule called biomass. An empirical biomass formula is a shorthand for the average elemental composition of a measured amount of cellular material. It is not a molecular structure, and its subscripts need not be integers. The formula CH1.8O0.5N0.2 is a convenient illustrative representation of organic dry biomass, expressed per carbon atom. Its mass per carbon mole is 12 + 1.8 + 8 + 2.8 = 24.6 grams using rounded atomic masses. A carbon mole is an amount containing one mole of carbon atoms, not a mole of cells.</p><p class="teaching-prose">A reported formula depends on the definition of the biomass sample. Wet biomass includes water that is not part of the organic empirical formula. Ash contains inorganic residues that may contribute mass without contributing the carbon, hydrogen, oxygen and nitrogen assumed in the simplified formula. Proteins and nucleic acids contribute nitrogen; carbohydrates and lipids differ in their oxygen and hydrogen contents. Cells that accumulate storage material may change their composition. An empirical formula should therefore be treated as a model based on measurements or a stated assumption. Sulphur, phosphorus and mineral requirements do not vanish merely because a four-element approximation is used.</p><p class="teaching-prose">Consider an illustrative growth transformation in which glucose provides organic carbon, ammonia provides nitrogen and oxygen is the terminal electron acceptor. A net reaction can be written as C6H12O6 + a O2 + b NH3 → c CH1.8O0.5N0.2 + d CO2 + e H2O. The coefficient of glucose is set to unity because we choose one mole of consumed glucose as the basis. The unknown coefficients are amounts in moles, except c, which represents carbon moles of biomass. The formula refers to a net conversion of material. It does not claim that glucose directly combines with ammonia in a single enzymatic reaction. It summarises the integrated result of many catabolic and anabolic pathways.</p><p class="teaching-prose">Carbon conservation gives 6 = c + d. Nitrogen conservation gives b = 0.2c. Hydrogen conservation gives 12 + 3b = 1.8c + 2e. Oxygen conservation gives 6 + 2a = 0.5c + 2d + e. Four independent balances relate five unknown coefficients. We cannot uniquely solve the problem without an additional measured quantity or biological assumption. This fact is a useful reminder that the conservation laws do not predict the biomass yield by themselves. Metabolic efficiency, allocation to growth, maintenance and other processes determine the actual yield. If a yield or gas uptake is supplied, it provides an extra constraint.</p><p class="teaching-prose">Suppose a hypothetical dataset specifies c = 4 carbon moles of biomass per mole of glucose consumed. Carbon conservation then gives d = 2. Nitrogen conservation gives b = 0.8. Hydrogen conservation gives e = (12 + 2.4 − 7.2)/2 = 3.6. Finally, oxygen conservation gives a = (2 + 4 + 3.6 − 6)/2 = 1.8. The resulting equation is C6H12O6 + 1.8 O2 + 0.8 NH3 → 4 CH1.8O0.5N0.2 + 2 CO2 + 3.6 H2O. It is a classroom balance, not a reported culture result. The coefficients can be checked by separately counting the atoms of each element.</p><p class="teaching-prose">The mass of all reactants is 180 + 57.6 + 13.6 = 251.2 grams per chosen basis. The product masses are 98.4 grams of biomass, 88 grams of carbon dioxide and 64.8 grams of water, also totalling 251.2 grams. The agreement is not independent biological evidence; it is a necessary consequence of a correctly balanced equation and internally consistent atomic masses. The equation could be atomically correct yet biologically impossible for a particular organism or condition. Stoichiometric feasibility is necessary but not sufficient for physiological feasibility.</p><p class="teaching-prose">When an extracellular organic product is present, add its chemical formula and coefficient to the reaction. The carbon content of that product reduces the carbon available for biomass and carbon dioxide. The hydrogen and oxygen terms also change. For a substrate mixture, each supplied and consumed organic component must be included or a justified aggregate formula must be defined. A growth equation based on ammonia cannot be used without adjustment for nitrate or an organic nitrogen source. Nitrate has a different reduction state and may impose additional electron requirements when assimilated. The elementary equations remain valid when the chemical species and their compositions are written correctly.</p></section><section id="yields"><h2>Biomass, substrate and product yields</h2><p class="teaching-prose">Yield measures the ratio between material formed and material consumed. A biomass yield on substrate, Y_X/S, is the net dry biomass formed divided by the amount of a specified substrate consumed over the same interval. A mass yield of 0.5 grams per gram does not mean that half the glucose molecules become cells. Biomass has an empirical composition rather than a defined molecular mass, and glucose contributes carbon along with hydrogen and oxygen. Water, nitrogen sources and other nutrients can contribute additional atoms. A mass yield must be interpreted as a ratio on its stated basis.</p><p class="teaching-prose">In the previous balanced example, four carbon moles of biomass weigh 98.4 grams. The glucose basis is 180 grams, so the mass yield is 98.4/180 = 0.547 grams per gram to three significant figures. The carbon yield is four carbon moles in biomass divided by six carbon moles supplied, or two thirds. These numbers describe different aspects of the same transformation. The remaining two carbon moles appear as carbon dioxide in the assumed net equation. Comparing a carbon yield of 0.667 with a mass yield of 0.547 does not reveal an inconsistency; the denominators and numerator units differ.</p><p class="teaching-prose">When a substrate is supplied but is not fully consumed, yield should normally be calculated using consumption, not the quantity fed, unless the question explicitly specifies a feed-based yield. In a simple closed liquid example, a substrate concentration falls from 20 to 8 grams per litre while dry biomass rises from 1 to 6 grams per litre at constant volume. The net changes are 12 grams per litre consumed and 5 grams per litre formed. The observed biomass yield is 5/12 = 0.417 grams per gram. The volume cancels because it has not changed. Dividing the final biomass by the initial substrate would instead give 0.30, which incorrectly includes the inoculum and residual nutrient.</p><p class="teaching-prose">If volume changes, the same concentration shortcut is invalid. Suppose an illustrative interval begins with 2 litres of liquid containing 4 grams per litre of biomass and ends with 3 litres containing 5 grams per litre. Net biomass accumulation is 15 minus 8, or 7 grams, provided no biomass has entered or left. The concentration rose by only 1 gram per litre, but the amount rose by 7 grams. Similarly, consumption of a fed substrate must account for the inventory present initially, the mass added, the mass removed and the final inventory. A correct yield calculation is therefore a pair of material balances rather than merely division of two concentrations.</p><p class="teaching-prose">A product yield, Y_P/S, measures product formed relative to substrate consumed. It is distinct from product titre, the concentration in the final liquid, and productivity, the amount formed per time or per volume per time. A high concentration can be achieved slowly and hence need not imply high productivity. A large apparent yield may arise from incorrect subtraction of an initial product concentration. If a product is subsequently consumed, the measured net yield over an interval is less than the total amount synthesised in that interval. Material balances on measured concentrations generally reveal net transformations unless additional measurements resolve gross rates.</p><p class="teaching-prose">Theoretical yields are model-based bounds or predictions obtained using specified reactions and constraints. Measured yields include the consequences of cellular maintenance, allocation to storage, products not represented in a simple equation, death and changes in composition. A discrepancy is not automatically evidence that the conservation equation is wrong. It may mean that a prediction assumed an incomplete product distribution, or that the measurements use different material bases. A useful question is whether the observed data close elemental and electron balances before interpreting the discrepancy as a change in cellular physiology.</p><p class="teaching-prose">Maintenance provides another reason why substrate disappearance and biomass formation need not be proportional. Living cells require energy to preserve ion gradients, repair damaged molecules and sustain other functions even when their net biomass formation is small. The simple relation q_S = μ/Y_G + m_S separates a growth-associated consumption term from a maintenance term. Here q_S is substrate consumption per biomass per time, μ is the specific growth rate, Y_G is a growth-associated yield and m_S is a specific maintenance requirement. This is an empirical representation with assumptions, not a universal molecular law. At a lower growth rate, a larger fraction of consumption can be attributed to maintenance within the model, so the apparent biomass yield may decline even though the growth-associated yield parameter remains unchanged.</p></section><section id="elements"><h2>Elemental closure and experimental evidence</h2><p class="teaching-prose">An elemental balance turns a collection of analytical measurements into a test of consistency. For carbon, each mole of glucose represents six moles of carbon atoms, each mole of carbon dioxide represents one, and each carbon mole of empirical biomass represents one. The amount of carbon contained in an organic product follows from its formula. A carbon recovery can be expressed as the sum of measured carbon in the products and biomass, divided by the carbon consumed, provided that any initial inventory and relevant boundary streams have been accounted for. A recovery of unity is the ideal result for exact measurements and complete product identification.</p><p class="teaching-prose">A recovery below unity means that less carbon has been assigned to measured destinations than the calculated amount consumed. It does not identify the missing destination. Possible explanations include unmeasured soluble products, dissolved inorganic carbon, retained biomass, sample removal, errors in substrate measurements or a wrong biomass composition. A recovery above unity can arise from an unaccounted input, a concentration-to-amount error, an overestimated gas release or overlapping definitions of two measured fractions. Carbon cannot be biologically created or destroyed in ordinary metabolism. A balance defect first raises an analytical and model question.</p><p class="teaching-prose">Suppose a teaching dataset reports consumption of 100 carbon moles of organic substrate, with 45 carbon moles recovered as biomass, 35 as released carbon dioxide and 15 as measured organic product. The recorded recovery is 95 percent and the closure residual is 5 carbon moles. Reporting a five percent residual is more informative than assigning that residual to a particular metabolite without evidence. If an independently measured dissolved inorganic carbon increase accounts for 4 carbon moles, the revised recovery is 99 percent. The remaining one carbon mole may be compatible with the uncertainties of the measurement, but uncertainty must be assessed rather than assumed.</p><p class="teaching-prose">Dry biomass is commonly estimated from the mass of a separated and dried sample. Optical measurements can provide indirect biomass estimates when calibrated against an appropriate reference. Such calibrations may depend on the organism, cell morphology and sample composition, and can become nonlinear. A dry biomass estimate does not by itself specify the carbon content of the material. Elemental analysis or an explicitly justified empirical composition is needed to convert biomass mass into carbon moles. Substrate and product concentrations can be estimated by suitable analytical methods, but a concentration must be paired with an inventory or flow to enter an amount or rate balance.</p><p class="teaching-prose">Gas analysis supplies information that liquid measurements may miss. A molar flow of exhaust gas combined with a measured carbon dioxide mole fraction gives a molar carbon dioxide flow. The net gas exchange also depends on the inlet composition and any accumulation or exchange with the liquid. The analytical basis matters: wet and dry gas fractions differ because water vapour contributes to the denominator. Gas volumes vary with pressure and temperature. Molar flows avoid that ambiguity when correctly derived from gas measurements. Treating equal gas fractions as equal molar flows without checking total flow can produce substantial balance errors.</p><p class="teaching-prose">For a time-dependent culture, the measurements must describe compatible intervals. An instantaneous gas uptake rate cannot be directly compared with the total substrate consumed during several hours. The gas rate must be integrated over the interval, or both quantities must be expressed as rates evaluated over the same time period. In a classroom exercise, a trapezoidal approximation may be used for a time series of measured rates. It approximates the area beneath the rate–time curve. Sparse data near rapid changes can make the approximation poor; the limitations of the sampling schedule become part of the interpretation.</p><p class="teaching-prose">The strength of conservation analysis lies in the ability to challenge a hypothesis independently of its complexity. If a proposed net reaction omits a carbon-containing product and has more carbon on the reactant side than on the product side, it is impossible as written. If the carbon balance closes but the nitrogen balance does not, the assumption about biomass composition or nitrogen supply may be incomplete. If all elemental balances close, several different intracellular pathway distributions may still be compatible with the same measured net conversion. Determining the actual intracellular fluxes requires evidence beyond a vessel-scale material balance.</p></section><section id="reduction"><h2>Degree of reduction and electron bookkeeping</h2><p class="teaching-prose">Elemental conservation constrains the material changes in a culture. An electron balance provides another useful way of expressing the oxidation and reduction information contained in the same elements. With carbon dioxide, water and ammonia chosen as reference products for carbon, hydrogen, oxygen and nitrogen, the degree of reduction of a neutral organic compound C_a H_b O_c N_d is 4a + b − 2c − 3d electron equivalents per mole of compound. The corresponding degree of reduction per carbon mole is this number divided by a when a is nonzero. The formula assumes the specified reference states and is not an arbitrary average oxidation number.</p><p class="teaching-prose">The coefficient of carbon is four because each carbon atom in a fully reduced reference accounting can contribute four electron equivalents relative to carbon dioxide. Hydrogen contributes one, oxygen subtracts two, and nitrogen subtracts three when ammonia is used as the nitrogen reference. These coefficients arise by balancing oxidation to the reference compounds. For example, glucose has 4(6) + 12 − 2(6) = 24 electron equivalents per mole, or four per carbon mole. Ethanol has 8 + 6 − 2 = 12 per mole, or six per carbon mole. Carbon dioxide has 4 − 4 = 0. The greater value per carbon in ethanol reflects its more reduced state relative to glucose.</p><p class="teaching-prose">The empirical biomass CH1.8O0.5N0.2 has 4 + 1.8 − 1 − 0.6 = 4.2 electron equivalents per carbon mole. If four carbon moles of biomass are formed per glucose mole, 16.8 of the 24 substrate electron equivalents are assigned to biomass. In the ideal equation containing no other reduced organic products, the remaining 7.2 equivalents are accepted by oxygen. One mole of molecular oxygen accepts four electrons upon complete reduction to water. The oxygen requirement is therefore 7.2/4 = 1.8 moles, matching the elemental calculation. The electron balance is a useful cross-check, but it is a linear combination of the elemental balances under these assumptions, not an additional independent conservation law.</p><p class="teaching-prose">In fermentation, electrons may be redistributed among organic products without external oxygen consumption. The familiar net conversion of glucose into two ethanol molecules and two carbon dioxide molecules conserves 24 electron equivalents because the two ethanol molecules retain 24 and carbon dioxide retains none. Carbon conservation also holds: four carbon atoms appear in ethanol and two in carbon dioxide. The internal biochemical reactions regenerate redox cofactors so metabolism can continue. An external electron balance does not by itself identify the cofactors or their rates of turnover, but it establishes a constraint on the overall reaction products.</p><p class="teaching-prose">For a net transformation with one substrate, biomass and an extracellular product, the electron balance takes the form γ_S n_S = γ_X n_X + γ_P n_P + 4 n_O2 when the reference assumptions hold and no other redox-active species are omitted. Each gamma must be expressed consistently with the corresponding amount. If gamma is stated per mole of compound, n must be in moles of compound. If gamma is per carbon mole, n must be in carbon moles. A common error is to multiply the degree of reduction per carbon by moles of glucose and thereby underestimate the substrate electron equivalents sixfold.</p><p class="teaching-prose">Electron accounting is especially useful when comparing product distributions. A more reduced product retains more electron equivalents for each carbon atom than carbon dioxide or a less reduced organic product. In an otherwise fixed balance, allocating more substrate electrons to retained products leaves fewer available for an external acceptor. This statement is conditional on the remaining constraints and is not a claim that changing one product alone always reduces actual oxygen consumption. Biomass composition, maintenance and other products can also vary. A negative calculated oxygen uptake in a model of ordinary aerobic consumption signals inconsistent assumptions or a missing electron donor or acceptor; it is not permission to interpret oxygen as being produced by an ordinary heterotrophic respiratory pathway.</p></section><section id="oxygen"><h2>Oxygen demand, gas exchange and respiratory quotient</h2><p class="teaching-prose">Oxygen serves as a terminal electron acceptor in aerobic respiratory metabolism. Oxygen demand in a stoichiometric calculation means the amount needed for the specified net conversion. It is not the same as the oxygen concentration dissolved in the liquid, the capacity for oxygen transfer from gas to liquid or the oxygen fraction in the inlet gas. These quantities describe different aspects of the physical and biological system. Distinguishing them is necessary for both interpreting measurements and understanding the next chapter on oxygen transfer.</p><p class="teaching-prose">Complete oxidation of glucose is represented by C6H12O6 + 6 O2 → 6 CO2 + 6 H2O. The theoretical oxygen requirement for this complete oxidation is six moles of oxygen per mole of glucose, or 192/180 = 1.067 grams of oxygen per gram of glucose using rounded atomic masses. A growth process need not consume that quantity because some organic substrate remains in biomass or products rather than being fully oxidised. The previous growth equation consumes 1.8 moles of oxygen per mole of glucose. It therefore represents a different allocation of the same initial substrate carbon and electron equivalents. The difference is not a violation of energy conservation.</p><p class="teaching-prose">A respiratory quotient, RQ, is the molar carbon dioxide evolution rate divided by the molar oxygen uptake rate. Both rates must be positive in their respective production and consumption directions, and they must refer to the same time interval or instant. For complete glucose oxidation, RQ is six divided by six, or one. For complete oxidation of ethanol, C2H6O + 3 O2 → 2 CO2 + 3 H2O, the quotient is two thirds. The different values follow from the chemical compositions of the substrates and their oxidation requirements. RQ can also vary when the same substrate is used because carbon may be assimilated into biomass or retained in products.</p><p class="teaching-prose">The growth example yields RQ = 2/1.8 = 1.11. A quotient greater than one does not establish the absence of respiration, as oxygen is explicitly consumed in the balanced reaction. Conversely, an RQ near one does not uniquely identify complete oxidation of glucose because multiple product and substrate combinations can yield the same ratio. If oxygen uptake approaches zero, division by a small uncertain measurement makes the quotient unstable; if oxygen uptake is exactly zero, the ordinary ratio is undefined. Anaerobic carbon dioxide production should not be represented as a finite respiratory quotient merely because a gas instrument reports a numerical value.</p><p class="teaching-prose">An ideal gas-space balance can be constructed using dry molar flows. Assume that an illustrative inert gas component neither enters the liquid appreciably nor participates in metabolism and that its gas-space accumulation is negligible. Its inlet and outlet molar rates must be equal. Suppose the inlet stream is 100 mol/h with oxygen fraction 0.21 and inert fraction 0.79, and the exhaust dry gas contains 0.16 oxygen, 0.05 carbon dioxide and 0.79 inert gas. The inert balance gives 79/0.79 = 100 mol/h total exhaust flow. Net oxygen uptake is 21 − 16 = 5 mol/h; carbon dioxide evolution is 5 mol/h if inlet carbon dioxide is neglected. RQ is one. If the exhaust inert fraction changes, the exhaust flow must be recalculated rather than assumed equal to the inlet flow.</p><p class="teaching-prose">A dissolved oxygen inventory is governed by the balance between transport into the liquid, transport out, material entering or leaving with liquid streams and biological consumption. In a simplified constant-volume closed liquid with gas–liquid exchange, dC_L/dt = OTR − OUR when both rates are expressed per liquid volume. OTR describes transfer into the liquid and OUR describes uptake by the cells. At constant dissolved concentration these rates may be equal while both remain nonzero. If uptake exceeds transfer, dissolved oxygen decreases. This is a dynamic material balance, not a formula for setting operating conditions. Detailed transfer coefficients and mixing effects belong to the next node.</p><p class="teaching-prose">Carbon dioxide also participates in acid–base equilibria in aqueous media. Depending on pH and other conditions, inorganic carbon can remain in dissolved forms rather than immediately leaving in the exhaust. Gas-based RQ during a transient period can consequently differ from the ratio of actual metabolic production to uptake. The effect illustrates a general principle: observed gas exchange at a system boundary is not always identical to instantaneous cellular reaction rates. Inventories and transport delays must be considered when interpreting a changing system.</p></section><section id="heat"><h2>Metabolic heat and the first law</h2><p class="teaching-prose">Microbial metabolism involves chemical reactions with changes in enthalpy. Some chemical energy remains in biomass and products, some supports cellular processes, and energy is transferred to the surroundings as heat. Heat is energy in transit because of a temperature difference; it is not an extra substance produced inside cells. In process accounting, the term metabolic heat generation describes the net thermal consequence of the chemical transformation in an energy balance formulated with sensible enthalpy and an explicit reaction term. It must not be added again if the energy balance already includes full chemical formation enthalpies of all species.</p><p class="teaching-prose">The first law states that energy is conserved. For an open system, the rate of change of total stored energy equals the rate of energy transfer through material flows, heat transfer and work transfer. Under a classroom approximation that neglects kinetic and potential energy changes, a common convention writes dU/dt = Σ_in ṅ_i h_i − Σ_out ṅ_i h_i + Q̇_in + Ẇ_in. Here h_i is molar enthalpy including the chosen chemical reference, U represents stored internal energy and both heat and work terms are positive when transferred into the system. The enthalpy terms include flow work. Alternative sign conventions are valid if used consistently.</p><p class="teaching-prose">A simplified liquid thermal model uses an explicit metabolic heat release rate Ḣ_met, a mechanical power term Ẇ and a heat removal term Q̇_remove defined as positive outward. Neglecting other enthalpy flows, evaporation and changing heat capacity, a constant liquid mass M with specific heat capacity c_p satisfies M c_p dT/dt = Ḣ_met + Ẇ − Q̇_remove. Each term has units of energy per time. The equation describes an idealised thermal inventory; it does not replace a plant heat balance when other streams or changes are important. At constant temperature the net right-hand side vanishes, yet substantial heat can still flow into and out of the liquid.</p><p class="teaching-prose">One way to determine reaction enthalpy is Hess's law. Enthalpy is a state function, so the net enthalpy change equals the sum of the product formation enthalpies multiplied by their stoichiometric coefficients minus the corresponding sum for reactants. Every formation enthalpy must use compatible reference conditions and physical phases. If a combustion-based calculation is used instead, the reaction enthalpy can be inferred from the difference between complete combustion enthalpies of reactants and products under compatible conventions. The chemical energy retained in a reduced product is then represented explicitly, rather than assuming that all consumed substrate undergoes complete oxidation.</p><p class="teaching-prose">For many aerobic biological conversions, heat release is empirically related to oxygen uptake, with a commonly used approximate magnitude around 460 kJ per mole of oxygen consumed. The reason is that the enthalpy associated with oxidation of many organic substrates is roughly proportional to their electron equivalents, and oxygen accepts a fixed number of electrons per mole when reduced to water. The coefficient is an approximation, not a universal constant or a stoichiometric identity. It varies with substrate, products, electron acceptors, composition and reaction conditions. The relation is particularly unsuitable as the sole heat estimate for fermentative metabolism that releases heat without consuming molecular oxygen.</p><p class="teaching-prose">For example, an abstract teaching dataset specifies a total oxygen uptake of 2 mol/h for an aerobic conversion. Using the approximate coefficient only for this example, metabolic heat release is 920 kJ/h, which is 920,000/3,600 = 256 watts to the nearest watt. The corresponding reaction enthalpy contribution is negative for an exothermic net reaction under the usual chemical convention, whereas the positive heat release magnitude is used in the sensible thermal balance. A mistake in conversion between hours and seconds can introduce a factor of 3,600. A mistake in sign can imply that an exothermic process cools itself.</p><p class="teaching-prose">Calorimetry offers an independent way to investigate the energetic consequences of metabolism. A heat-flow measurement records thermal exchange between a system and its surroundings under the instrument's specified reference conditions. Heat-flow and gas measurements can be compared with substrate and product balances. An observed departure from a simple oxygen-based estimate can suggest additional metabolic pathways or a failure of assumptions, but the physical contributions of mixing, evaporation, environmental exchange and measurement uncertainty must be considered. Evidence becomes stronger when multiple independent measurements agree within their uncertainties.</p></section><section id="cooling"><h2>Cooling requirements and interpretation of heat balances</h2><p class="teaching-prose">The ability of a liquid to store sensible heat depends on its mass and specific heat capacity. If more energy enters the thermal inventory than leaves it, the temperature rises. If heat is removed more rapidly than it is released, the temperature falls. In an ideal constant-temperature balance the heat removal requirement equals net heat input after all relevant terms are included. This includes metabolic release and energy dissipated from mechanical work, but can also include sensible enthalpy carried by feed and effluent, evaporation, and heat exchanged with the environment.</p><p class="teaching-prose">A simplified calculation illustrates the distinction between heat rate and heat capacity. An abstract liquid inventory has thermal capacitance M c_p = 40 kJ/K. The net unremoved heat rate is 20 kJ/h. Under the assumptions of constant thermal capacitance and net heat rate, dT/dt = 20/40 = 0.5 K/h. Over two hours the temperature increases by one kelvin. The same amount of heat would produce a smaller temperature increase if the thermal capacitance were larger. The temperature change is not obtained by dividing by the mass alone because different materials store different amounts of energy per degree.</p><p class="teaching-prose">A cooling fluid can absorb sensible energy as its temperature increases. For a single-phase fluid with approximately constant specific heat capacity, the rate absorbed equals mass flow rate times specific heat capacity times the difference between outlet and inlet temperatures. This is a balance on the cooling fluid, not a complete prediction of heat exchange across a wall. The rate transferred also depends on temperature driving forces and thermal resistances. A general heat-exchanger model can be written Q̇ = UA ΔT_eff, where U is the overall heat-transfer coefficient, A the transfer area and ΔT_eff an effective temperature difference. A liquid-side energy balance and a coolant-side energy balance must agree at steady state when losses and storage are negligible.</p><p class="teaching-prose">If a hypothetical balance reports 300 watts of metabolic heat release, 50 watts of other dissipative heat input and 30 watts of heat loss to the surroundings, then 320 watts remains to be removed by another heat-transfer path for zero sensible accumulation. This result follows directly from 300 + 50 − 30 and has the units of power. It is not a recommendation for a cooling system. Real equipment performance and qualified process design require more information than the algebraic balance. The purpose here is to learn which terms appear and how their signs affect the conclusion.</p><p class="teaching-prose">Heat generation and heat removal need not have the same dependence on the size of a system. A volumetric generation rate gives a total rate proportional to volume, while a wall heat-transfer term depends on area and driving force. In geometrically similar shapes, volume scales with the cube of a characteristic length and area with its square. Thus area per volume decreases with increasing length. This geometric observation explains why extrapolating heat removal from a small model to a large vessel cannot be justified by volume scaling alone. It is a conceptual relationship rather than a specific equipment design rule.</p><p class="teaching-prose">A heat balance is valuable even when the final goal is an examination question rather than a practical vessel design. It distinguishes heat release from temperature rise and helps identify the measurements necessary to infer one from the other. A constant temperature is compatible with ongoing heat release if an equal net rate is removed. A rising temperature may result from greater metabolic heat or from reduced heat removal, and these alternatives cannot be separated from temperature data alone. This is an example of a broader principle in experimental biology: the same observed state change can arise from a change in more than one causal flux.</p></section><section id="references"><h2>References and academic resources</h2><ol><li><a href="https://csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf">CSIR-HRDG, revised CSIR–UGC–DBT NET Life Sciences and Biotechnology syllabus, 21 January 2026, printed page 13, Unit 12.D.</a></li><li><a href="https://www.educate.elsevier.com/book/details/9780122208515">Doran, P. M. Bioprocess Engineering Principles, second edition. Sections 4.6, 5.9 and 10.5.</a></li><li><a href="https://www.ndl.iitkgp.ac.in/cd_document/mppsc/mppsc/state_eligibility_test">National Digital Library of India, MPPSC State Eligibility Test syllabus archive.</a> The engineering unit is specific to the revised merged NET syllabus; related metabolic and biotechnology principles support SET preparation.</li></ol><p>All numerical datasets in this chapter are hypothetical educational examples.</p></section></div></article>
+        <nav class="node-navigation" id="chapter-navigation" aria-label="Adjacent published chapters"><a href="./">Academy curriculum</a></nav>
+      </div>
+    </div>
+    <footer class="site-footer">Life Science Academy · Biochemical Engineering and Industrial Biotechnology</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog"); document.querySelectorAll("[data-zoom]").forEach(btn=>btn.addEventListener("click",()=>{if(typeof dialog.showModal!=="function")return; const clone=byId(btn.dataset.zoom).cloneNode(true); const elements=[clone,...clone.querySelectorAll("[id]")]; elements.forEach(el=>{el.id="enlarged-"+el.id}); clone.setAttribute("aria-labelledby",clone.getAttribute("aria-labelledby").split(" ").map(x=>"enlarged-"+x).join(" ")); [clone,...clone.querySelectorAll("*")].forEach(el=>{for(const attr of [...el.attributes]){if(attr.value.includes("url(#")) el.setAttribute(attr.name,attr.value.replace(/url\(#([^)]*)\)/g,"url(#enlarged-$1)"));}}); byId("zoom-art").replaceChildren(clone);dialog.showModal();})); dialog.addEventListener("close",()=>byId("zoom-art").replaceChildren()); byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");for(const[code,id]of[["12.D.04","previous-node"],["12.D.06","next-node"]]){const entry=[...menu.querySelectorAll(".topic-code")].find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.onclick=()=>location.href=href;const a=document.createElement("a");a.href=href;a.textContent=(id==="previous-node"?"← ":"")+code+" "+link.textContent+(id==="next-node"?" →":"");byId("chapter-navigation").append(a)}}).catch(()=>{});
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content > section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

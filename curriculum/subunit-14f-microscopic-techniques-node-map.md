@@ -117,3 +117,9 @@ Develop microscopy literacy from optical resolution and specimen contrast to adv
 - 14,019 teaching words, 14 SVGs (6 graphs), 4 tables, at least 20 worked numerical examples, 55 explained questions (20 B/25 C/10 additional), 15 misconceptions, 12 recall prompts, 15 references; 24 numerical assertions; internal static QA 95/100.
 - Reconciled source snapshot: Academy 561/723; Unit 14 32/60; Subunit 14.F 4/6. Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.D.01 — Radioisotopes and Principles of Biological Tracing; 14.F: 14.F.02 — Light Microscopy and Contrast Methods.
 - Audit: `curriculum/qa/14.F.03-publication-audit.md`.
+
+## Publication record — 14.F.02 (2026-11-29)
+
+- [14.F.02 — Light Microscopy and Contrast Methods](https://rahulthakurpatan.github.io/lifescienceacademy/light-microscopy-and-contrast-methods.html) — production source; Pages deployment/live verification separate.
+- 14,291 genuine teaching words; 11 SVGs (four graph/profile illustrations), four tables, eight worked examples, 54 explained questions (24 B/26 C/4 other), 15 misconceptions, 10 recall prompts, 13 references; recorded internal static QA 95/100. [Audit](qa/14.F.02-publication-audit.md).
+- Reconciled source progress: Academy 576/723; Unit 14 37/60; Subunit 14.F 6/6 (complete in source). Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.D.01 — Radioisotopes and Principles of Biological Tracing.

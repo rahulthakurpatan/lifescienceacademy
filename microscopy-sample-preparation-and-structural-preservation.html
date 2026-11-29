@@ -377,7 +377,7 @@
         copy.removeAttribute("id");
         const labels=copy.getAttribute("aria-labelledby").split(" ");
         copy.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);
-        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" ")); copy.querySelectorAll("*").forEach(el=>Array.from(el.attributes).forEach(attr=>{if(attr.value.includes("url(#"))el.setAttribute(attr.name,attr.value.replace(/url\(#([^\)]+)\)/g,(_,id)=>"url(#zoom-"+id+")"))}));
+        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" ")); copy.querySelectorAll("[aria-labelledby],[aria-describedby]").forEach(el=>{for(const attr of ["aria-labelledby","aria-describedby"]){if(el.hasAttribute(attr))el.setAttribute(attr,el.getAttribute(attr).split(/\s+/).map(id=>"zoom-"+id).join(" "));}}); copy.querySelectorAll(".diagram-zoom").forEach(el=>el.remove()); copy.querySelectorAll("*").forEach(el=>Array.from(el.attributes).forEach(attr=>{if(attr.value.includes("url(#"))el.setAttribute(attr.name,attr.value.replace(/url\(#([^\)]+)\)/g,(_,id)=>"url(#zoom-"+id+")"))}));
         byId("diagram-dialog-title").textContent=figure.querySelector("title").textContent;
         byId("zoom-art").replaceChildren(copy);dialog.showModal();
       }));

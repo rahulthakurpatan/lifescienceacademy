@@ -106,3 +106,8 @@ Examine the structure and diversity of ecological communities, progressing from 
 - Preserve all approved topics; 5–7 nodes per subunit, balanced conceptual workload rather than forced equal word counts. Use cross-links for overlap and retain each chapter's distinct focus.
 - Unit 6/7 own detailed physiological adaptations and neural/hormonal mechanisms; Unit 8 owns inheritance and population-genetic foundations; Unit 9 owns evolutionary mechanisms, taxonomy and organismal diversity; Unit 11 owns computational algorithms; Unit 12/13 own specialist biotechnology and applied methods. Unit 10 owns ecological and behavioural inference, ecological models, conservation and governance.
 - Distinguish observation from causation, historical models from modern evidence, and current conservation/legal status from stable scientific principles. Recheck current primary policy sources before publication; no clinical, legal or unsafe field/laboratory procedural advice.
+
+## Publication checkpoint — 2026-11-29 — 10.C.03
+
+- [Chapter](../food-webs-trophic-structure-and-keystone-species.html) — 14,021 teaching words; 13 SVGs; 50 explained questions; internal QA 95/100.
+- [Audit](qa/10.C.03-publication-audit.md). Deployment/live verification pending.

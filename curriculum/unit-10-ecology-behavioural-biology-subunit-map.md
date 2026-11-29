@@ -244,3 +244,8 @@ Organism–environment relations → population dynamics → community interacti
 - Academic QA: 14,008 teaching words; 10 SVGs; 3 tables; 7 worked examples; 50 explained questions (22 B, 22 C, 6 SET); 16 misconceptions; 12 recall prompts; 7 references; internal 95/100.
 - Academy 502/723; Unit 10 12/49; Subunit 10.B 6/7. Next unpublished subunit node: 10.B.02 — Population Growth Models and Carrying Capacity. All concurrent publications preserved.
 - [Audit](qa/10.B.04-publication-audit.md). Deployment/live verification pending.
+
+## Publication checkpoint — 2026-11-29 — 10.C.03
+
+- [Chapter](../food-webs-trophic-structure-and-keystone-species.html) — 14,021 teaching words; 13 SVGs; 50 explained questions; internal QA 95/100.
+- [Audit](qa/10.C.03-publication-audit.md). Deployment/live verification pending.

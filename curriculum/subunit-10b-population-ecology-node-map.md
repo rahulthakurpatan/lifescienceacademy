@@ -106,3 +106,11 @@ Understand how populations are organised, measured and regulated, using demograp
 - Preserve all approved topics; 5–7 nodes per subunit, balanced conceptual workload rather than forced equal word counts. Use cross-links for overlap and retain each chapter's distinct focus.
 - Unit 6/7 own detailed physiological adaptations and neural/hormonal mechanisms; Unit 8 owns inheritance and population-genetic foundations; Unit 9 owns evolutionary mechanisms, taxonomy and organismal diversity; Unit 11 owns computational algorithms; Unit 12/13 own specialist biotechnology and applied methods. Unit 10 owns ecological and behavioural inference, ecological models, conservation and governance.
 - Distinguish observation from causation, historical models from modern evidence, and current conservation/legal status from stable scientific principles. Recheck current primary policy sources before publication; no clinical, legal or unsafe field/laboratory procedural advice.
+
+
+## Publication checkpoint — 2026-11-29 — 10.B.01
+
+- Chapter: [Population Characteristics and Estimation Methods](../population-characteristics-and-estimation-methods.html).
+- Saved academic QA: 14,328 genuine teaching words; 11 SVGs (3 graphs); 5 tables; 60 explained questions (24 B, 30 C, 6 SET); 17 misconceptions; 12 recall prompts; 10 references; internal gate 95/100.
+- Repository integration: Academy 496/723; Unit 10 6/49; Subunit 10.B 1/7. Next subunit node: 10.B.02 — Population Growth Models and Carrying Capacity. Earliest unpublished academy node: 9.A.07. Concurrent publications preserved.
+- Audit: [saved-HTML and review record](qa/10.B.01-publication-audit.md). Pages deployment/live verification pending at publication.

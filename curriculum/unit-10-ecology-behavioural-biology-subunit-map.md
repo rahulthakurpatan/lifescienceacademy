@@ -39,7 +39,7 @@ Explore the fundamental relationships between organisms and their environment, p
 
 Understand how populations are organised, measured and regulated, using demographic information, mathematical growth models, life history strategies and spatial population dynamics to explain persistence and extinction.
 
-- 10.B.01 — **Population Characteristics and Estimation Methods:** Measure population size, density, abundance, natality, mortality, migration and dispersion using quadrats, transects and mark–recapture approaches.
+- 10.B.01 — **[Population Characteristics and Estimation Methods](../population-characteristics-and-estimation-methods.html):** Measure population size, density, abundance, natality, mortality, migration and dispersion using quadrats, transects and mark–recapture approaches.
 - 10.B.02 — **Population Growth Models and Carrying Capacity:** Compare geometric, exponential and logistic growth, intrinsic and finite rates of increase, doubling time, carrying capacity and mathematical population projections.
 - 10.B.03 — **Population Regulation and Dynamic Fluctuations:** Explain density-dependent and density-independent effects, delayed feedback, environmental variability, population cycles, overshooting, crashes and Allee effects.
 - 10.B.04 — **Life Tables, Survivorship and Reproductive Parameters:** Construct cohort and static life tables, comparing survival, mortality, fecundity, survivorship curves, life expectancy, net reproductive rate and generation time.

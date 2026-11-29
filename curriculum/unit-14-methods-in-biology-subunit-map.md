@@ -503,3 +503,9 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - [14.H.05 — Habitat Characterisation, Remote Sensing and GIS](https://rahulthakurpatan.github.io/lifescienceacademy/habitat-characterisation-remote-sensing-and-gis.html) — source publication; Pages/live verification separate.
 - 14,804 genuine lexical teaching words (14,707 whitespace words); 10 SVGs including 2 graphs, 3 tables, 10 labelled worked examples, 50 explained original questions (20 B/25 C/5 other), 18 misconceptions, 17 recall prompts, 11 reference entries and 41 numerical checks; internal static QA 95/100.
 - Reconciled source progress: Academy 593/723; Unit 14 54/60; Subunit 14.H 4/5. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.H 14.H.03. Audit: `curriculum/qa/14.H.05-publication-audit.md`.
+
+## Publication record — 14.H.03 (2026-11-29)
+
+- [14.H.03 — Animal Population Density and Abundance Estimation](https://rahulthakurpatan.github.io/lifescienceacademy/animal-population-density-and-abundance-estimation.html) — production source publication; Pages/live verification separate.
+- 14,308 genuine whitespace teaching words, 135 teaching paragraphs, 10 SVGs including 2 graphs, 2 tables, 52 explained original questions (25 B/27 C), 16 misconceptions, 12 recall prompts, 14 reference entries; 30 numerical checks; internal static QA 95/100.
+- Reconciled source progress: Academy 596/723; Unit 14 57/60; Subunit 14.H 5/5 (source complete). Next global 9.F.04; Unit 14 14.D.01. Audit: `curriculum/qa/14.H.03-publication-audit.md`.

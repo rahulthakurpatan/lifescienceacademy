@@ -120,3 +120,9 @@ Understand the value, distribution and vulnerability of biological diversity, us
 - [10.F.05 — In-situ Conservation and Protected Area Management](../in-situ-conservation-and-protected-area-management.html) — published on main; deployment/live verification pending.
 - 13,427 genuine teaching words; 13 SVGs (4 graphs); 6 tables; 52 explained questions (24 B, 24 C, 4 other); 18 misconceptions; 16 recall prompts; 16 references; 38 numerical checks; internal QA 95/100. [Audit](qa/10.F.05-publication-audit.md).
 - Academy 522/723; Unit 10 31/49; Subunit 10.F 2/7. Next unpublished subunit node: 10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment. Concurrent publication 10.F.01 preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 10.F.03
+- [10.F.03 — Conservation Genetics and Small-Population Biology](../conservation-genetics-and-small-population-biology.html) — published on main, deployment/live verification pending.
+- [Publication audit](qa/10.F.03-publication-audit.md): 13,703 teaching words; 12 SVGs; 54 explained questions (22 B, 26 C, 6 other); internal QA 95/100.
+- Academy 524/723; Unit 10 33/49; Subunit 10.F 4/7. Next unpublished subunit node: 10.F.02 — Biodiversity Threats and IUCN Extinction Risk Assessment. Concurrent publications preserved.

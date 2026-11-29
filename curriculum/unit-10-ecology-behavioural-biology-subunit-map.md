@@ -222,3 +222,10 @@ Organism–environment relations → population dynamics → community interacti
 - Preserve all approved topics; 5–7 nodes per subunit, balanced conceptual workload rather than forced equal word counts. Use cross-links for overlap and retain each chapter's distinct focus.
 - Unit 6/7 own detailed physiological adaptations and neural/hormonal mechanisms; Unit 8 owns inheritance and population-genetic foundations; Unit 9 owns evolutionary mechanisms, taxonomy and organismal diversity; Unit 11 owns computational algorithms; Unit 12/13 own specialist biotechnology and applied methods. Unit 10 owns ecological and behavioural inference, ecological models, conservation and governance.
 - Distinguish observation from causation, historical models from modern evidence, and current conservation/legal status from stable scientific principles. Recheck current primary policy sources before publication; no clinical, legal or unsafe field/laboratory procedural advice.
+
+
+### Publication checkpoint — 10.A.01 (2026-11-29)
+
+- [10.A.01 — Foundations and Levels of Ecological Organisation](../foundations-and-levels-of-ecological-organisation.html): production chapter; Pages/live verification pending.
+- Academic QA: 95/100; 13,911 genuine teaching words; 12 SVGs; 52 questions (22 B, 24 C, 6 SET); 18 misconceptions; 14 recall prompts. [Audit](qa/10.A.01-publication-audit.md).
+- Academy 493/723; Unit 10 3/49; Subunit 10.A 3/5. All concurrent publications preserved. Next Unit 10.A node 10.A.03 — Habitat and Ecological Niche (planned).

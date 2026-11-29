@@ -377,3 +377,11 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - [14.D.04 — Autoradiography and Molecular Imaging](https://rahulthakurpatan.github.io/lifescienceacademy/autoradiography-and-molecular-imaging.html) — production source publication; live deployment verification separate.
 - Validated 14,251 teaching words, 13 SVGs, 55 questions; internal quality score 95/100. [Audit](qa/14.D.04-publication-audit.md).
 - Reconciled source progress: Academy 551/723; Unit 14 22/60; Subunit 14.D 3/5. Current progress is authoritative in `academy-progress.json`.
+
+
+## Publication record — 2026-11-29 — 14.B.07
+
+- [14.B.07 — Light Scattering and Surface Plasmon Resonance](https://rahulthakurpatan.github.io/lifescienceacademy/light-scattering-and-surface-plasmon-resonance.html) — production source publication; Pages deployment/live verification pending.
+- 14,113 lexical teaching words (13,991 whitespace), 13 SVGs (10 graphs), 5 tables, 6 dedicated worked examples, 55 explained questions (20 B/25 C/10 additional), 16 misconceptions, 12 recall prompts, 11 references; 50 numerical assertions; internal static QA 95/100.
+- Reconciled source snapshot: Academy 552/723; Unit 14 23/60; Subunit 14.B 7/7 (complete). Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.D.01 — Radioisotopes and Principles of Biological Tracing.
+- Audit: `curriculum/qa/14.B.07-publication-audit.md`.

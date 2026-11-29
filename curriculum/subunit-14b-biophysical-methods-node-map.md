@@ -148,3 +148,11 @@ Progress from electromagnetic and optical measurements to structural determinati
 - 14,045 lexical teaching words (13,866 alternate whitespace words), 13 SVGs (6 graphs), 6 tables, 55 explained questions (22 B, 26 C, 7 other), 19 misconceptions, 18 recall prompts, 12 references; 38 numerical checks; internal static QA 95/100.
 - Reconciled source snapshot: Academy 538/723; Unit 14 12/60; Subunit 14.B 6/7. Earliest pending subunit and Unit 14: 14.B.07 — Light Scattering and Surface Plasmon Resonance; earliest global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification.
 - Audit: `curriculum/qa/14.B.06-publication-audit.md`.
+
+
+## Publication record — 2026-11-29 — 14.B.07
+
+- [14.B.07 — Light Scattering and Surface Plasmon Resonance](https://rahulthakurpatan.github.io/lifescienceacademy/light-scattering-and-surface-plasmon-resonance.html) — production source publication; Pages deployment/live verification pending.
+- 14,113 lexical teaching words (13,991 whitespace), 13 SVGs (10 graphs), 5 tables, 6 dedicated worked examples, 55 explained questions (20 B/25 C/10 additional), 16 misconceptions, 12 recall prompts, 11 references; 50 numerical assertions; internal static QA 95/100.
+- Reconciled source snapshot: Academy 552/723; Unit 14 23/60; Subunit 14.B 7/7 (complete). Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.D.01 — Radioisotopes and Principles of Biological Tracing.
+- Audit: `curriculum/qa/14.B.07-publication-audit.md`.

@@ -392,3 +392,10 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - 14,014 teaching words, 11 SVGs (7 graphs), 4 tables, 10 worked examples, 55 explained questions (25 B/25 C/5 other), 15 misconceptions, 14 recall prompts, 7 references; internal static QA 95/100.
 - Reconciled source progress: Academy 554/723; Unit 14 25/60; Subunit 14.E 1/6. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.E 14.E.01.
 - Audit: `curriculum/qa/14.E.04-publication-audit.md`.
+
+
+## Publication record — 14.D.05 (2026-11-29)
+
+- [14.D.05 — Radiation Safety and Responsible Radioisotope Research](https://rahulthakurpatan.github.io/lifescienceacademy/radiation-safety-and-responsible-radioisotope-research.html) — production source publication; Pages deployment/live verification pending.
+- 14,101 genuine teaching words, 12 original SVGs, 7 tables, 50 explained questions (20 B, 25 C, 5 other), 18 misconceptions, 14 recall prompts, 12 references. Internal static QA 95/100.
+- Reconciled source progress: Academy 555/723; Unit 14 26/60; Subunit 14.D 4/5. Earliest pending 14.D: 14.D.01; Unit 14: 14.D.01; global: 9.F.04. Audit: `qa/14.D.05-publication-audit.md`.

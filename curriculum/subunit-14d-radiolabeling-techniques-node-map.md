@@ -90,3 +90,10 @@ Understand biological tracer measurements, isotope detection, interpretation, mo
 - [14.D.04 — Autoradiography and Molecular Imaging](https://rahulthakurpatan.github.io/lifescienceacademy/autoradiography-and-molecular-imaging.html) — production source publication; live deployment verification separate.
 - Validated 14,251 teaching words, 13 SVGs, 55 questions; internal quality score 95/100. [Audit](qa/14.D.04-publication-audit.md).
 - Reconciled source progress: Academy 551/723; Unit 14 22/60; Subunit 14.D 3/5. Current progress is authoritative in `academy-progress.json`.
+
+
+## Publication record — 14.D.05 (2026-11-29)
+
+- [14.D.05 — Radiation Safety and Responsible Radioisotope Research](https://rahulthakurpatan.github.io/lifescienceacademy/radiation-safety-and-responsible-radioisotope-research.html) — production source publication; Pages deployment/live verification pending.
+- 14,101 genuine teaching words, 12 original SVGs, 7 tables, 50 explained questions (20 B, 25 C, 5 other), 18 misconceptions, 14 recall prompts, 12 references. Internal static QA 95/100.
+- Reconciled source progress: Academy 555/723; Unit 14 26/60; Subunit 14.D 4/5. Earliest pending 14.D: 14.D.01; Unit 14: 14.D.01; global: 9.F.04. Audit: `qa/14.D.05-publication-audit.md`.

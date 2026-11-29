@@ -1,0 +1,442 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Understand bright-field, dark-field, phase contrast, differential interference contrast and polarising microscopy for cell biology and NET and SET examinations."><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/light-microscopy-and-contrast-methods.html"><title>Light Microscopy and Contrast Methods | CSIR-NET Life Sciences | Life Science Academy</title><style>
+    .exam-question { border-bottom: 1px solid var(--border); padding: 0.8em 0 1.2em; } .exam-question details { background: var(--panel); border-radius: 10px; padding: 0.65em 0.9em; } .exam-question summary { cursor: pointer; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: .84em; } .source-note { color: var(--muted); } .figure-panel svg { overflow: visible; }
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+.article-content svg{width:100%;height:auto;max-width:640px;display:block;margin:auto}.article-content figure{margin:1.5rem 0;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:12px}.article-content figcaption{font-size:.9rem;line-height:1.55}.table-wrap{overflow-x:auto}.article-content .question,.article-content .misconception{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:1rem;margin:1rem 0}.article-content table{width:100%;border-collapse:collapse}.article-content th,.article-content td{padding:.5rem;border:1px solid var(--border)}.article-content caption{font-weight:700;text-align:left;padding:.5rem}.article-content a{overflow-wrap:anywhere}.node-navigation span{color:var(--muted);padding:.5rem}.article-content summary{cursor:pointer}.article-content .question,.article-content .trap{background:var(--panel);border:1px solid var(--border);padding:1rem;margin:1rem 0;border-radius:12px}.article-content .answer{border-top:1px solid var(--border);padding-top:.5rem}.article-content .figure-panel svg{width:100%;max-width:720px}.article-content .figure-panel{overflow-x:auto}.article-content .figure-panel svg text{font-family:system-ui,sans-serif}.article-content .table-scroll table{min-width:360px}.article-content figure{margin:1.5em 0;padding:1em;border:1px solid var(--border);border-radius:12px}.article-content figure svg{width:100%;height:auto;display:block}.article-content figcaption{font-size:.85em;color:var(--muted)}.article-content dt{margin-top:1em}.article-content dd{margin-left:0}.diagram-zoom{margin:.5rem 0;padding:.4rem .8rem;border:1px solid var(--border);background:var(--panel);color:var(--ink);border-radius:6px;cursor:pointer}
+</style></head><body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="./">Home</a><span>›</span><span>Study Notes</span><span>›</span><span>Unit 14</span><span>›</span><span>Sub-unit 14.F</span><span>›</span><strong>Node 02</strong>
+    </nav>
+    <div class="overview">
+      <div class="meta-row"><span class="pill">Node 14.F.02</span><span>Unit 14 · CSIR-NET &amp; SET Life Sciences</span></div><h1>Light Microscopy and Contrast Methods</h1><p class="subtitle">From transparent cells to interpretable images: optical contrast, biological applications and experimental reasoning.</p>
+    </div>
+    
+    <div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous curriculum node: Optical Foundations and Resolving Power of Microscopes">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next curriculum node: Fluorescence, Confocal and Advanced Live-Cell Microscopy">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page"><h2>On this page</h2><div class="toc-list"><a href="#motivation">Why a transparent cell can disappear in a microscope</a><a href="#optical-signal">Amplitude, phase, scattering and contrast</a><a href="#bright-field">Bright-field microscopy: direct transmitted intensity</a><a href="#dark-field">Dark-field microscopy: separating scattered light from illumination</a><a href="#phase-contrast">Phase contrast: making optical delays visible</a><a href="#dic">Differential interference contrast: comparing neighbouring optical paths</a><a href="#polarising">Polarising microscopy: recognising ordered anisotropic structures</a><a href="#applications">Cell and organelle visualisation: what an image establishes</a><a href="#selection">Choosing a contrast method and designing controls</a><a href="#comparison">Comparison</a><a href="#worked">Worked examples</a><a href="#practice">Practice</a><a href="#misconceptions">Misconceptions</a><a href="#revision">Revision</a><a href="#references">References</a></div><p class="toc-hint">Jump directly to a section.</p></aside><div class="note-wrap"><article data-node-id="14.F.02" class="reading-paper" aria-label="Light Microscopy and Contrast Methods study notes"><div class="article-content"><section id="motivation"><h2>Why a transparent cell can disappear in a microscope</h2><p class="teaching-prose">A living cell is neither a miniature painted illustration nor a collection of naturally fluorescent labels. Much of its volume consists of water, dissolved solutes, membranes and colourless macromolecules. If light crosses such a cell without appreciable absorption, the amount of light reaching a detector from the cell can be almost the same as that reaching it from the surrounding medium. Under these conditions even an excellent objective lens may produce an image that is difficult to interpret. The problem is not necessarily that the object is too small. A ten-micrometre cell is far larger than the conventional diffraction limit of a light microscope, yet it can be remarkably inconspicuous if it modifies the transmitted light in a way that the detector cannot directly measure.</p>
+<p class="teaching-prose">Consider a clear onion epidermal cell immersed in water. Its wall, cytoplasm and vacuole affect light differently, and a small amount of naturally occurring pigment may absorb selected wavelengths. In an ordinary transmitted-light image, the strongest visible landmarks may be the boundaries between cells. The same preparation can show much richer internal detail when optical phase differences are converted to brightness differences. A second preparation stained for nuclei may produce conspicuous nuclear profiles even with ordinary bright-field illumination. These are different representations of the same biological organisation, not contradictory pictures.</p>
+<p class="teaching-prose">Visibility must be separated from resolution, specificity and measurement accuracy. Visibility means that a feature makes a detectable change relative to its surroundings. Resolution means that nearby features can be distinguished as separate. Specificity means that a signal provides evidence for a particular biological component rather than an unspecified optical property. Accuracy concerns how closely a measurement represents the quantity it claims to measure. A tiny scatterer may appear as an isolated bright spot in dark-field microscopy even though its actual diameter cannot be measured from that spot. An unusually dark granule in phase contrast need not be a particular organelle. A sharp-looking boundary in differential interference contrast may be displaced relative to the boundary defined by a molecular label. Each distinction changes the conclusion justified by an image.</p>
+<p class="teaching-prose">A microscope converts interactions between illumination and the specimen into a spatial distribution of signal. The detector may be a human retina or an electronic camera. In either case it responds to light energy rather than directly to the instantaneous phase of the electromagnetic oscillation. Contrast methods differ mainly in how they arrange illumination and how they transform the amplitude, phase, direction or polarisation of light into measurable intensity. The method must therefore be chosen by asking which optical property is expected to change with the biological process under investigation.</p>
+<p class="teaching-prose">Throughout this chapter, imagine observing a small, transparent aquatic plant cell. Bright-field imaging may show its pigmented chloroplasts readily. Dark-field imaging may make an isolated refractive inclusion sparkle. Phase contrast can reveal differences between the cytoplasm and water-filled regions. Differential interference contrast can emphasise fine boundaries and texture. Crossed polarising filters can reveal suitably oriented ordered material. None of these images alone provides a complete molecular map. Comparing the signals and establishing their optical origin are essential steps in using them as scientific evidence.</p></section>
+<section id="optical-signal"><h2>Amplitude, phase, scattering and contrast</h2><p class="teaching-prose">Represent a monochromatic plane wave by an electric field E = A cos(ωt − kz + φ). The amplitude A describes the magnitude of the oscillation, ω is angular frequency, k is the wave number and φ is the phase constant. An ordinary detector integrates energy over times much longer than the oscillation period, giving a measured intensity proportional to the square of the amplitude under fixed optical conditions. Thus doubling the electric-field amplitude of a single wave quadruples its intensity. The absolute phase of a single wave does not normally change the measured intensity.</p>
+<p class="teaching-prose">Absorption transfers energy from the incident radiation into material degrees of freedom. Pigments and stains may absorb strongly in restricted wavelength bands. A specimen that absorbs a fraction of the incident light changes the amplitude of transmitted waves, generating direct intensity contrast. Absorption is not the only way to lower the recorded signal. Light redirected outside the objective's acceptance cone also reduces recorded transmission, even if total optical energy has not been absorbed. An intensity image cannot distinguish those possibilities without further evidence.</p>
+<p class="teaching-prose">A transparent material can slow the propagation of the phase of a light wave relative to propagation in the surrounding medium. Refractive index n is the ratio of the speed of light in vacuum to the phase velocity in that material. For a uniform transparent slab of thickness t surrounded by a medium of refractive index n_m, the additional optical path length is Δ = (n_s − n_m)t. This expression assumes that the compared rays traverse the same geometric distance, that the specimen has a uniform refractive index n_s and that the propagation directions remain sufficiently close to the optical axis. If refractive index changes along the ray, the more general optical path difference is the integral of the local index difference along the path. For vacuum wavelength λ, the corresponding phase delay in radians is 2πΔ/λ. The convention of a positive delay is useful for describing optical retardation; alternative mathematical sign conventions may represent the same lag with a negative phase angle.</p>
+<p class="teaching-prose">A cell with a refractive index higher than its medium often delays light by different amounts in different regions. The central portion of a rounded cell has a longer path through cell material than its periphery, even if refractive index is uniform. Consequently phase differences cannot automatically be interpreted as composition differences. A thick dilute region can create the same optical path delay as a thin region with higher refractive index. Even quantitative phase measurement generally combines these variables unless thickness or material properties are independently constrained.</p>
+<p class="teaching-prose">Phase becomes accessible through interference. Consider two mutually coherent waves with the same frequency and polarisation, with intensities I₁ and I₂ measured separately. Their combined intensity is I₁ + I₂ + 2√(I₁I₂) cos δ, where δ is their relative phase. This follows by squaring the sum of the electric fields and averaging the rapid oscillations. At zero relative phase the interference term is positive, whereas at π radians it is negative. Equal intensity beams can cancel at an ideal observation point when they have opposite phases. Energy is redistributed across the interference pattern rather than destroyed by cancellation.</p>
+<p class="teaching-prose">For a specimen imposing a small phase shift, operating an interferometer near a phase difference of π/2 makes the change of intensity approximately proportional to the small additional shift. At a maximum or minimum of the cosine function the first-order response instead vanishes. Phase contrast and differential interference contrast use different optical strategies to create useful sensitivity to phase variations. Their optical layouts should be understood before treating a dark or bright feature as evidence of biological organisation.</p>
+<p class="teaching-prose">A refractive inhomogeneity also scatters light. An incident field interacting with a small particle induces oscillating charges and polarisation within it; secondary waves radiate in new directions. For an isolated particle much smaller than the wavelength, a simple Rayleigh scattering model predicts a strong dependence on particle size and wavelength, with scattering cross-section proportional to the sixth power of particle radius and inversely proportional to the fourth power of wavelength when other factors are fixed. Cells and organelles are often too large or too complex for that approximation, so those powers cannot be used indiscriminately for all biological structures. Nonetheless they explain why dark-field images of small particles can depend strongly on size and refractive-index mismatch.</p>
+<p class="teaching-prose">Contrast can be expressed in several ways. For an isolated feature on a uniform nonzero background, Weber contrast is C = (I_feature − I_background)/I_background. It is signed, so an absorbing feature can give negative contrast. For periodic bright and dark patterns, Michelson contrast is (I_max − I_min)/(I_max + I_min). Neither quantity by itself measures whether a human or camera can reliably detect the feature in a noisy image. Very weak signals can have favourable nominal contrast if the background is low, but shot noise, read noise and stray light can still make them difficult to detect. The contrast formula must be matched to the structure and the measurement context.</p></section>
+<section id="bright-field"><h2>Bright-field microscopy: direct transmitted intensity</h2><p class="teaching-prose">The ordinary compound transmitted-light microscope is the starting point for understanding alternative contrast methods. A lamp or other illumination source supplies light. The condenser directs a cone of illumination onto the specimen, which lies between the condenser and objective in a typical upright microscope. The objective collects transmitted and diffracted light and forms an image, either directly or with a tube lens in an infinity-corrected system. The eyepiece magnifies an intermediate image for the observer, while a camera can record an image formed at its detector plane. The term bright-field describes the relatively bright appearance of a clear region of the field in comparison with absorbing or scattering objects.</p>
+<p class="teaching-prose">Absorbing pigments provide natural contrast. The chlorophyll-containing portions of plant tissue can be distinguished by colour, whereas colourless cytoplasmic regions are often inconspicuous. Staining introduces absorbing substances that bind preferentially to certain cellular constituents or become concentrated within particular structures. Histological dyes make many cell boundaries, nuclei and extracellular components readily recognisable. Stain selectivity is a biochemical property, however, not an automatic consequence of optical magnification. Binding conditions, specimen preparation and nonspecific retention can all influence colour.</p>
+<p class="teaching-prose">Under suitable conditions, transmission T is the ratio of transmitted to incident intensity, and absorbance is −log₁₀T. In a homogeneous solution with negligible scattering and appropriately chosen monochromatic light, the Beer–Lambert relationship expresses absorbance as εct, with ε the molar absorption coefficient, c concentration and t optical path length. A stained tissue section need not satisfy all those assumptions. Its thickness can vary, dyes may be unevenly distributed, and a colour camera integrates light over broad spectral sensitivity bands. Consequently a darker nuclear image is not, on its own, proof of a proportionally larger amount of DNA or protein. Quantitative cytochemistry requires calibrated conditions, a validated stain and control of interfering optical effects.</p>
+<p class="teaching-prose">An important adjustment in transmitted bright-field imaging is the condenser aperture diaphragm. It controls the angular spread of illumination rather than merely setting overall image brightness. Closing it moderately can increase apparent contrast and depth of field, particularly for weakly absorbing specimens, but excessive closure removes angular information and compromises lateral detail. Opening it can support transfer of finer spatial information but may reduce the visibility of weak features. Adjust lamp output or camera exposure to manage overall intensity rather than relying solely on the aperture. The field diaphragm serves a different purpose: in properly arranged Köhler illumination it limits the illuminated field, reducing unnecessary stray light from outside the observed area.</p>
+<p class="teaching-prose">Köhler illumination establishes two sets of conjugate optical planes. The source is imaged into the condenser aperture plane and the objective back focal plane rather than directly into the specimen plane. The field diaphragm is imaged onto the specimen plane. This separation supports even illumination and allows the field size and angular spread to be adjusted with different controls. If the illumination is decentered or the condenser poorly focused, a gradient may appear across the image of an otherwise homogeneous preparation. That gradient can produce misleading differences in apparent specimen density. A blank-field image is useful for detecting such nonuniformity.</p>
+<p class="teaching-prose">Bright-field microscopy is particularly appropriate for naturally pigmented specimens, conventional histological sections and objects with appreciable amplitude contrast. It is not inherently unsuitable for live cells: naturally absorbing structures and large boundaries can sometimes be observed without staining. Many stains and preparation methods do compromise viability or alter morphology, however. If a scientific question concerns dynamics, a useful optical method must preserve the process while producing enough contrast to follow it. The choice is not simply between staining everything and observing nothing; alternative label-free methods exploit other interactions with light.</p></section>
+<section id="dark-field"><h2>Dark-field microscopy: separating scattered light from illumination</h2><p class="teaching-prose">In dark-field microscopy the main transmitted illumination is prevented from entering the objective. In a conventional transmitted configuration an opaque central stop blocks low-angle rays, and the condenser directs a hollow cone of high-angle illumination onto the specimen. If the optical acceptance angles are appropriately matched, the unscattered rays pass outside the objective's collection cone. A region of medium without an object therefore contributes little signal and appears dark. A particle that redirects some of the incident light into directions accepted by the objective appears bright against that dark field.</p>
+<p class="teaching-prose">The geometry can be expressed using numerical aperture, NA = n sin θ, where θ is the half-angle of the relevant ray cone in medium of refractive index n. For ideal exclusion of direct transmitted light, the inner numerical aperture of the illumination annulus must exceed the objective's collection numerical aperture, when compared in the same specimen-space medium. The outer aperture of the illumination annulus must of course be physically accessible to the condenser. If the objective's accepted angular range overlaps the direct illumination cone, the background becomes bright and the defining exclusion fails. High-aperture arrangements require specialised optical components or an appropriately restricted objective aperture; simply placing any opaque disk under a condenser cannot guarantee dark-field operation.</p>
+<p class="teaching-prose">The contrast mechanism is best understood by comparing an empty field and a field containing an isolated scatterer. With no particle present, direct illumination continues along its oblique path and misses the collection aperture. With a particle present, some light is redistributed over a broad range of directions. A portion of this redirected energy enters the objective and is focused into a spot. The image brightness depends on illumination strength, optical geometry, particle properties, surrounding refractive index and the detector response. It does not necessarily indicate that the particle emits light. Scattering of incident photons and fluorescence following absorption and subsequent emission are different physical processes.</p>
+<p class="teaching-prose">For example, small suspended cellulose fragments in a clear medium can be prominent in dark-field imaging even when they are barely distinguishable in bright-field. A student might reason that greater visibility proves an improvement in resolution. That conclusion is unjustified. The point-spread function still describes the distribution of recorded intensity produced by an object too small to resolve as an extended feature. One particle can be detected below the conventional resolution scale without revealing its diameter or separating it from another sufficiently close particle. Detection and two-object resolution answer different questions.</p>
+<p class="teaching-prose">Dark-field images are sensitive to dirt, scratches, dust and optical imperfections because these also scatter light. A bright stationary point is therefore not automatically a cellular inclusion. Translate the specimen relative to the optical system: an object in the specimen should follow the specimen's movement, whereas a mark fixed in the camera or another stationary plane may remain in place. In a sample containing many nearby scatterers, scattered light from different depths can produce a complex background. Thick specimens, strongly turbid media and poorly centred illumination may be difficult to interpret. The optical contrast advantage is greatest when isolated scattering features are present against a comparatively clear medium.</p>
+<p class="teaching-prose">Dark-field imaging can also mislead when particle brightness is used as a direct proxy for particle number or mass. Under the Rayleigh assumptions, doubling particle radius at fixed refractive contrast increases the scattering cross-section by a factor of sixty-four. The camera's collection fraction, wavelength response and saturation further complicate interpretation. Counting discrete, well-separated spots under controlled conditions may be reasonable; inferring mass from their brightness requires much more evidence. For motile specimens, recording trajectories may be more useful than estimating internal anatomy from scattered intensity. Dark-field is a powerful method when its signal is connected explicitly to the desired measurement.</p></section>
+<section id="phase-contrast"><h2>Phase contrast: making optical delays visible</h2><p class="teaching-prose">Frits Zernike's development of phase contrast addressed the difficulty of observing transparent structures without staining; the significance of this optical method was recognised by the 1953 Nobel Prize in Physics. The basic insight was that specimen-modified waves can be made to interfere with the undiffracted illumination in a way that reveals optical path differences. Phase contrast does not require the specimen itself to absorb strongly or to emit fluorescence.</p>
+<p class="teaching-prose">A phase-contrast condenser has an annular aperture. An image of the annulus is formed at the back focal plane of the objective, where the objective's phase plate contains a corresponding annular region. The direct illumination from a uniform region is concentrated in that ring. Specimen-diffracted light is distributed more broadly across the pupil; a substantial fraction therefore avoids the ring. The phase plate alters the relative phase of the direct and diffracted components and generally attenuates the direct component to improve the balance between them. When both components contribute to the image, their interference changes with the specimen's optical path structure.</p>
+<p class="teaching-prose">A useful weak-phase approximation describes a transparent thin specimen with transmission exp(iφ). When |φ| is small, exp(iφ) ≈ 1 + iφ. The first term represents the dominant unchanged field and the second represents a small specimen-modified contribution that is in quadrature with it. Without additional phase manipulation, the interference term between these idealised components vanishes to first order in φ. A suitably chosen relative phase shift rotates one component so that the first-order interference term becomes nonzero. Positive and negative phase arrangements give opposite contrast tendencies. This simple argument explains the optical purpose of the phase plate without implying that real phase-contrast images are exact linear maps of optical path length. The annular illumination, nonzero specimen absorption, finite aperture and spatial-frequency dependence all affect the image.</p>
+<p class="teaching-prose">Consider a cell containing a refractive inclusion. If the inclusion is thicker or has a larger refractive index than nearby cytoplasm, it may create an optical path increase. In a conventional positive phase-contrast system a weak phase-retarding structure commonly appears darker than the surrounding medium. The word positive is a convention describing the optical design, not a promise that phase delay always leads to brighter pixels. A negative phase-contrast configuration can reverse the apparent sign. Dark granules may represent optical thickness variation, composition differences or both. Comparing their appearance with an independently identified marker is necessary before assigning a specific organelle identity.</p>
+<p class="teaching-prose">Phase contrast is especially useful for unstained live cells because major morphological features can become visible without introducing an absorbing dye. Changes in cell outline, cell rounding and cytokinesis may be followed across a sequence of images. A moving boundary in such a sequence is evidence of changing optical structure; concluding that a particular molecular motor caused the change requires independent biological perturbation and controls. A microscope provides observables, while a mechanistic conclusion comes from the overall experiment.</p>
+<p class="teaching-prose">A notable limitation is the halo around some structures. At a specimen boundary, the diffracted field includes low spatial frequencies, some of which interact with the phase ring rather than passing entirely outside it. The separation between direct and diffracted components is therefore incomplete. The edge may be surrounded by a bright or dark band that is not a physical membrane or extracellular layer. A related effect, shade-off, occurs when the interior of a broad, nearly uniform phase object tends toward the background intensity even though its optical path differs. Such an object can show a prominent boundary without a corresponding uniform interior signal. These effects complicate segmentation, diameter measurement and interpretation of large structures.</p>
+<p class="teaching-prose">Correct matching of condenser annulus and objective phase ring is essential. Phase objectives designed for different aperture ranges use corresponding annuli. A misaligned annulus may leak unmodified light into the wrong portions of the pupil and generate asymmetric contrast. Comparing the pupil image using the instrument's appropriate alignment viewing system can distinguish an optical mismatch from specimen variability. If an unexpected halo disappears after switching to ordinary bright-field, it is more consistent with an optical rendering effect than with a newly vanished cellular structure. Conversely, a biological boundary should remain spatially associated with the specimen, although its appearance can differ between modes.</p>
+<p class="teaching-prose">Phase contrast remains valuable precisely because it renders transparent structures rapidly and with little labelling burden. It is not a general quantitative phase measurement, a substitute for molecularly specific fluorescence or a universal method for thick tissue. Its strengths are particularly evident when a specimen is thin and its morphology or movement is the central scientific question.</p></section>
+<section id="dic"><h2>Differential interference contrast: comparing neighbouring optical paths</h2><p class="teaching-prose">Differential interference contrast (DIC) is another method for converting phase information into intensity, but its optical principle differs from that of phase contrast. In a conventional transmitted DIC microscope a polariser prepares linearly polarised illumination. A birefringent beam-shearing prism, commonly of the Nomarski or related Wollaston type, creates two slightly displaced beams with orthogonal polarisation states. They pass through neighbouring regions of the specimen. A corresponding recombination arrangement and an analyser enable components of the two waves to interfere in the recorded image. The displacement is very small, ordinarily chosen in relation to the objective's spatial resolution.</p>
+<p class="teaching-prose">Let the local optical path difference introduced by the specimen be P(x,y). Suppose the shear is directed along x with separation s. The difference in specimen-induced optical path between the two beams is P(x+s/2,y) − P(x−s/2,y). If P changes smoothly over the shear distance, this difference is approximately s∂P/∂x. The relative phase shift is then approximately (2π/λ)s∂P/∂x. Thus the DIC signal is primarily sensitive to an optical path gradient along the shear direction rather than to the absolute optical path at one position. The approximation is least accurate where the object changes abruptly on a distance comparable with or smaller than the shear, and a real image includes the effects of the microscope's resolution and transfer properties.</p>
+<p class="teaching-prose">An adjustable phase bias establishes the operating point of interference, permitting small phase differences to be rendered as intensity changes. Near an appropriate quadrature bias the signal varies approximately linearly with a small additional relative phase. Opposite signs of the optical path gradient can therefore produce opposite brightness changes. A rounded structure can appear bright on one side and dark on the other, producing a relief-like effect. It resembles a surface lit from one direction, but the source of the contrast is the optical path difference between adjacent points. It need not correspond to a physical height gradient. Thickness and refractive index changes both contribute to optical path. Even for a flat object with no physical topography, a lateral refractive index gradient can produce strong apparent relief.</p>
+<p class="teaching-prose">The directional sensitivity is a major examination concept. Imagine a long straight cell boundary oriented parallel to the shear direction. If optical path varies primarily across that boundary rather than along it, the two sheared beams may sample similar optical paths. The boundary can become weak. Rotate the specimen or the shear direction by ninety degrees and the same boundary can become prominent. A disappearance under one orientation is therefore not sufficient evidence that a structure is absent. It is useful to compare images obtained at different shear orientations where the instrument permits this, or to combine DIC with a complementary method that responds differently to optical structure.</p>
+<p class="teaching-prose">DIC often produces crisp-looking images of transparent cells and can be less affected by the conspicuous halos characteristic of standard phase contrast. It is particularly useful for observing fine boundaries, vesicle motion and cell shape in suitably prepared transparent specimens. Nevertheless a dark-bright boundary pair is not two separate physical membranes. Measuring a structure by simply placing a ruler between brightness extrema can overestimate or underestimate its dimensions depending on shear, focus and object profile.</p>
+<p class="teaching-prose">Because polarisation is integral to DIC, optical materials that introduce uncontrolled birefringence can degrade the image. Mechanical stress in some plastic culture vessels may modify polarisation, causing patterns or contrast nonuniformity unrelated to the biological specimen. Glass and other compatible materials with low unwanted birefringence can be preferable for conventional transmitted DIC. A blank vessel and medium control can reveal whether a striking pattern originates in the optical path rather than the sample. DIC is not immune to out-of-focus structures in thick specimens, and its relief appearance is not a substitute for three-dimensional reconstruction. It prepares the conceptual ground for optical sectioning and fluorescence approaches discussed subsequently.</p></section>
+<section id="polarising"><h2>Polarising microscopy: recognising ordered anisotropic structures</h2><p class="teaching-prose">Ordinary unpolarised illumination contains electric-field orientations distributed across directions transverse to propagation. A linear polariser selects a preferred direction of oscillation. A second polariser placed after the specimen is called the analyser. When their transmission axes are perpendicular, the pair is described as crossed. For ideal crossed polarising filters and an isotropic transparent specimen that leaves the polarisation unchanged, very little light reaches the detector. This provides a low-intensity background against which polarisation changes become visible.</p>
+<p class="teaching-prose">Birefringence is the property of an anisotropic material in which different polarisation components experience different refractive indices for a specified propagation direction. An incident linear polarisation can be decomposed into components along the material's fast and slow optical axes. The component with the larger refractive index accumulates a greater phase delay. For a simple uniform plate, the retardance expressed as optical path difference is Γ = Δn t, where Δn is the difference between the relevant refractive indices and t the thickness. The phase retardation is 2πΓ/λ. This mechanism is distinct from the phase difference between spatially separated beams in DIC, although both exploit optical anisotropy or interference in their respective instruments.</p>
+<p class="teaching-prose">For monochromatic illumination incident on an ideal lossless linear retarder between crossed linear polarisers, transmitted intensity relative to the intensity immediately after the first polariser is I/I₀ = sin²(2θ) sin²(πΓ/λ). Here θ is the angle between an optical axis of the specimen and the transmission axis of the polariser. This result can be understood by resolving the incident field along the two axes, allowing the components to acquire different phases and projecting their recombined field onto the perpendicular analyser axis. The dependence on θ explains why a birefringent structure can become dark when one optical axis is aligned with a polariser. At forty-five degrees the angular factor is maximal, provided retardance is favourable. Extinction is not equivalent to isotropy.</p>
+<p class="teaching-prose">The wavelength dependence means that broad-spectrum illumination can produce interference colours. Different wavelengths are transmitted with different efficiencies at the same retardance. Such colours should not be confused with pigment colour or fluorescence emission. Retardance depends on both anisotropy and path length, so brightness or colour alone does not establish the absolute birefringence of a structure. Calibration, known thickness and controlled optical orientation are needed for more quantitative claims.</p>
+<p class="teaching-prose">Biological specimens may contain aligned cellulose microfibrils, ordered protein fibres or crystalline inclusions that produce detectable optical anisotropy. The arrangement of starch granules can create characteristic extinction patterns because their internal organisation is directionally ordered. A change in orientation may alter the pattern even when the amount of material is unchanged. A useful control is to rotate the specimen while keeping illumination and crossed polarisers fixed. Periodic changes in intensity support an orientation-dependent optical effect. They do not by themselves uniquely identify the chemical nature of the material. Independent staining or chemical evidence may be required.</p>
+<p class="teaching-prose">The darkness of an ideal isotropic medium between crossed polarisers is also easily compromised. Stress in a coverslip, vessel or lens can introduce birefringence; multiple scattering can alter polarisation; imperfect filters can leak light. A blank field containing the same mounting medium and support helps establish the baseline. Comparing crossed and parallel configurations can distinguish ordinary absorption from some polarisation effects. The central advantage of polarising microscopy is selective sensitivity to optical anisotropy, not an intrinsic ability to resolve all structures better than bright-field microscopy.</p></section>
+<section id="applications"><h2>Cell and organelle visualisation: what an image establishes</h2><p class="teaching-prose">Biological interpretation begins with the scale and natural optical properties of the target. A plant cell wall is a relatively extended feature and can produce absorption, refractive or scattering contrast depending on its composition and surroundings. Chloroplasts may be recognisable by green pigmentation and characteristic distribution, although a transmitted image does not automatically reveal individual thylakoid membranes. A large vacuole can be inferred from the peripheral arrangement of cytoplasm and the shape of the cell interior, but a weak signal within the vacuole does not show that it contains no solutes.</p>
+<p class="teaching-prose">Many eukaryotic nuclei are readily recognisable as relatively large structures, especially in stained preparations. The nucleolus may stand out because of its optical density or refractive properties. By contrast, mitochondrial profiles can overlap other structures of similar size and contrast. Shape and movement can support a provisional identification in suitable cells, but molecular specificity generally requires an independently validated marker. Individual ribosomes and membrane bilayers lie far below the conventional resolving capacity of ordinary visible-light microscopes. A textured cytoplasm cannot be treated as a resolved view of each molecular particle within it.</p>
+<p class="teaching-prose">When imaging a dividing cell, it is important to identify which stage is being inferred. A cell that becomes rounded in phase contrast is not necessarily in mitosis: detachment, mechanical stress and changes in osmotic conditions can also change cell shape. If chromosomal arrangements must be identified, appropriately stained fixed material or a validated live-compatible chromatin marker is stronger evidence. Time-series imaging can establish that a rounded cell subsequently produces two daughter cells, but the spatial pattern of chromosome segregation may remain ambiguous in an unlabelled contrast image. Complementary methods help connect cell morphology to specific molecular structures.</p>
+<p class="teaching-prose">For a transparent specimen showing cytoplasmic streaming, phase contrast or DIC can enhance the moving boundaries and organelle-like structures that serve as natural tracers. A time series with known frame intervals allows estimation of the apparent displacement of tracked features. If the displacement is measured in a two-dimensional image, however, motion towards or away from the focal plane is not fully captured. A track that disappears may reflect out-of-plane movement rather than actual disintegration of the tracked object. A static bright-field image of pigmented organelles and a sequence of DIC images can therefore provide complementary, but not identical, evidence about the same sample.</p>
+<p class="teaching-prose">The role of image evidence is to constrain hypotheses. A membrane-bound vacuole may produce a strong contrast boundary; a membrane-free inclusion with the same optical path change can also produce one. The two models cannot necessarily be separated by that contrast method alone. Select a second observable that makes different predictions under the competing models. For example, a validated marker associated with the tonoplast could distinguish a vacuolar boundary from a generic refractive inclusion. The interpretation should respect both the information supplied by label-free optics and the limitations of the confirmatory measurement.</p></section>
+<section id="selection"><h2>Choosing a contrast method and designing controls</h2><p class="teaching-prose">Begin method selection with the scientific question rather than the most elaborate microscope in the laboratory. If the aim is to identify gross tissue architecture in a stained section, bright-field is often direct, economical and reproducible. If the aim is to track the movement of small isolated scattering structures against a clear medium, dark-field may provide superior visibility. If viable transparent cells must be observed repeatedly without dyes, phase contrast is frequently suitable. If directional gradients and sharply rendered boundaries are the target and the optical support is compatible, DIC can be particularly informative. For a question about alignment or crystalline order, polarising microscopy supplies information that simple intensity contrast does not.</p>
+<p class="teaching-prose">The same cell need not look similar in each method. Imagine a circular inclusion with a high refractive index relative to its surroundings but negligible absorption. In bright-field it may have weak interior contrast. In dark-field its scattering can create a luminous outline or spot, depending on its size and internal structure. In positive phase contrast it may appear dark with a halo. DIC may produce an adjacent bright and dark pattern in the shear direction. Between crossed polarisers an isotropic inclusion may remain inconspicuous, whereas an anisotropic inclusion can change brightness with rotation. These observations are compatible because each method measures a different optical interaction.</p>
+<p class="teaching-prose">Controls should address the origin of a signal. A specimen-free field tests background and unwanted scattering. A known absorbing structure provides a useful contrast reference for bright-field. A transparent phase standard or a familiar reproducible phase specimen can help test phase-ring alignment. An orientation-dependent structure can demonstrate polarisation sensitivity. When comparing treated and untreated samples, optical settings, magnification, focus, exposure and specimen preparation need to be comparable. If a treatment changes refractive index of the surrounding medium, phase or DIC contrast may change even when cellular structures have not changed. A medium-only control helps expose this alternative explanation.</p>
+<p class="teaching-prose">A camera that automatically adjusts exposure can make two fields look similarly bright even when the actual light intensities differ substantially. Likewise different display contrast stretches can cause a weak signal to appear stronger without creating new optical information. Save raw data and record imaging conditions when intensity or morphology is being compared. Avoid saturation, since saturated pixels lose information about differences above the clipping threshold. Use a spatial calibration obtained for the relevant imaging configuration rather than assuming nominal magnification determines micrometres per pixel. These precautions connect microscopy to experimental reproducibility without duplicating the full quantitative image-analysis chapter.</p>
+<p class="teaching-prose">A thoughtful answer to a Part C question will usually state the optical mechanism, identify the variable that was changed, and distinguish the observation from the biological conclusion. If a bright region changes from light to dark when DIC bias is reversed, that behaviour supports an interference interpretation rather than a change in pigment concentration. If a structure vanishes when crossed-polariser orientation is changed, consider extinction before concluding that the structure is gone. If particles disappear from a dark-field image when objective aperture is enlarged, investigate whether direct light is now entering the objective and overwhelming the contrast. Such reasoning turns a list of microscope names into a practical ability to design and interpret experiments.</p></section><section id="comparison"><h2>Compare the five contrast methods</h2><div style="overflow-x:auto"><table><thead><tr><th>Method</th><th>Dominant signal</th><th>Best suited to</th><th>Interpretive limitation</th></tr></thead><tbody><tr><td>Bright-field</td><td>Transmitted intensity</td><td>Absorbing and stained specimens</td><td>Weak contrast in transparent objects</td></tr><tr><td>Dark-field</td><td>Scattered light admitted by objective</td><td>Isolated scatterers</td><td>Detection does not imply resolved size</td></tr><tr><td>Phase contrast</td><td>Interference after phase-ring modification</td><td>Unstained live cells</td><td>Halo and shade-off</td></tr><tr><td>DIC</td><td>Optical path gradient along shear</td><td>Fine boundaries in transparent objects</td><td>Directional pseudo-relief</td></tr><tr><td>Polarising</td><td>Polarisation change due to optical anisotropy</td><td>Ordered fibres and crystals</td><td>Extinction depends on orientation and retardance</td></tr></tbody></table></div></section><section id="worked"><h2>Worked quantitative examples</h2><h3>Optical path difference</h3><p>A transparent slab of index 1.38 and thickness 5 µm is surrounded by medium of index 1.33. The extra optical path is (1.38 − 1.33) × 5 = 0.25 µm. At 500 nm (0.50 µm), the phase delay is 2π × 0.25/0.50 = π radians. This is not a small phase shift; a weak-phase linear approximation is inappropriate.</p><h3>Dark-field aperture</h3><p>An ideal annular illuminator has inner NA 0.75 and outer NA 0.90. An objective of NA 0.65 excludes direct illumination. An objective of NA 0.80 admits part of the direct annulus, invalidating ideal dark-field exclusion unless the arrangement is changed.</p><h3>Weber contrast</h3><p>A region has intensity 120 arbitrary units against a background of 150. Its Weber contrast is (120 − 150)/150 = −0.20. It is twenty percent darker than the background, not twenty percent smaller.</p><h3>Crossed polarisers</h3><p>A retarder has Γ = λ/2. At θ = 45°, sin²(2θ) = 1 and sin²(πΓ/λ) = 1, giving I/I₀ = 1 in the ideal model. At θ = 0°, the intensity is zero despite the same retardance. Extinction cannot establish the absence of birefringence.</p><h3>Directional DIC</h3><p>An optical path increases linearly by 40 nm over 2 µm along x. A shear of 0.2 µm yields an optical path difference of 4 nm, giving a relative phase of 2π × 4/550 ≈ 0.0457 radians for 550 nm illumination. If the shear is perpendicular to the gradient, the predicted first-order difference is zero.</p></section><section id="practice"><h2>Original examination practice</h2><div class="exam-question" data-part="B"><h3>1. Part B</h3><p>What property is sensed directly by a conventional camera?</p><details><summary>Answer and explanation</summary><p><strong>Optical intensity averaged over its response time.</strong> The instantaneous electric-field phase is not directly recorded; interference can convert relative phase to intensity.</p></details></div><div class="exam-question" data-part="B"><h3>2. Part B</h3><p>What does a condenser annulus do in phase contrast?</p><details><summary>Answer and explanation</summary><p><strong>It forms an annular illumination image matched to the objective phase ring.</strong> It is not merely a brightness control; matching the illumination and phase ring is necessary for selective modification of the direct wave.</p></details></div><div class="exam-question" data-part="B"><h3>3. Part B</h3><p>Which technique is especially sensitive to optical anisotropy?</p><details><summary>Answer and explanation</summary><p><strong>Polarising microscopy.</strong> Crossed polarisers reveal specimen-induced changes in polarisation. Ordinary bright-field is principally a transmitted intensity image.</p></details></div><div class="exam-question" data-part="B"><h3>4. Part B</h3><p>Does DIC directly measure topography?</p><details><summary>Answer and explanation</summary><p><strong>No.</strong> DIC is sensitive primarily to lateral optical path differences along the shear direction. Thickness and refractive index both contribute.</p></details></div><div class="exam-question" data-part="C"><h3>5. Part C</h3><p>Two transparent regions have identical optical path delay. One is twice as thick as the other. Under the uniform slab model, what relationship holds between their index differences relative to the medium?</p><details><summary>Answer and explanation</summary><p><strong>The thicker region has half the index difference.</strong> The product Δn t is the same in both regions. Neither thickness nor index difference alone is identified by the delay.</p></details></div><div class="exam-question" data-part="C"><h3>6. Part C</h3><p>In dark-field microscopy an objective of NA 0.60 is replaced by an objective of NA 0.85, while the illumination inner NA stays 0.70. Why does background brightness increase?</p><details><summary>Answer and explanation</summary><p><strong>Direct illumination enters the larger collection cone.</strong> The inner illumination NA must exceed the collection NA for ideal direct-ray exclusion. The change need not represent increased sample scattering.</p></details></div><div class="exam-question" data-part="C"><h3>7. Part C</h3><p>A boundary is prominent in DIC with x-directed shear but nearly absent with y-directed shear. What prediction follows for the direction of the optical path gradient?</p><details><summary>Answer and explanation</summary><p><strong>It has a substantial x component and a smaller y component.</strong> DIC responds to the directional finite difference. The observation does not establish absence of the boundary under y shear.</p></details></div><div class="exam-question" data-part="C"><h3>8. Part C</h3><p>A birefringent fibre disappears when its axis aligns with the polariser and reappears after a 45° rotation. Does the material become isotropic at extinction?</p><details><summary>Answer and explanation</summary><p><strong>No.</strong> The angular term sin²(2θ) becomes zero at alignment. The intrinsic retardance can remain unchanged.</p></details></div><div class="exam-question" data-part="C"><h3>9. Part C</h3><p>A bright dot is recorded by dark-field, but its diameter in the image equals the point-spread function width. Can the true particle diameter be obtained from that width alone?</p><details><summary>Answer and explanation</summary><p><strong>No.</strong> A sub-resolution particle can be visible as an intensity distribution dominated by the optical system. Brightness or calibrated models may provide other evidence, but spot width alone is insufficient.</p></details></div></section><section id="misconceptions"><h2>Misconception checks</h2><div class="keybox"><h3>1. Magnification equals resolution</h3><p>Magnification enlarges the image; resolution describes separation of nearby features.</p></div><div class="keybox"><h3>2. A transparent object cannot affect light</h3><p>Refractive index can alter phase without substantial absorption.</p></div><div class="keybox"><h3>3. A bright dark-field particle emits fluorescence</h3><p>It may simply redirect incident illumination.</p></div><div class="keybox"><h3>4. A detectable spot is a resolved particle</h3><p>A point-spread function can represent a sub-resolution object.</p></div><div class="keybox"><h3>5. A phase halo is a membrane</h3><p>The halo can arise from the phase-ring transfer properties.</p></div><div class="keybox"><h3>6. Positive phase means bright structures</h3><p>Positive phase contrast commonly renders weak phase-retarding structures dark.</p></div><div class="keybox"><h3>7. DIC is a three-dimensional height map</h3><p>Optical path gradient, not height alone, generates the shading.</p></div><div class="keybox"><h3>8. A DIC-invisible boundary is absent</h3><p>The gradient may be perpendicular to shear.</p></div><div class="keybox"><h3>9. Extinction proves isotropy</h3><p>An anisotropic structure can be aligned with a polariser.</p></div><div class="keybox"><h3>10. Polarisation colours are pigments</h3><p>Retardance can produce wavelength-dependent interference colours.</p></div><div class="keybox"><h3>11. Closing the condenser iris is always beneficial</h3><p>Excess closure compromises angular information and resolution.</p></div><div class="keybox"><h3>12. A dark region is necessarily chemically dense</h3><p>Thickness, absorption, scattering and phase may all influence contrast.</p></div><div class="keybox"><h3>13. Dye intensity always measures molecule amount</h3><p>Stain selectivity, thickness and calibration matter.</p></div><div class="keybox"><h3>14. Every granule is an identified organelle</h3><p>Morphology is not necessarily molecular specificity.</p></div><div class="keybox"><h3>15. Automatic exposure preserves quantitative intensity</h3><p>Exposure changes can alter recorded values independently of the specimen.</p></div></section><section id="revision"><h2>Revision and active recall</h2><p>Contrast transforms optical differences into detectable intensity. Select a method by identifying the relevant optical property and the biological conclusion that is justified. Optical path difference combines refractive index and thickness. Dark-field separates scattered from direct illumination; phase contrast modifies interference between surround and specimen-diffracted waves; DIC compares nearby optical paths; crossed polarising filters detect orientation-dependent retardance.</p><ol><li>Explain how amplitude and phase differ.</li><li>Derive the optical path difference for a uniform slab.</li><li>Distinguish numerical aperture and intensity.</li><li>Explain why direct illumination is excluded in dark-field.</li><li>Predict the effect of a phase-ring mismatch.</li><li>Explain halo and shade-off.</li><li>Relate DIC shear to the optical path gradient.</li><li>Explain extinction between crossed polarisers.</li><li>Distinguish a visible object from a resolved object.</li><li>Select a contrast method for an unstained motile cell and justify a control.</li></ol></section><section id="references"><h2>References</h2><ol><li><a href="https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf">CSIR-HRDG, revised joint CSIR–UGC–DBT NET syllabus, 21 January 2026, Unit 14.F</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK26880/">Alberts et al., Molecular Biology of the Cell, Looking at the Structure of Cells in the Microscope</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK9941/">Cooper, The Cell: A Molecular Approach, Tools of Cell Biology</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4713126/">A quick guide to light microscopy in cell biology</a></li><li><a href="https://www.microscopyu.com/techniques/phase-contrast/introduction-to-phase-contrast-microscopy">Nikon MicroscopyU, Introduction to Phase Contrast Microscopy</a></li><li><a href="https://www.microscopyu.com/techniques/dic">Nikon MicroscopyU, DIC</a></li><li><a href="https://www.microscopyu.com/techniques/polarized-light/introduction-to-polarized-light">Nikon MicroscopyU, Introduction to Polarized Light</a></li><li><a href="https://www.microscopyu.com/techniques/stereomicroscopy/darkfield-illumination">Nikon MicroscopyU, Darkfield Illumination</a></li></ol></section></div></article><nav class="node-navigation" aria-label="Curriculum navigation" id="chapter-navigation"><a href="./">← Unit 14 curriculum</a></nav></div></div><footer class="site-footer">Life Science Academy · Unit 14 · Methods in Biology</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      
+      
+      // Resolve adjacent chapters only from published curriculum links.
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");const nav=byId("chapter-navigation");for(const [code,id,label] of [["14.B.04","previous-node","← "],["14.B.06","next-node",""]]){const entry=Array.from(menu.querySelectorAll(".topic-code")).find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.addEventListener("click",()=>location.href=href);const a=document.createElement("a");a.href=href;a.textContent=label+code+" "+link.textContent+(id==="next-node"?" →":"");nav.append(a)}}).catch(()=>{});
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog");
+
+
+
+
+
+
+      document.querySelectorAll(".diagram-zoom").forEach(btn=>btn.addEventListener("click",()=>{
+        if(typeof dialog.showModal!=="function"){inform("Diagram enlargement is unavailable in this browser.");return;}
+        const figure=byId(btn.dataset.figure),copy=figure.cloneNode(true);
+        copy.removeAttribute("id");
+        const labels=copy.getAttribute("aria-labelledby").split(" ");
+        copy.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);
+        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" ")); copy.querySelectorAll("*").forEach(el=>Array.from(el.attributes).forEach(attr=>{if(attr.value.includes("url(#"))el.setAttribute(attr.name,attr.value.replace(/url\(#([^\)]+)\)/g,(_,id)=>"url(#zoom-"+id+")"))}));
+        byId("diagram-dialog-title").textContent=figure.querySelector("title").textContent;
+        byId("zoom-art").replaceChildren(copy);dialog.showModal();
+      }));
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

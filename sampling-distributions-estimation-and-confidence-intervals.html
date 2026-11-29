@@ -1,0 +1,421 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="Learn sampling distributions, the central limit theorem, standard error, point estimation, confidence intervals and sample-size planning for life sciences."><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/sampling-distributions-estimation-and-confidence-intervals.html"><title>Sampling Distributions, Estimation and Confidence Intervals | CSIR-NET Life Sciences | Life Science Academy</title><style>
+    .exam-question { border-bottom: 1px solid var(--border); padding: 0.8em 0 1.2em; } .exam-question details { background: var(--panel); border-radius: 10px; padding: 0.65em 0.9em; } .exam-question summary { cursor: pointer; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: .84em; } .source-note { color: var(--muted); } .figure-panel svg { overflow: visible; }
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+.article-content svg{width:100%;height:auto;max-width:640px;display:block;margin:auto}.article-content figure{margin:1.5rem 0;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:12px}.article-content figcaption{font-size:.9rem;line-height:1.55}.table-wrap{overflow-x:auto}.article-content .question,.article-content .misconception{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:1rem;margin:1rem 0}.article-content table{width:100%;border-collapse:collapse}.article-content th,.article-content td{padding:.5rem;border:1px solid var(--border)}.article-content caption{font-weight:700;text-align:left;padding:.5rem}.article-content a{overflow-wrap:anywhere}.node-navigation span{color:var(--muted);padding:.5rem}.article-content summary{cursor:pointer}.article-content .question,.article-content .trap{background:var(--panel);border:1px solid var(--border);padding:1rem;margin:1rem 0;border-radius:12px}.article-content .answer{border-top:1px solid var(--border);padding-top:.5rem}.article-content .figure-panel svg{width:100%;max-width:720px}.article-content .figure-panel{overflow-x:auto}.article-content .figure-panel svg text{font-family:system-ui,sans-serif}.article-content .table-scroll table{min-width:360px}.article-content figure{margin:1.5em 0;padding:1em;border:1px solid var(--border);border-radius:12px}.article-content figure svg{width:100%;height:auto;display:block}.article-content figcaption{font-size:.85em;color:var(--muted)}.article-content dt{margin-top:1em}.article-content dd{margin-left:0}.diagram-zoom{margin:.5rem 0;padding:.4rem .8rem;border:1px solid var(--border);background:var(--panel);color:var(--ink);border-radius:6px;cursor:pointer}
+.scientific-figure{margin:1.6em 0;padding:1em;border:1px solid var(--border);background:var(--panel);border-radius:12px}.scientific-figure figcaption{font-size:.88em;color:var(--muted);margin:.6em 0}.scientific-figure svg{max-width:100%;height:auto}.scientific-figure button{font-size:.8em}.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{width:100%;border-collapse:collapse}.exam-question ol{padding-left:1.6em}.answer{margin:.4em 0}.misconception{margin:1em 0}</style></head><body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="./">Home</a><span>›</span><span>Study Notes</span><span>›</span><span>Unit 14</span><span>›</span><span>Sub-unit 14.I</span><span>›</span><strong>Node 03</strong>
+    </nav>
+    <div class="overview">
+      <div class="meta-row"><span class="pill">Node 14.I.03</span><span>Unit 14 · CSIR-NET &amp; SET Life Sciences</span></div><h1>Sampling Distributions, Estimation and Confidence Intervals</h1><p class="subtitle">From representative biological samples to defensible estimates of population parameters and their uncertainty.</p>
+    </div>
+    
+    <div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous curriculum node: Probability and Biological Probability Distributions">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next curriculum node: Hypothesis Testing, Significance and Statistical Errors">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page"><h2>On this page</h2><div class="toc-list"><a href="#population">From a biological population to a sample</a><a href="#sampling">What a sampling distribution represents</a><a href="#clt">The central limit theorem and its boundaries</a><a href="#se">Standard error, replication and finite populations</a><a href="#estimation">Point estimation and the meaning of uncertainty</a><a href="#ci">Confidence intervals for means and proportions</a><a href="#size">Planning the sample size and reporting an estimate</a><a href="#misconceptions">Misconceptions and examination traps</a><a href="#practice">Original examination practice</a><a href="#revision">Revision and active recall</a><a href="#references">References and further reading</a></div><p class="toc-hint">Jump directly to a section. Reading progress appears at the top of the screen.</p></aside><div class="note-wrap"><article data-node-id="14.I.03" class="reading-paper" aria-label="Sampling Distributions, Estimation and Confidence Intervals study notes"><div class="article-content" id="article"><section id="population"><h2>From a biological population to a sample</h2><p class="teaching-prose">A botanist wants to know the mean dry mass of leaves produced by a defined variety of plant under a particular environment. Measuring every leaf that could ever be produced is impossible, but measuring a suitable subset is practical. The challenge is not simply to calculate an average: it is to determine which biological quantity that average estimates and how uncertain the estimate is. The population is the complete collection of units to which the conclusion refers. It might be a finite set of plants growing in one field during a defined season, or a conceptual population of plants that could grow under a specified experimental regime. A sample consists of the units actually observed. Unless the target population, time period and measurement conditions are stated, a numerical estimate may be reproducible without answering a well-defined biological question.</p>
+<p class="teaching-prose">A parameter is a numerical characteristic of the population, such as its mean μ, variance σ² or proportion p. In classical frequentist inference the parameter is fixed for a specified population or model. A statistic, in contrast, is a function of the observed sample. The sample mean x̄, sample variance s² and sample proportion p̂ are statistics. Before a sample is collected, their values are uncertain because different randomly selected units could be observed. After collection their numerical values can be calculated. The distinction explains why probability can describe an estimator before sampling without treating the population parameter itself as randomly varying. The estimator is the rule, such as the sum divided by sample size; the estimate is its realized numerical result, such as 3.7 grams.</p>
+<p class="teaching-prose">The sampling frame is the operational list or collection from which units can be selected. Imagine a wetland where small pools become inaccessible during the rainy season. If the accessible pools differ biologically from the inaccessible ones, a large sample from accessible pools may estimate the wrong population. Random selection within that restricted frame reduces chance imbalance inside the frame but cannot restore omitted habitat. Inference requires attention to inclusion probabilities and the distinction between the target population and the accessible population. A census of the accessible pools still does not constitute a census of the entire wetland. Uncertainty about coverage is therefore different from random uncertainty arising from selecting a finite number of pools.</p>
+<p class="teaching-prose">The experimental unit is the smallest unit to which a treatment can independently be assigned. The observational unit is the entity on which a reading is made. Suppose nutrient treatment is assigned independently to six pots and three leaves are measured on every plant in each pot. The pots are the independent treatment units; the leaf measurements can improve information about each pot but do not establish eighteen independent treatment assignments. If all nutrient-treated pots occupy one greenhouse shelf and all controls another, shelf conditions may be confounded with nutrient treatment. Neither a formula for standard error nor a confidence interval can repair this defect after the fact. The preceding chapter on probability supplies the mathematical language for distinguishing independent draws from related observations.</p>
+<p class="teaching-prose">Random sampling and random assignment serve different purposes. Selecting experimental units at random helps represent a defined population, whereas allocating treatments randomly helps distribute pre-existing differences between groups and supports causal interpretation. A randomized experiment conducted on a convenience sample may yield a defensible estimate for that experimental sample while remaining difficult to generalize to other populations. Conversely, a representative observational sample can estimate associations without demonstrating causation. When a question mentions randomization, ask whether the investigators randomized inclusion, treatment allocation or measurement order. Each step protects against a different threat to inference.</p></section>
+<section id="sampling"><h2>What a sampling distribution represents</h2><p class="teaching-prose">Consider an illustrative population with equally likely values 2, 4 and 6 milligrams. Its mean is 4 mg and its variance is 8/3 mg². Draw two independent values with replacement. The nine equally probable ordered pairs are (2,2), (2,4), (2,6), (4,2), (4,4), (4,6), (6,2), (6,4) and (6,6). Their means are 2, 3, 4, 3, 4, 5, 4, 5 and 6 mg. The probability distribution of these means assigns probabilities 1/9, 2/9, 3/9, 2/9 and 1/9 to values 2 through 6. It differs from the original distribution, which assigns equal probability to only three values. A sampling distribution describes the statistic across all samples generated by a specified sampling procedure, not the measurements inside one observed sample.</p>
+<p class="teaching-prose">The expected value of the mean of those nine means is 4 mg. Its variance is the weighted sum of squared distances from 4: (4 + 2 + 0 + 2 + 4)/9 = 4/3 mg². The sampling variance is exactly half the population variance because each average combines two independent observations. Both distributions have the same center, but the sampling distribution is narrower. This elementary enumeration shows the mathematical effect of averaging without requiring a normal distribution. Repeating the exercise with a different sample size changes the statistic's distribution even though the population is unchanged. Sampling without replacement would also change the distribution, because some of the ordered pairs would no longer be possible.</p>
+<p class="teaching-prose">For independent identically distributed observations X₁ through Xₙ with finite mean μ and variance σ², the expectation of their sum is nμ, by linearity of expectation. Dividing by n gives E(X̄) = μ. For the variance, adding independent observations adds their variances: Var(X₁ + … + Xₙ) = nσ². Multiplication by 1/n scales variance by 1/n², not 1/n. Hence Var(X̄) = σ²/n. Taking the square root gives SD(X̄) = σ/√n. Linearity of expectation does not require independence, but the simple variance calculation does require zero pairwise covariance. This difference is important: related measurements may still produce an unbiased average while making the usual estimate of its precision unreliable.</p>
+<p class="teaching-prose">A distribution of individual observations, an empirical histogram and a sampling distribution answer three separate questions. The first describes variation in the underlying population. The second describes the measurements actually available and is itself random from sample to sample. The third describes the variation of a statistic across repetitions. For example, a histogram of eighty seed masses describes observed seed-to-seed variation. A histogram formed from means of thousands of independently repeated eighty-seed samples describes the variation of sample means. One cannot transform the first histogram into the second merely by relabeling the horizontal axis. In a classroom simulation, each repetition must use the same defined sample size and sampling rule.</p>
+<p class="teaching-prose">Sampling distributions are not restricted to sample means. A fraction of germinated seeds, difference between treatment means or estimated regression slope also has a sampling distribution. The distribution depends on the parameter, the estimator and the design. An estimator that is mathematically appropriate for independent observations may have a different sampling distribution under stratified or clustered sampling. The central lesson is to identify the statistic first, then ask how the data would vary if the same investigation were repeated.</p></section>
+<section id="clt"><h2>The central limit theorem and its boundaries</h2><p class="teaching-prose">The central limit theorem explains why a normal approximation is useful even when biological observations are not normally distributed. For independent identically distributed variables with finite nonzero variance, the standardized sample mean Zₙ = √n(X̄ − μ)/σ approaches the standard normal distribution in distribution as n grows. In practical terms the unstandardized mean is approximately normal with mean μ and variance σ²/n for sufficiently large n. The theorem does not state that a large collection of raw measurements becomes normally distributed. Nor does it guarantee that every statistic becomes normal. It is the appropriately standardized mean that obeys this particular theorem.</p>
+<p class="teaching-prose">There are two related but different facts about a large sample. The law of large numbers explains why the sample mean approaches the population mean under suitable assumptions. The central limit theorem describes the shape and scale of the remaining random fluctuation about that mean. Suppose a plant population has a long right tail in seed production because a few plants produce exceptionally many seeds. Large independent samples still include a mixture of ordinary and highly productive plants, but the average tends to fluctuate less than one individual count. As sample size increases, standardized means tend toward a bell-shaped distribution even though a histogram of individual counts remains skewed. The theorem supplies a way to calculate approximate probabilities of deviations of the sample mean.</p>
+<p class="teaching-prose">If the original observations are independent normal variables, the mean is exactly normally distributed for any positive sample size. If the observations are strongly skewed or rare extreme values dominate variance, much larger samples may be required for an adequate approximation. There is no universal boundary at n = 30. A sample of thirty independent values can be adequate for a mild distribution but inadequate for a very rare binary event. A sample of five normal values has a normal mean, whereas a hundred closely related measurements from the same organism may not provide a hundred independent pieces of information. Checking the data-generating assumptions is therefore more useful than memorizing a fixed minimum size.</p>
+<p class="teaching-prose">For Bernoulli observations coded as zero and one, the sample proportion p̂ is an ordinary mean of those indicator variables. Its expectation is p and its variance is p(1 − p)/n when the observations are independent with common event probability. The total number of successes K has a binomial distribution, and p̂ = K/n. When both expected successes np and expected failures n(1 − p) are sufficiently large, its distribution can be approximated by a normal distribution. When a rare genotype has frequency 0.01, however, even a sample of 100 organisms has expected count only one. The sampling proportion is discrete and asymmetric, so a symmetric normal approximation near zero can be misleading. The underlying binomial model remains valid if its assumptions hold.</p>
+<p class="teaching-prose">Worked example using illustrative values: a population of leaf widths has μ = 20 mm and σ = 4 mm. Assume independent sampling and a valid normal approximation for n = 64. The standard error is 4/8 = 0.5 mm. The standardized value of a sample mean of 21 mm is (21 − 20)/0.5 = 2. The approximate probability of a sample mean exceeding 21 mm is 0.0228. This probability is about averages of 64 leaves, not the probability that one leaf exceeds 21 mm. If individual widths were also normal, the corresponding standardized value for one leaf would be only 0.25. The different denominators reveal the distinction.</p></section>
+<section id="se"><h2>Standard error, replication and finite populations</h2><p class="teaching-prose">A standard deviation describes the spread of a distribution. A standard error is the standard deviation of the sampling distribution of an estimator. In many biological papers the symbol SEM denotes the standard error of the mean, whereas SE without a qualifying statistic could describe the standard error of a proportion, slope or other estimate. When the population standard deviation is unknown, the familiar estimated standard error of the sample mean is s/√n for independent observations. It has the same physical units as the original measurements. If leaf mass has sample standard deviation 2 mg, then the estimated standard error for a sample of 25 independent leaves is 0.4 mg. This does not imply that most individual leaves lie within 0.4 mg of the sample mean.</p>
+<p class="teaching-prose">The square-root relation leads to diminishing returns. Quadrupling the number of independent units halves the standard error when the underlying variance stays fixed. Increasing the sample size from 25 to 50 reduces the standard error by a factor of √2, not two. If a biological system is naturally variable, a large sample may be needed to estimate its mean precisely. This is not evidence that the biological population itself becomes homogeneous. A precise estimate of a wide distribution can coexist with considerable uncertainty about individual organisms. A graph showing error bars should therefore specify whether the bars represent SD, SE, a confidence interval or a different quantity.</p>
+<p class="teaching-prose">Correlated observations change the variance of an average because covariance terms no longer disappear. In general Var(X̄) = [Σ Var(Xᵢ) + 2Σᵢ&lt;ⱼ Cov(Xᵢ,Xⱼ)]/n². If measurements share environmental influences, positive covariances increase the variance relative to the independent formula. As an illustrative model, take k independent plants with m leaves per plant, each leaf having variance σ² and any pair of leaves on the same plant having correlation ρ. The variance of the grand mean is σ²[1 + (m − 1)ρ]/(km). The bracket is called a design effect in this simple balanced model. It follows by counting m variance terms and m(m − 1) ordered covariance terms per plant. When ρ = 0, the usual independent formula returns. When ρ = 1, each plant effectively contributes only one distinct measurement.</p>
+<p class="teaching-prose">For ten plants with five leaves each and within-plant correlation 0.5, the design effect is 1 + 4(0.5) = 3. The naive independent standard error must be multiplied by √3 if all other variance components are known and the model applies. The nominal fifty observations correspond to an effective sample size of approximately 16.7 under this variance comparison, not fifty independent plants. Effective sample size is a precision concept rather than a literal count of experimental units or an automatic choice of degrees of freedom. A straightforward analysis for balanced plant-level treatment allocation is to use independent plant summaries. More complex designs require methods that explicitly account for clustering.</p>
+<p class="teaching-prose">When n units are sampled without replacement by simple random sampling from a finite population of N, the variance of the mean is (1 − n/N)S²/n, where S² is the finite population variance defined with denominator N − 1. The finite population correction √(1 − n/N) reduces the standard error because observing a unit changes the distribution of the remaining available units. If instead the population variance is defined with denominator N, the equivalent correction is √((N − n)/(N − 1)). With a census of the finite population, the sampling variance vanishes; instrument error or uncertainty about other seasons need not vanish. For sampling a small fraction of a large population, the correction is close to one. These formulae should not be applied to arbitrary convenience or clustered samples simply because a population size is known.</p></section>
+<section id="estimation"><h2>Point estimation and the meaning of uncertainty</h2><p class="teaching-prose">A good estimator should be judged against a clearly defined parameter and sampling process. Bias is the difference between the estimator's expected value and the target parameter. An unbiased estimator is centered on the parameter over repetitions, but it may be inaccurate in an individual sample. The mean squared error of an estimator equals its variance plus the square of its bias, assuming these quantities exist. This identity separates systematic displacement from random dispersion. A procedure can have low variance but large bias, producing tightly grouped estimates far from the target. Conversely, an unbiased procedure may be too noisy to support useful decisions at a small sample size.</p>
+<p class="teaching-prose">The ordinary sample mean is unbiased under independent identical sampling with a finite mean. The usual sample variance s² = Σ(xᵢ − x̄)²/(n − 1) is unbiased for the population variance under independent identical sampling with finite variance when n exceeds one. Estimating the mean from the same sample introduces the constraint that the deviations from that mean sum to zero. Only n − 1 deviations can vary independently. This motivates the degrees-of-freedom adjustment, although the exact unbiasedness also follows by expanding squared deviations around the true mean and using Var(X̄). The sample standard deviation s is not in general exactly unbiased for σ because taking square roots is nonlinear. A familiar formula is not automatically unbiased for every parameter obtained by transforming its result.</p>
+<p class="teaching-prose">Consistency means that an estimator approaches the parameter in probability as sample size increases, under its specified model or design. It does not imply that every additional observation brings the realized estimate closer to the parameter. For example, the proportion of germinated seeds in a well-defined independently sampled population may temporarily move further away from its true value when the next seed is added. Over increasingly large samples it tends to concentrate near the true proportion. Repeated systematic exclusion of late-germinating seeds could instead make the observed proportion concentrate near an inappropriate value. A large sample cannot cure that bias merely by becoming larger.</p>
+<p class="teaching-prose">Suppose two research teams estimate mean pigment concentration. The first uses many plants but an uncalibrated instrument that adds 0.3 concentration units to every reading. The second uses fewer plants and a properly calibrated instrument. The first may report a smaller standard error, yet its expected mean is offset. A confidence interval computed from variation among the first team's readings does not automatically include uncertainty about the calibration error. If all readings share a common offset, their differences from their own average are unchanged. Thus the sample standard deviation may show no evidence of the offset. Independent calibration evidence and a measurement uncertainty model are needed to quantify that component.</p></section>
+<section id="ci"><h2>Confidence intervals for means and proportions</h2><p class="teaching-prose">A point estimate alone conceals its sampling precision. A confidence interval supplies a range obtained by a rule with a specified repeated-sampling coverage probability. In the frequentist interpretation the fixed true parameter lies either inside or outside the particular observed interval. Before collecting data, however, the endpoints are random. A correctly calibrated 95% confidence procedure covers the true parameter in 95% of repetitions under its assumptions. The observed interval should be reported as an estimate with a stated confidence level, not as a 95% posterior probability for a fixed parameter or a range containing 95% of organisms. This interpretation distinguishes confidence intervals from prediction intervals and Bayesian credible intervals.</p>
+<p class="teaching-prose">If the population standard deviation σ is known and the sample mean is normally distributed, the statistic (X̄ − μ)/(σ/√n) follows the standard normal distribution. The central 95% of that distribution lies between approximately −1.96 and 1.96. Rearranging the inequality yields X̄ − 1.96σ/√n ≤ μ ≤ X̄ + 1.96σ/√n. This derivation shows why the interval extends in both directions and why the critical value multiplies the standard error. An analogous expression is approximate when normality follows only from the central limit theorem. In practice the population standard deviation is rarely known exactly.</p>
+<p class="teaching-prose">When σ is unknown and observations are independent draws from a normal population, replacing σ with s changes the standardized statistic to a Student t random variable with n − 1 degrees of freedom. Its heavier tails account for uncertainty in estimating σ. The two-sided 100(1 − α)% confidence interval is x̄ ± t(1 − α/2, n − 1)s/√n, with t denoting the appropriate quantile. As degrees of freedom grow, the t distribution approaches the standard normal. The t interval is exact under the stated normal model and often approximate for adequately large nonnormal samples. Severe skewness, outliers, strong correlation or informative selection can invalidate a routine application.</p>
+<p class="teaching-prose">Worked example: nine independently grown plants have mean height 15 cm and sample SD 3 cm. Assuming the normal model, SE = 3/√9 = 1 cm. For eight degrees of freedom the two-sided 95% t critical value is about 2.306. The interval is 15 ± 2.306 cm, or [12.694, 17.306] cm. Using 1.96 instead would produce an unjustifiably narrower interval for the exact small-sample normal-model procedure with unknown variance. If the study instead asks about the next independently grown plant, the normal-model prediction interval uses s√(1 + 1/n), not s/√n, because it must accommodate individual variation as well as estimation uncertainty.</p>
+<p class="teaching-prose">For a binomial proportion the simple large-sample Wald interval is p̂ ± z√[p̂(1 − p̂)/n]. In an illustrative study of 200 independent seeds, 150 germinate, so p̂ = 0.75. The estimated SE is √(0.75 × 0.25/200) ≈ 0.03062. The approximate 95% interval is 0.75 ± 0.0600, or [0.690, 0.810]. This method can perform poorly when counts are small or proportions near boundaries. For zero observed events it gives zero estimated standard error, which is not evidence that the population event probability is zero. A Wilson score interval or an exact binomial procedure is preferable near such boundaries. The Wilson construction uses the null candidate proportion in the standardized variance before solving the inequality, rather than substituting p̂ throughout.</p>
+<p class="teaching-prose">Confidence level and precision trade off when the sample and method stay fixed. A 99% confidence procedure uses a larger multiplier than a 95% procedure and therefore produces a wider interval in standard symmetric constructions. Choosing the level after inspecting results can compromise the intended coverage. For comparisons, the interval for a difference must be calculated directly with the appropriate sampling variance; overlap of two separate 95% intervals does not give a universal decision rule. In paired observations the difference within each independent pair is the quantity analyzed, preserving the correlation structure rather than pretending the two sets were independent. Formal hypothesis testing is developed in the next curriculum node.</p></section>
+<section id="size"><h2>Planning the sample size and reporting an estimate</h2><p class="teaching-prose">A study designed to estimate a mean should start with a biologically meaningful margin of error, E, in the units of the measurement. For independent observations and a known or planning value of σ, a large-sample or exact normal-model two-sided interval has half-width zσ/√n. Requiring that half-width not exceed E gives n ≥ (zσ/E)². Round the result upward to a whole number of independent units. This formula plans precision, not the probability of detecting a specified treatment effect. The latter requires a power calculation and assumptions about the proposed comparison. The two goals are connected but not interchangeable.</p>
+<p class="teaching-prose">For a hypothetical plant trait with expected SD 6 mm, suppose a 95% confidence interval with half-width no greater than 2 mm is desired. Using z = 1.96, the planned n is (1.96 × 6/2)² = 34.5744, rounded up to 35 independent units. If the actual variance is larger than expected or the final analysis uses a t multiplier, the achieved half-width can exceed the target. An initial pilot estimate of variability is itself uncertain, so sensitivity calculations using several plausible values are useful. Reducing the desired half-width from 2 mm to 1 mm would require approximately four times as many units at the same confidence level and variance.</p>
+<p class="teaching-prose">For estimating a proportion with a large-sample normal approximation, the planning expression is n ≥ z²p(1 − p)/E². When no reliable estimate of p is available, p = 0.5 maximizes p(1 − p) at 0.25 and supplies a conservative planning value for that approximation. With E = 0.05 and 95% confidence the calculation is 1.96² × 0.25/0.05² = 384.16, rounded upward to 385. This target does not guarantee a precise result under clustering or poor sampling coverage. Rare outcomes may require special planning based on absolute or relative precision and a suitable binomial interval. A desired margin of five percentage points is not the same as five percent of the estimated proportion.</p>
+<p class="teaching-prose">A well-reported biological estimate identifies the target population, selection procedure, independent sample size, estimate, interval method, confidence level and units. A complete description also explains important sources of bias, missing observations and the way technical replicates were combined. Reporting an interval without stating whether it is a standard error band or a confidence interval leaves readers unable to assess its meaning. Reporting only a narrow interval without identifying the biological population can likewise invite unjustified generalization. An estimate must be interpreted in relation to the original scientific question. This prepares the learner to study tests of hypotheses, which use the same sampling distributions but ask different inferential questions.</p></section><section id="misconceptions"><h2>Misconceptions and examination traps</h2><ol><li class="misconception"><p><strong>A population is always all members of a species.</strong> It is the collection defined by the scientific question, including conditions and time.</p></li><li class="misconception"><p><strong>A statistic is fixed before sampling.</strong> It varies across potential samples; its realized estimate is fixed after sampling.</p></li><li class="misconception"><p><strong>Random sampling and random assignment are equivalent.</strong> Sampling supports representativeness; assignment supports comparisons and causal inference.</p></li><li class="misconception"><p><strong>The distribution of individual readings is the sampling distribution.</strong> The latter describes a specified statistic across repetitions.</p></li><li class="misconception"><p><strong>The CLT makes raw observations normal.</strong> It concerns standardized means under its assumptions.</p></li><li class="misconception"><p><strong>Thirty observations always guarantee normality.</strong> Adequacy depends on skewness, rare events, dependence and the statistic.</p></li><li class="misconception"><p><strong>SE and SD are interchangeable.</strong> SD describes individual spread when applied to observations; SE describes estimator spread.</p></li><li class="misconception"><p><strong>Doubling n halves SE.</strong> Under independent sampling, a factor of four in n halves SE.</p></li><li class="misconception"><p><strong>More technical replicates always increase independent n.</strong> Repeated readings from the same unit may reduce measurement noise but do not create new biological units.</p></li><li class="misconception"><p><strong>Unbiased means exactly correct in every sample.</strong> Unbiasedness is a repeated-sampling expectation.</p></li><li class="misconception"><p><strong>A narrow confidence interval proves absence of bias.</strong> The interval can be narrow around a systematically displaced estimate.</p></li><li class="misconception"><p><strong>95% confidence means 95% of individuals lie inside.</strong> Coverage concerns the fixed parameter over repetitions.</p></li><li class="misconception"><p><strong>A 99% interval is narrower than a 95% interval.</strong> With the same data and standard interval procedure, higher confidence requires a wider interval.</p></li><li class="misconception"><p><strong>Unknown SD can always be inserted into a z interval without consequence.</strong> The exact small-sample normal-model procedure uses a t quantile.</p></li><li class="misconception"><p><strong>Zero observed events means zero population probability.</strong> Rare events can be missed; the Wald interval degenerates at zero and should not be trusted there.</p></li></ol></section><section id="practice"><h2>Original examination practice</h2><div class="exam-question" data-part="B"><h3>1. Part B</h3><p>Which quantity is fixed under a frequentist model with a specified population?</p><ol type="A"><li>Population mean μ</li><li>Sample mean before sampling</li><li>Sample variance before sampling</li><li>Realized sample size under random stopping</li></ol><details><summary>Answer and explanation</summary><p><strong>A.</strong> The population mean is a parameter; sample-dependent quantities can vary under repeated sampling.</p></details></div><div class="exam-question" data-part="B"><h3>2. Part B</h3><p>The standard error of an estimator is its sampling distribution's:</p><ol type="A"><li>Median</li><li>Standard deviation</li><li>Range</li><li>Mode</li></ol><details><summary>Answer and explanation</summary><p><strong>B.</strong> Standard error is the standard deviation of the estimator across repetitions, not an individual-data spread.</p></details></div><div class="exam-question" data-part="B"><h3>3. Part B</h3><p>If independent sample size increases from 16 to 64, with population SD constant, SE becomes:</p><ol type="A"><li>Four times larger</li><li>One quarter</li><li>One half</li><li>Unchanged</li></ol><details><summary>Answer and explanation</summary><p><strong>C.</strong> SE scales as 1/√n, so √(16/64) = 1/2.</p></details></div><div class="exam-question" data-part="B"><h3>4. Part B</h3><p>For a normal population with unknown σ and independent observations, the exact one-sample mean interval uses:</p><ol type="A"><li>Binomial quantiles</li><li>Poisson quantiles</li><li>Normal quantiles regardless of n</li><li>Student t quantiles</li></ol><details><summary>Answer and explanation</summary><p><strong>D.</strong> Student t accounts for estimating σ using s; degrees of freedom are n − 1.</p></details></div><div class="exam-question" data-part="B"><h3>5. Part B</h3><p>The CLT for iid finite-variance variables describes the limiting distribution of:</p><ol type="A"><li>Standardized sample mean</li><li>All individual observations</li><li>Sample labels</li><li>Population size</li></ol><details><summary>Answer and explanation</summary><p><strong>A.</strong> Standardized means approach a standard normal distribution. The raw observations retain their distribution.</p></details></div><div class="exam-question" data-part="B"><h3>6. Part B</h3><p>A 95% frequentist confidence procedure means:</p><ol type="A"><li>95% of values in every sample lie within it</li><li>95% of repeated intervals cover the parameter under assumptions</li><li>95% of parameters change into the interval</li><li>Every interval is exactly correct</li></ol><details><summary>Answer and explanation</summary><p><strong>B.</strong> Coverage is a property of the procedure over repeated sampling, not a fraction of individual observations.</p></details></div><div class="exam-question" data-part="B"><h3>7. Part B</h3><p>For independent Bernoulli observations with common p, Var(p̂) is:</p><ol type="A"><li>p/n</li><li>np(1−p)</li><li>p(1−p)/n</li><li>p²</li></ol><details><summary>Answer and explanation</summary><p><strong>C.</strong> A proportion is the mean of independent indicators; their individual variance is p(1−p).</p></details></div><div class="exam-question" data-part="B"><h3>8. Part B</h3><p>For a simple random sample without replacement, a census of the finite target population eliminates:</p><ol type="A"><li>Measurement bias</li><li>All biological variability</li><li>Instrument noise</li><li>Sampling variance of the finite population mean</li></ol><details><summary>Answer and explanation</summary><p><strong>D.</strong> All finite-population units are observed, but other sources of uncertainty remain.</p></details></div><div class="exam-question" data-part="C"><h3>9. Part C</h3><p>A leaf trait has SD 8 mm and n = 64 independent leaves. Under a valid normal approximation and known SD, the 95% margin of error is:</p><ol type="A"><li>1.96 mm</li><li>8 mm</li><li>0.125 mm</li><li>15.68 mm</li></ol><details><summary>Answer and explanation</summary><p><strong>A.</strong> SE = 8/8 = 1 mm and the margin equals 1.96 × 1 mm.</p></details></div><div class="exam-question" data-part="C"><h3>10. Part C</h3><p>A mean of 12 mg, s = 4 mg and n = 16 yields a normal-model 95% t interval (critical value 2.131) of:</p><ol type="A"><li>[8,16]</li><li>[9.869,14.131]</li><li>[11,13]</li><li>[3.476,20.524]</li></ol><details><summary>Answer and explanation</summary><p><strong>B.</strong> SE = 4/4 = 1 mg. The margin is 2.131 mg, not one SD or t times SD.</p></details></div><div class="exam-question" data-part="C"><h3>11. Part C</h3><p>Ten plants contribute four leaves each with common within-plant correlation 0.4. Under the balanced cluster model, the design effect is:</p><ol type="A"><li>1</li><li>1.4</li><li>2.2</li><li>4</li></ol><details><summary>Answer and explanation</summary><p><strong>C.</strong> 1+(4−1)×0.4 = 2.2. Positive correlations inflate variance relative to forty independent leaves.</p></details></div><div class="exam-question" data-part="C"><h3>12. Part C</h3><p>To halve the planned margin of error while changing neither SD nor confidence level, the required independent n is approximately:</p><ol type="A"><li>Half as large</li><li>Twice as large</li><li>Unchanged</li><li>Four times as large</li></ol><details><summary>Answer and explanation</summary><p><strong>D.</strong> Since E is proportional to n^−1/2, halving E requires multiplying n by four.</p></details></div><div class="exam-question" data-part="C"><h3>13. Part C</h3><p>A binomial sample of 100 seeds contains zero germination events. Which inference is justified?</p><ol type="A"><li>A boundary-aware interval is needed to quantify uncertainty</li><li>True p must equal zero</li><li>The Wald zero-width interval proves certainty</li><li>CLT makes all seed outcomes normal</li></ol><details><summary>Answer and explanation</summary><p><strong>A.</strong> Zero observed successes does not prove p=0. The Wald approximation degenerates, unlike a Wilson or exact binomial interval.</p></details></div><div class="exam-question" data-part="C"><h3>14. Part C</h3><p>A sensor adds 2 units to every reading in a sample. If the additive offset is constant, which changes?</p><ol type="A"><li>Sample SD increases by 2</li><li>Sample mean increases by 2 while SD is unchanged</li><li>Sample SE doubles</li><li>Sample size decreases</li></ol><details><summary>Answer and explanation</summary><p><strong>B.</strong> Adding a constant shifts the mean without changing deviations around it, so SD and estimated SE remain unchanged.</p></details></div><div class="exam-question" data-part="C"><h3>15. Part C</h3><p>For σ = 5 and target E = 2 with z = 1.96, the minimum planned independent n is:</p><ol type="A"><li>5</li><li>24</li><li>25</li><li>49</li></ol><details><summary>Answer and explanation</summary><p><strong>C.</strong> (1.96×5/2)^2 = 24.01. Round upward to 25.</p></details></div><div class="exam-question" data-part="C"><h3>16. Part C</h3><p>Two samples have the same mean and SD but independent sample sizes 25 and 100. At a fixed z multiplier the first interval has:</p><ol type="A"><li>Half the width</li><li>Equal width</li><li>Four times the width</li><li>Twice the width</li></ol><details><summary>Answer and explanation</summary><p><strong>D.</strong> The ratio of widths is √(100/25)=2, with equal SD and multiplier.</p></details></div></section><section id="revision"><h2>Revision and active recall</h2><p>Identify the target parameter and independent sampling units before choosing a formula. For independent identically distributed observations, E(X̄)=μ and SE(X̄)=σ/√n; when σ is unknown, estimate it by s. For an independent normal sample, use the Student t distribution for a mean interval with unknown variance. Check assumptions before using a normal approximation for a proportion.</p><ol><li class="active-recall">Define a target population and sampling frame.</li><li class="active-recall">Distinguish an estimator from its realized estimate.</li><li class="active-recall">Derive E(X̄) for independent identically distributed observations.</li><li class="active-recall">Derive Var(X̄) and its standard error.</li><li class="active-recall">State the classical CLT assumptions.</li><li class="active-recall">Explain why a skewed raw distribution can yield approximately normal means.</li><li class="active-recall">Explain the confidence procedure's coverage.</li><li class="active-recall">Explain why estimating σ changes the critical distribution.</li><li class="active-recall">Derive a mean sample-size formula from a margin of error.</li><li class="active-recall">Explain how correlated leaves affect the effective information.</li><li class="active-recall">Distinguish random uncertainty from calibration bias.</li><li class="active-recall">Explain why zero observed successes does not establish p = 0.</li></ol></section><section id="references"><h2>References and further reading</h2><ol><li><a href="https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf">CSIR–UGC–DBT revised syllabus, January 2026</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">NIST: Confidence limits for the mean</a></li><li><a href="https://online.stat.psu.edu/stat500/Lesson04">Penn State STAT 500: Sampling distributions</a></li><li><a href="https://online.stat.psu.edu/stat506/Lesson02">Penn State STAT 506: Confidence intervals and sample size</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc222.htm">NIST: Sample sizes required</a></li><li><a href="https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/propconf.htm">NIST: Proportion confidence intervals</a></li></ol></section></div></article><nav class="node-navigation" aria-label="Curriculum navigation" id="chapter-navigation"><a href="./">← Unit 14 curriculum</a></nav></div></div><footer class="site-footer">Life Science Academy · Unit 14 · Methods in Biology</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      
+      
+      // Resolve adjacent chapters only from published curriculum links.
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");const nav=byId("chapter-navigation");for(const [code,id,label] of [["14.I.02","previous-node","← "],["14.I.04","next-node",""]]){const entry=Array.from(menu.querySelectorAll(".topic-code")).find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.addEventListener("click",()=>location.href=href);const a=document.createElement("a");a.href=href;a.textContent=label+code+" "+link.textContent+(id==="next-node"?" →":"");nav.append(a)}}).catch(()=>{});
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog");
+
+
+
+
+
+
+      document.querySelectorAll(".diagram-zoom").forEach(btn=>btn.addEventListener("click",()=>{
+        if(typeof dialog.showModal!=="function"){inform("Diagram enlargement is unavailable in this browser.");return;}
+        const figure=byId(btn.dataset.figure),copy=figure.cloneNode(true);
+        copy.removeAttribute("id");
+        const labels=copy.getAttribute("aria-labelledby").split(" ");
+        copy.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);
+        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" ")); copy.querySelectorAll("*").forEach(el=>Array.from(el.attributes).forEach(attr=>{if(attr.value.includes("url(#"))el.setAttribute(attr.name,attr.value.replace(/url\(#([^\)]+)\)/g,(_,id)=>"url(#zoom-"+id+")"))}));
+        byId("diagram-dialog-title").textContent=figure.querySelector("title").textContent;
+        byId("zoom-art").replaceChildren(copy);dialog.showModal();
+      }));
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

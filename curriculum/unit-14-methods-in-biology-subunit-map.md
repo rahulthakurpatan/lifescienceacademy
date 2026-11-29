@@ -406,3 +406,11 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - [14.F.04 — Transmission and Scanning Electron Microscopy](https://rahulthakurpatan.github.io/lifescienceacademy/transmission-and-scanning-electron-microscopy.html) — production source publication; Pages deployment/live verification separate.
 - 14,079 teaching words, 16 original SVGs, 4 tables, 55 explained questions (20 B/30 C/5 integrated), 15 misconceptions, 10 recall prompts, 11 references; 33 numerical recomputations; internal static QA 95/100. [Audit](qa/14.F.04-publication-audit.md).
 - Reconciled source progress: Academy 556/723; Unit 14 27/60; Subunit 14.F 2/6. Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.D.01 — Radioisotopes and Principles of Biological Tracing; Subunit 14.F: 14.F.01 — Optical Foundations and Resolving Power of Microscopes. Current progress is authoritative in `academy-progress.json`.
+
+
+## Publication record — 14.F.01 (2026-11-29)
+
+- [14.F.01 — Optical Foundations and Resolving Power of Microscopes](https://rahulthakurpatan.github.io/lifescienceacademy/optical-foundations-and-resolving-power-of-microscopes.html) — production source; GitHub Pages deployment/live verification separate.
+- 14,028 genuine teaching words; 12 SVGs (4 graphs), 6 tables, 55 explained questions (25 B/25 C/5 other), 20 misconceptions, 16 recall prompts, 15 references. Internal static QA 95/100.
+- Reconciled source progress: Academy 558/723; Unit 14 29/60; Subunit 14.F 3/6. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.F 14.F.02.
+- Audit: `curriculum/qa/14.F.01-publication-audit.md`.

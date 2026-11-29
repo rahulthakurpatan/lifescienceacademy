@@ -106,3 +106,9 @@ Link plant culture, transformation, agricultural genomics, molecular diagnostics
 - Unit 13 owns biotechnology application and conceptual comparison; Unit 14 owns measurement principles, experimental evidence, instrumentation, statistical interpretation and ethical governance. Unit 3 owns molecular mechanisms, Unit 4 immunology, Unit 5 development, Unit 8 inheritance, Unit 10 ecology, Unit 11 algorithms and Unit 12 industrial engineering. Preview later methods when needed without duplicating full chapters.
 - Use benign educational examples, abstract models and published high-level evidence. No actionable pathogen culture or engineering, harmful genetic modification, production recipes, invasive experimentation, radioisotope handling or medical treatment instructions. Research involving biological hazards, animals, humans or radiation requires trained personnel and authorised oversight.
 - Verify current laws, biosafety rules, regulatory bodies and journal AI policies at actual publication; distinguish prediction from experimental or clinical validation. Maintain provenance and research integrity.
+
+
+## Publication checkpoint — 2026-11-29 — 13.D.01
+- [13.D.01 — Plant Tissue and Cell Culture Biotechnology](../plant-tissue-and-cell-culture-biotechnology.html) — production publication, deployment verification pending.
+- [QA audit](qa/13.D.01-publication-audit.md): 14,491 prose words, 12 SVGs (2 graphs), 4 tables, 52 explained questions (26 B/26 C), 18 misconceptions, 14 recalls, 17 references, 47 numerical checks; internal QA 95/100.
+- Academy 607/723; Unit 13 9/40; Subunit 13.D 1/7. Next subunit: 13.D.02. Global next unchanged: 9.F.04. Concurrent entries preserved.

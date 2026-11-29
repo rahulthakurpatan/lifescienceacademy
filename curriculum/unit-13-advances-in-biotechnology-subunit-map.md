@@ -205,3 +205,9 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 - [13.B.05 — Cell Therapy and Stem Cell Technology](../cell-therapy-and-stem-cell-technology.html) — production publication; deployment/live verification pending.
 - [Publication audit](qa/13.B.05-publication-audit.md): 14,059 teaching words; 12 original SVGs (4 graphs); 6 tables; 50 explained questions (25 B, 25 C); 18 misconceptions; 14 recall prompts; 17 references; internal QA 95/100.
 - Academy 603/723; Unit 13 5/40; Subunit 13.B 3/8. Next unpublished subunit node: 13.B.01 — Applied Immunology and Transplantation Biology. Concurrent publications preserved.
+
+
+## Publication checkpoint — 2026-11-29 — 13.D.01
+- [13.D.01 — Plant Tissue and Cell Culture Biotechnology](../plant-tissue-and-cell-culture-biotechnology.html) — production publication, deployment verification pending.
+- [QA audit](qa/13.D.01-publication-audit.md): 14,491 prose words, 12 SVGs (2 graphs), 4 tables, 52 explained questions (26 B/26 C), 18 misconceptions, 14 recalls, 17 references, 47 numerical checks; internal QA 95/100.
+- Academy 607/723; Unit 13 9/40; Subunit 13.D 1/7. Next subunit: 13.D.02. Global next unchanged: 9.F.04. Concurrent entries preserved.

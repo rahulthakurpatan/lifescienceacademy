@@ -1,0 +1,427 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Understand fold recognition, structural threading, remote homology, fragment assembly and energy-based de novo protein structure prediction."><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/fold-recognition-threading-and-ab-initio-structure-prediction.html"><title>Fold Recognition, Threading and Ab Initio Structure Prediction | CSIR-NET Life Sciences | Life Science Academy</title><style>
+    .exam-question { border-bottom: 1px solid var(--border); padding: 0.8em 0 1.2em; } .exam-question details { background: var(--panel); border-radius: 10px; padding: 0.65em 0.9em; } .exam-question summary { cursor: pointer; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: .84em; } .source-note { color: var(--muted); } .figure-panel svg { overflow: visible; }
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+.article-content svg{width:100%;height:auto;max-width:640px;display:block;margin:auto}.article-content figure{margin:1.5rem 0;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:12px}.article-content figcaption{font-size:.9rem;line-height:1.55}.table-wrap{overflow-x:auto}.article-content .question,.article-content .misconception{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:1rem;margin:1rem 0}.article-content table{width:100%;border-collapse:collapse}.article-content th,.article-content td{padding:.5rem;border:1px solid var(--border)}.article-content caption{font-weight:700;text-align:left;padding:.5rem}.article-content a{overflow-wrap:anywhere}.node-navigation span{color:var(--muted);padding:.5rem}.article-content summary{cursor:pointer}.article-content .question,.article-content .trap{background:var(--panel);border:1px solid var(--border);padding:1rem;margin:1rem 0;border-radius:12px}.article-content .answer{border-top:1px solid var(--border);padding-top:.5rem}.article-content .figure-panel svg{width:100%;max-width:720px}.article-content .figure-panel{overflow-x:auto}.article-content .figure-panel svg text{font-family:system-ui,sans-serif}.article-content .table-scroll table{min-width:360px}.article-content figure{margin:1.5em 0;padding:1em;border:1px solid var(--border);border-radius:12px}.article-content figure svg{width:100%;height:auto;display:block}.article-content figcaption{font-size:.85em;color:var(--muted)}.article-content dt{margin-top:1em}.article-content dd{margin-left:0}.diagram-zoom{margin:.5rem 0;padding:.4rem .8rem;border:1px solid var(--border);background:var(--panel);color:var(--ink);border-radius:6px;cursor:pointer}
+.scientific-figure{margin:1.6em 0;padding:1em;border:1px solid var(--border);background:var(--panel);border-radius:12px}.scientific-figure figcaption{font-size:.88em;color:var(--muted);margin:.6em 0}.scientific-figure svg{max-width:100%;height:auto}.scientific-figure button{font-size:.8em}.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{width:100%;border-collapse:collapse}.exam-question ol{padding-left:1.6em}.answer{margin:.4em 0}.misconception{margin:1em 0}</style></head><body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="./">Home</a><span>›</span><span>Study Notes</span><span>›</span><span>Unit 11</span><span>›</span><span>Sub-unit 11.E</span><span>›</span><strong>Node 05</strong>
+    </nav>
+    <div class="overview">
+      <div class="meta-row"><span class="pill">Node 11.E.05</span><span>Unit 11 · CSIR-NET &amp; SET Life Sciences</span></div><h1>Fold Recognition, Threading and Ab Initio Structure Prediction</h1><p class="subtitle">From weak sequence similarity to structural compatibility and conformational search.</p>
+    </div>
+    
+    <div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous curriculum node: Homology Modelling and Comparative Protein Structure Prediction">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next curriculum node: Artificial Intelligence-Based Protein Structure Prediction">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page"><h2>On this page</h2><div class="toc-list"><a href="#problem">From sequence to structure: the biological problem</a><a href="#constraints">Physical and evolutionary constraints on the search</a><a href="#fold-library">Structural libraries and the logic of fold recognition</a><a href="#threading">Threading a sequence through candidate structural environments</a><a href="#remote">Remote homology and interpreting competing evidence</a><a href="#references">References</a></div><p class="toc-hint">Jump directly to a section.</p></aside><div class="note-wrap"><article data-node-id="11.E.05" class="reading-paper" aria-label="Fold Recognition, Threading and Ab Initio Structure Prediction study notes"><div class="article-content" id="article"><section id="problem"><h2>From sequence to structure: the biological problem</h2><p class="teaching-prose">A protein sequence is an ordered list of amino acids, but a protein molecule is not simply a straight chain. Its backbone bends and twists, its side chains make contacts with one another and with the surroundings, and distant positions in the sequence can become neighbours in three-dimensional space. These relationships often determine biological activity. In a soluble enzyme, for instance, several residues that lie far apart in the primary structure may face the same catalytic pocket after folding. A substitution at one of these sites can therefore alter the behaviour of a residue that appears unrelated when the sequence is read as a string. Structural prediction is an attempt to infer such three-dimensional organisation from evidence available before the structure has been experimentally determined.</p>
+<p class="teaching-prose">Imagine discovering a gene that encodes a soluble polypeptide of approximately 150 residues. A sequence search identifies several weak similarities, none of which clearly establishes an appropriate structural template across the whole protein. The predicted secondary structure contains alternating strands and helices, and the sequence includes scattered hydrophobic residues. These observations limit the possibilities but do not specify a unique arrangement of the strands or the packing of the helices. The research question is whether a familiar three-dimensional architecture can accommodate the new sequence, and, if not, whether a plausible architecture can be assembled without relying on a known complete template. The two strategies answer related but different computational problems.</p>
+<p class="teaching-prose">In ordinary comparative modelling, evidence of sequence homology leads to a candidate structure that can serve as a template. The target is aligned to that template and its structural features are transferred with appropriate adjustments. A close homolog usually provides a useful starting point because proteins descended from a common ancestor often retain a similar structural core even when some sequence positions change. However, the reliability of an alignment tends to decrease as sequence similarity becomes harder to distinguish from chance. An apparently excellent local alignment can cover just a single motif, leaving the rest of a protein without structural support. Conversely, very divergent homologues may retain related structures but share relatively few identical positions.</p>
+<p class="teaching-prose">Fold recognition addresses this situation by evaluating whether the target fits a known structural architecture. Threading is a prominent implementation in which the target sequence is mapped onto the structural environments of candidate folds and scored for compatibility. The procedure does not physically pass a molecule through a structure. It defines a computational correspondence between residues in the sequence and positions in a candidate framework. Good correspondences explain several features at once: likely secondary structure, burial of suitable side chains, packing, and sometimes interactions between pairs of aligned residues.</p>
+<p class="teaching-prose">When no convincing complete template is available, de novo prediction attempts to construct candidate conformations rather than restricting the answer to a previously selected framework. An algorithm can exploit energetic principles, statistical tendencies, short structural fragments or other restraints. It must explore possible structures and distinguish promising conformations from alternatives. The absence of a full-length template does not imply that no information from known structures is used. In particular, classical fragment-based methods exploit local structural information obtained from databases while assembling a new overall arrangement.</p>
+<p class="teaching-prose">These methods are best understood as strategies with different assumptions about prior information, not as competing definitions of what a protein is. All are concerned with the same physical molecule. Their differences arise in how candidate structures are proposed, how evidence enters the calculation, and which errors can result. The terms are sometimes used with overlapping meanings because modern methods combine multiple kinds of evidence. For examination reasoning, identify the dominant assumption of each approach instead of assuming that a named software package uses only one algorithm.</p>
+<p class="teaching-prose">A prediction may be adequate to establish a likely overall fold but insufficient to locate a catalytic side chain precisely. Similarly, a well-modelled isolated domain may not identify the relative arrangement of domains in a full-length protein. The useful question is not simply whether a structure prediction succeeded, but which biological claim the evidence supports. This distinction between recognition, coordinate prediction and functional interpretation will guide the chapter.</p></section>
+<section id="constraints"><h2>Physical and evolutionary constraints on the search</h2><p class="teaching-prose">A protein backbone contains repeating peptide units joined by relatively rigid peptide bonds. Most variation in backbone shape occurs through rotations around the bonds associated with the phi and psi torsion angles. Even these rotations are restricted because atoms occupy space. Some combinations place nonbonded atoms too close together and are therefore unfavourable. A Ramachandran plot describes the accessible regions of these two angles. Glycine has greater flexibility than many other residues because its side chain is a hydrogen atom; proline is more restricted because its side chain connects to the backbone nitrogen. These local differences provide clues for both template evaluation and conformational construction.</p>
+<p class="teaching-prose">Hydrogen bonding between backbone groups contributes to common regular structural elements such as helices and sheets. A sheet contains interactions between portions of the chain that may be separated by many residues. Knowing that two stretches favour beta conformation does not tell us whether they actually form a sheet together, whether they are parallel or antiparallel, or which positions face each other. Thus local secondary-structure prediction narrows the problem but does not solve tertiary structure prediction. A fold describes the broader arrangement and connectivity of structural elements, rather than the presence of individual helices or strands alone.</p>
+<p class="teaching-prose">In many soluble globular proteins, the nonpolar portions of side chains tend to be buried away from water, and many polar or charged groups are exposed. This is a useful statistical tendency, not a law that specifies the location of every residue. The favourable burial of nonpolar surface depends partly on changes in solvent organisation. Buried polar groups can be stabilised when they form appropriate hydrogen bonds, interact with metals or participate in a complementary charged environment. Some exposed nonpolar patches instead form interfaces with other molecules. A recognition method that assigns a severe universal penalty to every buried polar residue would incorrectly reject many authentic structures.</p>
+<p class="teaching-prose">Evolution provides a second source of constraints. Substitutions that destroy folding or function may be selected against, while changes at less constrained positions may accumulate. The resulting sequence diversity is not uniform. An exposed loop may accept several insertions or substitutions, while a tightly packed core may retain side-chain size and hydrophobic character despite changes in amino acid identity. This is one reason a pair of proteins can remain structurally similar even when an ordinary sequence alignment loses much of its statistical signal. It does not follow that every shared fold is homologous: similar physical requirements can favour similar architecture in independently evolving proteins.</p>
+<p class="teaching-prose">The relationship between local residue preferences and overall organisation is reciprocal. A leucine may be appropriate at an interior site of a candidate structure, but placing it there changes the suitability of the neighbouring side chains. A large aromatic residue may need more space than a small aliphatic residue. A proline in a particular turn may favour a local bend, whereas the same substitution at a position whose backbone participates in a regular hydrogen-bonding pattern can be disruptive. Threading methods exploit such relationships by representing the candidate structure as a collection of environments and, in some cases, a network of contacting positions.</p>
+<p class="teaching-prose">Protein conformation also depends on context. Membrane proteins expose hydrophobic surfaces to lipids rather than to water, so a scoring system calibrated on soluble globular proteins may produce misleading preferences when applied directly to membrane-spanning regions. Proteins containing cofactors can require a bound metal or organic molecule for native stability. Some polypeptides fold upon binding a partner, whereas intrinsically disordered regions may lack a single stable compact conformation when isolated. All of these cases undermine a simplistic interpretation of the task as assigning each sequence one universal rigid shape.</p>
+<p class="teaching-prose">Anfinsen's work with ribonuclease A supplies an experimental basis for the connection between amino acid sequence and folding. Under conditions that permitted appropriate disulfide formation and refolding after removal of denaturing influences, the enzyme could recover native activity. This showed that structural information could be contained within the sequence rather than requiring a separate permanent template to prescribe the conformation. Activity recovery is important evidence, although it is not by itself a complete atomic description of every molecule. The experiments and subsequent interpretation are discussed in Anfinsen's 1973 account of protein folding principles.</p>
+<p class="teaching-prose">The physical principle must be distinguished from the computational inference problem. Knowing that a sequence contains structural information does not provide an efficient algorithm for reading that information. Nor does the result imply that all proteins fold rapidly and reversibly in isolation. Cellular conditions, chaperones, chemical modification and interactions with other molecules can be important. Structural prediction therefore depends not only on the quality of a model of interactions but also on the representation of the relevant molecular system.</p></section>
+<section id="fold-library"><h2>Structural libraries and the logic of fold recognition</h2><p class="teaching-prose">A fold library is a collection of representative structures or structural descriptions that can be searched as candidate architectures. Many libraries are derived from experimentally determined protein structures archived in the Protein Data Bank. A raw archive is not necessarily an efficient recognition library because the same protein or closely related structures may occur many times. Redundant entries may reflect different mutations, ligands, experimental conditions or independent determinations. They provide useful biological information but can cause repeated searching of essentially the same architecture. Libraries may therefore group related structures or choose representatives to reduce computational cost and improve diversity.</p>
+<p class="teaching-prose">The unit of a useful library is often a domain rather than an entire polypeptide. A domain can be a relatively independent structural unit whose architecture is retained in proteins with different overall lengths and domain combinations. Suppose a 350-residue protein contains two folded domains separated by a flexible segment. If the only matching library entry is a 140-residue domain, forcing the complete target onto it would introduce many artificial gaps and unrepresented residues. A domain-based search can correctly recognise one portion without claiming a full-length structure. The same principle helps distinguish failure to detect a fold from incorrect selection of the search unit.</p>
+<p class="teaching-prose">Classifications such as SCOP and CATH organise structures using related but not identical hierarchies. For the present purpose their importance is that they help separate broader architectural resemblance from more specific evidence of evolutionary relationships. Different proteins can share a fold while differing in their function and sequence family. A library can represent a fold by one structure, several structures spanning its variability or a profile derived from representative members. A single representative reduces search cost, but multiple examples may better accommodate insertions, differences in loop length and changes in packing.</p>
+<p class="teaching-prose">Structural coverage of a library is necessarily incomplete. Experimentally studied proteins are not an unbiased sample of all sequences in nature. Some structures are relatively difficult to isolate, stabilise or determine. Even within an established fold, the available representatives may not contain the most appropriate conformational state for a particular target. Absence of a strong match means that the tested candidates and scoring procedure did not yield convincing evidence. It is not proof that the target possesses a previously unknown fold. A novel arrangement is one possibility among several, including database gaps, poor domain boundaries and inadequate scoring.</p>
+<p class="teaching-prose">In a sequence database search, the immediate object of comparison is a sequence or a profile of residue preferences. In fold recognition, the reference can include properties derived explicitly from a three-dimensional structure. A structure may be translated into a sequence of environment labels: helix or strand, buried or exposed, polar or nonpolar neighbourhood, and other features. Then a target sequence can be aligned to this description using appropriate scores. A one-dimensional representation of a three-dimensional framework permits efficient searching while retaining some structural information that ordinary sequence identity lacks.</p>
+<p class="teaching-prose">The historical development of fold recognition illustrates this idea. Bowie, Lüthy and Eisenberg introduced a way to examine the compatibility between amino acid sequences and known three-dimensional structures using structural environments. Jones, Taylor and Thornton subsequently described an approach to recognition based on modelling candidate folds and applying empirical potentials. These ideas changed the question from whether two sequences look obviously alike to whether a new sequence can plausibly occupy a known structural framework. Later methods combined structural information with evolutionary profiles and predicted secondary structure rather than treating these sources of information as mutually exclusive.</p>
+<p class="teaching-prose">A candidate fold can rank well because the target contains hydrophobic residues at positions corresponding to the structural core, suitable residues at turns, and a pattern of predicted secondary structure that matches the arrangement of the framework. But many wrong models can satisfy one or more of these conditions. A discriminating result must account for the entire arrangement and compare the best match with relevant alternatives. Confidence depends on how unusual the score is under suitable reference conditions, how much of the target is explained, and whether the proposed alignment is consistent with the expected biology.</p>
+<p class="teaching-prose">An informative recognition result should identify both the proposed framework and the residue correspondence. Merely returning the name of a fold is insufficient for interpreting substitutions or mapping residues. Conversely, a plausible global architecture does not guarantee every residue correspondence. An alignment shift in a beta strand can exchange the side chains directed towards the interior with those directed towards solvent. A small local alignment error can therefore create a significant physical error while preserving the overall topology. Fold identification and detailed modelling must remain distinct stages of reasoning.</p></section>
+<section id="threading"><h2>Threading a sequence through candidate structural environments</h2><p class="teaching-prose">Threading starts with a target sequence and one or more candidate structures whose positions have been characterised. The algorithm considers possible ways of assigning target residues to positions in each candidate. The order of the residues must normally be preserved: residue 25 cannot be assigned after residue 40 along a conventional single-chain alignment if both assignments are to describe the same continuous chain. Insertions and deletions are permitted under the alignment model, but they introduce biological and computational costs. The algorithm seeks a correspondence that scores well according to a chosen model of structural compatibility.</p>
+<p class="teaching-prose">Consider a simplified framework with four positions: an exposed polar site in a loop, two buried sites in a regular structural element, and an exposed site at the end of that element. Suppose the target segment contains glutamate, leucine, valine and lysine in that order. The two hydrophobic residues could plausibly occupy the buried positions while the charged residues remain exposed. This correspondence is more plausible than another candidate whose middle positions are exposed but whose first and last sites are tightly buried without complementary charges. A realistic method requires many more positions and features, yet the reasoning remains the same: the same target sequence can receive different scores on different structural frameworks.</p>
+<p class="teaching-prose">Insertions are particularly instructive. A target might contain three extra residues compared with a candidate template. If those residues occur between well-aligned structural elements and can occupy a surface loop, the alignment may remain plausible. If the insertion interrupts a deeply buried beta strand or forces a discontinuity in a helix that is essential to packing, the same length difference may be much more damaging. For this reason structurally informed gap penalties can differ among environments. Gap penalties are approximations to the difficulty of maintaining a coherent fold, not direct measurements of the energetic cost of forming every possible inserted loop.</p>
+<p class="teaching-prose">At its simplest, a threading score can be expressed as the sum of independent residue-to-environment contributions and gap terms. A structural environment might be represented by the solvent exposure of a position, its secondary structure, or the chemical character of its neighbours. A favourable match receives a higher score in a convention where high values are better. If instead the method defines an energy-like cost, lower values may be preferred. One must inspect the definition before ranking candidates. Calling every compatibility score an energy in kilocalories per mole would be a mistake: many such scores are empirical, dimensionless or expressed in arbitrary units.</p>
+<p class="teaching-prose">An illustrative additive score is S = sum of s(a,e) over aligned positions minus gap costs. Here a denotes the target amino acid, e denotes the corresponding candidate environment and s is a position-specific compatibility value. If four aligned positions contribute 2, 3, 3 and 1, their sum is 9. One insertion costing 2 points reduces the score to 7. A second framework with individual contributions 1, 2, 0 and 2 and no gap scores 5. Under this invented scoring scheme the first candidate is preferred, even though it requires an insertion. The comparison is meaningful only within the same scheme and for comparable alignments; a high raw total can result from aligning more residues.</p>
+<p class="teaching-prose">When the score is additive, dynamic programming can search many possible correspondences without explicitly enumerating every alignment. It proceeds through a matrix whose axes correspond to target residues and candidate positions. A diagonal move assigns a residue to a structural position; horizontal or vertical moves represent the gap operations permitted by the model. The score at a matrix cell depends on the best preceding score plus the contribution of the new assignment or gap. Traceback from the chosen optimum reconstructs a candidate correspondence. Local, global and semi-global variants differ in which portions must be aligned and how end gaps are treated.</p>
+<p class="teaching-prose">The major limitation of a purely local score is that many essential structural features depend on relationships between positions. In a beta sheet, a residue aligned to one strand might interact with a residue aligned to another strand distant in sequence. If the compatibility of these two residues depends on both assignments, the total score is no longer a simple sum of independent position contributions. An alignment decision at one position may change the consequences of a decision made earlier. A straightforward dynamic programming recurrence that stores only a single score per matrix cell cannot generally account for arbitrary long-range pairwise dependencies without additional state or approximations.</p>
+<p class="teaching-prose">Pairwise contact potentials help assess whether residues mapped to neighbouring structural positions could interact favourably. A candidate framework supplies a contact map describing which positions lie close together according to a chosen definition. The target assignments supply the residue identities at those positions. A hydrophobic pair in the core may be favourable, whereas two nearby uncompensated like charges may be unfavourable. However, the actual effect also depends on orientations, solvent access, intervening atoms and the surrounding molecular environment. Contact potentials simplify these physical details to make recognition tractable.</p>
+<p class="teaching-prose">A common practical approach is to begin with an efficient approximate alignment, then rescore or refine promising alternatives using additional structural information. Because the search is approximate, the highest scoring candidate returned by an implementation need not be the mathematical optimum among all possible alignments and frameworks. Moreover, the optimum under an imperfect scoring model need not be the true biological structure. Distinguishing search error from scoring error becomes especially important in de novo modelling, where the number of candidate conformations is even larger.</p>
+<p class="teaching-prose">An alignment must finally be translated into a three-dimensional model if coordinates are required. The candidate framework may supply initial backbone positions for well-aligned regions, but gaps require independent treatment. Side chains must be placed in conformations compatible with the local environment, and severe clashes must be removed. A well-ranked threading alignment is therefore an intermediate result rather than a guarantee of an experimentally accurate atomic model. The distinction matters particularly when a structure is used to predict ligand binding, because small errors in a pocket can change the interpretation even when the overall fold is correct.</p></section>
+<section id="remote"><h2>Remote homology and interpreting competing evidence</h2><p class="teaching-prose">Remote homologues are proteins whose common ancestry is difficult to detect through direct comparison of their individual amino acid sequences. The word homology refers to a historical relationship, not to a percentage. A low percentage of sequence identity may make evidence for common ancestry weak, but it does not imply that a protein is only partly homologous in the numerical sense. A segment may be homologous while other regions have different origins, and a multidomain protein can combine domains with separate evolutionary histories.</p>
+<p class="teaching-prose">A sequence profile captures patterns of variation observed among members of a family. If a position accepts several hydrophobic residues but rarely a charged residue, a profile can recognise that preference even when the precise residue changes. Profiles constructed from multiple alignments may detect remote relationships missed by comparisons of individual sequences. They can also complement structural environment scores. A target that matches an evolutionary profile and fits the associated fold is supported by two related types of evidence, although these signals are not necessarily statistically independent because both can derive from the same family of structures.</p>
+<p class="teaching-prose">For a hypothetical domain of 100 residues, one template may show 35 percent identity over 20 residues while another shows 18 percent identity over 90 residues. The first hit has seven identical aligned positions, whereas the second has approximately sixteen if the percentages are rounded. Neither count by itself settles which relationship is meaningful. A short match can arise from a conserved motif, low complexity or chance. A longer weak match may describe more of the fold but still require evidence of significance. Examine coverage, score calibration, residue patterning and the arrangement of insertions before transferring a structural claim.</p>
+<p class="teaching-prose">Convergence provides an alternative explanation for structural resemblance. Unrelated proteins may face similar physical or functional demands and evolve comparable arrangements. A simple helix-turn-helix motif, for example, is a local architectural solution and is not sufficient by itself to establish membership in one particular evolutionary family. More extensive correspondence in topology, unusual shared sequence features and phylogenetic context may strengthen a homology inference. A fold recognition program tests structural compatibility, whereas an evolutionary conclusion requires interpretation of the combined evidence.</p>
+<p class="teaching-prose">A difficult case is a target whose highest scoring library match contains only a common domain but whose other regions have no clear matches. The correct response is to report a candidate domain assignment with the corresponding interval and confidence. Labelling the whole sequence with the fold of that domain would hide the limits of the result. If the identified domain carries a well-characterised biochemical role, the prediction can motivate further investigation; it does not demonstrate that the full protein performs the same role or has the same substrate specificity.</p>
+<p class="teaching-prose">Sequence and structure searches also need protection against misleading significance estimates. A library with thousands of candidates has more opportunities to produce an impressive score by chance than a library of ten candidates. Raw scores may vary with target length, composition and the number of gaps permitted. Statistical normalisation and calibrated confidence estimates help compare results, but their reliability depends on the reference population used. A score can be highly unusual among inappropriate reference sequences and still be uninformative for a biased or repetitive target.</p>
+<p class="teaching-prose">The useful output of this stage is a ranked, evidence-aware set of candidate folds. If one candidate is clearly favoured across several independent tests, template-based refinement may be appropriate. If several incompatible folds have nearly equal support, preserve the alternatives rather than presenting the top rank as certain. If all candidates fit poorly, investigate domain segmentation, sequence quality and possible disorder before concluding that template-free exploration is required.</p></section><section id="references"><h2>References and further reading</h2><ol><li><a href="https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf">Revised CSIR–UGC–DBT NET syllabus, Unit 11.E, p. 12</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/4124164/">Anfinsen (1973), Principles that govern the folding of protein chains</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/1614539/">Jones, Taylor and Thornton (1992), A new approach to protein fold recognition</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2143416/">Fischer and Eisenberg (1996), Protein fold recognition using sequence-derived predictions</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/10526365/">Simons et al. (1999), Ab initio protein structure prediction of CASP III targets using ROSETTA</a></li><li><a href="https://www.ebi.ac.uk/training/online/courses/foundations-protein-structure/principles-of-protein-folding-and-architecture/tertiary-structure/how-proteins-fold/">EMBL-EBI, Foundations of protein structure: How proteins fold</a></li><li><a href="https://docs.rosettacommons.org/docs/latest/getting_started/Rosetta-canon">RosettaCommons, Rosetta canon</a></li></ol></section></div></article><nav class="node-navigation" aria-label="Curriculum navigation" id="chapter-navigation"><a href="./">← Unit 11 curriculum</a></nav></div></div><footer class="site-footer">Life Science Academy · Unit 11 · Bioinformatics and Computational Biology</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      
+      
+      // Resolve adjacent chapters only from published curriculum links.
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");const nav=byId("chapter-navigation");for(const [code,id,label] of [["11.E.04","previous-node","← "],["11.E.06","next-node",""]]){const entry=Array.from(menu.querySelectorAll(".topic-code")).find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.addEventListener("click",()=>location.href=href);const a=document.createElement("a");a.href=href;a.textContent=label+code+" "+link.textContent+(id==="next-node"?" →":"");nav.append(a)}}).catch(()=>{});
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog");
+
+
+
+
+
+
+      document.querySelectorAll(".diagram-zoom").forEach(btn=>btn.addEventListener("click",()=>{
+        if(typeof dialog.showModal!=="function"){inform("Diagram enlargement is unavailable in this browser.");return;}
+        const figure=byId(btn.dataset.figure),copy=figure.cloneNode(true);
+        copy.removeAttribute("id");
+        const labels=copy.getAttribute("aria-labelledby").split(" ");
+        copy.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);
+        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" ")); copy.querySelectorAll("*").forEach(el=>Array.from(el.attributes).forEach(attr=>{if(attr.value.includes("url(#"))el.setAttribute(attr.name,attr.value.replace(/url\(#([^\)]+)\)/g,(_,id)=>"url(#zoom-"+id+")"))}));
+        byId("diagram-dialog-title").textContent=figure.querySelector("title").textContent;
+        byId("zoom-art").replaceChildren(copy);dialog.showModal();
+      }));
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

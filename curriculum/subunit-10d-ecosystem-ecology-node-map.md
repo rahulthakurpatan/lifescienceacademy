@@ -17,7 +17,7 @@ Investigate ecosystem structure and functioning through biological productivity,
 
 ## Node contracts
 
-### 10.D.01 — Ecosystem Structure, Function and Functional Organisation
+### 10.D.01 — [Ecosystem Structure, Function and Functional Organisation](../ecosystem-structure-function-and-functional-organisation.html)
 
 **Student-facing description:** Distinguish ecosystem components, producers, consumers, decomposers, standing crop, standing state, biomass, compartments, boundaries and material exchange.
 
@@ -95,3 +95,7 @@ Investigate ecosystem structure and functioning through biological productivity,
 - Preserve all approved topics; 5–7 nodes per subunit, balanced conceptual workload rather than forced equal word counts. Use cross-links for overlap and retain each chapter's distinct focus.
 - Unit 6/7 own detailed physiological adaptations and neural/hormonal mechanisms; Unit 8 owns inheritance and population-genetic foundations; Unit 9 owns evolutionary mechanisms, taxonomy and organismal diversity; Unit 11 owns computational algorithms; Unit 12/13 own specialist biotechnology and applied methods. Unit 10 owns ecological and behavioural inference, ecological models, conservation and governance.
 - Distinguish observation from causation, historical models from modern evidence, and current conservation/legal status from stable scientific principles. Recheck current primary policy sources before publication; no clinical, legal or unsafe field/laboratory procedural advice.
+
+## Publication checkpoint — 2026-11-29 — 10.D.01
+
+- [Chapter](../ecosystem-structure-function-and-functional-organisation.html) and [publication audit](qa/10.D.01-publication-audit.md). Deployment/live verification pending.

@@ -148,3 +148,10 @@ Explore animal evolutionary relationships through comparative body plans, embryo
 - Saved academic QA: 14,204 genuine teaching words; 14 SVGs (1 graph); 3 tables; 7 worked examples; 54 explained questions (24 B, 24 C, 6 SET); 22 misconceptions; 16 active recall prompts; 15 references; internal gate 95/100.
 - Repository integration: Academy 488/723; Unit 09 37/43; Subunit 9.G 6/7. Next subunit node: 9.G.06 — Avian and Mammalian Diversity and Evolutionary Specialisations. Earliest unpublished Unit 09 node: 9.A.07. Concurrent publications preserved.
 - Audit: [saved-HTML and review record](qa/9.G.04-publication-audit.md). Pages deployment/live verification pending at publication.
+
+## Publication checkpoint — 2026-11-29 — 9.G.06
+
+- Chapter: [Avian and Mammalian Diversity and Evolutionary Specialisations](../avian-and-mammalian-diversity-and-evolutionary-specialisations.html).
+- Saved academic QA: 14,334 genuine teaching words; 12 SVGs (1 graph); 3 tables; 7 worked examples; 50 explained questions (22 B, 22 C, 6 SET); 18 misconceptions; 12 recall prompts; 13 references; internal gate 95/100.
+- Repository integration: Academy 490/723; Unit 09 39/43; Subunit 9.G 7/7 (source complete). Earliest unpublished Unit 09 node: 9.A.07 — Primate and Human Evolution. All prior published menu entries and sitemap entries preserved.
+- Audit: [saved-HTML and review record](qa/9.G.06-publication-audit.md). Pages deployment/live verification pending at publication.

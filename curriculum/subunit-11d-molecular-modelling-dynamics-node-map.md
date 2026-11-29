@@ -94,3 +94,7 @@ Explore computational representations of biomolecules, molecular mechanics, forc
 ## Publication record — 2026-11-29
 
 - 11.D.05 — [Principles of Molecular Dynamics Simulation](../principles-of-molecular-dynamics-simulation.html): academically reviewed; production publication record, deployment and live verification pending. See [saved-HTML QA](qa/11.D.05-publication-audit.md).
+
+## Publication record — 2026-11-30
+
+- 11.D.06 — [Molecular Dynamics Analysis and Model Validation](../molecular-dynamics-analysis-and-model-validation.html): academically reviewed, saved-HTML gate passed; production publication record, deployment and live verification pending. See [saved-HTML QA](qa/11.D.06-publication-audit.md).

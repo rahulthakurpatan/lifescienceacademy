@@ -174,3 +174,7 @@ Biological data and database records → sequence comparison and search → gene
 ## Publication record — 2026-11-30
 
 - 11.A.05 — [Sequence Pattern, Protein Family and Functional Databases](../sequence-pattern-protein-family-and-functional-databases.html): academically reviewed; [saved-HTML QA](qa/11.A.05-publication-audit.md). Production deployment and live verification remain separate. Subunit 11.A: 5/5 linked chapters after integration.
+
+## Publication record — 2026-11-30
+
+- 11.D.06 — [Molecular Dynamics Analysis and Model Validation](../molecular-dynamics-analysis-and-model-validation.html): academically reviewed, saved-HTML gate passed; production publication record, deployment and live verification pending. See [saved-HTML QA](qa/11.D.06-publication-audit.md).

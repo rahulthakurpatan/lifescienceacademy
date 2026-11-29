@@ -462,3 +462,11 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - [14.H.01 — Field Study Design and Ecological Sampling](https://rahulthakurpatan.github.io/lifescienceacademy/field-study-design-and-ecological-sampling.html) — production source publication; Pages/live verification separate.
 - 14,297 genuine teaching words; 11 SVGs (2 graphs), 3 tables, 55 explained questions (20 B/30 C/5 other), 16 misconceptions, 12 recall prompts, 9 references, 30 numerical checks; internal static QA 95/100.
 - Reconciled source progress: Academy 583/723; Unit 14 44/60; Subunit 14.H 3/5. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.H 14.H.03. Audit: `curriculum/qa/14.H.01-publication-audit.md`.
+
+
+## Publication record — 14.I.05 (2026-11-29)
+
+- [Comparing Means and Distributions: t-Tests and Nonparametric Tests](https://rahulthakurpatan.github.io/lifescienceacademy/comparing-means-and-distributions-t-tests-and-nonparametric-tests.html) — production integration; live deployment verification pending.
+- Internal saved-HTML QA: 95/100; 13,838 teaching words, 10 SVGs, 4 tables, 55 questions (23 B / 32 C), 15 misconceptions, 12 recall prompts.
+- [Audit](qa/14-i-05-publication-audit.md).
+- At publication: Academy 584/723, Unit 14 45/60, Subunit 14.I 1/7. Next unpublished in subunit: 14.I.01 — Measurement Quality, Experimental Error and Descriptive Statistics.

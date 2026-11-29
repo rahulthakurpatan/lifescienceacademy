@@ -106,3 +106,11 @@ Build statistical reasoning from measurement quality and probability to sampling
 - Unit 13 owns biotechnology application and conceptual comparison; Unit 14 owns measurement principles, experimental evidence, instrumentation, statistical interpretation and ethical governance. Unit 3 owns molecular mechanisms, Unit 4 immunology, Unit 5 development, Unit 8 inheritance, Unit 10 ecology, Unit 11 algorithms and Unit 12 industrial engineering. Preview later methods when needed without duplicating full chapters.
 - Use benign educational examples, abstract models and published high-level evidence. No actionable pathogen culture or engineering, harmful genetic modification, production recipes, invasive experimentation, radioisotope handling or medical treatment instructions. Research involving biological hazards, animals, humans or radiation requires trained personnel and authorised oversight.
 - Verify current laws, biosafety rules, regulatory bodies and journal AI policies at actual publication; distinguish prediction from experimental or clinical validation. Maintain provenance and research integrity.
+
+
+## Publication record — 14.I.05 (2026-11-29)
+
+- [Comparing Means and Distributions: t-Tests and Nonparametric Tests](https://rahulthakurpatan.github.io/lifescienceacademy/comparing-means-and-distributions-t-tests-and-nonparametric-tests.html) — production integration; live deployment verification pending.
+- Internal saved-HTML QA: 95/100; 13,838 teaching words, 10 SVGs, 4 tables, 55 questions (23 B / 32 C), 15 misconceptions, 12 recall prompts.
+- [Audit](qa/14-i-05-publication-audit.md).
+- At publication: Academy 584/723, Unit 14 45/60, Subunit 14.I 1/7. Next unpublished in subunit: 14.I.01 — Measurement Quality, Experimental Error and Descriptive Statistics.

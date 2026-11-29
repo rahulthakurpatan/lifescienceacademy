@@ -117,3 +117,9 @@ Apply immunology, molecular medicine, regenerative biology, neural research and 
 - Unit 13 owns biotechnology application and conceptual comparison; Unit 14 owns measurement principles, experimental evidence, instrumentation, statistical interpretation and ethical governance. Unit 3 owns molecular mechanisms, Unit 4 immunology, Unit 5 development, Unit 8 inheritance, Unit 10 ecology, Unit 11 algorithms and Unit 12 industrial engineering. Preview later methods when needed without duplicating full chapters.
 - Use benign educational examples, abstract models and published high-level evidence. No actionable pathogen culture or engineering, harmful genetic modification, production recipes, invasive experimentation, radioisotope handling or medical treatment instructions. Research involving biological hazards, animals, humans or radiation requires trained personnel and authorised oversight.
 - Verify current laws, biosafety rules, regulatory bodies and journal AI policies at actual publication; distinguish prediction from experimental or clinical validation. Maintain provenance and research integrity.
+
+
+## Publication checkpoint — 2026-11-29 — 13.B.02
+- [13.B.02 — Vaccines, Adjuvants and Immunodiagnostics](../vaccines-adjuvants-and-immunodiagnostics.html) — production publication; deployment/live verification pending.
+- [Publication audit](qa/13.B.02-publication-audit.md): 13,790 lexical teaching words (13,728 whitespace-delimited); 15 original SVGs (3 graphs); 6 tables; 14 worked numerical examples; 55 explained questions (24 B, 29 C, 2 other); 15 misconceptions; 12 recall prompts; 18 references; 33 numerical checks; internal QA 95/100.
+- Academy 599/723; Unit 13 1/40; Subunit 13.B 1/8. Next unpublished subunit node: 13.B.01 — Applied Immunology and Transplantation Biology. Concurrent publications preserved.

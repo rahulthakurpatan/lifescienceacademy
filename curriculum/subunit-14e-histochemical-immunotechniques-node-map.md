@@ -116,3 +116,10 @@ Connect antibody and staining principles with quantitative detection, protein id
 - [14.E.03 — Western Blotting and Immunoprecipitation](https://rahulthakurpatan.github.io/lifescienceacademy/western-blotting-and-immunoprecipitation.html) — production source publication; Pages/live verification separate.
 - 14,070 genuine teaching words, 11 SVGs (2 graphs), 3 tables, 55 explained questions (25 B/25 C/5 other), 17 misconceptions, 12 recall prompts, 8 references; recovered internal static QA 95/100.
 - Reconciled source progress: Academy 577/723; Unit 14 38/60; Subunit 14.E 5/6. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.E 14.E.02. Audit: `curriculum/qa/14.E.03-publication-audit.md`.
+
+
+## Publication record — 14.E.02 (2026-11-29)
+
+- [14.E.02 — ELISA, Radioimmunoassay and Quantitative Immunodetection](https://rahulthakurpatan.github.io/lifescienceacademy/elisa-radioimmunoassay-and-quantitative-immunodetection.html) — production source publication; Pages/live verification separate.
+- 13,819 genuine teaching words, 12 SVGs (7 graphs), 3 tables, at least 18 worked quantitative examples, 55 explained questions (25 B/25 C/5 other), 16 misconceptions, 14 recall prompts, 8 references; 31 numerical assertions; internal static QA 95/100.
+- Reconciled source progress: Academy 578/723; Unit 14 39/60; Subunit 14.E 6/6 (complete). Next global 9.F.04; Unit 14 14.D.01; Subunit 14.E complete. Audit: `curriculum/qa/14.E.02-publication-audit.md`.

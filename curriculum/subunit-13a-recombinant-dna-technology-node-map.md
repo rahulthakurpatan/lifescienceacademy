@@ -105,3 +105,9 @@ Connect molecular cloning, recombinant expression, functional genetic perturbati
 - Unit 13 owns biotechnology application and conceptual comparison; Unit 14 owns measurement principles, experimental evidence, instrumentation, statistical interpretation and ethical governance. Unit 3 owns molecular mechanisms, Unit 4 immunology, Unit 5 development, Unit 8 inheritance, Unit 10 ecology, Unit 11 algorithms and Unit 12 industrial engineering. Preview later methods when needed without duplicating full chapters.
 - Use benign educational examples, abstract models and published high-level evidence. No actionable pathogen culture or engineering, harmful genetic modification, production recipes, invasive experimentation, radioisotope handling or medical treatment instructions. Research involving biological hazards, animals, humans or radiation requires trained personnel and authorised oversight.
 - Verify current laws, biosafety rules, regulatory bodies and journal AI policies at actual publication; distinguish prediction from experimental or clinical validation. Maintain provenance and research integrity.
+
+## Publication checkpoint — 2026-11-29 — 13.A.01
+
+- [13.A.01 — Foundations of Recombinant DNA and Molecular Cloning](../foundations-of-recombinant-dna-and-molecular-cloning.html) — production publication; deployment/live verification pending.
+- [Publication audit](qa/13.A.01-publication-audit.md): 14,527 genuine teaching words, 14 SVGs (1 graph), 4 tables, 8 worked examples, 52 explained questions (24 B, 28 C), 15 misconceptions, 10 recall prompts; internal QA 95/100.
+- Academy 602/723; Unit 13 4/40; Subunit 13.A 1/7. Next unpublished Unit 13 and Subunit 13.A: 13.A.02 — Genomic and cDNA Libraries and Gene Retrieval. Global next: 9.F.04 — Angiosperm Diversity and Evolutionary Classification. Concurrent publications preserved.

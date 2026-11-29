@@ -194,3 +194,9 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 - [13.B.02 — Vaccines, Adjuvants and Immunodiagnostics](../vaccines-adjuvants-and-immunodiagnostics.html) — production publication; deployment/live verification pending.
 - [Publication audit](qa/13.B.02-publication-audit.md): 13,790 lexical teaching words (13,728 whitespace-delimited); 15 original SVGs (3 graphs); 6 tables; 14 worked numerical examples; 55 explained questions (24 B, 29 C, 2 other); 15 misconceptions; 12 recall prompts; 18 references; 33 numerical checks; internal QA 95/100.
 - Academy 599/723; Unit 13 1/40; Subunit 13.B 1/8. Next unpublished subunit node: 13.B.01 — Applied Immunology and Transplantation Biology. Concurrent publications preserved.
+
+## Publication checkpoint — 2026-11-29 — 13.A.01
+
+- [13.A.01 — Foundations of Recombinant DNA and Molecular Cloning](../foundations-of-recombinant-dna-and-molecular-cloning.html) — production publication; deployment/live verification pending.
+- [Publication audit](qa/13.A.01-publication-audit.md): 14,527 genuine teaching words, 14 SVGs (1 graph), 4 tables, 8 worked examples, 52 explained questions (24 B, 28 C), 15 misconceptions, 10 recall prompts; internal QA 95/100.
+- Academy 602/723; Unit 13 4/40; Subunit 13.A 1/7. Next unpublished Unit 13 and Subunit 13.A: 13.A.02 — Genomic and cDNA Libraries and Gene Retrieval. Global next: 9.F.04 — Angiosperm Diversity and Evolutionary Classification. Concurrent publications preserved.

@@ -87,6 +87,8 @@ Understand animal behaviour through its developmental, neural, ecological and ev
 
 ### 10.H.07 — Sexual Selection, Mating Systems and Parental Investment
 
+**Published chapter:** [Read 10.H.07](../sexual-selection-mating-systems-and-parental-investment.html).
+
 **Student-facing description:** Connect mate competition and choice, sexual dimorphism, mating systems, sperm competition, parental care, parental investment, parent–offspring conflict and reproductive success.
 
 **Core scope:** Intrasexual/intersexual selection and overlapping roles, direct/indirect benefits, Fisherian runaway and handicap/signalling hypotheses with caveats, operational sex ratio, sexual dimorphism and conflict, genetic versus social mating systems (monogamy, polygyny, polyandry, promiscuity), sperm competition and cryptic choice, parental investment and care, brood parasitism context, parent–offspring conflict and lifetime reproductive success; avoid universal sex-role assumptions.
@@ -138,3 +140,6 @@ Understand animal behaviour through its developmental, neural, ecological and ev
 - [10.H.06 — Social Behaviour, Cooperation and Evolution of Altruism](../social-behaviour-cooperation-and-evolution-of-altruism.html) — production publication; Pages/live verification pending.
 - 14,324 teaching words; 10 SVGs; 6 tables; 55 explained questions (25 B, 25 C, 5 other); 17 misconceptions; 15 recall prompts; 16 references; 36 numerical checks; internal QA 95/100. [Audit](qa/10.H.06-publication-audit.md).
 - Academy 535/723; Unit 10 43/49; Subunit 10.H 5/7. Next unpublished subunit node: 10.H.02 — Neural Basis of Behaviour, Learning and Biological Rhythms. Concurrent publications preserved.
+
+
+**Publication checkpoint (2026-11-29):** 10.H.07 — [Sexual Selection, Mating Systems and Parental Investment](../sexual-selection-mating-systems-and-parental-investment.html) published to main; deployment verification pending. 14,000 teaching words; 12 SVGs; 56 explained questions; QA 95/100. Academy 536/723; Unit 10 44/49; Subunit 10.H 6/7. Next unpublished 10.H node: 10.H.02 — Neural Basis of Behaviour, Learning and Biological Rhythms.

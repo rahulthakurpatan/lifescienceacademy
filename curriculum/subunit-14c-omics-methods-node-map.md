@@ -106,3 +106,11 @@ Connect genome-level measurements, molecular identity, expression, protein inter
 - Unit 13 owns biotechnology application and conceptual comparison; Unit 14 owns measurement principles, experimental evidence, instrumentation, statistical interpretation and ethical governance. Unit 3 owns molecular mechanisms, Unit 4 immunology, Unit 5 development, Unit 8 inheritance, Unit 10 ecology, Unit 11 algorithms and Unit 12 industrial engineering. Preview later methods when needed without duplicating full chapters.
 - Use benign educational examples, abstract models and published high-level evidence. No actionable pathogen culture or engineering, harmful genetic modification, production recipes, invasive experimentation, radioisotope handling or medical treatment instructions. Research involving biological hazards, animals, humans or radiation requires trained personnel and authorised oversight.
 - Verify current laws, biosafety rules, regulatory bodies and journal AI policies at actual publication; distinguish prediction from experimental or clinical validation. Maintain provenance and research integrity.
+
+
+## Publication record — 2026-11-29 — 14.C.02
+
+- [14.C.02 — DNA Fingerprinting, Molecular Markers and DNA Barcoding](https://rahulthakurpatan.github.io/lifescienceacademy/dna-fingerprinting-molecular-markers-and-dna-barcoding.html) — production source; Pages deployment/live verification pending.
+- 13,846 teaching words, 12 SVGs (2 graphs), 5 tables, 50 explained questions (20 B/20 C/10 other), 16 misconceptions, 13 recall prompts, 16 references; 56 numerical checks; internal QA 95/100.
+- Reconciled source snapshot: Academy 541/723; Unit 14 15/60; Subunit 14.C 3/7. Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.B.07 — Light Scattering and Surface Plasmon Resonance; 14.C: 14.C.03 — Global Gene Expression and Comparative Transcriptomics.
+- Audit: `curriculum/qa/14.C.02-publication-audit.md`.

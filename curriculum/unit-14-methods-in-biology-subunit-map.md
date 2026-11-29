@@ -355,3 +355,11 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - 14,045 lexical teaching words (13,866 alternate whitespace words), 13 SVGs (6 graphs), 6 tables, 55 explained questions (22 B, 26 C, 7 other), 19 misconceptions, 18 recall prompts, 12 references; 38 numerical checks; internal static QA 95/100.
 - Reconciled source snapshot: Academy 538/723; Unit 14 12/60; Subunit 14.B 6/7. Earliest pending subunit and Unit 14: 14.B.07 — Light Scattering and Surface Plasmon Resonance; earliest global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification.
 - Audit: `curriculum/qa/14.B.06-publication-audit.md`.
+
+
+## Publication record — 2026-11-29 — 14.C.02
+
+- [14.C.02 — DNA Fingerprinting, Molecular Markers and DNA Barcoding](https://rahulthakurpatan.github.io/lifescienceacademy/dna-fingerprinting-molecular-markers-and-dna-barcoding.html) — production source; Pages deployment/live verification pending.
+- 13,846 teaching words, 12 SVGs (2 graphs), 5 tables, 50 explained questions (20 B/20 C/10 other), 16 misconceptions, 13 recall prompts, 16 references; 56 numerical checks; internal QA 95/100.
+- Reconciled source snapshot: Academy 541/723; Unit 14 15/60; Subunit 14.C 3/7. Next global: 9.F.04 — Angiosperm Diversity and Evolutionary Classification; Unit 14: 14.B.07 — Light Scattering and Surface Plasmon Resonance; 14.C: 14.C.03 — Global Gene Expression and Comparative Transcriptomics.
+- Audit: `curriculum/qa/14.C.02-publication-audit.md`.

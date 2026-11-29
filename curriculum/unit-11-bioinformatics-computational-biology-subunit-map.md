@@ -166,3 +166,7 @@ Biological data and database records → sequence comparison and search → gene
 - Balanced conceptual workload: 5–7 nodes per subunit, 42 total. Retain all approved topics and explicit digital health coverage. Examples and tool names support scientific concepts; verify current versions before publication and avoid presenting predictions as experimental proof.
 - Boundaries: Unit 1 owns biomolecular chemistry and structure foundations; Units 2–3 genome organisation and molecular mechanisms; Unit 4 signalling and disease biology; Unit 8 inheritance/mutation mechanisms; Unit 9 taxonomy/evolution; Unit 10 ecological models; Unit 14 experimental and statistical methods. Unit 11 owns computational representation, inference, algorithms, validation and systems integration.
 - Computational results are hypotheses or evidence with stated assumptions, uncertainty, provenance and validation. Use public non-sensitive educational examples; protect health-data privacy and distinguish model outputs from clinical decisions. No actionable optimisation of harmful agents or personal clinical guidance.
+
+## Publication record — 2026-11-29
+
+- 11.D.05 — [Principles of Molecular Dynamics Simulation](../principles-of-molecular-dynamics-simulation.html): academically reviewed; production publication record, deployment and live verification pending. See [saved-HTML QA](qa/11.D.05-publication-audit.md).

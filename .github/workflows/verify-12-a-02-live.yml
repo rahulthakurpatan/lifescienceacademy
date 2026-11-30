@@ -1,0 +1,47 @@
+name: Verify 12.A.02 live Pages content
+on:
+  push:
+    branches:
+      - recovery/12-a-02-checkpoint-20261130
+    paths:
+      - '.github/workflows/verify-12-a-02-live.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/recovery/12-a-02-checkpoint-20261130'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch public Pages independently
+        run: |
+          set -eu
+          base='https://rahulthakurpatan.github.io/lifescienceacademy'
+          for path in integral-calculus-and-engineering-applications.html index.html sitemap.xml mathematical-foundations-and-differential-calculus.html first-order-ordinary-differential-equations.html; do
+            echo "$path"
+            curl --fail --location --silent --show-error --retry 3 --retry-delay 2 --max-time 30 --header 'Cache-Control: no-cache' --write-out 'HTTP %{http_code}; bytes %{size_download}\n' "$base/$path?verify=3ae2c2e8efb053ac992c928f20565e6b489f664e" -o "$path"
+          done
+      - name: Check chapter identity, exact content, navigation and sitemap
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import hashlib, pathlib, re, xml.etree.ElementTree as ET
+          path='integral-calculus-and-engineering-applications.html'
+          data=pathlib.Path(path).read_bytes()
+          h=data.decode('utf-8')
+          blob=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+          print('Live chapter Git blob:',blob)
+          assert blob=='3583d6a6537c09c814dfe9bedaa9129a53be6608'
+          assert '<title>Integral Calculus and Engineering Applications | Life Science Academy</title>' in h and '12.A.02' in h
+          assert len(re.findall(r'<svg\b',h))==12
+          assert '12.A.01' in h and '12.A.03' in h
+          menu=pathlib.Path('index.html').read_text()
+          for node,link in [('12.A.01','mathematical-foundations-and-differential-calculus.html'),('12.A.02',path),('12.A.03','first-order-ordinary-differential-equations.html')]:
+              assert re.search(r'<span class="topic-code">'+re.escape(node)+r'</span>\s*<span>\s*<strong><a href="'+re.escape(link)+r'"',menu)
+          for link in ['mathematical-foundations-and-differential-calculus.html','first-order-ordinary-differential-equations.html']:
+              neighbor=pathlib.Path(link).read_text()
+              assert '12.A.02' in neighbor
+          locs=[n.text for n in ET.parse('sitemap.xml').getroot().iter() if n.tag.split('}')[-1]=='loc']
+          assert locs.count('https://rahulthakurpatan.github.io/lifescienceacademy/'+path)==1
+          print('Live sitemap entries:',len(locs))
+          print('Verified exact chapter bytes, title, node, SVGs, three menu links, reciprocal navigation IDs, and sitemap.')
+          PY

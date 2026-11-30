@@ -25,7 +25,7 @@ Extend classical thermodynamics to living open systems through irreversibility, 
 
 **Progression:** Build on relevant preceding engineering and biological foundations. Prepare 12.C.02.
 
-### 12.C.02 — Living Systems as Open Non-Equilibrium Systems
+### 12.C.02 — [Living Systems as Open Non-Equilibrium Systems](../living-systems-as-open-non-equilibrium-systems.html)
 
 **Student-facing description:** Open, closed and isolated systems, exchange of matter and energy, equilibrium versus steady state, dissipative systems, irreversibility and limits of equilibrium descriptions.
 

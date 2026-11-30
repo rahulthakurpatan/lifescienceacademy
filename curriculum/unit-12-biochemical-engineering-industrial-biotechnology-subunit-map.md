@@ -42,7 +42,7 @@ Establish physical and engineering principles for biological production through 
 - 12.B.02 — **Material Balance and Process Stoichiometry:** Mass conservation, system boundaries, steady and unsteady-state balances, reacting and non-reacting systems, limiting reactants, conversion, yield, selectivity, recycle, bypass and purge.
 - 12.B.03 — **[Energy Balance and Thermal Process Calculations](../energy-balance-and-thermal-process-calculations.html):** Internal energy, enthalpy, sensible and latent heat, heat of reaction, steady and unsteady-state energy balances and integrated mass–energy calculations.
 - 12.B.04 — **[Momentum Transfer and Fluid Mechanics](../momentum-transfer-and-fluid-mechanics.html):** Newton's law of viscosity, laminar and turbulent flow, Reynolds number, continuity, Bernoulli and Hagen–Poiseuille equations, pressure drop and frictional losses.
-- 12.B.05 — **Heat Transfer and Thermal Engineering:** Conduction, convection, radiation, Fourier's law, Newton's law of cooling, thermal resistance, overall heat-transfer coefficients, heat exchangers and log mean temperature difference.
+- 12.B.05 — **[Heat Transfer and Thermal Engineering](../heat-transfer-and-thermal-engineering.html):** Conduction, convection, radiation, Fourier's law, Newton's law of cooling, thermal resistance, overall heat-transfer coefficients, heat exchangers and log mean temperature difference.
 - 12.B.06 — **Mass Transfer and Separation Equipment:** Molecular diffusion, Fick's laws, convective and interphase mass transfer, coefficients, Sherwood and Schmidt numbers, packed towers, plate columns and gas–liquid contactors.
 
 ### 12.C — Thermodynamics in Biological Systems
@@ -213,3 +213,10 @@ Mathematics → engineering properties, balances and transport → biological th
 - 13919 teaching words, 14 SVGs, 52 explained questions; existing exact-blob QA 95/100.
 - Reconciled source progress: Academy 644/723; Unit 12 10/48; Subunit 12.B 3/6.
 - Audit: `curriculum/qa/12.B.04-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-30 — 12.B.05
+
+- [Heat Transfer and Thermal Engineering](https://rahulthakurpatan.github.io/lifescienceacademy/heat-transfer-and-thermal-engineering.html) — source publication; Pages verification pending.
+- 13924 teaching words, 12 SVGs, 55 explained questions; existing exact-blob QA 95/100.
+- Reconciled source progress: Academy 645/723; Unit 12 11/48; Subunit 12.B 4/6.
+- Audit: `curriculum/qa/12.B.05-publication-audit.md`.

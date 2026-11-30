@@ -1,0 +1,143 @@
+name: Prepare isolated 12.C.02 publication candidate
+on:
+  push:
+    branches: [recovery/12-c-02-atomic-preparation-20261130]
+    paths: [.github/workflows/prepare-12-c-02.yml]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Reconcile latest main and prepare isolated candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate=refs/heads/recovery/12-c-02-atomic-candidate-20261130
+          test -z "$(git ls-remote origin "$candidate")"
+          git fetch --depth=1 origin main
+          base=$(git rev-parse FETCH_HEAD)
+          git checkout --detach "$base"
+          git fetch --depth=1 origin draft/12-c-02-open-nonequilibrium-systems
+          draft=$(git rev-parse FETCH_HEAD)
+          chapter=living-systems-as-open-non-equilibrium-systems.html
+          audit=curriculum/qa/12.C.02-publication-audit.md
+          test ! -e "$chapter"
+          test "$(git rev-parse "$draft:$chapter")" = e37a4c5a58ff33524a8d9d4373d42332f472dcea
+          test "$(git rev-parse "$draft:$audit")" = 88ddd18ac006e756a1def0731de96da7887fa826
+          git checkout "$draft" -- "$chapter" "$audit"
+          export BASE_SHA="$base"
+          python3 - <<'PY'
+          import os,json,re,html,copy
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          from html.parser import HTMLParser
+          node='12.C.02'
+          title='Living Systems as Open Non-Equilibrium Systems'
+          slug='living-systems-as-open-non-equilibrium-systems'
+          file=slug+'.html'
+          url='https://rahulthakurpatan.github.io/lifescienceacademy/'+file
+          base=os.environ['BASE_SHA']
+          audit='curriculum/qa/12.C.02-publication-audit.md'
+          unit_path='curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md'
+          sub_path='curriculum/subunit-12c-thermodynamics-biological-systems-node-map.md'
+          content=Path(file).read_text()
+          prose=re.findall(r'<p class="teaching-prose">(.*?)</p>',content,re.S)
+          clean=lambda s: html.unescape(re.sub(r'<[^>]+>',' ',s))
+          words=sum(len(re.findall(r"[^\W_]+(?:['’\-][^\W_]+)*",clean(p))) for p in prose)
+          whitespace=sum(len(clean(p).split()) for p in prose)
+          assert 13000<=words<=15000 and 13000<=whitespace<=15000 and len(prose)==154 and len(set(prose))==154
+          assert len(re.findall(r'<svg\b',content))==14
+          assert all('<title' in x and '<desc' in x and 'viewBox=' in x for x in re.findall(r'<svg\b.*?</svg>',content,re.S))
+          assert f'href="{url}"' in content and node in content and title in content
+          assert len(re.findall(r'class="question" data-level="B"',content))==26
+          assert len(re.findall(r'class="question" data-level="C"',content))==26
+          assert len(re.findall(r'class="question"',content))==56
+          assert len(re.findall(r'<summary>Answer and explanation</summary>',content))==56
+          assert len(re.findall(r'class="misconception"',content))==18
+          assert len(re.findall(r'class="active-recall"',content))==10
+          assert len(re.findall(r'<table\b',content))==4
+          ids_html=re.findall(r'\bid="([^"]+)"',content)
+          assert len(ids_html)==len(set(ids_html))
+          assert all(x in ids_html for x in re.findall(r'href="#([^"]+)"',content))
+          assert not any(re.search(r'\b(?:TODO|TBD|Lorem ipsum)\b',p) for p in prose)
+          assert 'Total 95/100' in Path(audit).read_text()
+          def once(text,needle,replacement):
+              assert text.count(needle)==1,needle
+              return text.replace(needle,replacement,1)
+          idx=Path('index.html')
+          old=idx.read_text()
+          pattern=r'<span class="topic-code">([^<]+)</span>\s*<span><strong>(.*?)</strong>'
+          def rows(markup):
+              return [(n,bool(re.search(r'<a\b',t)),clean(t)) for n,t in re.findall(pattern,markup,re.S)]
+          before=rows(old)
+          assert len({x[0] for x in before})==len(before)
+          oldids=sorted(n for n,l,t in before if l)
+          needle=f'<span class="topic-code">{node}</span><span><strong>{title}</strong>'
+          new=once(old,needle,f'<span class="topic-code">{node}</span><span><strong><a href="{file}">{title}</a></strong>')
+          after=rows(new)
+          ids=sorted(n for n,l,t in after if l)
+          assert set(ids)==set(oldids)|{node} and len(ids)==len(oldids)+1
+          assert [(n,l,t) for n,l,t in before if n!=node]==[(n,l,t) for n,l,t in after if n!=node]
+          sitemap=Path('sitemap.xml')
+          original=sitemap.read_text()
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          def locs(s): return [e.text for e in ET.fromstring(s).findall('s:url/s:loc',ns)]
+          before_urls=locs(original)
+          assert url not in before_urls
+          sm=once(original,'</urlset>',f'  <url><loc>{url}</loc><lastmod>2026-11-30</lastmod></url>\n</urlset>')
+          assert locs(sm)==before_urls+[url]
+          cp=Path('curriculum/academy-progress.json')
+          p=json.loads(cp.read_text())
+          assert sorted(p['published_node_ids'])==oldids and p['published_node_count']==len(oldids) and not p['quality_hold']
+          assert node not in p['qa_history_by_node']
+          history=dict(p['qa_history_by_node'])
+          unrelated={k:copy.deepcopy(v) for k,v in p.items() if re.fullmatch(r'unit_\d+',k) and k!='unit_12'}
+          u=[n for n in ids if n.startswith('12.')]
+          s=[n for n in ids if n.startswith('12.C.')]
+          def pending(prefix=''):
+              return next(((n,t) for n,l,t in after if not l and n.startswith(prefix)),(None,None))
+          gn,gt=pending()
+          un,ut=pending('12.')
+          sn,st=pending('12.C.')
+          status='published_deployment_verification_pending'
+          a=dict(node_id=node,title=title,chapter_path=file,chapter_blob_sha='e37a4c5a58ff33524a8d9d4373d42332f472dcea',working_branch='draft/12-c-02-open-nonequilibrium-systems',working_commit_sha='05491e720139c0bf8d52ee8810ec0b08fd0564ed',audit_path=audit,publication_base_sha=base,quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=words,teaching_words_whitespace=whitespace,teaching_paragraphs=154,microtopics_covered=7,svg_count=14,graph_count=5,table_count=4,worked_numerical_examples_minimum=6,questions_total=56,part_b_questions=26,part_c_questions=26,other_questions=4,answer_explanations=56,misconceptions=18,active_recall=10,reference_entries=11,status=status,review_provenance='Existing exact-blob two-pass academic audit; recovery verified saved counts, question answers, arithmetic, official MP SET 2025 overlap and static anchors; no new QA score.')
+          p.update(previous_last_qa=p['last_qa'],prior_publication_qa=p['last_qa'],updated_at='2026-11-30',unit='12',status=status,published=True,node_id=node,title=title,subunit='12.C',topic='Thermodynamics in Biological Systems',slug=slug,url=url,next_pending_node_id=gn,next_pending_node_title=gt,published_node_count=len(ids),published_node_ids=ids,publication_allowed=True,main_baseline_sha=base,next_required_action='Verify GitHub Pages deployment and live chapter',last_qa=a,last_node_roadmap=sub_path,unit12c_published_node_ids=s,unit12c_planned_node_count=6,planned_node_count=48,planned_subunit_count=8,architecture_version='unit-12-biochemical-engineering-industrial-biotechnology-subunit-map',curriculum_roadmap=unit_path)
+          p['qa_history_by_node'][node]=a
+          unit=p['unit_12']
+          sub=unit['subunit_12c']
+          common=dict(last_published_node_id=node,updated_at='2026-11-30',status=status,last_qa=a)
+          unit.update(previous_last_qa=unit['last_qa'],**common,published_node_ids=u,published_node_count=len(u),next_pending_node_id=un,next_pending_node_title=ut,complete=un is None)
+          unit['qa_by_node'][node]=a
+          sub.update(**common,published_node_ids=s,published_node_count=len(s),next_pending_node_id=sn,next_pending_node_title=st,complete=sn is None)
+          assert all(p['qa_history_by_node'][k]==v for k,v in history.items())
+          assert len(p['qa_history_by_node'])==len(history)+1
+          assert all(p[k]==v for k,v in unrelated.items())
+          for i,r in enumerate([sub_path,unit_path]):
+              dest=Path(r)
+              needle=f'### {node} — {title}' if i==0 else f'- {node} — **{title}:**'
+              replacement=f'### {node} — [{title}](../{file})' if i==0 else f'- {node} — **[{title}](../{file}):**'
+              dest.write_text(once(dest.read_text(),needle,replacement))
+          report=Path(audit)
+          report.write_text(report.read_text()+f'\n## Recovery checks, 2026-11-30\nExact chapter blob retained. Fresh main baseline {base}. {words} Unicode teaching tokens; {whitespace} whitespace-separated words. 154 distinct teaching paragraphs; 14 accessible SVGs; 56 explained questions (26 B, 26 C, 4 other); 18 misconceptions; 10 recall prompts; 4 tables. No duplicate IDs or unresolved fragments. Existing internal 95/100 score retained without claiming a fresh independent score. Official MPPSC SET 2025 syllabus p. 2, sections 1.D/E and 2.A checked at https://mppsc.mp.gov.in/uploads/syllabus/Life_Sciences_Set_2025.pdf; overlap only. All previous menu links and QA history preserved. Candidate counts: Academy {len(ids)}, Unit 12 {len(u)}, Subunit 12.C {len(s)}. Live/browser checks pending.\n')
+          idx.write_text(new)
+          sitemap.write_text(sm)
+          cp.write_text(json.dumps(p,ensure_ascii=False,separators=(',',':'))+'\n')
+          assert json.loads(cp.read_text())==p
+          print('Baseline:',base,'Before:',len(oldids),'Candidate:',len(ids),'Unit:',len(u),'Subunit:',len(s),'Next:',gn,un,sn,'Words:',words)
+          PY
+          git add index.html sitemap.xml curriculum/academy-progress.json curriculum/subunit-12c-thermodynamics-biological-systems-node-map.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md "$chapter" "$audit"
+          git diff --cached --check -- . ':!living-systems-as-open-non-equilibrium-systems.html'
+          test "$(git rev-parse :living-systems-as-open-non-equilibrium-systems.html)" = e37a4c5a58ff33524a8d9d4373d42332f472dcea
+          git config user.name "Life Science Academy recovery"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Prepare audited 12.C.02 atomic publication"
+          test "$(git rev-parse HEAD^)" = "$base"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
+          test -z "$(git ls-remote origin "$candidate")"
+          git push origin "HEAD:$candidate"
+          echo "Candidate only: $(git rev-parse HEAD). Production main has not been modified."

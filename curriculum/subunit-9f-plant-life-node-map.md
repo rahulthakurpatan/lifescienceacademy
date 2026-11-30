@@ -164,3 +164,10 @@ Trace plant evolution from aquatic ancestors to diverse land plants, comparing m
 - 14,785 genuine teaching words; 122 unique paragraphs; 20 theory sections; 20 SVGs (2 graphs); 5 tables; at least 8 worked numerical examples; 55 explained questions (25 B, 26 C, 4 SET); 17 misconceptions; 12 active recall prompts; 18 references; internal QA 95/100.
 - Reconciled source progress: Academy 623/723; Unit 09 42/43; Subunit 9.F 7/8. Next pending 9.F.05 — Plant Morphology and Adaptive Modifications. Prior published entries preserved.
 - Audit: `curriculum/qa/9.F.04-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-30 — 9.F.05
+
+- [9.F.05 — Plant Morphology and Adaptive Modifications](https://rahulthakurpatan.github.io/lifescienceacademy/plant-morphology-and-adaptive-modifications.html) — source publication; Pages/live verification pending.
+- 13,461 teaching words; 118 unique paragraphs; 15 theory sections; 12 SVGs (1 graph); 3 tables; at least 8 worked quantitative examples; 53 explained questions (24 B, 25 C, 4 SET); 18 misconceptions; 12 recall prompts; 12 references; internal QA 95/100; Chromium QA passed at 390, 768 and 1440 px.
+- Reconciled source progress: Academy 640/723; Unit 09 43/43 (complete); Subunit 9.F 8/8 (complete). Next global pending: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture. Existing links preserved.
+- Audit: `curriculum/qa/9.F.05-publication-audit.md`.

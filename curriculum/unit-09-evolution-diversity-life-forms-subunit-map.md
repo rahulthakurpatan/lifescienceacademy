@@ -86,7 +86,7 @@ Trace plant evolution from aquatic ancestors to diverse land plants, comparing m
 - 9.F.02 — **Seedless Vascular Plants and Evolution of Conducting Tissues:** Compare lycophytes, ferns and horsetails, connecting vascular tissues, stelar organisation, sporophyte dominance, heterospory and precursors of the seed habit.
 - 9.F.03 — **[Gymnosperm Diversity and Evolution of Seeds](../gymnosperm-diversity-and-evolution-of-seeds.html):** Explain pollen, ovules and seed evolution through comparative study of cycads, Ginkgo, conifers and gnetophytes, connecting reproductive cycles with terrestrial adaptations.
 - 9.F.04 — **Angiosperm Diversity and Evolutionary Classification:** Compare early-diverging angiosperms, magnoliids, monocots and eudicots, interpreting flowering-plant diversification, APG classification and diagnostic characters of representative families.
-- 9.F.05 — **Plant Morphology and Adaptive Modifications:** Compare roots, stems, leaves, inflorescences, flowers, fruits and seeds, using floral diagrams and formulae to explain structural diversity and adaptive modifications.
+- 9.F.05 — **[Plant Morphology and Adaptive Modifications](../plant-morphology-and-adaptive-modifications.html):** Compare roots, stems, leaves, inflorescences, flowers, fruits and seeds, using floral diagrams and formulae to explain structural diversity and adaptive modifications.
 - 9.F.06 — **[Plant Anatomy and Structural Organisation](../plant-anatomy-and-structural-organisation.html):** Trace meristems, tissues and vascular organisation in roots, stems and leaves, connecting primary and secondary growth, wood, periderm and anomalous growth with plant structure.
 - 9.F.07 — **[Plant Reproduction and Comparative Life Cycles](../plant-reproduction-and-comparative-life-cycles.html):** Integrate vegetative reproduction and alternation of generations with pollination, fertilisation, seed and fruit formation, apomixis and reproductive adaptations.
 - 9.F.08 — **Indian Plant Diversity, Phenology and Economic Importance:** Explore representative Indian flora and habitats, geographic origins, seasonal flowering and fruiting, monsoon-linked phenology, economically important plants and conservation concern.
@@ -459,3 +459,10 @@ Published source: [Origin of Land Plants and Diversity of Bryophytes](../origin-
 - 14,785 genuine teaching words; 122 unique paragraphs; 20 theory sections; 20 SVGs (2 graphs); 5 tables; at least 8 worked numerical examples; 55 explained questions (25 B, 26 C, 4 SET); 17 misconceptions; 12 active recall prompts; 18 references; internal QA 95/100.
 - Reconciled source progress: Academy 623/723; Unit 09 42/43; Subunit 9.F 7/8. Next pending 9.F.05 — Plant Morphology and Adaptive Modifications. Prior published entries preserved.
 - Audit: `curriculum/qa/9.F.04-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-30 — 9.F.05
+
+- [9.F.05 — Plant Morphology and Adaptive Modifications](https://rahulthakurpatan.github.io/lifescienceacademy/plant-morphology-and-adaptive-modifications.html) — source publication; Pages/live verification pending.
+- 13,461 teaching words; 118 unique paragraphs; 15 theory sections; 12 SVGs (1 graph); 3 tables; at least 8 worked quantitative examples; 53 explained questions (24 B, 25 C, 4 SET); 18 misconceptions; 12 recall prompts; 12 references; internal QA 95/100; Chromium QA passed at 390, 768 and 1440 px.
+- Reconciled source progress: Academy 640/723; Unit 09 43/43 (complete); Subunit 9.F 8/8 (complete). Next global pending: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture. Existing links preserved.
+- Audit: `curriculum/qa/9.F.05-publication-audit.md`.

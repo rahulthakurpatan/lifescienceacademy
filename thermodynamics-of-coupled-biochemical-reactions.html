@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f6">
+  <meta name="description" content="Reaction affinity, ATP group transfer, phosphorylation potential, chemical and transport coupling, degree of coupling and energy conversion efficiency for CSIR-NET and SET.">
+  <meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/thermodynamics-of-coupled-biochemical-reactions.html">
+  <title>Thermodynamics of Coupled Biochemical Reactions | Life Science Academy</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+
+    .figure-panel svg { width:640px; max-width:100%; height:auto; }
+    .question { margin:1.2em 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .question h4 { margin:0 0 .5em; font-size:1em; }
+    .question .answer { margin-bottom:0; }
+    .question .answer p + p { margin-top:.6em; }
+    .article-content dt { font-weight:700; color:var(--ink); }
+    .article-content dd { margin:0 0 .8em 1em; }
+  .exam-question,.misconception{border-bottom:1px solid var(--border);padding:12px 0 20px}.exam-question h4{margin:0 0 10px}.exam-question ol{margin:10px 0 14px}.answer,.active-recall{border:1px solid var(--border);border-radius:9px;background:var(--panel);padding:12px 16px;margin:10px 0}.answer summary,.active-recall summary{cursor:pointer;font-weight:700}.table-wrap{overflow-x:auto;max-width:100%}.table-wrap caption{text-align:left;padding:10px;font-weight:700}svg{max-width:100%;height:auto}
+.table-wrap{overflow-x:auto;max-width:100%}.table-wrap table{width:100%;border-collapse:collapse}.table-wrap th,.table-wrap td{padding:.55em;border:1px solid var(--border);text-align:left}.table-wrap caption{font-weight:700;color:var(--muted);padding:.7em}.question{border-bottom:1px solid var(--border);padding:.5em 0 1em}.question details{background:var(--panel);padding:.7em;border-radius:8px}.question summary{cursor:pointer;font-weight:700}.misconception{margin-bottom:1em}
+ .exam-question{margin:1.25em 0;padding:1em;border:1px solid var(--border);border-radius:12px}.answer-explanation{background:var(--panel);padding:.7em;border-radius:8px}.answer-explanation summary{cursor:pointer;font-family:system-ui,sans-serif;font-weight:700}.misconception{border-left:3px solid var(--accent);padding-left:1em;margin:1.2em 0}.figure-panel [data-zoom]{margin:.5em auto;display:block}.figure-panel svg{color:var(--ink)} .compare-table caption{font-weight:700;text-align:left;margin-bottom:.5em}</style>
+</head>
+<body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>›</span><span>Unit 12</span><span>›</span><span>12.C · Thermodynamics in Biological Systems</span><span>›</span><strong>12.C.04</strong></nav>
+    <div class="overview"><div class="meta-row"><span class="pill">12.C.04</span><span>Biochemical Engineering and Industrial Biotechnology</span></div><h1>Thermodynamics of Coupled Biochemical Reactions</h1><p class="subtitle">Connect favorable biochemical reactions with unfavorable synthesis and transport through reaction affinity, ATP and thermodynamic coupling.</p></div><div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous node not yet available">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next node is not yet published">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <div class="toc-list"><a href="#direction">The direction of a biochemical reaction</a><a href="#affinity">Reaction affinity and entropy production</a><a href="#addition">Why adding free energies is necessary but not sufficient</a><a href="#atp">ATP as an activated group-transfer reagent</a><a href="#potential">Phosphorylation potential and cellular nucleotide pools</a><a href="#transport">Coupling chemical reactions to membrane transport</a><a href="#coefficients">Phenomenological coupling coefficients and slippage</a><a href="#efficiency">Efficiency, useful output, and experimental reasoning</a><a href="#misconceptions">Misconceptions and examination traps</a><a href="#practice">Original examination practice</a><a href="#revision">Revision and mastery</a><a href="#references">References</a></div>
+        <p class="toc-hint">Jump directly to a section. Reading progress appears at the top of the screen.</p>
+      </aside>
+      <div class="note-wrap">
+        <article class="reading-paper" aria-label="Thermodynamics of Coupled Biochemical Reactions"><div class="article-content" id="article"><section id="direction"><h2>The direction of a biochemical reaction</h2><p class="teaching-prose">A growing cell continuously makes compounds whose formation would be unfavorable if the reactants were simply mixed in water. Glucose must be phosphorylated before it can enter many metabolic pathways. Amino acids must be activated before they become incorporated into proteins. Charged ions must be moved to compartments in which their electrochemical potential is higher. Each task has a thermodynamic cost. The central question is not whether a cell can violate the tendency of a system to approach equilibrium, but how the cell makes a larger, physically connected process favorable while accomplishing a particular unfavorable transformation.</p>
+<p class="teaching-prose">Consider a reaction at constant temperature and pressure. The relevant state function for predicting its direction, under the usual chemical constraints, is Gibbs energy G = H − TS. Here H is enthalpy, T is absolute temperature and S is entropy. The reaction Gibbs energy is the derivative of G with respect to reaction extent, at the current composition. If this derivative is negative, an infinitesimal forward reaction decreases G. If it is positive, the reverse reaction decreases G. An exergonic reaction has negative reaction Gibbs energy in the specified direction and under the stated conditions; an endergonic reaction has positive reaction Gibbs energy. Neither term alone specifies the rate or whether the reaction is exothermic.</p>
+<p class="teaching-prose">Imagine a mixture of substrate A and product B. In a sufficiently dilute solution, the chemical potential of each species can be written as μ = μ° + RT ln a, where a is its dimensionless activity relative to a standard state. Activity represents effective concentration; for an ideal dilute solute a ≈ c/c°. In the simple conversion A → B, ΔrG = μB − μA. Increasing B while holding A fixed raises the reaction Gibbs energy. Decreasing B lowers it. A reaction that is favorable early in a closed experiment may consequently become unfavorable if products are added in large quantities.</p>
+<p class="teaching-prose">For a balanced reaction with stoichiometric numbers νi (negative for reactants and positive for products), ΔrG = Σνi μi. Substitution of the activity expression gives ΔrG = ΔrG° + RT ln Q, with Q = Π ai^νi. At equilibrium ΔrG is zero and Q is K, so ΔrG° = −RT ln K. Combining the equations gives ΔrG = RT ln(Q/K). This form directly reveals the thermodynamic direction: Q less than K favors the forward reaction, Q greater than K favors the reverse, and Q equal to K implies equilibrium for that reaction.</p>
+<p class="teaching-prose">The standard-state symbol therefore cannot be treated as a label for an intracellular measurement. When an equation gives ΔrG° = +10 kJ/mol, a student must ask how the actual Q compares with K. At 298 K, RT is approximately 2.478 kJ/mol, so K = exp(−10/2.478) ≈ 0.0177. If Q is 0.001, the actual free-energy change is 10 + 2.478 ln(0.001) = −7.12 kJ/mol. The forward reaction is favorable even though the standard-state change is positive. The calculation uses a single reaction equation and consistent reference states, and does not assert that the system reaches equilibrium rapidly.</p>
+<p class="teaching-prose">A catalyzed reaction has the same equilibrium constant as its uncatalyzed counterpart under the same thermodynamic conditions. Catalysis changes the route and activation barriers, not the chemical potentials of the initial and final bulk states. When a kinase enables a reaction that isolated glucose and phosphate would not appreciably perform, the kinase is not changing the equilibrium constant of glucose phosphorylation alone. It is catalyzing a different overall reaction involving ATP. Comparing these two chemical equations is essential before discussing the energetics.</p><figure><svg id="q-graph" viewBox="0 0 600 240" width="600" role="img" aria-labelledby="q-graph-t q-graph-d" xmlns="http://www.w3.org/2000/svg"><title id="q-graph-t">Reaction energy versus reaction quotient</title><desc id="q-graph-d">Straight line crosses zero at ln(Q/K) = 0; negative on left, positive on right.</desc><path d="M65 195 L555 195" stroke="currentColor" stroke-width="2" fill="none"/><path d="M300 25 L300 210" stroke="currentColor" stroke-width="2" fill="none"/><path d="M65 115 L555 115" stroke="currentColor" stroke-width="2" fill="none"/><path d="M90 182 L510 48" stroke="currentColor" stroke-width="3" fill="none"/><text x="300" y="232" fill="currentColor" font-size="15" text-anchor="middle">ln(Q/K)</text><text x="135" y="100" fill="currentColor" font-size="15" text-anchor="middle">ΔG negative</text><text x="465" y="100" fill="currentColor" font-size="15" text-anchor="middle">ΔG positive</text><text x="320" y="133" fill="currentColor" font-size="15" text-anchor="middle">0</text></svg><figcaption>The actual reaction Gibbs energy varies linearly with ln(Q/K); the sign switches at equilibrium.</figcaption></figure></section>
+<section id="affinity"><h2>Reaction affinity and entropy production</h2><p class="teaching-prose">The language of affinity connects chemical reaction energetics to the forces and fluxes developed in the previous node. Let ξ denote reaction extent, in moles, so dni = νi dξ. Under constant T and P, the chemical part of the Gibbs-energy change is dG = Σμi dni = ΔrG dξ. Define the forward reaction affinity A = −ΔrG. A positive affinity then denotes a thermodynamic tendency toward positive reaction extent. Some texts write the conjugate force as A/T, rather than A itself, so the convention must be identified from the equation used.</p>
+<p class="teaching-prose">For a homogeneous isothermal reacting system the internal entropy production rate associated with chemical reaction is Σr Jr Ar/T, with Jr = dξr/dt if total rather than volumetric flux is used. A rate measured in mol/s multiplied by an affinity in J/mol yields power in J/s. Dividing by kelvin gives entropy production in J/(K s). With volumetric rates the corresponding quantities are per unit volume. If there are additional transport or thermal processes, their entropy-production contributions must be included using consistent system boundaries.</p>
+<p class="teaching-prose">At equilibrium the net reaction flux is zero, although individual molecules may react in both directions. For a single independent reaction, the second law requires JA to be nonnegative. Near equilibrium a simple linear approximation is J = L A/T, where L is positive. This produces entropy at a rate L(A/T)^2. It is a local constitutive model, not a universal enzyme rate law; saturation and other nonlinear behavior can make it inaccurate far from equilibrium.</p>
+<p class="teaching-prose">For physically coupled reactions, an individual term can be negative. Suppose a process that increases G by 18 kJ per mole is driven by a process decreasing G by 48 kJ per mole, with both rates equal to 2 μmol/s. The first contributes −0.036 W to JA and the second contributes +0.096 W. Their sum is 0.060 W. At 300 K the combined entropy production is 0.00020 W/K. There is no contradiction because the physically connected system, rather than each arbitrarily separated contribution, is the object of the second-law test.</p>
+<p class="teaching-prose">If an unfavorable component is assigned positive flux while its affinity is negative, it is storing free energy, performing useful chemical work or moving a substance uphill. The favorable component supplies the driving free energy. In a steady state with reservoirs, a positive internal entropy production may be balanced by entropy exchange with the surroundings. Zero accumulation of intracellular ATP or other species does not imply that affinities or fluxes have vanished. The amount of ATP may remain nearly constant while its molecules are produced and consumed rapidly.</p>
+<p class="teaching-prose">A useful exam method is to label every process in the forward direction of its balanced equation, calculate ΔrG in that direction, define A with the opposite sign, and give J a sign consistent with the observed net reaction extent. Reversing the written reaction reverses both A and J for the same physical process. The product JA does not change. This invariance is a powerful check against arbitrary sign conventions.</p></section>
+<section id="addition"><h2>Why adding free energies is necessary but not sufficient</h2><p class="teaching-prose">Thermodynamic coupling begins with a bookkeeping operation that has a physical interpretation. Because Gibbs energy is a state function, reaction Gibbs energies can be added when balanced reaction equations are added at the same temperature, pressure and composition convention. Intermediates that appear on both sides cancel. The result describes the net transformation. If one reaction occurs twice per cycle, its contribution must be multiplied by two before summation. Equilibrium constants combine multiplicatively because ΔrG° = −RT ln K, and reversing an equation replaces K by its reciprocal.</p>
+<p class="teaching-prose">Consider A → B with ΔrG = +22 kJ/mol and fuel F → waste W with ΔrG = −45 kJ/mol. Their sum A + F → B + W has ΔrG = −23 kJ/mol. This is a thermodynamically permissible net direction. Yet two separate enzymes, one hydrolyzing F and another converting A reversibly into B, need not generate sustained B production. Fuel hydrolysis may be released mainly as heat. The second enzyme can remain governed by the A/B activity ratio. Coupling requires a mechanism that links the transformations, for example a common intermediate, a shared conformational cycle or a gradient maintained by one process and consumed by the other.</p>
+<p class="teaching-prose">A chemical intermediate illustrates the distinction. Suppose A reacts with an activated carrier to give A*; then A* reacts with B to form a new product C. Addition cancels A* and shows carrier consumption alongside C formation. The formation of A* provides a pathway whose chemistry is accessible to both inputs. The intermediate is not necessarily present in high concentration: a rapid downstream step can keep it low, which can favor its formation thermodynamically and limit unproductive reactions. If water instead hydrolyzes A* before it encounters B, part of the carrier expenditure fails to generate C.</p>
+<p class="teaching-prose">At a fixed environment, ideal tight coupling with one fuel consumed per target transformation constrains the fluxes to the same value. More generally n fuel transformations per target transformation impose Jfuel = n Jtarget. The net Gibbs energy per mole of target is ΔGtarget + nΔGfuel. At a fixed load of +80 kJ/mol and fuel cost of −50 kJ/mol, one fuel molecule is insufficient whereas two give −20 kJ/mol for the cycle. This predicts an energetically allowable stoichiometry; it does not establish that a particular enzyme has two fuel-binding sites or operates with that ratio.</p>
+<p class="teaching-prose">The thermodynamic bound also defines a stall condition. As product accumulates or a gradient increases, the uphill ΔG grows until the combined ΔG becomes zero. A tightly coupled reversible cycle then has zero net flux at stall. If the load exceeds the input and the enzyme has an accessible reverse pathway, the net cycle may reverse and regenerate fuel. Whether reversal is experimentally observable depends on kinetics, alternative reactions and how the system is constrained.</p>
+<p class="teaching-prose">In metabolism, product removal by downstream pathways can itself favor upstream transformations. Distinguish concentration coupling through a shared metabolite from obligatory molecular coupling in a single enzyme. In the first, flux conservation at a steady state may link pathways, but branches can divert material. In the second, a conformational cycle or chemical mechanism may enforce a particular stoichiometry. A negative overall pathway Gibbs energy cannot guarantee that every isolated forward step is favorable at an arbitrarily selected set of concentrations. Intermediate concentrations and network fluxes must be consistent with the actual mechanism.</p><figure><svg id="coupled-cycle" viewBox="0 0 600 240" width="600" role="img" aria-labelledby="coupled-cycle-t coupled-cycle-d" xmlns="http://www.w3.org/2000/svg"><title id="coupled-cycle-t">Chemical coupling through an intermediate</title><desc id="coupled-cycle-d">A and activated fuel form A star; A star plus B forms C and waste.</desc><rect x="20" y="60" width="150" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="225" y="60" width="150" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="430" y="60" width="150" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="95" y="95" fill="currentColor" font-size="15" text-anchor="middle">A + fuel</text><text x="300" y="95" fill="currentColor" font-size="15" text-anchor="middle">A*</text><text x="505" y="95" fill="currentColor" font-size="15" text-anchor="middle">C + waste</text><path d="M170 90 L225 90" stroke="currentColor" stroke-width="2" fill="none"/><path d="M375 90 L430 90" stroke="currentColor" stroke-width="2" fill="none"/><text x="200" y="80" fill="currentColor" font-size="15" text-anchor="middle">→</text><text x="403" y="80" fill="currentColor" font-size="15" text-anchor="middle">→</text><text x="300" y="155" fill="currentColor" font-size="15" text-anchor="middle">B enters the second step</text></svg><figcaption>An activated intermediate connects fuel expenditure and product formation. The scheme is conceptual, not an atom-balanced chemical equation.</figcaption></figure></section>
+<section id="atp"><h2>ATP as an activated group-transfer reagent</h2><p class="teaching-prose">ATP is adenosine triphosphate: adenine and ribose linked to a chain of three phosphoryl groups. The groups are conventionally called alpha, beta and gamma in order of increasing distance from ribose. Phosphoryl transfer at gamma produces ADP, whereas transfer of the adenylyl group at alpha can produce AMP and pyrophosphate. The biochemical free-energy change depends on the actual reaction and not merely on the number of bonds in a drawing.</p>
+<p class="teaching-prose">The ordinary hydrolysis reaction ATP + water → ADP + inorganic phosphate is exergonic at standard transformed conditions, with a commonly used approximate ΔrG°′ of −30.5 kJ/mol. This value is condition dependent. Breaking a covalent bond requires energy; the favorable net process reflects the balance of all bond changes, solvation, protonation, electrostatic interactions and product stabilization. ADP and phosphate can occupy distributions of protonation and metal-binding states in solution. The terms high-energy bond and high phosphoryl-transfer potential are historical shorthand for a reaction free-energy property, not a claim that bond cleavage itself releases energy.</p>
+<p class="teaching-prose">Kinases transfer phosphoryl groups directly to substrates. In the hexokinase reaction, glucose + ATP → glucose 6-phosphate + ADP, the enzyme positions the substrate hydroxyl group and MgATP, facilitating phosphoryl transfer to glucose. The conceptual decomposition into ATP hydrolysis and glucose phosphorylation by inorganic phosphate is convenient for a Gibbs-energy calculation. It does not mean that the enzyme first releases free phosphate into bulk solution and later attaches it. Magnesium helps coordinate nucleotide phosphate groups and is important for the catalytic chemistry.</p>
+<p class="teaching-prose">Using illustrative textbook standard transformed values, glucose + Pi → glucose 6-phosphate + water has ΔG°′ ≈ +13.8 kJ/mol and ATP hydrolysis has ΔG°′ ≈ −30.5 kJ/mol. Cancelling Pi and water gives glucose + ATP → glucose 6-phosphate + ADP, ΔG°′ ≈ −16.7 kJ/mol. At 298 K the apparent equilibrium constant is approximately exp(16.7/2.478) ≈ 8.5 × 10². Actual direction still depends on the glucose, ATP, glucose 6-phosphate and ADP activity ratio. This calculation demonstrates why the enzyme-catalyzed group-transfer reaction can favor phosphorylation even when synthesis from free inorganic phosphate would be unfavorable under the same reference conditions.</p>
+<p class="teaching-prose">ATP-dependent ligation may use a different activation strategy. Aminoacyl-tRNA synthetases first form aminoacyl-AMP from an amino acid and ATP, releasing PPi. The aminoacyl group is subsequently transferred to the terminal ribose of the appropriate tRNA, releasing AMP. Hydrolysis of PPi to two Pi by inorganic pyrophosphatase favors the activation pathway by removing a product. The overall ATP-to-AMP expenditure is conventionally counted as two phosphoanhydride equivalents when restoring the nucleotide pool to ATP, but it is not literally hydrolysis of two ATP molecules at the synthetase active site.</p>
+<p class="teaching-prose">The specificity of the enzyme matters as much as the energy supply. A synthetase must recognize its amino acid and cognate tRNA, while some enzymes possess editing activities that reject incorrectly activated or transferred amino acids. Such editing can consume energy without productive aminoacyl-tRNA formation, reflecting the cost of fidelity. A high ATP consumption rate is therefore not sufficient evidence of high output. One must measure the product or functional task for which the energy is being used.</p>
+<p class="teaching-prose">ATP itself is an intermediate of cellular energy metabolism. Substrate-level phosphorylation can form ATP by transferring a phosphoryl group from a donor with a greater phosphoryl-transfer potential. Examples are the phosphoglycerate kinase and pyruvate kinase reactions of glycolysis. ATP synthesis through membrane gradients instead uses a coupling machine that converts electrochemical work into chemical free energy. This reciprocal production and consumption explains why ATP functions as an energy currency rather than a primary energy source.</p><figure><svg id="atp-transfer" viewBox="0 0 600 240" width="600" role="img" aria-labelledby="atp-transfer-t atp-transfer-d" xmlns="http://www.w3.org/2000/svg"><title id="atp-transfer-t">ATP phosphoryl transfer</title><desc id="atp-transfer-d">Adenosine is connected to alpha beta gamma phosphates. Gamma is transferred to substrate.</desc><rect x="20" y="40" width="140" height="52" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="90" y="71" fill="currentColor" font-size="15" text-anchor="middle">Adenosine</text><circle cx="205" cy="66" r="27" fill="none" stroke="currentColor" stroke-width="2"/><text x="205" y="71" fill="currentColor" font-size="15" text-anchor="middle">α</text><circle cx="305" cy="66" r="27" fill="none" stroke="currentColor" stroke-width="2"/><text x="305" y="71" fill="currentColor" font-size="15" text-anchor="middle">β</text><circle cx="405" cy="66" r="27" fill="none" stroke="currentColor" stroke-width="2"/><text x="405" y="71" fill="currentColor" font-size="15" text-anchor="middle">γ</text><path d="M160 66 L178 66" stroke="currentColor" stroke-width="2" fill="none"/><path d="M232 66 L278 66" stroke="currentColor" stroke-width="2" fill="none"/><path d="M332 66 L378 66" stroke="currentColor" stroke-width="2" fill="none"/><rect x="380" y="145" width="160" height="50" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="460" y="177" fill="currentColor" font-size="15" text-anchor="middle">Substrate–P</text><path d="M405 93 Q405 125 460 145" fill="none" stroke="currentColor" stroke-width="2"/><text x="480" y="126" fill="currentColor" font-size="15" text-anchor="middle">Transfer</text></svg><figcaption>In a kinase reaction the terminal phosphoryl group is transferred to the substrate, yielding ADP.</figcaption></figure></section>
+<section id="potential"><h2>Phosphorylation potential and cellular nucleotide pools</h2><p class="teaching-prose">A biochemical equation often uses a prime to indicate transformed quantities at specified pH and, where appropriate, fixed free magnesium activity. In the chemical species equation hydrogen ions must be balanced. In the transformed biochemical equation, protons exchanged with a pH reservoir are not explicitly balanced in the same way. ATP and ADP then represent sums of relevant species under those stated conditions. IUBMB recommendations explain this distinction. Never combine an ordinary species equilibrium constant with a standard transformed reaction Gibbs energy as though the conventions were interchangeable.</p>
+<p class="teaching-prose">For ATP hydrolysis, take water activity as approximately one and use the apparent activity ratio Q′ = aADP aPi/aATP. The transformed reaction Gibbs energy is ΔGhyd′ = ΔGhyd°′ + RT ln Q′. Define the positive phosphorylation potential in this chapter as Φ = −ΔGhyd′, the free-energy cost of the reverse synthesis reaction under the same conditions. Some books report the signed hydrolysis energy rather than its negative, so explicitly identify the chosen convention. Phosphorylation potential is a measure of available chemical driving force, not the molar concentration of ATP.</p>
+<p class="teaching-prose">Suppose ATP = 5 mM, ADP = 0.5 mM and Pi = 5 mM, at 310 K under an illustrative ideal solution approximation. Convert concentrations to molar values divided by 1 M: aATP = 0.005, aADP = 0.0005 and aPi = 0.005. Q′ = (0.0005 × 0.005)/0.005 = 0.0005. With RT ≈ 2.577 kJ/mol and ΔGhyd°′ = −30.5 kJ/mol, ΔGhyd′ ≈ −50.09 kJ/mol and Φ ≈ +50.09 kJ/mol. The example neglects activity coefficients and changes in the standard transformed value with temperature and ionic conditions; it is a teaching calculation, not a measured intracellular dataset.</p>
+<p class="teaching-prose">The common practice of inserting millimolar numbers directly into this particular quotient creates a thousandfold error because the number of solute factors in the numerator differs from that in the denominator. A ratio of ATP to ADP alone is dimensionless if both use the same units, but adding the phosphate term requires a reference concentration. The natural logarithm must receive a dimensionless quantity.</p>
+<p class="teaching-prose">If ATP is unchanged while ADP doubles, Q′ doubles. The hydrolysis free energy rises by RT ln 2, about 1.79 kJ/mol at 310 K, so the positive phosphorylation potential falls by the same amount. Doubling ATP alone instead decreases Q′ and raises Φ. Lowering available phosphate can make hydrolysis more favorable thermodynamically, while simultaneously limiting the rate of ATP synthesis because phosphate is a required substrate. An exam question may deliberately contrast these energetic and kinetic consequences.</p>
+<p class="teaching-prose">Adenylate energy charge, defined as ([ATP] + 0.5[ADP])/([ATP] + [ADP] + [AMP]), describes the distribution of adenylates on a scale from zero to one. It is useful for discussing metabolic regulation but it omits inorganic phosphate and activity coefficients. Two cells with the same energy charge may have different phosphorylation potentials. Adenylate kinase, which catalyzes 2 ADP ⇌ ATP + AMP, helps connect the adenylate pools. When ATP use increases, changes in ADP and AMP can alter regulatory signals. Energy charge and phosphorylation potential describe related but distinct aspects of cellular energy state.</p>
+<p class="teaching-prose">Compartmentation adds a further limitation. A whole-cell extract may report an average ATP concentration even though mitochondrial matrix, cytosol and other compartments have different pH, ion concentrations and nucleotide ratios. To calculate the energy available to an enzyme, use local activities and the appropriate transformed reference data. Concentrations of total ATP do not necessarily equal those of the particular MgATP species that binds a catalytic site. A numerical prediction is only as reliable as the assumptions linking the measured quantities to the thermodynamic equation.</p></section>
+<section id="transport"><h2>Coupling chemical reactions to membrane transport</h2><p class="teaching-prose">Transport across a membrane illustrates that free energy can be stored without forming a new covalent bond. A solute distributed unequally between compartments has a chemical potential difference. For a species of charge z, moving from side 1 to side 2 at uniform temperature changes electrochemical potential by Δμ̃ = RT ln(a2/a1) + zF(ψ2 − ψ1). F is Faraday's constant, approximately 96485 C/mol, and ψ is electric potential in volts. The first term represents the chemical component; the second represents electrical work. A negative total change favors movement in the indicated direction.</p>
+<p class="teaching-prose">For a monovalent cation moving from outside to inside with a tenfold higher internal activity and an inside-negative membrane potential of −60 mV, the chemical cost at 310 K is 2.577 ln 10 = +5.93 kJ/mol. The electrical contribution is 96485 × (−0.060)/1000 = −5.79 kJ/mol. The net inward change is approximately +0.14 kJ/mol. The ion is near electrochemical equilibrium despite the unequal activities. Reversing its charge would change the sign of the electrical contribution but leave the chemical term unchanged.</p>
+<p class="teaching-prose">Primary active transport uses a directly coupled energy source such as ATP. In the sodium-potassium ATPase cycle, one ATP hydrolysis typically accompanies the movement of three Na+ outward and two K+ inward. Calculate the sum of the five ion-transfer terms using the appropriate direction and stoichiometric coefficient for each. The pump is electrogenic because a net positive charge moves outward. The direction of membrane potential alone cannot determine whether the full cycle is favorable: the ATP term and the chemical gradients also matter.</p>
+<p class="teaching-prose">Secondary active transport instead uses an existing electrochemical gradient. A sodium-glucose symporter can use downhill sodium entry to drive uphill glucose entry. Glucose is electrically neutral, so its transfer energy contains only the logarithmic activity term. If glucose uptake costs +12 kJ/mol and each sodium entry provides −8 kJ/mol, a hypothetical transporter moving two sodium ions with one glucose molecule has net ΔG = −4 kJ/mol. A one-to-one symporter would have ΔG = +4 kJ/mol in the same environment. The difference comes from stoichiometry, not the amount of symporter protein.</p>
+<p class="teaching-prose">A membrane must maintain separation of the reservoirs for a gradient to remain useful. A highly permeable bypass allows ions to flow down their gradient without the desired substrate transport. An ATP-driven pump may compensate by hydrolyzing additional ATP, yet the useful output per ATP declines. Distinguish such uncoupling from inhibition of the energy source. Both can reduce uphill accumulation, but inhibition tends to reduce the driving flux itself whereas a leak can increase fuel consumption as the system attempts to restore the gradient.</p>
+<p class="teaching-prose">An antiporter couples substances moving in opposite directions. To calculate its cycle energy, write each movement explicitly rather than assigning a negative sign merely because a process is called antiport. The chemical potential change for a species moving from cytosol to exterior is μ̃out − μ̃in. For the other species moving from exterior to cytosol it is μ̃in − μ̃out. If protons are involved, a pH difference corresponds to a difference in proton activity, since pH = −log10 aH+. The detailed application to proton-driven ATP synthesis belongs to the following node.</p><figure><svg id="membrane-coupling" viewBox="0 0 600 240" width="600" role="img" aria-labelledby="membrane-coupling-t membrane-coupling-d" xmlns="http://www.w3.org/2000/svg"><title id="membrane-coupling-t">Sodium-driven glucose symport</title><desc id="membrane-coupling-d">A membrane separates outside and inside; two sodium ions and glucose travel inward through a transporter.</desc><path d="M20 90 L580 90" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 150 L580 150" stroke="currentColor" stroke-width="2" fill="none"/><rect x="240" y="72" width="120" height="96" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="300" y="127" fill="currentColor" font-size="15" text-anchor="middle">Symporter</text><text x="90" y="40" fill="currentColor" font-size="15" text-anchor="middle">Outside</text><text x="90" y="215" fill="currentColor" font-size="15" text-anchor="middle">Inside</text><text x="300" y="42" fill="currentColor" font-size="15" text-anchor="middle">2 Na⁺ + glucose</text><path d="M300 52 L300 72" stroke="currentColor" stroke-width="2" fill="none"/><path d="M300 168 L300 190" stroke="currentColor" stroke-width="2" fill="none"/><text x="300" y="209" fill="currentColor" font-size="15" text-anchor="middle">2 Na⁺ + glucose</text><text x="480" y="60" fill="currentColor" font-size="15" text-anchor="middle">Na⁺ downhill</text><text x="480" y="190" fill="currentColor" font-size="15" text-anchor="middle">Glucose uphill</text></svg><figcaption>Both substances travel inward, with downhill sodium entry supplying the driving free energy for uphill glucose uptake.</figcaption></figure></section>
+<section id="coefficients"><h2>Phenomenological coupling coefficients and slippage</h2><p class="teaching-prose">The preceding examples used known mechanistic stoichiometries. A complementary description asks how strongly the measured fluxes respond to thermodynamic forces. Close to equilibrium, write J1 = L11 X1 + L12 X2 and J2 = L21 X1 + L22 X2, using X = A/T for chemical affinities or a consistently defined transport force. The cross terms describe coupling: a force applied to process 2 can produce a flux of process 1 even when X1 is zero. The coefficients are measured response slopes, not necessarily the integer stoichiometric coefficients of a molecular cycle.</p>
+<p class="teaching-prose">Under the usual assumptions of linear irreversible thermodynamics, including appropriate time-reversal parity and no relevant magnetic-field complication, Onsager reciprocity gives L12 = L21. The entropy production is σ = J1 X1 + J2 X2 = L11 X1² + 2L12 X1 X2 + L22 X2². For arbitrary small forces it must be nonnegative. With positive diagonal coefficients, completing the square shows that L11L22 − L12² ≥ 0. Define q = L12/√(L11L22). This normalized degree of coupling lies between −1 and +1. The sign depends on the chosen flux directions, and the magnitude measures coupling in this specific two-process linear model.</p>
+<p class="teaching-prose">When q = 0, the cross coefficients vanish in that representation. When |q| = 1, the determinant of the coefficient matrix is zero, giving a rank-one model in which the fluxes are proportional. Intermediate magnitudes describe incomplete coupling. This is not a direct statement that a fixed percentage of ATP molecules is wasted; the observed ratio of fluxes and the efficiency depend on both forces as well as coefficients. Neither a tight stoichiometric ratio nor a large q is sufficient to determine the absolute rate of energy conversion.</p>
+<p class="teaching-prose">Consider scaled units with L11 = 4, L22 = 9 and L12 = L21 = 3. Then q = 3/6 = 0.5 and the determinant is 36 − 9 = 27. Set X1 = −0.5 and X2 = 1 in compatible scaled units. J1 = −2 + 3 = 1 and J2 = −1.5 + 9 = 7.5. Process 1 is driven in the positive direction despite its opposing force; process 2 provides positive input. Total entropy production is −0.5 + 7.5 = 7 in consistent scaled entropy-production units. This arithmetic is illustrative, not a measured biological coefficient matrix.</p>
+<p class="teaching-prose">A meaningful experimental estimate of a coefficient changes one independent force slightly while controlling the others and measuring the steady response. For example, a transport driving force could be altered in a membrane preparation while nucleotide activities are clamped. One must check that temperature, enzyme abundance, membrane orientation and gradient leakage do not change between conditions. In a nonlinear region the local slope may depend on the operating point, and the near-equilibrium reciprocal model need not describe widely separated states.</p>
+<p class="teaching-prose">Molecular slippage can occur when a fuel-consuming transition completes without the associated transport or synthetic event. A separate passive leakage pathway has a related macroscopic consequence but a different mechanism. In both cases a measured ratio of useful output to fuel decreases. Distinguishing them requires measurements of fuel turnover and solute flux, ideally comparing an intact coupling protein with controls in which the bypass or transport path has been selectively removed.</p></section>
+<section id="efficiency"><h2>Efficiency, useful output, and experimental reasoning</h2><p class="teaching-prose">Energy conversion is most usefully characterized by comparing powers, not isolated free energies or rates. For a two-process isothermal converter with driving process d and useful uphill process u, define input power Pin = Jd Ad > 0 and useful output power Pout = −Ju Au > 0. The thermodynamic efficiency η = Pout/Pin equals one minus Tσ/Pin when the two flux-force products account for the entire entropy production of the selected system. It does not measure the fraction of substrate carbon in biomass or the fraction of heat retained in a calorimeter.</p>
+<p class="teaching-prose">For a tightly coupled cycle transferring one useful product at a cost of +30 kJ/mol with one ATP hydrolysis providing −50 kJ/mol, the ideal operating efficiency for those two contributions is 30/50 = 0.60. If two ATP molecules are consumed per product because of unproductive turnover, the observed efficiency falls to 30/100 = 0.30. The lost useful free energy is not destroyed; the irreversible conversion generates entropy. Under isothermal conditions the corresponding free-energy dissipation rate is Tσ.</p>
+<p class="teaching-prose">At a stall point in an ideal tightly coupled reversible model, the load can approach the driving force, and efficiency can approach one as net flux tends to zero. The useful output power then also tends to zero. This distinction explains why maximizing efficiency is not the same as maximizing ATP synthesis rate or solute pumping rate. An organism facing a rapidly changing nutrient supply may benefit from a different balance between energetic economy and achievable flux.</p>
+<p class="teaching-prose">In the symmetric linear model with q positive, normalize the opposing load by defining x = −X1√L11/(X2√L22), for X2 positive and X1 negative. Then J1 = √(L11L22) X2(q − x) and J2 = L22 X2(1 − qx). Useful conversion requires 0 &lt; x &lt; q. Efficiency simplifies to x(q − x)/(1 − qx). This equation is meaningful only under the assumed linear two-process model. At fixed X2 and coefficients, output power is proportional to x(q − x), so maximum output occurs at x = q/2. Differentiating efficiency gives the optimal load x = q/(1 + √(1 − q²)), for 0 &lt; q &lt; 1. Substitution yields ηmax = (1 − √(1 − q²))/(1 + √(1 − q²)). For q = 0.8, ηmax is (1 − 0.6)/(1 + 0.6) = 0.25. At maximum output x = 0.4 and η = 0.16/0.68 ≈ 0.235. These results illustrate model-specific constraints, not universal efficiencies of real pumps.</p>
+<p class="teaching-prose">Experiments that demonstrate coupling require more than the simultaneous disappearance of ATP and appearance of product. In a reconstituted kinase system, compare product formation in complete mixtures, ATP-free controls and enzyme-free controls. Quantify ADP formation and substrate phosphorylation independently. A mutant retaining ATPase activity but losing product formation would reveal that ATP turnover alone is insufficient. Where feasible, a labeled phosphoryl group can establish the route by which the group enters the product. An observed one-to-one product-to-ADP ratio supports stoichiometric transfer if competing nucleotide reactions are excluded.</p>
+<p class="teaching-prose">A complementary membrane experiment measures ion transport and ATP turnover in the same preparation under controlled gradients. Compare sealed vesicles with a deliberately permeabilized control, correcting for orientation of transport proteins and nonspecific ion movement. The measured net solute movement must be distinguished from isotope exchange at zero net flux. A vesicle can exchange labeled ions without increasing the total internal amount. Demonstration of uphill accumulation requires measurement of the actual concentration difference and, for charged solutes, membrane potential.</p>
+<p class="teaching-prose">Together these approaches show how a thermodynamic argument and mechanistic evidence answer different questions. Free-energy calculations determine what is energetically possible under defined conditions. Stoichiometry identifies what must accompany a completed event in a mechanistic model. Perturbations and controls test whether those events are physically linked. Measurements of flux and force determine whether useful work actually occurs and how efficiently the converter operates.</p><figure><svg id="power-balance" viewBox="0 0 600 240" width="600" role="img" aria-labelledby="power-balance-t power-balance-d" xmlns="http://www.w3.org/2000/svg"><title id="power-balance-t">Free-energy power balance</title><desc id="power-balance-d">Input power splits into useful output and dissipation.</desc><rect x="15" y="85" width="160" height="62" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="95" y="120" fill="currentColor" font-size="15" text-anchor="middle">Input power</text><rect x="230" y="85" width="140" height="62" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="300" y="120" fill="currentColor" font-size="15" text-anchor="middle">Converter</text><rect x="425" y="30" width="160" height="62" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="505" y="65" fill="currentColor" font-size="15" text-anchor="middle">Useful output</text><rect x="425" y="150" width="160" height="62" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="505" y="185" fill="currentColor" font-size="15" text-anchor="middle">Dissipation</text><path d="M175 116 L230 116" stroke="currentColor" stroke-width="2" fill="none"/><path d="M370 116 L425 61" stroke="currentColor" stroke-width="2" fill="none"/><path d="M370 116 L425 181" stroke="currentColor" stroke-width="2" fill="none"/><text x="300" y="225" fill="currentColor" font-size="15" text-anchor="middle">Pin = Pout + Tσ</text></svg><figcaption>At a specified isothermal operating point the input free-energy power is partitioned into useful output and dissipation.</figcaption></figure></section><section id="misconceptions"><h2>Misconceptions and examination traps</h2><ol><li><strong>Negative ΔG means rapid reaction.</strong> It predicts thermodynamic direction, not the activation barrier.</li><li><strong>Exergonic means exothermic.</strong> ΔG includes the entropy term; ΔH alone describes reaction enthalpy.</li><li><strong>Positive ΔG°′ means forward flux is impossible.</strong> The actual reaction quotient may make ΔG′ negative.</li><li><strong>Enzymes change equilibrium constants.</strong> They catalyze reversible routes without changing the equilibrium of the same reaction.</li><li><strong>A negative sum of ΔG proves coupling.</strong> A physical link or shared process must also be demonstrated.</li><li><strong>Hydrolysis releases energy by breaking a bond.</strong> The net free-energy change includes all reactant and product interactions.</li><li><strong>ATP hydrolysis is always −30.5 kJ/mol.</strong> The quoted standard transformed value is approximate; actual conditions determine ΔG.</li><li><strong>ATP concentration alone measures phosphorylation potential.</strong> ADP, Pi and the solution conventions are also required.</li><li><strong>Millimolar numbers can be inserted into any quotient.</strong> Activities must be dimensionless relative to a consistent standard state.</li><li><strong>A kinase must release free Pi before transfer.</strong> Many kinases transfer a phosphoryl group directly from ATP.</li><li><strong>ATP-to-AMP activation consumes two ATP molecules.</strong> It consumes one ATP molecule and commonly costs two phosphoanhydride equivalents to regenerate ATP.</li><li><strong>An uphill component violates the second law.</strong> Total entropy production of the coupled system must be nonnegative.</li><li><strong>A high ATP turnover proves high useful output.</strong> Slippage and leakage may consume fuel without the desired result.</li><li><strong>Coupling coefficient is the pump stoichiometry.</strong> The normalized phenomenological coefficient describes cross responses near equilibrium.</li><li><strong>Maximum efficiency means maximum output power.</strong> At stall, a reversible converter can approach high efficiency while its power approaches zero.</li></ol></section><section id="practice"><h2>Original examination practice</h2><div class="question" data-part="B"><h3>1. Part B — Which variable predicts the direction of a reaction at its current composition?</h3><ol type="A"><li>ΔrG°′</li><li>ΔrG′</li><li>Activation Gibbs energy</li><li>Enzyme concentration</li></ol><details><summary>Answer and explanation</summary><p><strong>B.</strong> The actual transformed reaction free energy includes the activity quotient. Activation energy and enzyme concentration affect rates; the standard value alone omits composition.</p></details></div><div class="question" data-part="B"><h3>2. Part B — Which statement about reaction affinity A = −ΔrG is correct?</h3><ol type="A"><li>Positive A favors the forward direction</li><li>Positive A necessarily implies rapid flux</li><li>A is always positive</li><li>A is an equilibrium constant</li></ol><details><summary>Answer and explanation</summary><p><strong>A.</strong> The negative of the reaction Gibbs energy is the forward affinity. It may be negative or zero and is expressed as energy per mole of reaction.</p></details></div><div class="question" data-part="B"><h3>3. Part B — What is canceled when ATP hydrolysis and glucose phosphorylation by Pi are summed?</h3><ol type="A"><li>ATP and ADP</li><li>Glucose and glucose 6-phosphate</li><li>Pi and water</li><li>All products</li></ol><details><summary>Answer and explanation</summary><p><strong>C.</strong> The formal equations have Pi and water on opposite sides. The net kinase equation contains ATP, glucose, ADP and glucose 6-phosphate.</p></details></div><div class="question" data-part="B"><h3>4. Part B — Which parameter is absent from adenylate energy charge?</h3><ol type="A"><li>ATP</li><li>ADP</li><li>AMP</li><li>Inorganic phosphate</li></ol><details><summary>Answer and explanation</summary><p><strong>D.</strong> Energy charge uses adenylates alone. Phosphorylation potential also depends on phosphate activity.</p></details></div><div class="question" data-part="B"><h3>5. Part B — What does q = 0 imply in a symmetric two-process linear model with positive diagonal coefficients?</h3><ol type="A"><li>Zero diagonal coefficients</li><li>Zero cross coefficients</li><li>Maximum output</li><li>Zero individual fluxes at every force</li></ol><details><summary>Answer and explanation</summary><p><strong>B.</strong> q is the cross coefficient normalized by the diagonal coefficients. Independent driven fluxes can still occur.</p></details></div><div class="question" data-part="B"><h3>6. Part B — What does a passive ion leak do to a maintained gradient?</h3><ol type="A"><li>Makes it a permanent energy source</li><li>Increases the equilibrium constant of ATP hydrolysis</li><li>Dissipates electrochemical free energy</li><li>Eliminates all entropy production</li></ol><details><summary>Answer and explanation</summary><p><strong>C.</strong> Leakage permits downhill ion movement without necessarily producing useful work, reducing coupling efficiency.</p></details></div><div class="question" data-part="C"><h3>7. Part C — At 298 K, ΔG°′ = +5 kJ/mol and Q′ = 0.01. What is ΔG′ using RT = 2.478 kJ/mol?</h3><ol type="A"><li>−6.41 kJ/mol</li><li>+16.41 kJ/mol</li><li>−5 kJ/mol</li><li>+5 kJ/mol</li></ol><details><summary>Answer and explanation</summary><p><strong>A.</strong> 5 + 2.478 ln(0.01) = −6.41 kJ/mol. The forward direction is favorable despite the positive standard value.</p></details></div><div class="question" data-part="C"><h3>8. Part C — ATP hydrolysis provides −47 kJ/mol and a target costs +65 kJ/mol. What is the minimum integer fuel-to-target ratio for a negative net ΔG?</h3><ol type="A"><li>1</li><li>2</li><li>3</li><li>4</li></ol><details><summary>Answer and explanation</summary><p><strong>B.</strong> One ATP gives +18 kJ/mol; two give −29 kJ/mol. Greater ratios may also be favorable but are not minimal.</p></details></div><div class="question" data-part="C"><h3>9. Part C — A neutral solute accumulates with ΔG = +14 kJ/mol; each cotransported ion contributes −6 kJ/mol. Minimum integer number of ions for forward coupling?</h3><ol type="A"><li>1</li><li>2</li><li>3</li><li>4</li></ol><details><summary>Answer and explanation</summary><p><strong>C.</strong> Two ions yield +2 kJ/mol and cannot drive forward transport under these conditions. Three yield −4 kJ/mol.</p></details></div><div class="question" data-part="C"><h3>10. Part C — In scaled compatible units L11 = 9, L22 = 16 and L12 = L21 = 6. What is q?</h3><ol type="A"><li>0.25</li><li>0.375</li><li>0.5</li><li>1.5</li></ol><details><summary>Answer and explanation</summary><p><strong>C.</strong> The normalization is √(9 × 16) = 12, so q = 6/12 = 0.5. The determinant is positive.</p></details></div><div class="question" data-part="C"><h3>11. Part C — A converter uses fuel at 3 μmol/s with affinity +50 kJ/mol. Useful output is 1 μmol/s against a load of 30 kJ/mol. Efficiency?</h3><ol type="A"><li>20%</li><li>30%</li><li>60%</li><li>90%</li></ol><details><summary>Answer and explanation</summary><p><strong>A.</strong> Input is 0.15 W and useful output is 0.03 W, so efficiency is 0.20. Comparing molar energies alone ignores different fluxes.</p></details></div><div class="question" data-part="C"><h3>12. Part C — At unchanged ATP and Pi, doubling ADP at 310 K changes positive phosphorylation potential by approximately what?</h3><ol type="A"><li>+1.79 kJ/mol</li><li>−1.79 kJ/mol</li><li>−30.5 kJ/mol</li><li>No change</li></ol><details><summary>Answer and explanation</summary><p><strong>B.</strong> Q′ doubles, raising hydrolysis ΔG′ by RT ln 2 ≈ 1.79 kJ/mol. The positive reverse-reaction potential decreases by this amount.</p></details></div></section><section id="revision"><h2>Revision and mastery</h2><p>Use the actual reaction Gibbs energy to determine direction, affinity to formulate driving force and flux-force products to test entropy production. Physical coupling requires a linked mechanism and consistent stoichiometry. Phosphorylation potential depends on ATP, ADP and phosphate activities. Chemical and electrical terms together determine transport energetics. Efficiency compares useful output and input power.</p><h3>Active recall</h3><ol><li>Derive ΔrG from chemical potentials and stoichiometry.</li><li>Explain the difference between ΔG and ΔG‡.</li><li>Relate reaction affinity to entropy production.</li><li>Show how multiplying a reaction changes its ΔG and K.</li><li>Explain why a negative overall ΔG does not prove a physical coupling mechanism.</li><li>Write the formal decomposition of glucose phosphorylation by ATP.</li><li>Calculate phosphorylation potential from local activities.</li><li>Distinguish ATP-to-ADP and ATP-to-AMP chemistry.</li><li>Derive the electrochemical potential change for a monovalent cation.</li><li>Explain how leakage differs from inhibition.</li><li>Derive the bound on the symmetric two-process coupling coefficient.</li><li>Explain why maximum efficiency and maximum output power differ.</li></ol></section><section id="references"><h2>References and academic resources</h2><ol><li><a href="https://csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf">Official merged CSIR–DBT syllabus, 21 January 2026</a></li><li><a href="https://iubmb.qmul.ac.uk/thermod2/">IUBMB: Recommendations for Terminology and Databases for Biochemical Thermodynamics</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK9903/">Cooper, The Cell: A Molecular Approach, Metabolic Energy</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK26838/">Alberts and colleagues, Molecular Biology of the Cell: Catalysis and the Use of Energy by Cells</a></li><li><a href="https://weizmann.elsevierpure.com/en/publications/degree-of-coupling-and-its-relation-to-efficiency-of-energy-conve/">Kedem and Caplan: Degree of coupling and its relation to efficiency of energy conversion</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1225844/">Alberty: Levels of thermodynamic treatment of biochemical reaction systems</a></li></ol></section></div></article>
+        <nav class="node-navigation" id="chapter-navigation" aria-label="Adjacent published chapters"><a href="./">Academy curriculum</a></nav>
+      </div>
+    </div>
+    <footer class="site-footer">Life Science Academy · Biochemical Engineering and Industrial Biotechnology</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog"); document.querySelectorAll("[data-zoom]").forEach(btn=>btn.addEventListener("click",()=>{if(typeof dialog.showModal!=="function")return; const clone=byId(btn.dataset.zoom).cloneNode(true); const elements=[clone,...clone.querySelectorAll("[id]")]; elements.forEach(el=>{el.id="enlarged-"+el.id}); for(const key of ["aria-labelledby","aria-describedby"]){const val=clone.getAttribute(key);if(val)clone.setAttribute(key,val.split(" ").map(x=>"enlarged-"+x).join(" "));} [clone,...clone.querySelectorAll("*")].forEach(el=>{for(const attr of [...el.attributes]){if(attr.value.includes("url(#")) el.setAttribute(attr.name,attr.value.replace(/url\(#([^)]*)\)/g,"url(#enlarged-$1)"));}}); byId("zoom-art").replaceChildren(clone);dialog.showModal();})); dialog.addEventListener("close",()=>byId("zoom-art").replaceChildren()); byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");for(const[code,id]of[["12.C.03","previous-node"],["12.C.05","next-node"]]){const entry=[...menu.querySelectorAll(".topic-code")].find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.onclick=()=>location.href=href;const a=document.createElement("a");a.href=href;a.textContent=(id==="previous-node"?"← ":"")+code+" "+link.textContent+(id==="next-node"?" →":"");byId("chapter-navigation").append(a)}}).catch(()=>{});
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content > section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

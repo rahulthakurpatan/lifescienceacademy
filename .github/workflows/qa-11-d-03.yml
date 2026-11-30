@@ -1,0 +1,60 @@
+name: Isolated 11.D.03 reader verification
+on:
+  push:
+    branches: ['draft/11.D.03-force-fields']
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the saved chapter in desktop and mobile Chromium
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import re
+          p=Path('force-fields-and-molecular-environment-modelling.html')
+          s=p.read_text()
+          class Parser(HTMLParser):
+              pass
+          parser=Parser(convert_charrefs=True)
+          parser.feed(s); parser.close()
+          assert len(re.findall(r'<svg\b',s)) == 10
+          assert len(re.findall(r'<div class="practice-question"',s)) == 51
+          probe="""<script>
+          setTimeout(function(){
+            const errors=[];
+            const el=id=>document.getElementById(id);
+            function check(ok,label){if(!ok)errors.push(label);}
+            check(document.documentElement.scrollWidth<=innerWidth+2,'page horizontal overflow');
+            check(document.querySelectorAll('svg').length===10,'svg count');
+            check(document.querySelectorAll('svg').length===10 && [...document.querySelectorAll('svg')].every(x=>x.getBoundingClientRect().width>0),'svg renders');
+            el('reset').click(); el('larger').click();
+            check(el('font-display').textContent==='20px','font increase');
+            el('smaller').click();
+            check(el('font-display').textContent==='18px','font decrease');
+            el('theme').value='dark';el('theme').dispatchEvent(new Event('change'));
+            check(document.body.dataset.theme==='dark','theme');
+            el('spacing').value='2.1';el('spacing').dispatchEvent(new Event('change'));
+            check(document.documentElement.style.getPropertyValue('--read-leading')==='2.1','line spacing');
+            el('reset').click();
+            check(document.body.dataset.theme==='light','reset');
+            check(el('previous-node')&&!el('previous-node').disabled,'previous button');
+            check(el('next-node')&&!el('next-node').disabled,'next button');
+            check(!!document.querySelector('#chapter-navigation a[href="energy-minimisation-and-conformational-sampling.html"]'),'next link');
+            const mark=document.createElement('pre');mark.id='qa-result';mark.textContent=errors.length?'QA-FAIL '+errors.join('; '):'QA-PASS';document.body.append(mark);
+          },800);
+          </script>"""
+          Path('qa-reader.html').write_text(s.replace('</body>',probe+'</body>'))
+          PY
+          python3 -m http.server 8765 >/tmp/lsa-http.log 2>&1 &
+          sleep 1
+          for dimensions in 1280,900 390,844; do
+            google-chrome --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --window-size="$dimensions" --virtual-time-budget=3500 --dump-dom http://127.0.0.1:8765/qa-reader.html > /tmp/lsa-render.html
+            grep -o '<pre id="qa-result">[^<]*</pre>' /tmp/lsa-render.html
+            grep -q '<pre id="qa-result">QA-PASS</pre>' /tmp/lsa-render.html
+          done

@@ -25,7 +25,7 @@ Establish physical and engineering principles for biological production through 
 
 **Progression:** Build on relevant preceding engineering and biological foundations. Prepare 12.B.02.
 
-### 12.B.02 — Material Balance and Process Stoichiometry
+### 12.B.02 — [Material Balance and Process Stoichiometry](../material-balance-and-process-stoichiometry.html)
 
 **Student-facing description:** Mass conservation, system boundaries, steady and unsteady-state balances, reacting and non-reacting systems, limiting reactants, conversion, yield, selectivity, recycle, bypass and purge.
 
@@ -106,3 +106,10 @@ Establish physical and engineering principles for biological production through 
 - 13919 teaching words, 14 SVGs, 52 explained questions; existing exact-blob QA 95/100.
 - Reconciled source progress: Academy 644/723; Unit 12 10/48; Subunit 12.B 3/6.
 - Audit: `curriculum/qa/12.B.04-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-30 — 12.B.02
+
+- [Material Balance and Process Stoichiometry](https://rahulthakurpatan.github.io/lifescienceacademy/material-balance-and-process-stoichiometry.html) — source publication; Pages verification pending.
+- 14215 teaching words, 10 SVGs, 56 explained questions; existing exact-blob QA 95/100.
+- Reconciled source progress: Academy 645/723; Unit 12 11/48; Subunit 12.B 4/6.
+- Audit: `curriculum/qa/12.B.02-publication-audit.md`.

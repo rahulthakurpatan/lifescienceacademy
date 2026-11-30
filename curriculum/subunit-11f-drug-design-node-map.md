@@ -25,7 +25,7 @@ Investigate computational drug discovery through chemical information resources,
 
 **Progression:** Build on relevant preceding computational nodes and biological foundations. Prepare 11.F.02.
 
-### 11.F.02 — Receptor–Ligand Interactions and Molecular Recognition
+### 11.F.02 — [Receptor–Ligand Interactions and Molecular Recognition](../receptor-ligand-interactions-and-molecular-recognition.html)
 
 **Student-facing description:** Relate binding-site complementarity, noncovalent forces, affinity, dissociation constants, binding free energy, agonism, antagonism and competition.
 

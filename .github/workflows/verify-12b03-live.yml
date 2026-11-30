@@ -1,0 +1,99 @@
+name: Verify 12.B.03 live independently
+on:
+  push:
+    branches: [draft/12-b-03-energy-balance]
+    paths: ['.github/workflows/verify-12b03-live.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Independent HTTPS and exact content verification
+        shell: bash
+        run: |
+          python - <<'PY'
+          import urllib.request,hashlib,xml.etree.ElementTree as ET,re,time
+          from html.parser import HTMLParser
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          slug='energy-balance-and-thermal-process-calculations.html'
+          expected='2a3b910070a0e04ba8a481ee8132ed510b58d984'
+          def get(path):
+              req=urllib.request.Request(base+path,headers={'User-Agent':'LifeScienceAcademy-QA','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  assert r.status==200
+                  print('HTTP',r.status,r.url,flush=True)
+                  return r.read()
+          for attempt in range(12):
+              try:
+                  body=get(slug)
+                  digest=hashlib.sha1(b'blob '+str(len(body)).encode()+bytes([0])+body).hexdigest()
+                  assert digest==expected,(digest,expected)
+                  break
+              except Exception:
+                  if attempt==11:raise
+                  time.sleep(5)
+          print('Exact deployed chapter Git blob:',digest)
+          chapter=body.decode()
+          assert 'Energy Balance and Thermal Process Calculations' in chapter and '12.B.03' in chapter
+          assert len(re.findall(r'<svg\b',chapter))==12
+          assert chapter.count('<summary>Answer and reasoning</summary>')==55
+          assert 'rel="canonical" href="'+base+slug+'"' in chapter
+          menu=get('').decode()
+          entries=dict(re.findall(r'<li><span class="topic-code">([^<]+)</span><span><strong><a href="([^"]+)">',menu))
+          assert entries['12.B.03']==slug
+          prev=entries.get('12.B.02');nxt=entries.get('12.B.04')
+          assert '["12.B.02","previous-node"' in chapter and '["12.B.04","next-node"' in chapter
+          for path,control in ((prev,'next-node'),(nxt,'previous-node')):
+              if path:
+                  neighbor=get(path).decode()
+                  assert '["12.B.03","'+control+'"' in neighbor
+              else: print('Immediate neighbor not published; link must remain disabled')
+          sitemap=get('sitemap.xml')
+          locs=[e.text for e in ET.fromstring(sitemap).iter() if e.tag.endswith('loc')]
+          assert locs.count(base+slug)==1
+          print('PASS HTTPS chapter, exact Git blob, content identity, SVGs, questions, canonical, live menu, reciprocal navigation and sitemap.')
+          PY
+      - name: Install browser verification
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Render deployed chapter and reciprocal navigation
+        shell: bash
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          slug='energy-balance-and-thermal-process-calculations.html'
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              for width in (390,1440):
+                  page=browser.new_page(viewport={'width':width,'height':844})
+                  errors=[]
+                  failures=[]
+                  page.on('pageerror',lambda exc: errors.append(str(exc)))
+                  page.on('requestfailed',lambda req:failures.append(req.url))
+                  response=page.goto(base+slug,wait_until='networkidle',timeout=30000)
+                  assert response and response.status==200
+                  assert 'Energy Balance and Thermal Process Calculations' in page.locator('h1').inner_text()
+                  assert page.locator('svg').count()==12
+                  assert page.locator('.question').count()==55
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
+                  page.wait_for_function("document.readyState === 'complete'")
+                  menu=page.request.get(base).text()
+                  import re
+                  entries=dict(re.findall(r'<li><span class="topic-code">([^<]+)</span><span><strong><a href="([^"]+)">',menu))
+                  for code,control in (('12.B.02','previous-node'),('12.B.04','next-node')):
+                      if code in entries:
+                          assert page.locator('#'+control).is_enabled()
+                          assert page.locator('#chapter-navigation a[href="'+entries[code]+'"]').count()==1
+                      else: assert page.locator('#'+control).is_disabled()
+                  page.locator('[data-zoom]').first.click()
+                  assert page.locator('dialog[open]').count()==1
+                  page.keyboard.press('Escape')
+                  assert not errors,errors
+                  assert not failures,failures
+                  print('PASS LIVE viewport',width,'no page overflow, navigation, diagram zoom, no page errors or failed requests')
+                  page.close()
+              browser.close()
+          PY

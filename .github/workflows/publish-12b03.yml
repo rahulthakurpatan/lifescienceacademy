@@ -128,7 +128,8 @@ jobs:
             git show f8e5af919f7432891da8752da48881892621d513:"$AUDIT" > "$AUDIT"
             test "$(git hash-object "$CHAPTER")" = 2a7a2de9606bd7ea2a321c8e828966622a7edb90
             sed -i 's/[[:blank:]]*$//' "$CHAPTER"
-            git show 32a4d7b6fe6fe045b8809034f6a36cc2eb19b1e7:"$CHAPTER" | diff -Z - "$CHAPTER"
+            git show 32a4d7b6fe6fe045b8809034f6a36cc2eb19b1e7:"$CHAPTER" > /tmp/original12b03.html
+            python -c 'import pathlib,sys; a=pathlib.Path("/tmp/original12b03.html").read_text(); b=pathlib.Path(sys.argv[1]).read_text(); assert a.splitlines() and [x.rstrip(" \t") for x in a.splitlines()]==b.splitlines()' "$CHAPTER"
             CHAPTER_BLOB=$(git hash-object "$CHAPTER")
             export CHAPTER_BLOB
             python /tmp/publish12b03.py

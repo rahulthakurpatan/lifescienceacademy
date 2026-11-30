@@ -1,0 +1,47 @@
+name: Verify 12.A.04 live independently
+on:
+  push:
+    branches: [recovery/12-a-04-atomic-prep-2ad5e78]
+    paths: ['.github/workflows/verify-12a04-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify actual HTTP content and production integration
+        shell: bash
+        run: |
+          python - <<'PY'
+          import urllib.request,time,re,hashlib,xml.etree.ElementTree as ET
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          f='second-and-higher-order-differential-equations.html'
+          def read(path):
+              with urllib.request.urlopen(base+path,timeout=25) as r:
+                  assert r.status==200
+                  return r.read()
+          for attempt in range(10):
+              try:
+                  raw=read(f)
+                  blob=hashlib.sha1(('blob '+str(len(raw))+'\0').encode()+raw).hexdigest()
+                  assert blob=='56dfe454358fa4e23eaaac7df027b0538cc362ed',blob
+                  c=raw.decode()
+                  assert '12.A.04' in c and '<title>Second and Higher-Order Differential Equations | Life Science Academy</title>' in c
+                  assert c.count('class="teaching-prose"')==120 and c.count('<svg')==10
+                  menu=read('index.html').decode()
+                  assert '<span class="topic-code">12.A.04</span><span><strong><a href="'+f+'">' in menu
+                  prev='first-order-ordinary-differential-equations.html'
+                  assert '<span class="topic-code">12.A.03</span><span><strong><a href="'+prev+'">' in menu
+                  assert '12.A.04' in read(prev).decode()
+                  assert '12.A.03' in c and '12.A.05' in c
+                  s=ET.fromstring(read('sitemap.xml'))
+                  assert sum(1 for e in s.iter() if e.tag.endswith('loc') and e.text==base+f)==1
+                  for asset in re.findall(r'<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"',c):
+                      if not asset.startswith(('http','#','data:')):read(asset.lstrip('./'))
+                  print('LIVE PASS HTTP 200, exact chapter blob',blob,'menu, sitemap and adjacent navigation source checks passed')
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,repr(e),flush=True)
+                  if attempt==9:raise
+                  time.sleep(8)
+          PY

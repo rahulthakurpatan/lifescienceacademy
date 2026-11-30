@@ -65,7 +65,7 @@ Connect hierarchical protein architecture with structural classification, comput
 
 **Progression:** Build on 11.E.04. Prepare 11.E.06.
 
-### 11.E.06 — Artificial Intelligence-Based Protein Structure Prediction
+### 11.E.06 — [Artificial Intelligence-Based Protein Structure Prediction](../artificial-intelligence-based-protein-structure-prediction.html)
 
 **Student-facing description:** Explore machine learning, coevolution, AlphaFold2, AlphaFold3 and RoseTTAFold, interpreting pLDDT, PAE, CASP benchmarks, Ramachandran plots and prediction limitations.
 
@@ -97,3 +97,8 @@ Connect hierarchical protein architecture with structural classification, comput
 ## Publication record — 2026-11-30
 
 - 11.E.02 — [Protein Structure Classification, Comparison and Alignment](../protein-structure-classification-comparison-and-alignment.html): academically reviewed; [saved-HTML QA](qa/11.E.02-publication-audit.md). Production deployment and live verification remain separate. Subunit 11.E: 3/6 linked chapters after integration.
+
+
+## Publication record — 2026-11-30
+
+- 11.E.06 — [Artificial Intelligence-Based Protein Structure Prediction](../artificial-intelligence-based-protein-structure-prediction.html): academically reviewed; [saved-HTML QA](qa/11.E.06-publication-audit.md). Subunit 11.E: 6/6 linked chapters after integration. Deployment/live verification separate.

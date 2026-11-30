@@ -75,7 +75,7 @@ Connect hierarchical protein architecture with structural classification, comput
 - 11.E.03 — **Computational Prediction of Protein Secondary Structure:** Compare Chou–Fasman, GOR, evolutionary-profile and neural-network approaches including PSIPRED, assessing accuracy and limitations.
 - 11.E.04 — **Homology Modelling and Comparative Protein Structure Prediction:** Trace template identification and selection, target–template alignment, backbone, loop and side-chain modelling, refinement and validation using MODELLER and SWISS-MODEL concepts.
 - 11.E.05 — **Fold Recognition, Threading and Ab Initio Structure Prediction:** Compare fold libraries, sequence–structure compatibility, threading, remote homology, fragment assembly and energy-based de novo prediction.
-- 11.E.06 — **Artificial Intelligence-Based Protein Structure Prediction:** Explore machine learning, coevolution, AlphaFold2, AlphaFold3 and RoseTTAFold, interpreting pLDDT, PAE, CASP benchmarks, Ramachandran plots and prediction limitations.
+- 11.E.06 — **[Artificial Intelligence-Based Protein Structure Prediction](../artificial-intelligence-based-protein-structure-prediction.html):** Explore machine learning, coevolution, AlphaFold2, AlphaFold3 and RoseTTAFold, interpreting pLDDT, PAE, CASP benchmarks, Ramachandran plots and prediction limitations.
 
 ### 11.F — Drug Design
 
@@ -182,3 +182,8 @@ Biological data and database records → sequence comparison and search → gene
 ## Publication record — 2026-11-30
 
 - 11.E.02 — [Protein Structure Classification, Comparison and Alignment](../protein-structure-classification-comparison-and-alignment.html): academically reviewed; [saved-HTML QA](qa/11.E.02-publication-audit.md). Production deployment and live verification remain separate. Subunit 11.E: 3/6 linked chapters after integration.
+
+
+## Publication record — 2026-11-30
+
+- 11.E.06 — [Artificial Intelligence-Based Protein Structure Prediction](../artificial-intelligence-based-protein-structure-prediction.html): academically reviewed; [saved-HTML QA](qa/11.E.06-publication-audit.md). Subunit 11.E: 6/6 linked chapters after integration. Deployment/live verification separate.

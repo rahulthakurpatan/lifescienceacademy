@@ -113,7 +113,9 @@ jobs:
           print('Verified baseline:',base,'Published IDs:',len(oldids),'Candidate IDs:',len(ids),'Unit:',len(u),'Subunit:',len(s),'Next:',gn,un,sn,'Teaching words:',words)
           PY
           git add index.html sitemap.xml curriculum/academy-progress.json curriculum/subunit-12b-engineering-principles-node-map.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md "$chapter" "$audit"
-          git diff --cached --check
+          git diff --cached --check -- . ':!material-balance-and-process-stoichiometry.html'
+          # Preserve the exact audited chapter blob; its one blank line contains two spaces.
+          test "$(git rev-parse :material-balance-and-process-stoichiometry.html)" = d6339b5ba5b6f89c5a1f1222dc897801068b7e65
           git config user.name "Life Science Academy recovery"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Prepare audited 12.B.02 atomic publication"

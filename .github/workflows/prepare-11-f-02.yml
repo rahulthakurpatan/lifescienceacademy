@@ -1,0 +1,133 @@
+name: Prepare isolated 11.F.02 publication candidate
+on:
+  push:
+    branches: [recovery/11-f-02-atomic-preparation-20261130]
+    paths: [.github/workflows/prepare-11-f-02.yml]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile latest main and prepare isolated candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate=refs/heads/recovery/11-f-02-atomic-candidate-20261130
+          test -z "$(git ls-remote origin "$candidate")"
+          git fetch --depth=1 origin main
+          base=$(git rev-parse FETCH_HEAD)
+          git checkout --detach "$base"
+          git fetch --depth=1 origin draft/11-f-02-receptor-ligand-recognition
+          draft=$(git rev-parse FETCH_HEAD)
+          chapter=receptor-ligand-interactions-and-molecular-recognition.html
+          audit=curriculum/qa/11.F.02-publication-audit.md
+          test ! -e "$chapter"
+          test "$(git rev-parse "$draft:$chapter")" = 527891802ddb5b966d54c86d60584d5195520a83
+          test "$(git rev-parse "$draft:$audit")" = d855e86c71d237151ab0d8518e453d431eca0378
+          git checkout "$draft" -- "$chapter" "$audit"
+          export BASE_SHA="$base"
+          python3 - <<'PY'
+          import os,json,re,html,copy
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          node='11.F.02'
+          title='Receptor–Ligand Interactions and Molecular Recognition'
+          slug='receptor-ligand-interactions-and-molecular-recognition'
+          file=slug+'.html'
+          url='https://rahulthakurpatan.github.io/lifescienceacademy/'+file
+          base=os.environ['BASE_SHA']
+          audit='curriculum/qa/11.F.02-publication-audit.md'
+          unit_path='curriculum/unit-11-bioinformatics-computational-biology-subunit-map.md'
+          sub_path='curriculum/subunit-11f-drug-design-node-map.md'
+          content=Path(file).read_text()
+          clean=lambda s: html.unescape(re.sub(r'<[^>]+>',' ',s))
+          prose=re.findall(r'<p class="teaching-prose">(.*?)</p>',content,re.S)
+          words=sum(len(re.findall(r"[^\W_]+(?:['’\-][^\W_]+)*",clean(p))) for p in prose)
+          assert 13000<=words<=15000 and len(prose)==121 and len(set(prose))==121
+          assert len(re.findall(r'<svg\b',content))==11 and all('aria-label=' in x and 'viewBox=' in x for x in re.findall(r'<svg\b[^>]*>',content))
+          assert f'href="{url}"' in content and node in content and title in content
+          for pattern,count in [(r'class="question" data-part="B"',27),(r'class="question" data-part="C"',28),(r'class="question"',55),(r'<summary>Answer and reasoning</summary>',55),(r'class="misconception"',16),(r'class="active-recall"',14),(r'<table\b',2)]:
+              assert len(re.findall(pattern,content))==count,(pattern,count,len(re.findall(pattern,content)))
+          ids_html=re.findall(r'\bid="([^"]+)"',content)
+          assert len(ids_html)==len(set(ids_html))
+          assert all(x in ids_html for x in re.findall(r'href="#([^"]+)"',content))
+          assert not any(re.search(r'\b(?:TODO|TBD|Lorem ipsum)\b',p) for p in prose)
+          assert '95/100' in Path(audit).read_text()
+          def once(text,needle,replacement):
+              assert text.count(needle)==1,needle
+              return text.replace(needle,replacement,1)
+          idx=Path('index.html')
+          old=idx.read_text()
+          pattern=r'<span class="topic-code">([^<]+)</span>\s*<span><strong>(.*?)</strong>'
+          def rows(markup):
+              return [(n,bool(re.search(r'<a\b',t)),clean(t)) for n,t in re.findall(pattern,markup,re.S)]
+          before=rows(old)
+          assert len({x[0] for x in before})==len(before)
+          oldids=sorted(n for n,l,t in before if l)
+          needle=f'<span class="topic-code">{node}</span><span><strong>{title}</strong>'
+          new=once(old,needle,f'<span class="topic-code">{node}</span><span><strong><a href="{file}">{title}</a></strong>')
+          after=rows(new)
+          ids=sorted(n for n,l,t in after if l)
+          assert set(ids)==set(oldids)|{node} and len(ids)==len(oldids)+1
+          assert [(n,l,t) for n,l,t in before if n!=node]==[(n,l,t) for n,l,t in after if n!=node]
+          sitemap=Path('sitemap.xml')
+          original=sitemap.read_text()
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          def locs(s): return [e.text for e in ET.fromstring(s).findall('s:url/s:loc',ns)]
+          before_urls=locs(original)
+          assert url not in before_urls
+          sm=once(original,'</urlset>',f'  <url><loc>{url}</loc><lastmod>2026-11-30</lastmod></url>\n</urlset>')
+          assert locs(sm)==before_urls+[url]
+          cp=Path('curriculum/academy-progress.json')
+          p=json.loads(cp.read_text())
+          assert sorted(p['published_node_ids'])==oldids and p['published_node_count']==len(oldids) and not p['quality_hold']
+          assert node not in p['qa_history_by_node']
+          history=copy.deepcopy(p['qa_history_by_node'])
+          unrelated={k:copy.deepcopy(v) for k,v in p.items() if re.fullmatch(r'unit_\d+',k) and k!='unit_11'}
+          u=[n for n in ids if n.startswith('11.')]
+          s=[n for n in ids if n.startswith('11.F.')]
+          def pending(prefix=''):
+              return next(((n,t) for n,l,t in after if not l and n.startswith(prefix)),(None,None))
+          gn,gt=pending()
+          un,ut=pending('11.')
+          sn,st=pending('11.F.')
+          status='published_deployment_verification_pending'
+          a=dict(node_id=node,title=title,chapter_path=file,chapter_blob_sha='527891802ddb5b966d54c86d60584d5195520a83',working_branch='draft/11-f-02-receptor-ligand-recognition',working_commit_sha='51a663bd5c5a2a6a0909ead1a4f650c99cabcb36',audit_path=audit,publication_base_sha=base,review_date='2026-11-30',quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=words,teaching_paragraphs=121,teaching_sections=22,microtopics_covered=12,svg_count=11,graph_count=7,table_count=2,worked_numerical_examples_minimum=15,numerical_assertions_passed=36,questions_total=55,part_b_questions=27,part_c_questions=28,other_questions=0,answer_explanations=55,misconceptions=16,active_recall=14,reference_entries=10,status=status,review_provenance='Existing exact-blob documented two-pass academic and editorial reviews, retained score; current static recovery recount. Browser and exhaustive reference HTTP checks pending.')
+          p.update(previous_last_qa=p['last_qa'],prior_publication_qa=p['last_qa'],updated_at='2026-11-30',unit='11',status=status,published=True,node_id=node,title=title,subunit='11.F',topic='Drug Design',slug=slug,url=url,next_pending_node_id=gn,next_pending_node_title=gt,published_node_count=len(ids),published_node_ids=ids,publication_allowed=True,main_baseline_sha=base,next_required_action='Verify GitHub Pages deployment and live chapter',last_qa=a,last_node_roadmap=sub_path,unit11f_published_node_ids=s,unit11f_planned_node_count=6,planned_node_count=42,planned_subunit_count=7,architecture_version='unit-11-bioinformatics-computational-biology-subunit-map',curriculum_roadmap=unit_path)
+          p['qa_history_by_node'][node]=a
+          unit=p['unit_11']
+          sub=unit['subunit_11f']
+          common=dict(last_published_node_id=node,updated_at='2026-11-30',status=status,last_qa=a)
+          unit.update(previous_last_qa=unit['last_qa'],**common,published_node_ids=u,published_node_count=len(u),next_pending_node_id=un,next_pending_node_title=ut,complete=un is None)
+          unit['qa_by_node'][node]=a
+          sub.update(**common,published_node_ids=s,published_node_count=len(s),next_pending_node_id=sn,next_pending_node_title=st,complete=sn is None)
+          assert all(p['qa_history_by_node'][k]==v for k,v in history.items())
+          assert len(p['qa_history_by_node'])==len(history)+1
+          assert all(p[k]==v for k,v in unrelated.items())
+          for i,r in enumerate([sub_path,unit_path]):
+              dest=Path(r)
+              needle=f'### {node} — {title}' if i==0 else f'- {node} — **{title}:**'
+              replacement=f'### {node} — [{title}](../{file})' if i==0 else f'- {node} — **[{title}](../{file}):**'
+              dest.write_text(once(dest.read_text(),needle,replacement))
+          report=Path(audit)
+          report.write_text(report.read_text()+f'\n## Recovery checks, 2026-11-30\nExact audited chapter blob retained. Fresh main baseline {base}. {words} teaching words; 121 distinct teaching paragraphs; 11 aria-labelled SVGs; 55 explained questions (27 B, 28 C); 16 misconceptions; 14 recall prompts; two tables. No duplicate IDs or unresolved fragments. Existing internal 95/100 score retained, not newly assigned. All prior menu links, sitemap URLs and QA history preserved. Candidate counts: Academy {len(ids)}, Unit 11 {len(u)}, Subunit 11.F {len(s)}. Deployment verification pending.\n')
+          idx.write_text(new)
+          sitemap.write_text(sm)
+          cp.write_text(json.dumps(p,ensure_ascii=False,separators=(',',':'))+'\n')
+          assert json.loads(cp.read_text())==p
+          print('Baseline:',base,'Before:',len(oldids),'Candidate:',len(ids),'Unit:',len(u),'Subunit:',len(s),'Next:',gn,un,sn,'Words:',words)
+          PY
+          git add index.html sitemap.xml curriculum/academy-progress.json curriculum/subunit-11f-drug-design-node-map.md curriculum/unit-11-bioinformatics-computational-biology-subunit-map.md "$chapter" "$audit"
+          git diff --cached --check -- . ':!receptor-ligand-interactions-and-molecular-recognition.html'
+          test "$(git rev-parse :receptor-ligand-interactions-and-molecular-recognition.html)" = 527891802ddb5b966d54c86d60584d5195520a83
+          git config user.name "Life Science Academy recovery"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Prepare audited 11.F.02 atomic publication"
+          test "$(git rev-parse HEAD^)" = "$base"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
+          test -z "$(git ls-remote origin "$candidate")"
+          git push origin "HEAD:$candidate"
+          echo "Candidate only: $(git rev-parse HEAD). Production main has not been modified."

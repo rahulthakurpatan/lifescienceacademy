@@ -1,0 +1,103 @@
+name: Prepare isolated 12.A.03 checkpoint
+on:
+  push:
+    branches:
+      - draft/12-a-03-first-order-odes-20261130
+    paths:
+      - .github/workflows/prepare-12-a-03-checkpoint.yml
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: draft/12-a-03-first-order-odes-20261130
+          fetch-depth: 1
+      - name: Reconcile a candidate checkpoint without publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          export BASE_SHA="$(git rev-parse FETCH_HEAD)"
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          node = '12.A.03'
+          title = 'First-Order Ordinary Differential Equations'
+          chapter = 'first-order-ordinary-differential-equations.html'
+          qa_path = 'curriculum/qa/12.A.03-publication-audit.md'
+          path = 'curriculum/academy-progress.json'
+          base = os.environ['BASE_SHA']
+          expected = 'bd0b85a4939df24cc97359ce84e2fd617ad62792'
+          assert subprocess.check_output(['git','hash-object',chapter],text=True).strip() == expected
+          assert Path(qa_path).is_file()
+          def from_main(p):
+              return subprocess.check_output(['git','show',base+':'+p],text=True)
+          j = json.loads(from_main(path))
+          assert not j.get('quality_hold') and j.get('publication_allowed') is True
+          entries = re.findall(r'class="topic-code"[^>]*>([^<]+)</span>(.*?)</li>',from_main('index.html'),re.S)
+          active = [n for n,html in entries if re.search(r'<strong>\s*<a\b',html)]
+          assert len(active) == j['published_node_count'] == len(j['published_node_ids'])
+          assert set(active) == set(j['published_node_ids'])
+          assert node not in active and node not in j['published_node_ids']
+          assert len([n for n,_ in entries if n == node]) == 1
+          assert subprocess.run(['git','cat-file','-e',base+':'+chapter],capture_output=True).returncode != 0
+          assert chapter not in from_main('sitemap.xml')
+          status = 'published_deployment_verification_pending'
+          ordered = [n for n,_ in entries if n == node or n in set(active)]
+          q = dict(node_id=node,title=title,chapter_path=chapter,chapter_blob_sha=expected,
+              working_branch='draft/12-a-03-first-order-odes-20261130',
+              working_commit_sha='6b198253cdfeee1ff9f8bdfb720c56211cd3e8ee',
+              audit_path=qa_path,quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,
+              teaching_words=14790,teaching_words_whitespace=13835,teaching_paragraphs=117,
+              teaching_sections=9,microtopics_covered=8,svg_count=10,graph_count=9,table_count=3,
+              numerical_assertions_passed=47,questions_total=54,part_b_questions=25,part_c_questions=25,
+              other_questions=4,answer_explanations=54,misconceptions=20,active_recall=18,
+              reference_entries=14,status=status,review_provenance='Two internal scientific and editorial reviews; static audit and 47 checks; browser and Pages pending.')
+          short = dict(node_id=node,audit_path=qa_path,quality_score=95,teaching_words=14790,status=status)
+          def pending(prefix=''):
+              for n,html in entries:
+                  if n.startswith(prefix) and n not in ordered:
+                      m = re.search(r'<strong>([^<]+)</strong>',html)
+                      assert m
+                      return n,m.group(1)
+              return None,None
+          next_global,next_title = pending()
+          next_unit,next_unit_title = pending('12.')
+          next_a,next_a_title = pending('12.A.')
+          j['previous_last_qa']=j['last_qa']
+          j['last_qa']=q
+          j['qa_history_by_node'][node]=q
+          j.update(updated_at='2026-11-30',unit='12',status=status,published=True,node_id=node,title=title,
+              subunit='12.A',topic='Introductory Mathematics',slug=chapter[:-5],
+              url='https://rahulthakurpatan.github.io/lifescienceacademy/'+chapter,
+              published_node_ids=ordered,published_node_count=len(ordered),main_baseline_sha=base,
+              next_pending_node_id=next_global,next_pending_node_title=next_title,
+              next_required_action='Verify GitHub Pages deployment and live chapter',
+              last_node_roadmap='curriculum/subunit-12a-introductory-mathematics-node-map.md')
+          u=j['unit_12']
+          u['previous_last_qa']=u['last_qa']
+          u['last_qa']=short
+          u['qa_by_node'][node]=short
+          ids=[n for n in ordered if n.startswith('12.')]
+          u.update(published_node_ids=ids,published_node_count=len(ids),last_published_node_id=node,
+              updated_at='2026-11-30',status=status,next_pending_node_id=next_unit,
+              next_pending_node_title=next_unit_title,complete=len(ids)==u['planned_node_count'])
+          a=u['subunit_12a']
+          ids_a=[n for n in ordered if n.startswith('12.A.')]
+          a.update(published_node_ids=ids_a,published_node_count=len(ids_a),last_published_node_id=node,
+              updated_at='2026-11-30',status=status,next_pending_node_id=next_a,
+              next_pending_node_title=next_a_title,complete=len(ids_a)==a['planned_node_count'],last_qa=short)
+          j['unit12a_published_node_ids']=ids_a
+          assert len(ordered)==len(active)+1 and set(active).issubset(ordered)
+          Path(path).write_text(json.dumps(j,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+          print('Candidate baseline:',base,'global:',len(ordered),'unit:',len(ids),'subunit:',len(ids_a))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add curriculum/academy-progress.json
+          git commit -m "Stage reconciled checkpoint for 12.A.03 against $BASE_SHA"
+          git push origin HEAD:refs/heads/draft/12-a-03-first-order-odes-20261130

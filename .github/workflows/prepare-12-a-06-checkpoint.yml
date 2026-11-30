@@ -1,0 +1,26 @@
+name: Prepare 12.A.06 isolated checkpoint
+on:
+  push:
+    branches:
+      - development/12-a-06-numerical-methods
+    paths:
+      - .github/workflows/prepare-12-a-06-checkpoint.yml
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: development/12-a-06-numerical-methods
+          fetch-depth: 0
+      - name: Reconcile from current production state
+        run: |
+          git fetch origin main
+          python3 curriculum/qa/reconcile-12-a-06.py
+          git diff --check
+          git add index.html sitemap.xml curriculum/academy-progress.json curriculum/qa/12.A.06-reconciliation-base.txt
+          git -c user.name="Life Science Academy development" -c user.email="github-actions[bot]@users.noreply.github.com" commit -m "Prepare verified 12.A.06 integration on isolated branch"
+          git push origin HEAD:refs/heads/development/12-a-06-numerical-methods

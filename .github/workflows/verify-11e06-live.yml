@@ -1,0 +1,123 @@
+name: 11.E.06 deployed-content verification
+on:
+  push:
+    branches: [recovery/11e06-atomic-preparation-20261130]
+    paths: [.github/workflows/verify-11e06-live.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check actual public HTTP responses and content
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import urllib.request,re,hashlib,time
+          from xml.etree import ElementTree as ET
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          chapter='artificial-intelligence-based-protein-structure-prediction.html'
+          previous='fold-recognition-threading-and-ab-initio-structure-prediction.html'
+          expected='6a3e5812bff3062f922aadb2f99e6e670317cf41'
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'Life Science Academy deployment verification','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=25) as resp:
+                  data=resp.read()
+                  assert resp.status==200,(url,resp.status)
+                  print('HTTP',resp.status,url,'bytes',len(data))
+                  return data
+          def check():
+              b=get(base+chapter)
+              actual=hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest()
+              assert actual==expected,('live Git blob mismatch',actual,expected)
+              c=b.decode()
+              assert '<h1>Artificial Intelligence-Based Protein Structure Prediction</h1>' in c
+              assert len(re.findall(r'<p class="teaching-prose">',c))==138
+              assert len(re.findall(r'<svg\b',c))==13
+              assert len(re.findall(r'class="exam-question"',c))==55
+              assert 'rel="canonical" href="'+base+chapter+'"' in c
+              i=get(base).decode()
+              assert '<span class="topic-code">11.E.06</span><span><strong><a href="'+chapter+'">' in i
+              assert '<span class="topic-code">11.E.05</span><span><strong><a href="'+previous+'">' in i
+              p=get(base+previous).decode()
+              assert '"11.E.06","next-node"' in p
+              assert '"11.E.05","previous-node"' in c and '"11.F.01","next-node"' in c
+              root=ET.fromstring(get(base+'sitemap.xml'))
+              assert [e.text for e in root.iter() if e.tag.endswith('}loc')].count(base+chapter)==1
+              print('LIVE_CHAPTER_BLOB='+actual)
+              print('LIVE_MENU_AND_SITEMAP_PASS')
+          for attempt in range(6):
+              try:
+                  check()
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,repr(e))
+                  if attempt==5: raise
+                  time.sleep(5)
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Inspect live reader at mobile, tablet and desktop widths
+        shell: bash
+        run: |
+          cat > verify-live.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const base='https://rahulthakurpatan.github.io/lifescienceacademy/';
+            const chapter='artificial-intelligence-based-protein-structure-prediction.html';
+            const prev='fold-recognition-threading-and-ab-initio-structure-prediction.html';
+            for(const width of [390,768,1440]){
+              const page=await browser.newPage({viewport:{width,height:900}});
+              const errors=[];
+              page.on('pageerror',e=>errors.push(String(e)));
+              const response=await page.goto(base+chapter,{waitUntil:'networkidle',timeout:60000});
+              assert.equal(response.status(),200);
+              assert.equal(await page.locator('h1').textContent(),'Artificial Intelligence-Based Protein Structure Prediction');
+              assert.equal(await page.locator('.article-content p.teaching-prose').count(),138);
+              assert.equal(await page.locator('.article-content svg').count(),13);
+              assert.equal(await page.locator('.article-content .exam-question').count(),55);
+              await page.waitForFunction(()=>!document.getElementById('previous-node').disabled,{timeout:15000});
+              const nextPublished=await page.evaluate(async()=>{
+                const response=await fetch('./index.html',{cache:'no-cache'});
+                const m=new DOMParser().parseFromString(await response.text(),'text/html');
+                return Boolean([...m.querySelectorAll('.topic-code')].find(x=>x.textContent.trim()==='11.F.01')?.parentElement.querySelector('strong a[href]'));
+              });
+              assert.equal(await page.locator('#next-node').isEnabled(),nextPublished);
+              assert.ok(await page.locator('#chapter-navigation a[href="'+prev+'"]').count());
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'page overflow');
+              const initial=await page.locator('#font-display').textContent();
+              await page.locator('#larger').click();
+              assert.notEqual(await page.locator('#font-display').textContent(),initial);
+              await page.locator('#theme').selectOption('dark');
+              assert.equal(await page.locator('body').getAttribute('data-theme'),'dark');
+              await page.locator('.diagram-zoom').first().click();
+              assert.equal(await page.locator('#diagram-dialog').evaluate(d=>d.open),true);
+              await page.locator('#zoom-close').click();
+              assert.equal(await page.locator('#diagram-dialog').evaluate(d=>d.open),false);
+              await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+              await page.waitForFunction(()=>parseFloat(document.getElementById('progress').style.width)>50);
+              const bad=await page.locator('.article-content svg').evaluateAll(svgs=>svgs.flatMap((svg,i)=>{
+                const r=svg.getBoundingClientRect();
+                return [...svg.querySelectorAll('text')].filter(t=>{
+                  const b=t.getBoundingClientRect();
+                  return b.width>0&&b.height>0&&(b.left<r.left-2||b.right>r.right+2||b.top<r.top-2||b.bottom>r.bottom+2);
+                }).map(t=>({figure:i+1,label:t.textContent}));
+              }));
+              assert.deepEqual(bad,[],'SVG text outside viewBox bounds');
+              assert.deepEqual(errors,[]);
+              console.log('LIVE_CHROMIUM_PASS viewport='+width+' nextPublished='+nextPublished);
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node verify-live.cjs

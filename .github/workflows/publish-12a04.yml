@@ -121,7 +121,7 @@ jobs:
             git show f61da90819f3ce70c51787024d45be7fde53c8e2:"$AUDIT" > "$AUDIT"
             test "$(git hash-object "$CHAPTER")" = 891d2e80885af53b2f8829c7a9714e427106fd00
             sed -i 's/[[:blank:]]*$//' "$CHAPTER"
-            git show 6676c8feffba2f171f008c08d9b7c8803ba40bde:"$CHAPTER" | diff -Z - "$CHAPTER"
+            git show 6676c8feffba2f171f008c08d9b7c8803ba40bde:"$CHAPTER" | sed 's/[[:blank:]]*$//' | cmp - "$CHAPTER"
             CHAPTER_BLOB=$(git hash-object "$CHAPTER")
             export CHAPTER_BLOB
             python /tmp/publish12a04.py

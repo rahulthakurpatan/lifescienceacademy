@@ -1,0 +1,180 @@
+name: One-time 12.B.04 atomic recovery
+on:
+  push:
+    branches:
+      - recovery/node-12-b-04-publish-20261130
+    paths:
+      - .github/workflows/recover-12-b-04-once.yml
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reconcile audited chapter with latest production
+        shell: bash
+        run: |
+          set -euo pipefail
+          chapter=momentum-transfer-and-fluid-mechanics.html
+          audit=curriculum/qa/12.B.04-publication-audit.md
+          source=7adb212a5cc5e780d1fce5706c46cc82177a1bcc
+          git fetch origin refs/heads/draft/12.B.04-momentum-transfer
+          test "$(git rev-parse "$source:$chapter")" = 2f97f7e53dd85cdb76fc40718190735447b336db
+          test "$(git rev-parse "$source:$audit")" = 307a2b5823c62d2e88aa879af9840b83f24f27a0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cat > /tmp/reconcile-12b04.py <<'PY'
+          import copy, html, json, os, pathlib, re, subprocess
+          from collections import Counter
+          from html.parser import HTMLParser
+          from xml.etree import ElementTree as ET
+          P=pathlib.Path
+          node='12.B.04'
+          title='Momentum Transfer and Fluid Mechanics'
+          chapter='momentum-transfer-and-fluid-mechanics.html'
+          audit='curriculum/qa/12.B.04-publication-audit.md'
+          url='https://rahulthakurpatan.github.io/lifescienceacademy/'+chapter
+          master='curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md'
+          roadmap='curriculum/subunit-12b-engineering-principles-node-map.md'
+          checkpoint='curriculum/academy-progress.json'
+          sha='2f97f7e53dd85cdb76fc40718190735447b336db'
+          source='7adb212a5cc5e780d1fce5706c46cc82177a1bcc'
+          base=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          def read(path): return P(path).read_text(encoding='utf-8')
+          def write(path,s): P(path).write_text(s,encoding='utf-8')
+          def replace_once(s,old,new):
+              assert s.count(old)==1, (old,s.count(old))
+              return s.replace(old,new,1)
+          def add_id(seq):
+              assert isinstance(seq,list) and len(seq)==len(set(seq))
+              return sorted(set(seq)|{node},key=lambda x:(int(x.split('.')[0]),x.split('.')[1],int(x.split('.')[2])))
+          h=read(chapter)
+          assert subprocess.check_output(['git','hash-object',chapter],text=True).strip()==sha
+          prose=re.findall(r'<p class="teaching-prose">(.*?)</p>',h,re.S)
+          cleaned=[html.unescape(re.sub(r'<[^>]*>',' ',p)) for p in prose]
+          words=sum(len(re.findall(r"[^\W\d_]+(?:[’'-][^\W\d_]+)*",p,re.U)) for p in cleaned)
+          assert 13000<=words<=15000 and len(prose)==len(set(prose))==144,words
+          assert len(re.findall(r'<svg\b',h))==14
+          assert Counter(re.findall(r'data-part="([^"]+)"',h))['B']==20
+          assert Counter(re.findall(r'data-part="([^"]+)"',h))['C']==22
+          assert len(re.findall(r'<details\b',h))==52
+          assert len(re.findall(r'<table\b',h))==5
+          def section(id):
+              return h.split('<section id="'+id+'">',1)[1].split('</section>',1)[0]
+          assert section('misconceptions').count('<li>')==15
+          assert section('recall').count('<li>')==12
+          assert section('references').count('<li>')==13
+          assert '<h1>'+title+'</h1>' in h
+          assert 'rel="canonical" href="'+url+'"' in h
+          ids=re.findall(r'\bid="([^"]+)"',h)
+          assert len(ids)==len(set(ids))
+          assert set(re.findall(r'href="#([^"]+)"',h))<=set(ids)
+          assert 'Total 95/100' in read(audit)
+          old=read('index.html')
+          row='<span class="topic-code">'+node+'</span><span><strong>'+title+'</strong>'
+          newrow='<span class="topic-code">'+node+'</span><span><strong><a href="'+chapter+'">'+title+'</a></strong>'
+          new=replace_once(old,row,newrow)
+          assert new.count(newrow)==1 and new.replace(newrow,row,1)==old
+          write('index.html',new)
+          sm=read('sitemap.xml')
+          assert url not in sm
+          assert sm.count('</urlset>')==1
+          newsm=sm.replace('</urlset>','  <url><loc>'+url+'</loc><lastmod>2026-11-30</lastmod></url>\n</urlset>')
+          ET.fromstring(newsm)
+          assert newsm.count(url)==1
+          write('sitemap.xml',newsm)
+          p=json.loads(read(checkpoint))
+          assert not p.get('quality_hold'), 'Active quality hold: stop'
+          oldids=set(p['published_node_ids'])
+          assert node not in oldids and len(oldids)==len(p['published_node_ids'])==p['published_node_count']
+          assert node not in p.get('qa_history_by_node',{})
+          before=copy.deepcopy(p)
+          for k in ['last_qa','previous_last_qa','prior_publication_qa']:
+              q=p.get(k)
+              if isinstance(q,dict) and q.get('node_id'):
+                  p.setdefault('qa_history_by_node',{}).setdefault(q['node_id'],q)
+          q={'node_id':node,'title':title,'chapter_path':chapter,'chapter_blob_sha':sha,'working_branch':'draft/12.B.04-momentum-transfer','working_commit_sha':source,'audit_path':audit,'publication_base_sha':base,'quality_score':95,'academic_gate_passed':True,'saved_html_audit_passed':True,'teaching_words':words,'teaching_paragraphs':144,'teaching_sections':21,'microtopics_covered':10,'svg_count':14,'graph_count':8,'table_count':5,'worked_numerical_examples_minimum':20,'questions_total':52,'part_b_questions':20,'part_c_questions':22,'other_questions':10,'answer_explanations':52,'misconceptions':15,'active_recall':12,'reference_entries':13,'status':'published_deployment_verification_pending','review_provenance':'Existing exact-blob internal audit; recovery static checks, no new QA score'}
+          p['qa_history_by_node'][node]=q
+          p['previous_last_qa']=p.get('last_qa')
+          p['last_qa']=q
+          p['published_node_ids']=add_id(p['published_node_ids'])
+          p['published_node_count']=len(p['published_node_ids'])
+          p['unit12b_published_node_ids']=add_id(p['unit12b_published_node_ids'])
+          u=p['unit_12']
+          u['previous_last_qa']=u.get('last_qa')
+          u['last_qa']=q
+          u.setdefault('qa_by_node',{})[node]=q
+          u['published_node_ids']=add_id(u['published_node_ids'])
+          u['published_node_count']=len(u['published_node_ids'])
+          u['complete']=u['published_node_count']==u['planned_node_count']
+          sub=u['subunit_12b']
+          sub['published_node_ids']=add_id(sub['published_node_ids'])
+          sub['published_node_count']=len(sub['published_node_ids'])
+          sub['complete']=sub['published_node_count']==sub['planned_node_count']
+          assert sub['published_node_ids']==p['unit12b_published_node_ids']
+          # Resolve pending nodes using current master menu order; do not assume stale counters.
+          entries=re.findall(r'<span class="topic-code">(\d+\.[A-Z]\.\d+)</span><span><strong>(.*?)</strong>',new)
+          def first_pending(prefix=''):
+              for code,t in entries:
+                  if code.startswith(prefix) and code not in p['published_node_ids']:
+                      return code,html.unescape(re.sub(r'<[^>]*>','',t))
+              return None,None
+          for obj,prefix in [(p,''),(u,'12.'),(sub,'12.B.')]:
+              obj['next_pending_node_id'],obj['next_pending_node_title']=first_pending(prefix)
+              obj['updated_at']='2026-11-30'
+              obj['status']='published_deployment_verification_pending'
+          u['last_published_node_id']=node
+          sub['last_published_node_id']=node
+          sub['last_qa']=q
+          p.update(unit='12',subunit='12.B',topic='Engineering Principles',node_id=node,title=title,slug=chapter[:-5],url=url,published=True,publication_allowed=True,main_baseline_sha=base,planned_node_count=48,planned_subunit_count=8,architecture_version='unit-12-biochemical-engineering-industrial-biotechnology-subunit-map',curriculum_roadmap=master,last_node_roadmap=roadmap,next_required_action='Verify GitHub Pages deployment and live chapter')
+          assert set(p['published_node_ids'])==oldids|{node}
+          for k,v in before.get('qa_history_by_node',{}).items(): assert p['qa_history_by_node'][k]==v
+          for k,v in before.items():
+              if re.fullmatch(r'unit_\d+',k) and k!='unit_12': assert p[k]==v
+              if re.fullmatch(r'unit\d+[a-z]_published_node_ids',k) and k!='unit12b_published_node_ids': assert p[k]==v
+          write(checkpoint,json.dumps(p,ensure_ascii=False,indent=2)+'\n')
+          assert json.loads(read(checkpoint))==p
+          md=read(master)
+          md=replace_once(md,'- '+node+' — **'+title+':**','- '+node+' — **['+title+'](../'+chapter+'):**')
+          write(master,md)
+          md=read(roadmap)
+          md=replace_once(md,'### '+node+' — '+title,'### '+node+' — ['+title+'](../'+chapter+')')
+          checkpoint_note='\n\n## Publication checkpoint — 2026-11-30 — '+node+'\n\n- ['+title+']('+url+') — source publication; Pages verification pending.\n- '+str(words)+' teaching words, 14 SVGs, 52 explained questions; existing exact-blob QA 95/100.\n- Reconciled source progress: Academy '+str(p['published_node_count'])+'/723; Unit 12 '+str(u['published_node_count'])+'/48; Subunit 12.B '+str(sub['published_node_count'])+'/6.\n- Audit: `'+audit+'`.\n'
+          write(roadmap,md.rstrip()+checkpoint_note)
+          write(master,read(master).rstrip()+checkpoint_note)
+          with open(audit,'a',encoding='utf-8') as f: f.write('\n## Atomic recovery recheck\n\nExact audited source blob preserved. Reconciled against '+base+'; '+str(words)+' genuine alphabetic teaching words; 144 unique teaching paragraphs; 14 SVGs; 52 answers; correct anchors, canonical and H1. Prior 95/100 internal score retained, not reassigned. Preserved all '+str(len(oldids))+' prior published IDs and QA entries. Global next pending: '+str(p['next_pending_node_id'])+'; Subunit 12.B next pending: '+str(sub['next_pending_node_id'])+'. Browser and Pages verification remain separate.\n')
+          print(json.dumps({'base':base,'words':words,'global':p['published_node_count'],'unit12':u['published_node_count'],'subunit12b':sub['published_node_count'],'next':p['next_pending_node_id'],'next_subunit':sub['next_pending_node_id']}))
+          PY
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout --detach origin/main
+            base=$(git rev-parse HEAD)
+            if git cat-file -e "HEAD:$chapter" 2>/dev/null; then
+              echo 'Target appeared on main; stopping rather than overwriting.'
+              exit 1
+            fi
+            git show "$source:$chapter" > "$chapter"
+            mkdir -p curriculum/qa
+            git show "$source:$audit" > "$audit"
+            python /tmp/reconcile-12b04.py
+            git add -- "$chapter" "$audit" index.html sitemap.xml curriculum/academy-progress.json curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md curriculum/subunit-12b-engineering-principles-node-map.md
+            git diff --cached --check -- index.html sitemap.xml curriculum/academy-progress.json curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md curriculum/subunit-12b-engineering-principles-node-map.md "$audit"
+            test "$(git rev-parse ":$chapter")" = 2f97f7e53dd85cdb76fc40718190735447b336db
+            git commit -m 'Publish 12.B.04 Momentum Transfer and Fluid Mechanics atomically'
+            candidate=$(git rev-parse HEAD)
+            git fetch origin main
+            if [ "$(git rev-parse origin/main)" = "$base" ] && git push origin HEAD:refs/heads/main; then
+              git fetch origin main
+              git merge-base --is-ancestor "$candidate" origin/main
+              test "$(git rev-parse "origin/main:$chapter")" = 2f97f7e53dd85cdb76fc40718190735447b336db
+              echo "PRODUCTION_COMMIT=$candidate"
+              echo "VERIFIED_MAIN=$(git rev-parse origin/main)"
+              exit 0
+            fi
+            echo 'Concurrent update; reconcile from newest main.'
+          done
+          exit 1

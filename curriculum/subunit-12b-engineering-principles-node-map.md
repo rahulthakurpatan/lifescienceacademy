@@ -92,3 +92,10 @@ Establish physical and engineering principles for biological production through 
 - Keep approved 48 nodes and 5–8 distribution; preserve all explicit syllabus topics. Chapter workload is conceptual, not identical word count.
 - Unit 1 owns core biochemistry, enzymes and bioenergetics; Unit 2 microbial physiology; Unit 3 gene expression; Units 6–7 physiological mechanisms; Unit 11 computational modelling; Unit 13 biotechnology applications; Unit 14 analytical methods, statistics and ethics. Unit 12 owns engineering balances, transport, process interpretation and industrial biotechnology.
 - Educational descriptions and benign illustrative datasets only. Do not include actionable pathogen cultivation, operational bioreactor optimisation for organisms or harmful products, genetic engineering protocols, or hazardous process recipes. Distinguish conceptual classroom models from qualified plant design, validated procedures and current regulations.
+
+## Publication checkpoint — 2026-11-30 — 12.B.03
+
+- [12.B.03 — Energy Balance and Thermal Process Calculations](https://rahulthakurpatan.github.io/lifescienceacademy/energy-balance-and-thermal-process-calculations.html) — source publication; Pages/live verification pending.
+- 14062 teaching words; 12 SVGs; 3 tables; 55 explained questions (22 B, 29 C, 4 other); 17 misconceptions; 14 recall prompts; 9 references; prior internal QA 95/100.
+- Academy 642/723; Unit 12 8/48; Subunit 12.B 2/6. Next global pending: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture.
+- Audit: `curriculum/qa/12.B.03-publication-audit.md`.

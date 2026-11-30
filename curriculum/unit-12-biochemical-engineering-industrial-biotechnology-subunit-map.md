@@ -40,7 +40,7 @@ Establish physical and engineering principles for biological production through 
 
 - 12.B.01 — **Material Properties, Engineering Units and Process Fundamentals:** SI units, dimensional analysis, density, specific gravity, viscosity, pressure, concentration, ideal and real gases, phase behaviour and heat capacity.
 - 12.B.02 — **Material Balance and Process Stoichiometry:** Mass conservation, system boundaries, steady and unsteady-state balances, reacting and non-reacting systems, limiting reactants, conversion, yield, selectivity, recycle, bypass and purge.
-- 12.B.03 — **Energy Balance and Thermal Process Calculations:** Internal energy, enthalpy, sensible and latent heat, heat of reaction, steady and unsteady-state energy balances and integrated mass–energy calculations.
+- 12.B.03 — **[Energy Balance and Thermal Process Calculations](../energy-balance-and-thermal-process-calculations.html):** Internal energy, enthalpy, sensible and latent heat, heat of reaction, steady and unsteady-state energy balances and integrated mass–energy calculations.
 - 12.B.04 — **Momentum Transfer and Fluid Mechanics:** Newton's law of viscosity, laminar and turbulent flow, Reynolds number, continuity, Bernoulli and Hagen–Poiseuille equations, pressure drop and frictional losses.
 - 12.B.05 — **Heat Transfer and Thermal Engineering:** Conduction, convection, radiation, Fourier's law, Newton's law of cooling, thermal resistance, overall heat-transfer coefficients, heat exchangers and log mean temperature difference.
 - 12.B.06 — **Mass Transfer and Separation Equipment:** Molecular diffusion, Fick's laws, convective and interphase mass transfer, coefficients, Sherwood and Schmidt numbers, packed towers, plate columns and gas–liquid contactors.
@@ -192,3 +192,10 @@ Mathematics → engineering properties, balances and transport → biological th
 - 14768 teaching words; 10 SVGs; 3 tables; 58 explained questions (29 B, 29 C); 18 misconceptions; 13 recall prompts; 9 references; prior internal QA 95/100.
 - Academy 641/723; Unit 12 7/48; Subunit 12.A 5/6. Next global pending: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture.
 - Audit: `curriculum/qa/12.A.04-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-30 — 12.B.03
+
+- [12.B.03 — Energy Balance and Thermal Process Calculations](https://rahulthakurpatan.github.io/lifescienceacademy/energy-balance-and-thermal-process-calculations.html) — source publication; Pages/live verification pending.
+- 14062 teaching words; 12 SVGs; 3 tables; 55 explained questions (22 B, 29 C, 4 other); 17 misconceptions; 14 recall prompts; 9 references; prior internal QA 95/100.
+- Academy 642/723; Unit 12 8/48; Subunit 12.B 2/6. Next global pending: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture.
+- Audit: `curriculum/qa/12.B.03-publication-audit.md`.

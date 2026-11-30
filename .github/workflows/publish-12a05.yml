@@ -1,0 +1,146 @@
+name: Publish validated 12.A.05 atomically
+on:
+  push:
+    branches: [recovery/12-a-05-atomic-publication-20261130]
+    paths: ['.github/workflows/publish-12a05.yml']
+permissions:
+  contents: write
+concurrency:
+  group: publish-12a05
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reconcile and atomically publish reviewed chapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "Life Science Academy publication"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/publish12a05.py <<'PY'
+          import re,json,os,pathlib,html,xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          N='12.A.05'; T='Linear Algebra and Matrix-Based Biological Analysis'; F='linear-algebra-and-matrix-based-biological-analysis.html'
+          URL='https://rahulthakurpatan.github.io/lifescienceacademy/'+F
+          P='curriculum/academy-progress.json'; A='curriculum/qa/12.A.05-publication-audit.md'
+          S='curriculum/subunit-12a-introductory-mathematics-node-map.md'
+          U='curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md'
+          base=os.environ['BASE']
+          chapter=pathlib.Path(F).read_text()
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True); self.ids=[]; self.links=[]; self.teach=[]; self.parts=[]; self.on=False; self.cur=[]; self.svg=0; self.table=0; self.h1=0
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if 'id' in a:self.ids.append(a['id'])
+                  if tag=='a' and 'href' in a:self.links.append(a['href'])
+                  if tag=='p' and 'teaching-prose' in a.get('class','').split():self.on=True;self.cur=[]
+                  if 'data-part' in a:self.parts.append(a['data-part'])
+                  if tag=='svg':self.svg+=1
+                  if tag=='table':self.table+=1
+                  if tag=='h1':self.h1+=1
+              def handle_endtag(self,tag):
+                  if tag=='p' and self.on:self.teach.append(''.join(self.cur));self.on=False
+              def handle_data(self,data):
+                  if self.on:self.cur.append(data)
+          c=Check();c.feed(chapter);c.close()
+          words=len(re.findall(r"[^\W_]+(?:[’'-][^\W_]+)*",' '.join(c.teach),re.UNICODE))
+          assert 13000<=words<=15000 and len(c.teach)==len(set(c.teach))==140
+          assert c.svg==13 and c.table==4 and c.h1==1
+          assert c.parts.count('B')==25 and c.parts.count('C')==25 and c.parts.count('Other')==4 and len(c.parts)==54
+          assert chapter.count('<summary>Answer and explanation</summary>')==54
+          assert chapter.count('class="misconception"')==21 and chapter.count('class="active-recall"')==1
+          assert len(c.ids)==len(set(c.ids)) and all(x[1:] in c.ids for x in c.links if x.startswith('#'))
+          assert 'rel="canonical" href="'+URL+'"' in chapter and 'content="index,follow"' in chapter
+          assert not re.search(r'\b(?:TODO|FIXME|PLACEHOLDER)\b|�',chapter)
+          menu=pathlib.Path('index.html').read_text()
+          pat=r'<li><span class="topic-code">([^<]+)</span><span><strong><a href="([^"]+)">'
+          before=dict(re.findall(pat,menu))
+          assert len(before)==len(re.findall(pat,menu)) and N not in before
+          old=f'<li><span class="topic-code">{N}</span><span><strong>{T}</strong>'
+          new=f'<li><span class="topic-code">{N}</span><span><strong><a href="{F}">{T}</a></strong>'
+          assert menu.count(old)==1 and F not in menu
+          edited=menu.replace(old,new); after=dict(re.findall(pat,edited))
+          assert len(after)==len(before)+1 and all(after[k]==v for k,v in before.items()) and after[N]==F
+          assert all(pathlib.Path(x).is_file() for x in after.values())
+          sitemap=pathlib.Path('sitemap.xml').read_text()
+          assert URL not in sitemap and sitemap.count('</urlset>')==1
+          new_s=sitemap.replace('</urlset>',f'  <url><loc>{URL}</loc><lastmod>2026-11-30</lastmod></url>\n</urlset>')
+          loc=lambda s:[e.text for e in ET.fromstring(s).iter() if e.tag.endswith('}loc') or e.tag=='loc']
+          assert loc(new_s)==loc(sitemap)+[URL] and len(set(loc(new_s)))==len(loc(new_s))
+          p=json.loads(pathlib.Path(P).read_text())
+          assert not p.get('quality_hold') and set(p['published_node_ids'])==set(before) and len(p['published_node_ids'])==len(before)
+          all_ids=re.findall(r'<span class="topic-code">(\d+\.[A-Z]\.\d+)</span>',edited)
+          assert len(all_ids)==len(set(all_ids))
+          def pending(prefix=''):
+              n=next((i for i in all_ids if i.startswith(prefix) and i not in after),None)
+              if not n:return None,None
+              m=re.search(r'<span class="topic-code">'+re.escape(n)+r'</span><span><strong>([^<]+)</strong>',edited)
+              assert m,n
+              return n,html.unescape(m.group(1))
+          g,gt=pending(); up,ut=pending('12.'); sp,st=pending('12.A.')
+          qa=dict(node_id=N,title=T,chapter_path=F,chapter_blob_sha=os.environ['CHAPTER_BLOB'],working_branch='recovery/12-a-05-atomic-publication-20261130',working_commit_sha='346da81b8072511e294913d842c997e6d91220d8',initial_main_head='df2bc8b98a9d31af0cd235e4d7c304d1f1fb93bf',publication_base_sha=base,audit_path=A,quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=words,teaching_paragraphs=140,microtopics_covered=13,svg_count=13,graph_count=4,table_count=4,worked_numerical_examples=24,questions_total=54,part_b_questions=25,part_c_questions=25,other_questions=4,answer_explanations=54,misconceptions=21,active_recall=18,reference_entries=7,status='published_deployment_verification_pending',review_provenance='Prior two internal academic/editorial reviews; static recovery audit; browser and external reference tests not exhaustive.')
+          if g!=p.get('next_pending_node_id'):
+              candidates=list(pathlib.Path('curriculum').glob('subunit-'+g.split('.')[0]+g.split('.')[1].lower()+'-*-node-map.md')) if g else []
+              assert not g or len(candidates)==1
+              p['next_topic_roadmap']=str(candidates[0]) if g else None
+          p['previous_last_qa']=p.get('last_qa');p['last_qa']=qa;p.setdefault('qa_history_by_node',{})[N]=qa
+          p.update(next_pending_node_id=g,next_pending_node_title=gt,updated_at='2026-11-30',unit='12',status=qa['status'],published=True,node_id=N,title=T,subunit='12.A',topic='Introductory Mathematics',slug=F[:-5],published_node_count=len(after),publication_allowed=True,main_baseline_sha=base,quality_hold=False,next_required_action='Verify GitHub Pages deployment and live chapter',planned_node_count=48,planned_subunit_count=8,architecture_version='unit-12-biochemical-engineering-industrial-biotechnology-subunit-map',curriculum_roadmap=U,last_node_roadmap=S,url=URL,published_node_ids=list(after))
+          unit=p['unit_12'];u_ids=[x for x in after if x.startswith('12.')];s_ids=[x for x in after if x.startswith('12.A.')]
+          unit['previous_last_qa']=unit.get('last_qa')
+          unit.update(published_node_ids=u_ids,published_node_count=len(u_ids),last_published_node_id=N,updated_at='2026-11-30',status=qa['status'],last_qa=qa,complete=up is None,next_pending_node_id=up,next_pending_node_title=ut)
+          unit.setdefault('qa_by_node',{})[N]=qa
+          p.update(unit12a_published_node_ids=s_ids,unit12a_planned_node_count=6)
+          unit.setdefault('subunit_12a',{}).update(published_node_ids=s_ids,published_node_count=len(s_ids),planned_node_count=6,last_published_node_id=N,next_pending_node_id=sp,next_pending_node_title=st,complete=sp is None,last_qa=qa,updated_at='2026-11-30',status=qa['status'])
+          checkpoint=f'\n\n## Publication checkpoint — 2026-11-30 — {N}\n\n- [{N} — {T}]({URL}) — source publication; Pages/live verification pending.\n- {words} teaching words; 13 SVGs; 4 graphs; 4 tables; 54 explained questions (25 B, 25 C, 4 other); 21 misconceptions; 18 recall prompts; 7 references; prior internal QA 95/100.\n- Academy {len(after)}/{len(all_ids)}; Unit 12 {len(u_ids)}/48; Subunit 12.A {len(s_ids)}/6. Next global pending: {g} — {gt}.\n- Audit: `{A}`.\n'
+          for path in (S,U):
+              txt=pathlib.Path(path).read_text();assert N in txt and URL not in txt
+              if path==U:
+                  marker=f'- {N} — **{T}:**';assert txt.count(marker)==1;txt=txt.replace(marker,f'- {N} — **[{T}](../{F}):**')
+              pathlib.Path(path).write_text(txt.rstrip()+checkpoint)
+          pathlib.Path('index.html').write_text(edited);pathlib.Path('sitemap.xml').write_text(new_s)
+          pathlib.Path(P).write_text(json.dumps(p,ensure_ascii=False,separators=(',',':'))+'\n')
+          with open(A,'a') as f:f.write(f'\n## Recovery transaction\nBase {base}; reviewed production blob unchanged; blob {os.environ["CHAPTER_BLOB"]}; {words} teaching words; {len(before)} to {len(after)} linked nodes; Unit 12 {len(u_ids)}/48; 12.A {len(s_ids)}/6. Next pending {g} — {gt}. Prior links and sitemap preserved. Non-force production push required.\n')
+          print(f'PASS saved chapter; {words} words; global {len(before)} -> {len(after)}; Unit 12 {len(u_ids)}; 12.A {len(s_ids)}; next {g}')
+          PY
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            BASE=$(git rev-parse origin/main)
+            export BASE
+            git checkout --detach "$BASE"
+            if test -e linear-algebra-and-matrix-based-biological-analysis.html; then
+              test "$(git rev-parse HEAD:linear-algebra-and-matrix-based-biological-analysis.html)" = fab24c7027606325a34cffc597eeadab5af4cc27
+              echo "Target already present; independent integration verification required"
+              exit 0
+            fi
+            CHAPTER=linear-algebra-and-matrix-based-biological-analysis.html
+            AUDIT=curriculum/qa/12.A.05-publication-audit.md
+            test ! -e "$CHAPTER"
+            test ! -e "$AUDIT"
+            mkdir -p curriculum/qa
+            git show 346da81b8072511e294913d842c997e6d91220d8:"$CHAPTER" > "$CHAPTER"
+            git show 346da81b8072511e294913d842c997e6d91220d8:"$AUDIT" > "$AUDIT"
+            test "$(git hash-object "$CHAPTER")" = fab24c7027606325a34cffc597eeadab5af4cc27
+            CHAPTER_BLOB=$(git hash-object "$CHAPTER")
+            export CHAPTER_BLOB
+            python /tmp/publish12a05.py
+            git add -- "$CHAPTER" "$AUDIT" index.html sitemap.xml curriculum/academy-progress.json curriculum/subunit-12a-introductory-mathematics-node-map.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md
+            test "$(git diff --cached --name-only | wc -l | tr -d ' ')" = 7
+            git -c core.whitespace=-blank-at-eol diff --cached --check
+            git commit -m "Publish 12.A.05 — Linear Algebra and Matrix-Based Biological Analysis atomically"
+            CANDIDATE=$(git rev-parse HEAD)
+            git fetch origin main
+            if [ "$(git rev-parse origin/main)" != "$BASE" ]; then continue; fi
+            if ! git push origin HEAD:refs/heads/main; then continue; fi
+            git fetch origin main
+            git merge-base --is-ancestor "$CANDIDATE" origin/main
+            test "$(git rev-parse origin/main:"$CHAPTER")" = "$CHAPTER_BLOB"
+            echo "PRODUCTION_COMMIT=$CANDIDATE"
+            echo "VERIFIED_MAIN=$(git rev-parse origin/main)"
+            exit 0
+          done
+          exit 1

@@ -17,7 +17,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          candidate=refs/heads/recovery/11e06-atomic-candidate-20261130
+          candidate=refs/heads/recovery/11e06-atomic-candidate-20261130-v2
           test -z "$(git ls-remote origin "$candidate")"
           git fetch --depth=1 origin main
           base=$(git rev-parse FETCH_HEAD)

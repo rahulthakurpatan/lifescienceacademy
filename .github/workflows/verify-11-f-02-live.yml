@@ -1,0 +1,128 @@
+name: 11.F.02 deployed-content verification
+on:
+  push:
+    branches: [recovery/11-f-02-atomic-preparation-20261130]
+    paths: [.github/workflows/verify-11-f-02-live.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify public HTTP responses and exact audited content
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import urllib.request,re,hashlib,time
+          from xml.etree import ElementTree as ET
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          chapter='receptor-ligand-interactions-and-molecular-recognition.html'
+          nextchapter='structure-based-drug-design-and-molecular-docking.html'
+          expected='527891802ddb5b966d54c86d60584d5195520a83'
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'Life Science Academy deployment verification','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=25) as resp:
+                  data=resp.read()
+                  assert resp.status==200,(url,resp.status)
+                  print('HTTP',resp.status,url,'bytes',len(data))
+                  return data
+          def check():
+              b=get(base+chapter)
+              actual=hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest()
+              assert actual==expected,('live Git blob mismatch',actual,expected)
+              c=b.decode()
+              assert 'Receptor–Ligand Interactions and Molecular Recognition' in c and '11.F.02' in c
+              assert len(re.findall(r'<p class="teaching-prose">',c))==121
+              assert len(re.findall(r'<svg\b',c))==11
+              assert len(re.findall(r'class="question"',c))==55
+              assert 'rel="canonical" href="'+base+chapter+'"' in c
+              i=get(base).decode()
+              assert '<span class="topic-code">11.F.02</span><span><strong><a href="'+chapter+'">' in i
+              assert '<span class="topic-code">11.F.03</span><span><strong><a href="'+nextchapter+'">' in i
+              n=get(base+nextchapter).decode()
+              assert '11.F.02' in n and '11.F.03' in c and '11.F.01' in c
+              for href in re.findall(r'href="([a-z0-9][a-z0-9-]*\.html)"',c):
+                  get(base+href)
+              root=ET.fromstring(get(base+'sitemap.xml'))
+              assert [e.text for e in root.iter() if e.tag.endswith('}loc')].count(base+chapter)==1
+              print('LIVE_CHAPTER_BLOB='+actual)
+              print('LIVE_MENU_AND_SITEMAP_PASS')
+          for attempt in range(6):
+              try:
+                  check()
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,repr(e))
+                  if attempt==5: raise
+                  time.sleep(5)
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Inspect live reader on mobile, tablet and desktop
+        shell: bash
+        run: |
+          cat > verify-live.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const base='https://rahulthakurpatan.github.io/lifescienceacademy/';
+            const chapter='receptor-ligand-interactions-and-molecular-recognition.html';
+            const next='structure-based-drug-design-and-molecular-docking.html';
+            for(const width of [390,768,1440]){
+              const page=await browser.newPage({viewport:{width,height:900}});
+              const errors=[];
+              page.on('pageerror',e=>errors.push(String(e)));
+              const response=await page.goto(base+chapter,{waitUntil:'networkidle',timeout:60000});
+              assert.equal(response.status(),200);
+              assert.equal((await page.locator('h1').textContent()).trim(),'Receptor–Ligand Interactions and Molecular Recognition');
+              assert.equal(await page.locator('.article-content p.teaching-prose').count(),121);
+              assert.equal(await page.locator('.article-content svg').count(),11);
+              assert.equal(await page.locator('.article-content .question').count(),55);
+              await page.waitForFunction(()=>!document.getElementById('next-node').disabled,{timeout:15000});
+              const prevPublished=await page.evaluate(async()=>{
+                const response=await fetch('./index.html',{cache:'no-cache'});
+                const m=new DOMParser().parseFromString(await response.text(),'text/html');
+                return Boolean([...m.querySelectorAll('.topic-code')].find(x=>x.textContent.trim()==='11.F.01')?.parentElement.querySelector('strong a[href]'));
+              });
+              assert.equal(await page.locator('#previous-node').isEnabled(),prevPublished);
+              assert.ok(await page.locator('#chapter-navigation a[href="'+next+'"]').count());
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'page overflow');
+              const initial=await page.locator('#font-display').textContent();
+              await page.locator('#larger').click();
+              assert.notEqual(await page.locator('#font-display').textContent(),initial);
+              await page.locator('#theme').selectOption('dark');
+              assert.equal(await page.locator('body').getAttribute('data-theme'),'dark');
+              await page.locator('.figure-zoom').first().click();
+              assert.equal(await page.locator('#diagram-dialog').evaluate(d=>d.open),true);
+              await page.locator('#zoom-close').click();
+              assert.equal(await page.locator('#diagram-dialog').evaluate(d=>d.open),false);
+              await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+              await page.waitForFunction(()=>parseFloat(document.getElementById('progress').style.width)>50);
+              const bad=await page.locator('.article-content svg').evaluateAll(svgs=>svgs.flatMap((svg,i)=>{
+                const r=svg.getBoundingClientRect();
+                return [...svg.querySelectorAll('text')].filter(t=>{
+                  const b=t.getBoundingClientRect();
+                  return b.width>0&&b.height>0&&(b.left<r.left-2||b.right>r.right+2||b.top<r.top-2||b.bottom>r.bottom+2);
+                }).map(t=>({figure:i+1,label:t.textContent}));
+              }));
+              assert.deepEqual(bad,[],'SVG text outside viewBox bounds');
+              assert.deepEqual(errors,[]);
+              console.log('LIVE_CHROMIUM_PASS viewport='+width+' prevPublished='+prevPublished);
+              await page.goto(base+next,{waitUntil:'networkidle',timeout:60000});
+              await page.waitForFunction(()=>!document.getElementById('previous-node').disabled);
+              assert.ok(await page.locator('#chapter-navigation a[href="'+chapter+'"]').count());
+              console.log('RECIPROCAL_NAV_PASS viewport='+width);
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node verify-live.cjs

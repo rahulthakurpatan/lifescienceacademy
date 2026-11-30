@@ -42,11 +42,20 @@ jobs:
                 assert page.locator('.diagram-zoom').count()==12
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'),width
                 for svg in page.locator('svg').all():
-                  bad=svg.evaluate("""s=>{const v=s.viewBox.baseVal;return [...s.querySelectorAll('text')].filter(t=>{const b=t.getBBox();return b.x<v.x-2||b.y<v.y-2||b.x+b.width>v.x+v.width+2||b.y+b.height>v.y+v.height+2}).map(t=>t.textContent)}""")
+                  bad=svg.evaluate("""s=>{const v=s.getBoundingClientRect();return [...s.querySelectorAll('text')].filter(t=>{const b=t.getBoundingClientRect();return b.left<v.left-2||b.top<v.top-2||b.right>v.right+2||b.bottom>v.bottom+2}).map(t=>t.textContent)}""")
                   assert not bad,(width,svg.get_attribute('id'),bad)
                 page.locator('.diagram-zoom').first.click()
                 assert page.locator('dialog[open]').count()==1 or page.locator('[role=dialog]:visible').count()==1
                 page.keyboard.press('Escape')
+                assert page.locator('dialog[open]').count()==0
+                assert page.locator('#previous-node').is_enabled() and page.locator('#next-node').is_enabled()
+                page.locator('#theme').select_option('dark')
+                assert page.locator('body').get_attribute('data-theme')=='dark'
+                page.locator('#theme').select_option('light')
+                before=page.locator('#font-display').inner_text()
+                page.locator('#larger').click()
+                assert page.locator('#font-display').inner_text()!=before
+                page.locator('#reset').click()
                 assert not errors,errors
                 print('PASS viewport',width,'SVG label bounds, no page overflow, diagram zoom, no JavaScript page errors')
                 page.close()

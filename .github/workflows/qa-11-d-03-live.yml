@@ -1,0 +1,47 @@
+name: Verify public 11.D.03 deployment
+on:
+  push:
+    branches: ['draft/11.D.03-force-fields']
+    paths: ['.github/workflows/qa-11-d-03-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify published HTML and navigation against expected production blob
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, time, hashlib, json
+          from html.parser import HTMLParser
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          path='force-fields-and-molecular-environment-modelling.html'
+          expected='2cbcce6df9bb909867c7bada7502e0b391a8259b'
+          class Links(HTMLParser):
+              def __init__(self): super().__init__(); self.hrefs=[]
+              def handle_starttag(self, tag, attrs):
+                  if tag=='a':
+                      d=dict(attrs)
+                      if 'href' in d: self.hrefs.append(d['href'])
+          def get(path):
+              req=urllib.request.Request(base+path+'?verification=11D03-8cc83ff',headers={'User-Agent':'LifeScienceAcademy-Release-QA/1.0','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  return r.status,r.read()
+          for attempt in range(12):
+              try:
+                  status,data=get(path)
+                  sha=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+                  assert status==200 and sha==expected, (status,sha)
+                  h=data.decode(); links=Links();links.feed(h)
+                  assert 'energy-minimisation-and-conformational-sampling.html' in links.hrefs
+                  assert '<meta name="robots" content="index,follow">' in h
+                  for sibling in ('index.html','sitemap.xml','energy-minimisation-and-conformational-sampling.html'):
+                      st,body=get(sibling);assert st==200
+                      if sibling in ('index.html','sitemap.xml'):assert path.encode() in body
+                  print('LIVE_VERIFIED '+json.dumps({'http':status,'blob':sha,'url':base+path,'menu':True,'sitemap':True,'next':True}));break
+              except Exception as ex:
+                  print('Attempt',attempt+1,type(ex).__name__,str(ex)[:180])
+                  if attempt==11:raise
+                  time.sleep(5)
+          PY

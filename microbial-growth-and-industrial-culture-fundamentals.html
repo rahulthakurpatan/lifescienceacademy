@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f6">
+  <meta name="description" content="Interpret microbial biomass, population growth, nutrients, culture media and industrial product formation for CSIR-NET Life Sciences and Biotechnology.">
+  <meta name="robots" content="noindex,follow"><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/microbial-growth-and-industrial-culture-fundamentals.html">
+  <title>Microbial Growth and Industrial Culture Fundamentals | CSIR-NET Life Sciences | Life Science Academy</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+</style>
+</head>
+<body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="./">Home</a><span>›</span><span>Study Notes</span><span>›</span><span>Unit 12</span><span>›</span><span>Sub-unit 12.D</span><span>›</span><strong>Node 01</strong>
+    </nav>
+    <div class="overview">
+      <div class="meta-row"><span class="pill">Node 12.D.01</span><span>Unit 12 · CSIR-NET &amp; SET Life Sciences</span></div><h1>Microbial Growth and Industrial Culture Fundamentals</h1><p class="subtitle">From cellular growth and culture measurements to nutrient requirements, industrial microorganisms and product formation.</p>
+    </div>
+    
+    <div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous curriculum node unavailable">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next curriculum node unavailable">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <div class="toc-list"><a href="#culture">1. The industrial culture as a biological production system</a><a href="#population">2. From cellular replication to culture-level growth</a><a href="#phases">3. Physiological transitions in a finite batch culture</a></div>
+        <p class="toc-hint">Jump directly to a section. Reading progress appears at the top of the screen.</p>
+      </aside>
+      <div class="note-wrap">
+        <article class="reading-paper" aria-label="Microbial Growth and Industrial Culture Fundamentals study notes"><div class="article-content" id="article"><section id="culture"><h2>1. The industrial culture as a biological production system</h2><p class="teaching-prose">A baker making bread and an industrial engineer making a microbial enzyme face the same fundamental biological question: how can living cells convert the materials available in their surroundings into new cellular material and useful products? The answer begins with growth, but industrial cultivation is not simply a competition to produce the greatest possible number of cells. A culture with much biomass may contain little recoverable enzyme, whereas a smaller population can be more valuable if its cells direct a greater proportion of their metabolic activity toward the desired product. Before one can understand reactor design, oxygen transfer, substrate utilisation or fermentation economics, one must understand exactly what the cultivated population is doing and how that activity is measured.</p>
+<p class="teaching-prose">A microorganism is a biological entity conventionally studied at microscopic scales; the industrial organisms of this chapter are cellular organisms, principally bacteria, yeasts and filamentous fungi. Viruses require a host and do not constitute autonomously growing microbial biomass in the same sense. Microalgae are also cultivated for useful products, although their light-dependent processes introduce distinct engineering considerations. A microbial culture comprises organisms maintained in an environment that permits the investigation or use of their activity. The culture medium is the surrounding material that provides water, nutrients and other necessary chemical conditions. An inoculum is the starting biological material introduced into a culture. These distinctions matter because a change in the measured performance of a culture could result from a change in the starting population, a change in the medium, or an interaction between the two.</p>
+<p class="teaching-prose">Industrial microbiology became possible when biological conversions could be associated with particular living organisms rather than treated as mysterious properties of decaying materials. Pasteur's nineteenth-century studies of fermentation helped establish that microorganisms can carry out distinct chemical transformations. Subsequent work on pure cultures made it possible to associate reproducible biological properties with identifiable organisms. Twentieth-century fermentation technology extended these ideas to the controlled production of food ingredients, enzymes and chemicals. The historical lesson is not that all useful transformations require a pure culture: traditional food fermentations can employ a community. Rather, associating a product with biological activity makes the conversion experimentally testable, and understanding the relevant organisms makes the outcome more interpretable and reproducible.</p>
+<p class="teaching-prose">In industrial language a fermentation can mean a managed process involving microbial metabolism, even if oxygen is present and respiration contributes substantially to ATP production. In biochemical language fermentation more narrowly refers to metabolism in which an organic molecule supplies reducing equivalents and another organic compound acts as a terminal electron acceptor, usually with ATP generation by substrate-level phosphorylation. An oxygen-requiring industrial enzyme process may therefore be called fermentation technology without implying that the producer uses anaerobic fermentative metabolism. A question that asks about ATP generation must use the biochemical meaning; a question about factory operations may use the industrial meaning. The same word belongs to two contexts, and the surrounding question determines which meaning is relevant.</p>
+<p class="teaching-prose">The engineering perspective begins by defining a system boundary. Imagine a vessel containing a suspension of a food-associated yeast and a liquid medium. Within the boundary lie cells, dissolved compounds, secreted products and potentially suspended material from the medium. Across the boundary may pass gases, heat or sampled material. A culture may be called batch when there is no substantial liquid nutrient feed or continuous liquid withdrawal during the period considered; it need not be isolated from the environment. An aerated batch culture can exchange gases and heat while remaining a batch liquid operation. This distinction between a biological state and an engineering mode prevents the common error of treating batch growth as a thermodynamically isolated system.</p>
+<p class="teaching-prose">The biomass represents the aggregate cellular material of the population. It includes molecules such as proteins, nucleic acids, lipids, carbohydrates and associated cellular constituents. Dry biomass is a convenient engineering basis because cellular water is variable and because a mass balance can be constructed for the material. Nevertheless, dry mass is an operational measurement: a recovered sample may retain noncellular solids, and the measured value does not automatically distinguish viable and nonviable material. Living biomass, viable cell count and total recovered dry biomass are separate variables. The choice among them must be made by considering the biological question, rather than choosing whichever instrument is easiest to operate.</p>
+<p class="teaching-prose">In the same system a substrate is a compound consumed during biological or chemical conversion. In ordinary growth discussions the word frequently denotes the principal carbon and energy source; a cell also consumes nitrogen sources, phosphorus compounds and other necessary nutrients. A product is a specified substance or biological material that the process is designed to obtain. For example, in a food yeast production process the cells themselves can be the product. In a different process a secreted enzyme is the product, while the cells that synthesized it are part of the manufacturing system. A carbon compound that disappears from the medium has not necessarily become target product. It may appear in new biomass, carbon dioxide, by-products or dissolved intermediates. Identifying the substrate, biomass and product separately is the conceptual preparation for the material balances taught later in this unit.</p>
+<p class="teaching-prose">Growth is also an allocation problem. Cellular constituents are not constructed spontaneously when a nutrient enters a cell. Metabolism must supply precursor molecules, reducing equivalents and energy. Ribosomes translate messenger RNA into proteins; lipid synthesis contributes to expanding membranes; nucleic acid synthesis supplies hereditary and functional RNA molecules; transport and regulatory systems coordinate the use of available material. Some ATP is required to maintain ion gradients and molecular integrity without causing net biomass accumulation. Consequently two cultures that consume a similar quantity of a nutrient need not yield the same quantity of cells. The difference may be explained by distinct metabolic allocations, not by a failure of mass conservation.</p>
+<p class="teaching-prose">Consider a culture in which the desired product is a secreted hydrolase. Newly formed cells may provide additional enzyme-synthesising capacity, but cellular protein synthesis can also be allocated to transporters, ribosomes and stress-response proteins that are not the target hydrolase. If the biomass increases while enzyme activity per unit biomass decreases, total product accumulation can be less than anticipated. Conversely, a population may maintain synthesis or secretion during a period in which net biomass changes little. The industrial question is therefore whether growth, metabolic activity, product formation and product recovery are related under the conditions represented by the data. The relationship should be measured rather than inferred solely from the biological identity of the organism.</p>
+<p class="teaching-prose">The process engineer also distinguishes a concentration from an amount. If the biomass concentration is X grams of dry biomass per litre and the culture liquid volume is V litres, the amount of recovered biomass represented by these measurements is XV grams. This simple relationship becomes essential in a process whose volume changes. A declining concentration can coexist with increasing biomass amount if the liquid volume increases sufficiently. The opposite can occur if water is removed. Within a constant-volume classroom batch model, proportional changes in concentration reflect proportional changes in the represented biomass amount; that convenient property is an assumption, not a universal definition of growth.</p>
+<p class="teaching-prose">The boundary of the present chapter is the conceptual and quantitative foundation of cultivation. Unit 2.E explains microbial division and population measurement as biological phenomena. Here those phenomena are interpreted as variables in a production system. The next node will examine how the growth rate depends on substrate availability and how rates, yields and maintenance can be related mathematically. Later chapters address physical reactor configurations, aseptic operation and oxygen-transfer balances. By separating those topics, a student can develop the logic of each model before combining several models in an integrated process analysis.</p><figure class="figure-panel"><svg viewBox="0 0 460 230" role="img" aria-labelledby="fig-boundary-title fig-boundary-desc"><title id="fig-boundary-title">Culture as a system boundary</title><desc id="fig-boundary-desc">A vessel receives nutrients and exchanges gases and heat; biomass, product and remaining medium are distinct quantities.</desc><g fill="none" stroke="currentColor" stroke-width="2"><rect x="118" y="45" width="224" height="146" rx="12"/><path d="M20 78H113m-9 -7 9 7-9 7M347 82h91m-9 -7 9 7-9 7M230 8v30m-7 -9 7 9 7 -9M230 195v28m-7 -9 7 9 7 -9"/><path d="M129 105h202" stroke-dasharray="4 4"/></g><g fill="currentColor" font-size="13" text-anchor="middle"><text x="64" y="65">Nutrients</text><text x="395" y="65">Products</text><text x="230" y="17">Gas exchange</text><text x="230" y="65">Culture boundary</text><text x="230" y="129">Liquid medium</text><text x="230" y="157">Biomass X</text><text x="230" y="179">Dissolved product P</text><text x="300" y="217">Heat exchange</text></g></svg><figcaption>Figure 1. Conceptual boundary of an industrial culture. The diagram distinguishes variables, not a specific vessel design or operating recipe.</figcaption></figure></section>
+<section id="population"><h2>2. From cellular replication to culture-level growth</h2><p class="teaching-prose">The everyday idea of growth often refers to an individual increasing in size. In microbiology both individual growth and population multiplication can occur, but the measurements used for each are not identical. A single bacterial cell may increase its volume and synthesize more protein before dividing. When it divides, the number of cells increases, although the total mass of the two daughters is approximately that of the original cell immediately before division. Population growth thus involves the accumulation of cellular material and its distribution among new cells. Counting divisions and measuring mass can describe the same broad process from different perspectives.</p>
+<p class="teaching-prose">For a typical bacterium reproducing by binary fission, the sequence includes duplication of the chromosome, construction of cellular structures, segregation of hereditary material and formation of a division site. The relative timing of these events depends on species and physiological conditions; chromosome replication and division can overlap across generations in rapidly growing populations. This detail is important for interpreting DNA content measurements: a growing cell need not possess exactly one genome equivalent throughout its life. Similarly, a population with many newly born small cells may have a different mean biomass per cell from a population with larger cells nearing division. Number and dry mass can be proportional over a period of balanced growth, but they are not logically interchangeable.</p>
+<p class="teaching-prose">A yeast such as Saccharomyces cerevisiae commonly reproduces by budding. The mother forms a daughter bud that enlarges and eventually separates. Because daughter and mother sizes can differ, a culture of yeast demonstrates clearly why mean mass per cell depends on population structure. Filamentous fungi present another case. A mycelium is a network of hyphae, and much of its growth occurs through extension and branching. Asking how many fungal cells are present can be less useful than asking how much mycelial biomass is present or how active the biomass is. A clump or fragment may generate a colony even though it contains many cellular compartments. These examples explain why industrial microbiologists require measurement conventions that fit the organism's form.</p>
+<p class="teaching-prose">Let X denote dry biomass concentration and N denote total cell concentration. If all counted cells contribute to the measured biomass and extraneous solids are negligible, the average recovered dry mass per counted cell is X/N when units are made compatible. For instance, X measured in grams per litre divided by N measured in cells per litre has units grams per cell. This quotient is an average, not the mass of a particular cell. If X rises with N unchanged, possible interpretations include cell enlargement, accumulation of intracellular storage material or a counting method unable to distinguish new cells in clusters. If N rises faster than X, average mass per counted cell decreases. A mechanistic conclusion demands independent evidence about morphology and sample composition.</p>
+<p class="teaching-prose">Balanced growth is a physiological idealisation in which cellular components increase in approximately constant proportions over the interval considered. If the protein, RNA, DNA and lipid fractions of biomass remain approximately constant on average, the total mass can serve as a useful summary variable. Balanced growth does not imply that individual cells are synchronized in their division cycles; an asynchronous population can have a stable average composition. Conversely, during adaptation or nutrient transitions the allocation of synthesis to different macromolecules can change. An increase in RNA abundance in a culture preparing for rapid biosynthesis need not immediately be accompanied by an equivalent increase in cell number. The distinction is critical when interpreting samples obtained near a phase transition.</p>
+<p class="teaching-prose">The average state of a population also conceals heterogeneity. Some cells in a culture may divide, others may be metabolically active without division, and others may have lost reproductive capacity. A dry-mass measurement aggregates these contributions. Even a seemingly homogeneous suspension can contain cells at different ages and with different levels of storage material. It is therefore useful to distinguish the total biomass measured by a physical technique from the population fraction that is capable of forming new colonies under the conditions of a particular assay. An industrial cell product might be evaluated by functional viability, while a process producing a purified extracellular chemical might be evaluated primarily by the amount and identity of that chemical.</p>
+<p class="teaching-prose">There are two related meanings of viability that students should distinguish carefully. Reproductive viability refers to the capacity to produce progeny under specified conditions. Physiological activity refers to functions such as membrane integrity, energy metabolism or enzyme activity. In many circumstances the two are correlated, but neither necessarily proves the other. A cell with measurable membrane integrity may be unable to divide; an injured cell may not form a colony under one assay condition but may do so under a different suitable condition. A colony count thus measures a biological outcome conditional on the detection system. It is not a universal count of every cell that is alive in every possible sense.</p>
+<p class="teaching-prose">One can represent population change conceptually as the difference between the formation of cells and loss of counted cells. Suppose one population contains N counted units and the rates of addition and removal per unit time are B and L, respectively. At fixed volume, dN/dt = B − L, where all terms must use the same concentration or amount basis. If B and L are equal, N is constant even though cells are being formed and lost. A constant measured population is a net observation and cannot reveal the separate gross rates. This mathematical fact also underlies the interpretation of the stationary phase. A plateau may involve dynamic turnover, a reduction in division, changes in cell mass or several mechanisms at once.</p>
+<p class="teaching-prose">If the fraction of colony-forming units decreases while the number of counted particles remains stable, the two observations are not contradictory. The particles may include cells that no longer produce colonies, cellular remnants or clumps. Alternatively, changes in aggregation may alter the relationship between particle counts and colony counts. A student should first ask whether the methods are measuring the same underlying property. Only then should the physiological explanation be proposed. This principle is more general than microbial cultivation: independent measurement methods often respond to different aspects of a biological system.</p>
+<p class="teaching-prose">The role of cell morphology extends to industrial interpretation. A dispersed yeast suspension and a filamentous fungal broth may have equal dry biomass concentrations but different physical behaviour. Their shape and aggregation can affect sampling representativeness, light scattering and fluid properties. Later chapters develop how fluid rheology and mass transfer affect engineering performance. At this stage the important inference is that X alone does not specify the spatial organisation or mechanical properties of the biomass. A numerical comparison between cultures is meaningful only when the measurement basis and the biological context are recorded.</p>
+<p class="teaching-prose">Cellular growth does not require every molecule incorporated into new biomass to be newly taken up from the surrounding liquid during the same interval. A cell can draw on internal reserves or recycle its own macromolecules. During a transition in nutrient supply, internal stores may temporarily support metabolic functions, and breakdown of pre-existing material may reduce the measured dry biomass. Mass conservation still applies to the defined system boundary, but an instantaneous comparison of external substrate consumption and cell division need not display a fixed ratio. This observation prepares the distinction between average yields and instantaneous rates developed in subsequent chapters.</p>
+<p class="teaching-prose">A useful conceptual exercise is to compare two fictional food yeast samples of equal culture volume. Sample A contains twice as many counted cells as sample B, yet the recovered dry biomass of A is only 1.5 times that of B. On the assumption that all recovered material belongs to counted cells, the average dry mass per cell of A relative to B is 1.5/2 = 0.75. The data show that the average counted cell in A contributes three quarters as much dry mass as the average counted cell in B. They do not identify why. Cell age distribution, composition, counting bias or aggregation may explain the difference. The distinction between a measured relationship and a mechanistic interpretation is exactly the reasoning required in an analytical examination question.</p><figure class="figure-panel"><svg viewBox="0 0 460 220" role="img" aria-labelledby="fig-forms-title fig-forms-desc"><title id="fig-forms-title">Three growth morphologies</title><desc id="fig-forms-desc">A rod divides, a yeast forms a bud, and fungal hyphae elongate and branch.</desc><g stroke="currentColor" stroke-width="2" fill="none"><rect x="24" y="56" width="54" height="24" rx="12"/><path d="M51 56v24M88 68h35m-8 -6 8 6-8 6"/><rect x="132" y="48" width="35" height="18" rx="9"/><rect x="132" y="74" width="35" height="18" rx="9"/><ellipse cx="255" cy="69" rx="26" ry="32"/><ellipse cx="287" cy="52" rx="15" ry="18"/><path d="M365 93V53l-23 -22M365 62l29 -25m-29 38 40 -5m-11 -33 13 -18"/></g><g fill="currentColor" text-anchor="middle" font-size="13"><text x="95" y="122">Binary fission</text><text x="270" y="122">Budding</text><text x="375" y="122">Hyphal branching</text><text x="230" y="174">Counting units differ with morphology.</text><text x="230" y="194">Dry biomass uses a common mass basis.</text></g></svg><figcaption>Figure 2. Cell number, colony-forming units and mass need not change in identical proportions for these growth forms.</figcaption></figure></section>
+<section id="phases"><h2>3. Physiological transitions in a finite batch culture</h2><p class="teaching-prose">A batch culture is useful as a conceptual experiment because a population changes its own environment. Even when the physical surroundings are maintained within a chosen range, the cells remove some dissolved compounds and release others. A culture that starts with abundant resources will therefore not necessarily retain those conditions as it grows. If growth is plotted as a function of time, a typical finite culture may pass through periods conventionally called lag, exponential, stationary and decline. The four labels are a convenient interpretation of a continuous biological history, not four perfectly separated switches.</p>
+<p class="teaching-prose">The lag phase is the interval during which a population adjusts to its new environment before sustained rapid increase in a chosen measurement becomes evident. Cells may change transporter abundance, synthesize enzymes needed for a different nutrient, repair damaged molecules or alter their macromolecular allocation. The visible cell number can remain approximately constant while dry biomass or physiological activity changes. A long lag in an illustrative growth curve is therefore not evidence that all cells are inactive. A culture transferred between similar environments may have a shorter lag than a population encountering an unfamiliar nutrient environment, but the length of lag also depends on the state and variability of the starting cells.</p>
+<p class="teaching-prose">A key distinction is between population-level lag and individual-cell behaviour. Suppose a sample contains individuals that resume division at different times. The population curve may appear flat while a small subset has already begun to multiply, because the contribution of this subset is initially small compared with the rest of the sample. As more cells resume division, the aggregate curve steepens. Alternatively, a uniform population can pass through a broadly similar preparatory period. The same visible lag shape can emerge from different microscopic histories. Distinguishing those mechanisms requires information beyond a single aggregate time course.</p>
+<p class="teaching-prose">During exponential growth, the increase in biomass or cell number per unit time is approximately proportional to the biomass or cell number already present. The larger the population, the larger the absolute increase during the next equal interval if the proportional rate is constant. On an arithmetic axis the curve bends upwards; on a logarithmic axis it becomes approximately straight. The slope on the logarithmic axis expresses proportional growth rather than an absolute mass increment. This relationship makes the exponential region especially valuable for comparing populations, provided that the measurement is proportional to the variable of interest and the time points represent the same physiological regime.</p>
+<p class="teaching-prose">An important molecular feature of balanced exponential growth is the coordination of cellular synthesis. A cell requires structural materials, catalysts and genetic information in broadly compatible proportions. An increase in one component without adequate supply of the others cannot support indefinitely balanced reproduction. Metabolic regulation helps coordinate this demand. For example, if a nutrient required for nucleic acids or proteins becomes unavailable, carbon may still enter a pathway without allowing the production of complete new cells. This is why nutrient-rich in a general sense is not the same as adequate supply of every required resource. Growth depends on the jointly necessary functions of many cellular components.</p>
+<p class="teaching-prose">The exponential interval eventually ends in a finite culture. The population has consumed some nutrients and may have produced organic acids, other by-products or compounds that alter the medium. The physical properties of a suspension can also change with increasing biomass. These changes can alter the rate at which cells acquire resources or maintain internal conditions. Deceleration is the transition from relatively steady proportional growth toward a slower net increase. Its appearance does not, by itself, identify the limiting nutrient. A curve that bends away from exponential behaviour is compatible with resource limitation, inhibitory products, altered environmental conditions or heterogeneous physiology. Observing a departure from the simple model should motivate an investigation, not an automatic diagnosis.</p>
+<p class="teaching-prose">Stationary phase denotes a period in which the chosen population measurement shows little net increase. If the measurement is dry biomass, the conclusion is that the represented recovered mass changes slowly. If the measurement is colony-forming units, the conclusion concerns reproductive capacity in the assay. The two curves may plateau at different times. Cellular metabolism can continue: existing cells may maintain membrane gradients, turn over proteins, repair macromolecules, consume endogenous reserves or release a product. Some cells may divide while others are lost. The familiar phrase that birth equals death describes one possible population balance; it is not a mechanistic definition that applies to every stationary culture.</p>
+<p class="teaching-prose">Survival in stationary phase introduces a trade-off between investment in growth and maintenance. Cellular resources allocated toward synthesizing additional ribosomes cannot simultaneously be allocated to every protective or repair function. Under resource limitation, changes in gene expression and metabolism can shift allocation. Such changes are not uniform across all microbial species, and a stationary population is not a single universal physiological state. This is why a growth-associated product and a non-growth-associated product may display different time courses. A culture's plateau tells us about the net change in a measured variable, not whether all target-product pathways have ceased to operate.</p>
+<p class="teaching-prose">During decline, a measure of reproductive viability may decrease even while optical density or recovered dry biomass remains substantial. A population that loses the capacity to form colonies does not immediately disappear as physical matter. In other cases cellular disruption releases material into the medium and turbidity decreases. The rates of change depend on the organism, the nature of the assay and the history of the culture. A decrease in colony count is therefore evidence for a reduction in colony-forming units under the assay conditions; it does not alone establish the precise cellular cause. Multiple independent observations are needed to distinguish loss of reproductive function, aggregation and disintegration.</p>
+<p class="teaching-prose">Real curves may depart from the simple four-phase drawing. Diauxic growth, classically associated with the study of alternative nutrient utilisation, describes two growth periods separated by a transition when the metabolic system adjusts to a changed substrate preference. A biphasic curve may suggest sequential resource use but is not a unique diagnostic of that mechanism. Measurements of the relevant compounds and controlled comparisons are needed to test the interpretation. Other cultures show gradual transitions, multiple plateaus, oscillations in activity or persistent low-level turnover. The idealized curve remains useful precisely because its departures can be interpreted as scientific questions.</p>
+<p class="teaching-prose">The four-phase description also depends on what is on the horizontal axis and how densely observations are sampled. If samples are sparse, the start of deceleration may be missed, a short transition may be merged with lag, and a curved region may appear to be a straight line. Sampling uncertainty is especially important when estimating rates: a pair of endpoints gives only an interval average. A plot with several observations permits the student to assess whether a single slope is a plausible description of the interval. A set of observations spread across lag and stationary phase should not be treated as one estimate of the true exponential-phase growth rate.</p>
+<p class="teaching-prose">In an industrial culture the value of a phase depends on the process objective. If the desired material is microbial biomass, mass accumulation is directly relevant. If the desired material is an extracellular enzyme, the growth curve must be interpreted together with product concentration or activity. A high final biomass can be commercially unhelpful when little product is present; a product can also accumulate after net growth has slowed. Industrial analysis therefore extends the four-phase model from a descriptive population curve to the simultaneous interpretation of biomass, substrate and product measurements. Those three trajectories provide complementary evidence about the conversion taking place within the system.</p><figure class="figure-panel"><svg viewBox="0 0 460 260" role="img" aria-labelledby="fig-phases-title fig-phases-desc"><title id="fig-phases-title">Idealized batch population curve</title><desc id="fig-phases-desc">Log viable count rises slowly in lag, increases linearly in exponential growth, plateaus in stationary phase and falls in decline.</desc><g stroke="currentColor" fill="none" stroke-width="1.5"><path d="M48 25V213H440"/><path d="M115 26V213M237 26V213M334 26V213" opacity=".45" stroke-dasharray="4 5"/></g><path d="M50 185Q90 183 115 170L225 57Q237 47 253 47H320Q335 47 347 58L428 142" stroke="#238b75" fill="none" stroke-width="3.5"/><g fill="currentColor" font-size="12" text-anchor="middle"><text x="80" y="17">Lag</text><text x="176" y="17">Exponential</text><text x="285" y="17">Stationary</text><text x="389" y="17">Decline</text><text x="247" y="245">Time</text><text x="15" y="123" transform="rotate(-90 15 123)">Log viable count</text></g></svg><figcaption>Figure 3. Schematic curve, not measured data. On the logarithmic count axis the straight rising segment represents constant proportional net increase.</figcaption></figure></section></div></article>
+        <nav class="node-navigation" aria-label="Curriculum navigation"><a href="./">← Academy curriculum</a></nav>
+      </div>
+    </div>
+    <footer class="site-footer">Life Science Academy · Unit 12 · Biochemical Engineering and Industrial Biotechnology</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+
+
+      const dialog=byId("diagram-dialog");
+
+
+
+
+
+
+
+      document.querySelectorAll(".diagram-zoom").forEach(btn=>btn.addEventListener("click",()=>{
+        if(typeof dialog.showModal!=="function"){inform("Diagram enlargement is unavailable in this browser.");return;}
+        const figure=byId(btn.dataset.figure),copy=figure.cloneNode(true);
+        copy.removeAttribute("id");
+        const labels=copy.getAttribute("aria-labelledby").split(" ");
+        copy.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);
+        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" "));
+        byId("diagram-dialog-title").textContent=figure.querySelector("title").textContent;
+        byId("zoom-art").replaceChildren(copy);dialog.showModal();
+      }));
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

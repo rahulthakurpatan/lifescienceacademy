@@ -30,7 +30,7 @@ Develop mathematical foundations for biochemical engineering through calculus, d
 - 12.A.01 — **Mathematical Foundations and Differential Calculus:** Functions, limits, continuity, exponential and logarithmic functions, differentiation, partial derivatives, chain rule, Taylor series, maxima, minima and biological rate calculations.
 - 12.A.02 — **Integral Calculus and Engineering Applications:** Indefinite and definite integration, substitution, integration by parts, multiple integrals, accumulated quantities and applications in biological processes.
 - 12.A.03 — **First-Order Ordinary Differential Equations:** Order and degree, initial conditions, separable and first-order linear equations, integrating factors, growth, decay and reaction kinetics models.
-- 12.A.04 — **Second and Higher-Order Differential Equations:** Homogeneous and non-homogeneous equations, characteristic equations, complementary and particular solutions, boundary conditions, Laplace transforms and oscillatory systems.
+- 12.A.04 — **[Second and Higher-Order Differential Equations](../second-and-higher-order-differential-equations.html):** Homogeneous and non-homogeneous equations, characteristic equations, complementary and particular solutions, boundary conditions, Laplace transforms and oscillatory systems.
 - 12.A.05 — **Linear Algebra and Matrix-Based Biological Analysis:** Vectors, matrices, determinants, rank, inverse, simultaneous equations, Gaussian elimination, eigenvalues, eigenvectors and systems of differential equations.
 - 12.A.06 — **Numerical Methods and Computational Problem Solving:** Numerical errors, convergence, bisection, Newton–Raphson, interpolation, numerical differentiation, trapezoidal and Simpson's rules, Euler and Runge–Kutta methods.
 
@@ -185,3 +185,10 @@ Mathematics → engineering properties, balances and transport → biological th
 - Keep approved 48 nodes and 5–8 distribution; preserve all explicit syllabus topics. Chapter workload is conceptual, not identical word count.
 - Unit 1 owns core biochemistry, enzymes and bioenergetics; Unit 2 microbial physiology; Unit 3 gene expression; Units 6–7 physiological mechanisms; Unit 11 computational modelling; Unit 13 biotechnology applications; Unit 14 analytical methods, statistics and ethics. Unit 12 owns engineering balances, transport, process interpretation and industrial biotechnology.
 - Educational descriptions and benign illustrative datasets only. Do not include actionable pathogen cultivation, operational bioreactor optimisation for organisms or harmful products, genetic engineering protocols, or hazardous process recipes. Distinguish conceptual classroom models from qualified plant design, validated procedures and current regulations.
+
+## Publication checkpoint — 2026-11-30 — 12.A.04
+
+- [12.A.04 — Second and Higher-Order Differential Equations](https://rahulthakurpatan.github.io/lifescienceacademy/second-and-higher-order-differential-equations.html) — source publication; Pages/live verification pending.
+- 14768 teaching words; 10 SVGs; 3 tables; 58 explained questions (29 B, 29 C); 18 misconceptions; 13 recall prompts; 9 references; prior internal QA 95/100.
+- Academy 641/723; Unit 12 7/48; Subunit 12.A 5/6. Next global pending: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture.
+- Audit: `curriculum/qa/12.A.04-publication-audit.md`.

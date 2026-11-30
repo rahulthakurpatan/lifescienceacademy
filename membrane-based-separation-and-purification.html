@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f6">
+  <meta name="description" content="Study microfiltration, ultrafiltration, nanofiltration, reverse osmosis, dialysis, diafiltration, flux and fouling for CSIR-NET.">
+  <meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/membrane-based-separation-and-purification.html">
+  <title>Membrane-Based Separation and Purification (12.F.03) | CSIR-NET Life Science Academy</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+.figure-panel .svg-scroll{overflow-x:auto;max-width:100%;padding:2px}.figure-panel .svg-scroll svg{min-width:520px;width:100%;max-width:none}.svg-scroll:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.figure-panel svg{color:var(--ink)}.question{border-bottom:1px solid var(--border);padding-bottom:1em;margin-bottom:1em}.options{list-style-type:upper-alpha}.article-content .meta{color:var(--muted);font-size:.82em}.article-content .notice{border-left:3px solid var(--accent);padding:12px;background:var(--panel)}body[data-theme=dark] svg [stroke="#147c65"]{stroke:#6cdbb7}body[data-theme=dark] svg [stroke="#a85b16"]{stroke:#ffc37d}body[data-theme=dark] svg [stroke="#7753b5"]{stroke:#d4b5ff}body[data-theme=dark] svg [fill="#dceee9"]{fill:#294d40}body[data-theme=dark] svg [fill="#f3dfbc"]{fill:#5b482e}</style>
+</head>
+<body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>›</span><span>Unit 12</span><span>›</span><span>12.F Downstream Processing in Biotechnology</span><span>›</span><strong>12.F.03</strong></nav>
+    <div class="overview"><div class="meta-row"><span class="pill">12.F.03</span><span>Biochemical Engineering and Industrial Biotechnology</span></div><h1>Membrane-Based Separation and Purification</h1><p class="subtitle">Principles of selective transport, membrane classes, concentration balances, diafiltration and fouling.</p></div><div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous curriculum node: Product Isolation by Precipitation and Extraction">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next curriculum node: Adsorption and Chromatographic Purification">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <div class="toc-list"><a href="#problem">1. From a biological mixture to a selective barrier</a><a href="#structure">2. Membrane structure, materials and flow geometry</a><a href="#classes">3. Pressure-driven membrane separation classes</a><a href="#transport">4. Driving forces, flux, rejection and pressure</a><a href="#mwco">5. Molecular-weight cut-off and selectivity</a><a href="#dialysis">6. Dialysis and diafiltration</a><a href="#balance">7. Concentration balances and recovery</a><a href="#fouling">8. Concentration polarisation, fouling and resistance</a><a href="#compatibility">9. Selecting membranes and protecting biological products</a><a href="#traps">Misconceptions</a><a href="#practice">Practice</a><a href="#revision">Revision</a><a href="#references">References</a></div>
+        <p class="toc-hint">Jump directly to a section. Reading progress appears at the top of the screen.</p>
+      </aside>
+      <div class="note-wrap">
+        <article class="reading-paper" aria-label="Membrane-Based Separation and Purification">
+          <div class="article-content" id="article">
+<section id="problem"><h2>1. From a biological mixture to a selective barrier</h2><p class="teaching-prose">A soluble enzyme recovered from a cell-free fermentation broth is rarely accompanied only by water. It may share its solution with inorganic salts, unconsumed nutrients, soluble proteins, polysaccharides and very fine particles. Each contaminant creates a different separation problem. A centrifuge can remove suspended debris if the particles sediment sufficiently rapidly, but it will not ordinarily separate a dissolved salt from a dissolved enzyme. Precipitation can concentrate a protein by deliberately changing its solubility, but a protein that is sensitive to the conditions required for precipitation may lose activity. A membrane offers another route: it permits some components to cross a physical barrier more readily than others while the desired molecule remains in solution.</p>
+<p class="teaching-prose">The central principle is differential transport, not merely the presence of holes. Imagine two compartments separated by a sheet permeable to water and small dissolved molecules but resistant to the passage of a large globular protein. If a force moves water through the sheet, small molecules may travel with it. If the large protein is retained, its concentration on the original side increases as water leaves. Alternatively, if the product is a small molecule, the useful material may be collected on the opposite side. The identity of the product determines which stream is saved. Calling the retained stream the product in every membrane operation is therefore a mistake.</p>
+<p class="teaching-prose">Three names describe the streams. The feed enters the membrane apparatus. Permeate is the stream that crosses the selective barrier. Retentate is the stream remaining on the feed side; in a flow-through module it exits without crossing the membrane. A batch recirculation system sends retentate back to a reservoir, whereas a single-pass device withdraws a concentrated stream continuously. The word filtrate is often used instead of permeate in filtration contexts. For a dilute incompressible liquid in a steady single-pass module, the volumetric feed rate equals the sum of the permeate and retentate rates. The corresponding solute balance is valid for each conserved species separately.</p>
+<p class="teaching-prose">Selective biological membranes and engineered membranes share the idea of unequal permeability, but the analogy has limits. A cell membrane can maintain composition by ATP-dependent transport and by regulated channels. An ordinary filtration membrane is not a living system and does not recognize a molecule because a cell needs it. Transport is driven by pressure or chemical potential differences, and selectivity comes from structure, sorption, diffusion, charge and molecular interactions. Pump energy may maintain the driving pressure. It is therefore useful to bring the thermodynamic concepts from Unit 12.C into the engineering analysis without equating the two systems.</p>
+<p class="teaching-prose">Historically, the study of semipermeable barriers linked osmosis and diffusion to measurable transport. Modern synthetic separation membranes developed as materials science and module engineering made selective films available over substantial areas. The important conceptual change was that a laboratory observation about unequal passage could be converted into an engineered operation with measurable throughput, product recovery and energy demand. The IUPAC terminology for membrane processes provides a common language for comparing technologies, even when their commercial descriptions and operating ranges overlap.</p><figure class="figure-panel"><div class="svg-scroll"><svg viewBox="0 0 560 230" role="img" aria-labelledby="fig-problem-title fig-problem-desc" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink);font:14px Arial;max-width:100%;height:auto"><title id="fig-problem-title">Feed, permeate and retentate</title><desc id="fig-problem-desc">A feed enters horizontally. The upper outlet is retentate; the lower outlet is permeate.</desc><g fill="currentColor"><rect x='110' y='35' width='320' height='65' rx='8' fill='none' stroke='currentColor' stroke-width='2'/><path d='M20 65H105m325 0h100M270 100v80' fill='none' stroke='currentColor' stroke-width='3'/><path d='M95 59l10 6-10 6m425-12 10 6-10 6M264 170l6 10 6-10' fill='none' stroke='currentColor' stroke-width='3'/><path d='M120 100H420' stroke='#259b78' stroke-width='6' stroke-dasharray='8 3'/><text x='20' y='50'>Feed</text><text x='440' y='50'>Retentate</text><text x='288' y='158'>Permeate</text><text x='205' y='24'>Selective barrier below</text></g></svg></div><figcaption>A feed enters horizontally. The upper outlet is retentate; the lower outlet is permeate.</figcaption></figure></section>
+<section id="structure"><h2>2. Membrane structure, materials and flow geometry</h2><p class="teaching-prose">A membrane can be symmetric, with broadly similar structure across its thickness, or asymmetric, with a thin selective region supported by a more open structure. The selective region largely determines which species pass, whereas the support carries mechanical loads and contributes additional hydraulic resistance. Making the selective region thinner can reduce transport resistance, but mechanical weakness, pinholes or poor adhesion may compromise the separation. An apparently small defect can carry a disproportionately large flow because a less resistant pathway competes with the intended selective pathway.</p>
+<p class="teaching-prose">Porous polymer membranes may be manufactured from materials including regenerated cellulose or polyethersulfone. Ceramic membranes are useful in some situations requiring mechanical strength or chemical resistance. Reverse osmosis membranes commonly use a dense selective polymer layer on a support. Material names do not alone establish suitability for an enzyme solution. A surface may adsorb protein because of hydrophobic interactions, electrostatic attraction or other molecular interactions. Compatibility also depends on the solvent, pH, temperature and whether repeated use changes the membrane.</p>
+<p class="teaching-prose">In dead-end filtration, most feed flow is directed towards the membrane and the retained species build up upstream. This arrangement is straightforward when the load of retained matter is small or when collecting a solid is desirable. As retained material accumulates, the resistance to flow can rise. In crossflow or tangential-flow filtration, feed travels largely parallel to the surface while permeate travels across it. The parallel stream transports some retained matter away from the surface, reducing accumulation relative to a comparable dead-end arrangement. It does not prevent all fouling and it requires circulation energy.</p>
+<p class="teaching-prose">Modules package a useful membrane area in a limited volume. Flat-sheet cassettes provide channels bounded by membranes and spacers. Hollow-fibre devices contain many narrow tubular membranes; feed can travel through their lumens or outside them, depending on design. Spiral-wound devices arrange sheets around a permeate collection tube. A tubular arrangement offers relatively open channels at the expense of packing density. In choosing among them, distinguish area per unit module volume from resistance to blockage and from the exposure of a fragile product to shear. A highly compact module may be poorly suited to a suspension containing large or adhesive solids.</p>
+<p class="teaching-prose">Flow geometry explains why there can be more than one pressure reading on the feed side. As fluid moves through a channel it loses mechanical energy through friction, so inlet pressure is normally higher than outlet pressure. The pressure difference across the membrane and the pressure drop along the channel are distinct quantities. The former drives permeation, whereas the latter reflects resistance to tangential flow. Both can affect observed performance but cannot be substituted for one another.</p><figure class="figure-panel"><div class="svg-scroll"><svg viewBox="0 0 560 230" role="img" aria-labelledby="fig-structure-title fig-structure-desc" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink);font:14px Arial;max-width:100%;height:auto"><title id="fig-structure-title">Dead-end and crossflow</title><desc id="fig-structure-desc">Dead-end feed approaches the barrier normally; crossflow moves parallel to it.</desc><g fill="currentColor"><path d='M120 20v70m0 35v55M365 50h150m-90 55v75' stroke='currentColor' stroke-width='3' fill='none'/><path d='M112 80l8 10 8-10m-16 90 8 10 8-10m377-128 10 8-10 8m-88 112 8 10 8-10' stroke='currentColor' fill='none' stroke-width='3'/><path d='M40 105h160m150 0h180' stroke='#259b78' stroke-width='7' stroke-dasharray='8 4'/><g fill='#d58b38'><circle cx='90' cy='90' r='7'/><circle cx='142' cy='92' r='7'/><circle cx='395' cy='83' r='7'/><circle cx='480' cy='83' r='7'/></g><text x='65' y='205'>Dead-end</text><text x='390' y='205'>Crossflow</text></g></svg></div><figcaption>Dead-end feed approaches the barrier normally; crossflow moves parallel to it.</figcaption></figure></section>
+<section id="classes"><h2>3. Pressure-driven membrane separation classes</h2><p class="teaching-prose">Microfiltration is the relatively coarse class of membrane filtration. Its principal role is the retention of suspended particles, cells or large aggregates while soluble species that are sufficiently small can pass. Consider a cell-free enzyme recovery problem in which the original broth contains debris and dissolved enzyme. If the enzyme passes a clarification membrane, the permeate contains the wanted product. The retentate contains much of the particle load. A further membrane of a different selectivity can then concentrate the enzyme from the clarified solution. This sequence illustrates that the same product may switch from the permeate in one operation to the retentate in the next.</p>
+<p class="teaching-prose">Ultrafiltration separates many macromolecules and colloidal species from solvent and smaller solutes. A common use is to retain proteins while water and salts cross the membrane. Although steric restriction is important, molecular shape, hydration, charge, aggregation and interactions with the pore wall can influence passage. Ultrafiltration is consequently not a perfect molecular balance that sorts every molecule into one of two nonoverlapping molecular mass classes. Its utility often lies in concentrating a class of macromolecules or exchanging their solution environment rather than obtaining a single pure protein from many similarly sized proteins.</p>
+<p class="teaching-prose">Nanofiltration occupies an intermediate selectivity region between many ultrafiltration and reverse osmosis applications. The selective layer discriminates among small dissolved molecules and ions through a combination of steric and electrostatic effects and transport within the material. Charged nanofiltration membranes frequently discriminate between salts containing monovalent and multivalent ions, but there is no universal rejection order independent of membrane charge, solution composition and ion pairing. Because charge balance must be maintained over macroscopic scales, the passage of one ion cannot generally be predicted without considering its counterions.</p>
+<p class="teaching-prose">Reverse osmosis is a pressure-driven process in which applied pressure permits net solvent transport against the osmotic pressure difference. A dense selective layer typically exhibits much greater water permeability than permeability to dissolved salts. A useful model for dense membranes describes dissolution of penetrants into the selective layer followed by diffusion through it. The reverse osmosis mechanism is therefore not adequately described as a kitchen sieve with extremely tiny circular holes. Real salt rejection is finite and varies with membrane and solution conditions.</p>
+<p class="teaching-prose">These four classes form a useful conceptual progression from suspended particles towards dissolved salts. Nevertheless, pore-size and pressure ranges quoted in textbooks are indicative rather than rigid boundaries. Nominal pore sizes from different measurement methods need not correspond exactly. The correct technology for an exam case is the one whose selectivity and driving force match the product and impurity attributes. If two soluble proteins are very similar in effective size, even a fine ultrafiltration membrane may offer little selectivity, and chromatography based on charge or specific affinity may be more appropriate.</p><div class="table-scroll"><table class="compare-table"><caption>Comparison of membrane processes</caption><thead><tr><th>Process</th><th>Typical discrimination</th><th>Example</th></tr></thead><tbody><tr><td>Microfiltration</td><td>Suspended particles</td><td>Clarification; dissolved product may pass</td></tr><tr><td>Ultrafiltration</td><td>Macromolecules, colloids</td><td>Protein concentration or buffer exchange</td></tr><tr><td>Nanofiltration</td><td>Small solutes; charge-sensitive separation</td><td>Partial salt or small organic fractionation</td></tr><tr><td>Reverse osmosis</td><td>Many dissolved salts</td><td>Solvent recovery and concentration</td></tr><tr><td>Dialysis</td><td>Diffusible small solutes</td><td>Equilibrium-based buffer exchange</td></tr></tbody></table></div></section>
+<section id="transport"><h2>4. Driving forces, flux, rejection and pressure</h2><p class="teaching-prose">A difference in chemical potential is the underlying thermodynamic cause of spontaneous molecular transport. In a pressure-driven liquid filtration operation, applying mechanical pressure on the feed side raises the tendency of solvent to move towards the permeate side. Dissolved species can oppose this movement through an osmotic pressure difference. In a dilute ideal solution the osmotic pressure can be approximated by π = iCRT, with i the van't Hoff factor, C molar concentration of solute, R the gas constant and T absolute temperature. If C is expressed in mol per cubic metre and R in joules per mole per kelvin, the product is in pascals. This approximation is not accurate for every concentrated electrolyte or protein solution.</p>
+<p class="teaching-prose">The transmembrane pressure, TMP, in a typical crossflow module is estimated as the arithmetic mean of inlet and outlet feed pressures minus permeate pressure, assuming a representative approximately uniform permeate pressure. If inlet and outlet are 2.0 and 1.2 bar gauge respectively and permeate pressure is 0.2 bar gauge, the approximate TMP is (2.0 + 1.2)/2 − 0.2 = 1.4 bar. The tangential pressure drop is 0.8 bar. Gauge pressures may be used here because all readings refer to the same atmospheric baseline and only differences enter the calculation. In a long module local TMP can vary with position.</p>
+<p class="teaching-prose">Volumetric permeate flux J is the permeate volume divided by membrane area and time. A steady flow rate Qp gives J = Qp/A. Bioprocess reports commonly express flux as litres per square metre per hour (LMH). One LMH equals 10⁻³ cubic metres divided by 3,600 seconds per square metre, or 2.778 × 10⁻⁷ metres per second. The SI dimension of volumetric flux is length per time. It is not the same as the feed velocity in a crossflow channel, because flux refers to transport normal to the membrane.</p>
+<p class="teaching-prose">Consider an illustrative cell-free solution producing 18 L of permeate in 30 minutes through 0.6 m² of active membrane area. The average volumetric flux is 18/(0.6 × 0.5) = 60 LMH. If the same flux were maintained by a second membrane with twice the active area, its permeate rate would double. That inference is conditional: changing the module may also change the flow distribution, concentration polarisation and pressure profiles. The measured average flux should not automatically be interpreted as the initial clean-water flux.</p>
+<p class="teaching-prose">The observed sieving coefficient of a solute is S = Cp/Cb, where Cp is the concentration in permeate and Cb is a specified representative bulk feed-side concentration. Observed rejection is R = 1 − S, or 100(1 − S) percent. If a protein concentration in the feed is 5 g/L and the simultaneously sampled permeate contains 0.1 g/L, S = 0.02 and rejection is 98%. The calculation does not mean that precisely 98% of the starting protein mass will be recovered at the end of a lengthy concentration operation. It compares concentrations at a given time; cumulative loss depends on the volume passing and how the concentrations evolve.</p>
+<p class="teaching-prose">A simplified hydraulic expression for a membrane with substantial osmotic opposition is J = Lp(ΔP − σΔπ), where Lp is hydraulic permeability and σ is a reflection coefficient. The ideal fully rejecting limit has σ = 1. For clean water Δπ is zero, so flux may initially be proportional to pressure. The expression assumes a suitable phenomenological linear response and a specified membrane state. It cannot predict unlimited linear growth in flux when a retained solute accumulates, a membrane compacts or a fouling layer develops. In reverse osmosis the solvent flux is often written A(ΔP − Δπ) when salt rejection is high and the local osmotic pressure difference is used.</p><figure class="figure-panel"><div class="svg-scroll"><svg viewBox="0 0 560 230" role="img" aria-labelledby="fig-transport-title fig-transport-desc" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink);font:14px Arial;max-width:100%;height:auto"><title id="fig-transport-title">Crossflow pressure profile</title><desc id="fig-transport-desc">Feed-side pressure declines along the channel, while permeate pressure is shown constant for illustration.</desc><g fill="currentColor"><path d='M55 20v165h470' stroke='currentColor' fill='none' stroke-width='2'/><path d='M60 38L510 100' stroke='#259b78' stroke-width='3' fill='none'/><path d='M60 155H510' stroke='#b7792b' stroke-width='3' stroke-dasharray='6 4'/><text x='70' y='28'>Feed inlet</text><text x='395' y='88'>Feed outlet</text><text x='300' y='145'>Permeate pressure</text><text x='240' y='207'>Channel position</text><text x='9' y='15'>P</text></g></svg></div><figcaption>Feed-side pressure declines along the channel, while permeate pressure is shown constant for illustration.</figcaption></figure></section>
+<section id="mwco"><h2>5. Molecular-weight cut-off and selectivity</h2><p class="teaching-prose">Molecular-weight cut-off, commonly abbreviated MWCO, is an operational rating for an ultrafiltration membrane. It is frequently associated with a stated high rejection such as 90% for a particular reference solute under specified test conditions. The exact criterion and reference solute depend on the membrane supplier and test method. A rating of 30 kDa does not mean that every molecule of 29 kDa passes freely and every molecule of 31 kDa is completely retained. There is a transition region rather than an infinitely sharp step.</p>
+<p class="teaching-prose">Molecular mass measures the amount of matter in a molecule; it does not uniquely specify its shape or hydrated dimensions. A compact globular protein and a flexible polymer of equal mass may encounter a membrane differently. A protein oligomer can behave as a larger species than its dissociated subunits. A charged molecule can experience attraction or repulsion from a charged surface, changing its effective partitioning and movement. Aggregation may apparently improve rejection while damaging the biological usefulness of the product. Thus a successful rejection measurement cannot replace an activity or structural integrity assay.</p>
+<p class="teaching-prose">A separation based on effective size is strongest when the product and relevant impurities are well separated in their transport characteristics. If a 60 kDa protein is to be separated from freely permeable buffer salts, a suitable ultrafiltration device may achieve the task because the differences are large. If the principal impurity is another folded protein of similar size, a size-selective membrane may retain both. Concentration increases the amounts of both proteins per unit liquid volume and may leave their purity ratio unchanged. An additional operation with a different selectivity is then needed.</p>
+<p class="teaching-prose">To establish useful selectivity experimentally, sample the feed and permeate at comparable times, use validated analytical methods, and include a mass balance. A low permeate concentration may reflect retention, but it may also reflect adsorption or degradation before measurement. Recovery in the retentate, membrane hold-up and any relevant losses must be considered to distinguish these alternatives. If enzyme activity falls despite good total protein recovery, the membrane experiment has not demonstrated successful recovery of active enzyme.</p><figure class="figure-panel"><div class="svg-scroll"><svg viewBox="0 0 560 230" role="img" aria-labelledby="fig-mwco-title fig-mwco-desc" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink);font:14px Arial;max-width:100%;height:auto"><title id="fig-mwco-title">A gradual sieving transition</title><desc id="fig-mwco-desc">Illustrative rejection rises with effective size; the curve is not a sharp cutoff.</desc><g fill="currentColor"><path d='M60 20v160h460' stroke='currentColor' fill='none' stroke-width='2'/><path d='M60 169C170 169 202 155 240 110S310 30 510 29' stroke='#259b78' stroke-width='4' fill='none'/><path d='M60 44H305V180' stroke='currentColor' stroke-dasharray='4 5' fill='none'/><text x='12' y='48'>90%</text><text x='10' y='15'>R</text><text x='265' y='204'>Effective size</text></g></svg></div><figcaption>Illustrative rejection rises with effective size; the curve is not a sharp cutoff.</figcaption></figure></section>
+<section id="dialysis"><h2>6. Dialysis and diafiltration</h2><p class="teaching-prose">Dialysis uses a chemical potential difference to exchange small molecules across a membrane. A protein solution enclosed by a membrane in a much larger volume of buffer can lose small freely diffusible solutes while retaining the macromolecule. Without a maintained concentration difference, the system approaches equilibrium rather than removing the solute completely. If water movement and binding are negligible, a solute initially present only in a sample of volume Vs and exchanged against a solute-free external bath of volume Vb reaches a common concentration C0Vs/(Vs + Vb). This follows directly from conservation of the total amount of solute.</p>
+<p class="teaching-prose">For a 100 mL sample dialysed against 900 mL of fresh buffer, the ideal equilibrium concentration of the initially confined freely diffusible impurity is one tenth of its initial value. Replacing the external bath with another identical fresh bath and allowing equilibration reduces it to one hundredth. The result assumes complete equilibration at each change, no binding, no volume change and no generation or destruction of the impurity. A nonpermeant protein can impose osmotic and electrostatic effects, and a real experiment may require additional observations to establish equilibrium.</p>
+<p class="teaching-prose">Diafiltration removes permeable components while adding replacement liquid. In constant-volume diafiltration the incoming fresh buffer volume equals the permeate volume, so the retentate volume V remains constant. The retained product can remain at approximately the same concentration, while salts or other permeable substances are washed out. Ultrafiltration used without buffer addition instead decreases volume. Both can occur in the same processing sequence, which is why the paired abbreviation UF/DF is common.</p>
+<p class="teaching-prose">Derive the ideal diafiltration relation by writing the mass of an impurity as VC, where C is its well-mixed retentate concentration. Over a small permeate volume dVp, the mass removed is SC dVp, if S is constant and the added buffer contains none of that impurity. Conservation gives V dC = −SC dVp. Divide by VC and integrate from initial concentration C0 to final C, and from zero permeate volume to Vp. The result is ln(C/C0) = −SVp/V, or C/C0 = exp(−SN), where N = Vp/V is the number of diavolumes.</p>
+<p class="teaching-prose">For a freely permeating solute with S = 1, three diavolumes leave exp(−3) ≈ 0.0498 of the original concentration. About 95.0% has been removed. Five diavolumes leave 0.00674, corresponding to about 99.33% removal. One diavolume does not remove all original buffer because each increment of new buffer mixes with liquid already in the vessel. An impurity with S = 0.5 remains at exp(−2.5) ≈ 8.21% after five diavolumes. Partial retention therefore changes the predicted clearance dramatically.</p>
+<p class="teaching-prose">The desired product may also exhibit nonzero sieving. For a protein with constant S = 0.01, five diavolumes give a remaining mass fraction exp(−0.05) ≈ 0.9512, even before other losses are included. The small leakage is multiplied by the wash volume. This illustrates the trade-off between impurity clearance and yield. Published UF/DF studies show that buffer composition and protein properties can alter sieving. Binding of an impurity to the retained product and Donnan partitioning of ions are additional reasons why an ideal exponential washout law must be tested rather than treated as universally valid.</p><figure class="figure-panel"><div class="svg-scroll"><svg viewBox="0 0 560 230" role="img" aria-labelledby="fig-dialysis-title fig-dialysis-desc" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink);font:14px Arial;max-width:100%;height:auto"><title id="fig-dialysis-title">Ideal constant-volume diafiltration</title><desc id="fig-dialysis-desc">The curve shows the exponential residual fraction for a freely permeating solute.</desc><g fill="currentColor"><path d='M55 20v160h470' stroke='currentColor' stroke-width='2' fill='none'/><polyline points='55,20 149,121 243,158 337,172 431,177 525,179' stroke='#259b78' fill='none' stroke-width='3'/><text x='15' y='25'>1.0</text><text x='20' y='180'>0</text><text x='53' y='199'>0</text><text x='240' y='199'>2</text><text x='520' y='199'>5</text><text x='220' y='217'>Diavolumes</text></g></svg></div><figcaption>The curve shows the exponential residual fraction for a freely permeating solute.</figcaption></figure></section>
+<section id="balance"><h2>7. Concentration balances and recovery</h2><p class="teaching-prose">For a single-pass membrane separator at steady state with negligible accumulation, Qf = Qr + Qp for an incompressible liquid. For a nonreacting solute, QfCf = QrCr + QpCp when adsorption and other losses are negligible. Multiplying volumetric flow in litres per hour by concentration in grams per litre produces a mass rate in grams per hour. This dimensional check makes it easier to identify errors caused by comparing concentrations alone.</p>
+<p class="teaching-prose">In an illustrative operation Qf is 100 L/h, Qp is 40 L/h and feed protein concentration is 2 g/L. The permeate concentration is 0.1 g/L. The feed supplies 200 g/h, while permeate removes 4 g/h. Retentate flow is 60 L/h and protein mass flow is 196 g/h, so Cr is 196/60 ≈ 3.27 g/L. Protein mass recovery in retentate is 98%, whereas the rejection calculated using the inlet concentration is 95%. The difference arises because recovery is a mass-flow ratio and rejection is a concentration ratio.</p>
+<p class="teaching-prose">In a recirculating batch concentration operation with perfect product retention and no other loss, C0V0 = CfVf. The volume concentration factor VCF is V0/Vf, so Cf = C0VCF. If 20 L of solution at 4 g/L is concentrated to 5 L, the ideal product concentration becomes 16 g/L. The mass remains 80 g. A fourfold increase in concentration is not automatically a fourfold increase in purity: a completely retained impurity is also concentrated fourfold.</p>
+<p class="teaching-prose">When solute sieving is not zero, the batch equation changes. Let V be the remaining volume and dV a negative change in that volume. The solute mass lost in permeate is −SC dV, so the change in the remaining solute mass is d(VC) = SC dV. Applying the product rule gives VdC = (S − 1)C dV. Assuming S is constant, integration yields C/C0 = (V0/V)^(1 − S). The product mass fraction remaining is (V/V0)^S = VCF^(−S). At S = 0 the ideal concentration relation is recovered; at S = 1 the solute concentration remains constant as solvent is withdrawn.</p>
+<p class="teaching-prose">Suppose a protein has S = 0.05 and is concentrated by a factor of four. Its mass fraction remaining due to sieving alone is 4^(−0.05) ≈ 0.9330, giving 93.3% recovery. If five subsequent diavolumes are applied at S = 0.01, total recovery from these two idealised steps is 0.9330 × exp(−0.05) ≈ 0.8875, or 88.7%. This multiplication is valid for sequential fractional recoveries, with no additional mass sources or losses. It demonstrates why evaluating the entire downstream sequence is more informative than citing the rejection of an isolated membrane.</p></section>
+<section id="fouling"><h2>8. Concentration polarisation, fouling and resistance</h2><p class="teaching-prose">A rejected species carried by flowing solvent approaches the membrane surface. Because it cannot cross as easily as water, its concentration near the surface rises. Diffusion carries some of the accumulated species back towards the bulk solution. The resulting concentration gradient is called concentration polarisation. It develops without requiring irreversible deposition. The surface concentration can exceed the bulk concentration enough to increase local osmotic pressure, change protein interactions or initiate aggregation.</p>
+<p class="teaching-prose">A simple steady film model expresses the competition between convection towards the membrane and diffusion away from it. For constant diffusivity, a uniform mass-transfer coefficient k and an impermeable retained solute, integration yields Cm/Cb = exp(J/k), where Cm is surface concentration and Cb is bulk concentration. The dimensions of J and k must match. At J/k = 0.7 the predicted surface concentration is approximately twice the bulk value. A higher k at the same J reduces the gradient. The model is illustrative, not a universal prediction for complex solutions with concentration-dependent viscosity, adsorption or a changing boundary layer.</p>
+<p class="teaching-prose">When the local concentration becomes sufficiently high, an accumulated layer can impose an additional transport resistance or create a nearly limiting flux. Raising the applied pressure may then increase the surface concentration more than it increases the permeate rate. A pressure-versus-flux curve can rise almost linearly at first and then bend towards a plateau. A plateau is compatible with mass-transfer limitation but is not uniquely diagnostic. Membrane compaction, changing osmotic pressure and fouling may produce similar trends. Comparing conditions and measuring permeability after removing the solution helps identify the cause.</p>
+<p class="teaching-prose">Fouling refers to material accumulating on or within a membrane and impairing transport. Adsorbed protein may narrow pores; suspended material may obstruct pore entrances; a surface cake may add resistance. Inorganic scaling results from deposition of poorly soluble salts. These effects can coexist, and some are reversible by suitable rinsing or cleaning while others are difficult to remove. Concentration polarisation differs from deposited material because it describes a concentration field in the liquid. It can contribute to fouling but does not prove that fouling has occurred.</p>
+<p class="teaching-prose">A hydraulic resistance model writes J = ΔP/[μ(Rm + Rf)] when osmotic opposition is negligible, where μ is viscosity, Rm clean membrane resistance and Rf an added fouling resistance, in inverse metres. If a clean membrane gives 100 LMH at a fixed pressure and viscosity but the fouled membrane gives 50 LMH under those same clean-water test conditions, total resistance has doubled. Under these assumptions Rf equals Rm. This inference is not justified when comparing two process solutions with different viscosity or osmotic pressure.</p>
+<p class="teaching-prose">An informative teaching experiment compares clean-water flux before exposure, flux with a benign protein solution, and clean-water flux after a standardised rinse. A decrease during solution exposure followed by full restoration suggests that the observed decrease was reversible under the test conditions; it does not distinguish every possible reversible fouling mechanism from polarisation. A persistent decline after the rinse indicates an additional lasting change, which might include fouling or compaction. A control membrane exposed to the same pressure with water alone helps test the compaction alternative. Repeating the experiment with a different protein concentration or surface chemistry then tests whether the change depends on the solute.</p><figure class="figure-panel"><div class="svg-scroll"><svg viewBox="0 0 560 230" role="img" aria-labelledby="fig-fouling-title fig-fouling-desc" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink);font:14px Arial;max-width:100%;height:auto"><title id="fig-fouling-title">Concentration polarisation</title><desc id="fig-fouling-desc">Surface concentration exceeds bulk concentration near a rejecting membrane.</desc><g fill="currentColor"><path d='M55 20v160h450' stroke='currentColor' stroke-width='2' fill='none'/><path d='M60 150C280 150 390 145 480 30' stroke='#259b78' fill='none' stroke-width='3'/><path d='M485 15v165' stroke='#b7792b' stroke-width='6' stroke-dasharray='8 4'/><text x='80' y='142'>Bulk concentration</text><text x='310' y='25'>Surface concentration</text><text x='140' y='205'>Distance towards membrane</text></g></svg></div><figcaption>Surface concentration exceeds bulk concentration near a rejecting membrane.</figcaption></figure></section>
+<section id="compatibility"><h2>9. Selecting membranes and protecting biological products</h2><p class="teaching-prose">Purification is successful only when it achieves the intended quality at an acceptable recovery. A protein preparation may be damaged by an unsuitable pH, solvent, high local concentration, adsorption, aggregation or mechanical stresses associated with handling. Selection must therefore consider protein activity or conformation as well as mass balance. A small measured protein loss can be important for an expensive product, and a high apparent mass recovery may hide loss of activity.</p>
+<p class="teaching-prose">A benign enzyme preparation that requires removal of residual particulate material, concentration and salt exchange can be considered as a series of distinct problems. A clarification membrane can allow the soluble enzyme to pass while retaining debris. An ultrafiltration membrane can retain enzyme and pass small solutes. Constant-volume diafiltration can then exchange the solution environment. If two retained proteins remain together, a chromatographic separation may be needed. The sequence demonstrates why no membrane class is universally best and why each operation must be evaluated by its own product stream and impurity targets.</p>
+<p class="teaching-prose">In scale-up, membrane area is not the only variable. A larger installation can distribute flow unevenly, alter pressure drop along channels and change the residence time of product. The measured flux of a small module cannot be transferred uncritically to a different geometry. Process measurements such as permeate volume, feed and permeate concentration, pressure and product activity allow the learner to distinguish a hydraulic bottleneck from a selectivity problem. The design goal is a balanced process rather than maximum pressure or maximum instantaneous flux.</p>
+<p class="teaching-prose">Milk protein concentration provides a nonhazardous example of how membrane selectivity and conservation can predict product composition. Published work on negatively charged ultrafiltration membranes has examined the relationship between sieving and the processing volumes chosen for concentration and diafiltration. A useful interpretation is that measured transport parameters can be combined with a mass balance to predict composition, provided their constancy and the mixing assumptions are justified. The model should be compared with actual measurements rather than extrapolated blindly to a different protein or membrane.</p></section><section id="traps"><h2>Misconceptions and examination traps</h2><ol><li><strong>MWCO is an absolute threshold.</strong> It is a test-dependent rating; the transition in rejection is gradual.</li><li><strong>Rejection equals recovery.</strong> Rejection compares concentrations; recovery accounts for total collected mass.</li><li><strong>A higher pressure always increases flux proportionally.</strong> Polarisation, fouling and osmotic pressure can limit the increase.</li><li><strong>The retentate is always the product.</strong> Clarification of a soluble product may require collecting permeate.</li><li><strong>Dialysis and diafiltration are identical.</strong> Dialysis mainly uses diffusive exchange; diafiltration uses permeation with liquid replacement.</li><li><strong>One diavolume removes all freely permeating impurity.</strong> A well-mixed constant-volume system retains e⁻¹, about 36.8%.</li><li><strong>Crossflow eliminates fouling.</strong> It can reduce accumulation but adsorption or deposition can persist.</li><li><strong>Concentration improves purity automatically.</strong> Completely co-retained contaminants concentrate along with the product.</li><li><strong>Feed pressure drop is TMP.</strong> Pressure drop is along the channel; TMP is across the barrier.</li><li><strong>A falling flux proves irreversible fouling.</strong> Osmotic effects, polarisation, reversible deposition and compaction are competing explanations.</li><li><strong>A membrane rejects all molecules larger than its nominal rating.</strong> Shape, surface interactions and pore distributions influence transport.</li><li><strong>Reverse osmosis works without energy input.</strong> An applied pressure difference drives solvent against osmotic opposition.</li><li><strong>Protein mass recovery proves functional recovery.</strong> Biological activity can decline without a corresponding mass loss.</li><li><strong>Nanofiltration rejection depends only on molecular size.</strong> Electrostatic interactions and ion composition can contribute substantially.</li><li><strong>A constant permeate concentration proves no protein loss.</strong> Permeate volume must also be included in the mass balance.</li></ol></section><section id="practice"><h2>Original examination practice</h2><h3>Part B-level</h3><div class="keybox" data-question="B"><p><strong>1. Which stream has crossed the selective membrane?</strong></p><ol type="A"><li>Feed</li><li>Permeate</li><li>Retentate</li><li>Recycle</li></ol><p><strong>Answer: B.</strong> Permeate crosses the membrane; retentate remains on the feed side. Recycle refers to a routing choice.</p></div><div class="keybox" data-question="B"><p><strong>2. Which technique is generally appropriate for retaining dissolved protein while removing solvent and small salts?</strong></p><ol type="A"><li>Sedimentation</li><li>Microfiltration alone</li><li>Ultrafiltration</li><li>Drying</li></ol><p><strong>Answer: C.</strong> UF can retain macromolecules while permeable small solutes accompany solvent.</p></div><div class="keybox" data-question="B"><p><strong>3. Which quantity is expressed in LMH?</strong></p><ol type="A"><li>Rejection</li><li>Osmotic pressure</li><li>Membrane area</li><li>Volumetric permeate flux</li></ol><p><strong>Answer: D.</strong> LMH denotes litres per square metre per hour, the volume transported per area per time.</p></div><div class="keybox" data-question="B"><p><strong>4. Which property is an operational membrane rating rather than an exact pore diameter?</strong></p><ol type="A"><li>MWCO</li><li>Temperature</li><li>Gauge pressure</li><li>Feed volume</li></ol><p><strong>Answer: A.</strong> MWCO describes rejection of a reference solute under test conditions.</p></div><div class="keybox" data-question="B"><p><strong>5. In conventional dialysis, the principal driving force for small-solute exchange is</strong></p><ol type="A"><li>ATP hydrolysis</li><li>Chemical potential difference</li><li>Centrifugal force</li><li>Electric current</li></ol><p><strong>Answer: B.</strong> Small solutes diffuse down their chemical potential difference until equilibrium under the ideal conditions.</p></div><div class="keybox" data-question="B"><p><strong>6. Which observation directly estimates observed sieving?</strong></p><ol type="A"><li>Cp/Cb</li><li>Qf/Qp</li><li>A/Qp</li><li>ΔP/μ</li></ol><p><strong>Answer: A.</strong> The ratio of permeate to representative bulk concentration measures observed passage.</p></div><div class="keybox" data-question="B"><p><strong>7. What does crossflow mainly achieve compared with dead-end geometry?</strong></p><ol type="A"><li>Guaranteed elimination of adsorption</li><li>No pressure requirement</li><li>Transport of some retained material along the membrane</li><li>Complete rejection of ions</li></ol><p><strong>Answer: C.</strong> Tangential movement can reduce accumulation; selectivity and fouling remain separate issues.</p></div><div class="keybox" data-question="B"><p><strong>8. For fully retained protein during ideal volume reduction, which quantity remains constant?</strong></p><ol type="A"><li>Concentration</li><li>Retentate volume</li><li>Permeate rate</li><li>Protein mass</li></ol><p><strong>Answer: D.</strong> The amount of retained protein is conserved, so concentration increases as volume falls.</p></div><h3>Part C-level</h3><div class="keybox" data-question="C"><p><strong>1. A 0.5 m² membrane produces 12 L permeate in 30 min. What is its average flux?</strong></p><ol type="A"><li>12 LMH</li><li>24 LMH</li><li>48 LMH</li><li>72 LMH</li></ol><p><strong>Answer: C.</strong> Time is 0.5 h. J = 12/(0.5 × 0.5) = 48 LMH.</p></div><div class="keybox" data-question="C"><p><strong>2. Inlet, outlet and permeate pressures are 2.4, 1.6 and 0.5 bar gauge. Estimate TMP.</strong></p><ol type="A"><li>0.8 bar</li><li>1.5 bar</li><li>2.0 bar</li><li>3.5 bar</li></ol><p><strong>Answer: B.</strong> Mean feed pressure is 2.0 bar; subtract 0.5 bar. The 0.8 bar alternative is the feed-channel drop.</p></div><div class="keybox" data-question="C"><p><strong>3. Feed contains 8 g/L protein; permeate contains 0.4 g/L. What is observed rejection?</strong></p><ol type="A"><li>5%</li><li>20%</li><li>80%</li><li>95%</li></ol><p><strong>Answer: D.</strong> S = 0.4/8 = 0.05. R = 1 − 0.05 = 0.95.</p></div><div class="keybox" data-question="C"><p><strong>4. A constant-volume wash uses four diavolumes for an impurity with S=0.5. What fraction remains?</strong></p><ol type="A"><li>0.1353</li><li>0.0183</li><li>0.5</li><li>0</li></ol><p><strong>Answer: A.</strong> C/C0 = exp(−0.5 × 4) = exp(−2) ≈ 0.1353. Perfect passage would instead give exp(−4).</p></div><div class="keybox" data-question="C"><p><strong>5. A 10 L protein solution at 3 g/L is reduced to 2 L with complete retention. Final concentration?</strong></p><ol type="A"><li>6 g/L</li><li>15 g/L</li><li>30 g/L</li><li>1.5 g/L</li></ol><p><strong>Answer: B.</strong> Initial mass is 30 g; division by 2 L yields 15 g/L.</p></div><div class="keybox" data-question="C"><p><strong>6. A module receives 50 L/h at 4 g/L; permeate is 20 L/h at 0.5 g/L. Retentate product recovery?</strong></p><ol type="A"><li>60%</li><li>87.5%</li><li>95%</li><li>100%</li></ol><p><strong>Answer: C.</strong> Feed carries 200 g/h, permeate 10 g/h. Retentate carries 190 g/h, or 95%.</p></div><div class="keybox" data-question="C"><p><strong>7. Clean-water flux at identical pressure and viscosity changes from 80 to 40 LMH after protein exposure and rinse. Assuming no compaction, what is added resistance?</strong></p><ol type="A"><li>Half Rm</li><li>Equal to Rm</li><li>Twice Rm</li><li>Zero</li></ol><p><strong>Answer: B.</strong> Halving flux doubles total resistance, so the additional resistance equals the original membrane resistance.</p></div><div class="keybox" data-question="C"><p><strong>8. A protein has S=0.02 during five ideal constant-volume diavolumes. Approximate mass recovery from sieving alone?</strong></p><ol type="A"><li>99.9%</li><li>98%</li><li>90.5%</li><li>60.7%</li></ol><p><strong>Answer: C.</strong> exp(−0.02 × 5) = exp(−0.1) ≈ 0.9048. The instantaneous 98% rejection is not cumulative recovery.</p></div></section><section id="revision"><h2>Revision and active recall</h2><p>Choose the membrane using product location, effective size, charge and compatibility. Track both concentration and mass recovery. Distinguish pressure, osmotic opposition, flux, rejection, and resistance. Use conservation to derive concentration and diafiltration balances rather than memorising isolated formulas.</p><h3>Active recall</h3><ol><li>Draw the three streams of a crossflow module.</li><li>Explain the distinction between TMP and axial pressure drop.</li><li>Convert 1 LMH into SI flux units.</li><li>Calculate rejection from paired concentrations.</li><li>Explain why MWCO is not a sharp boundary.</li><li>Derive a perfectly retained solute concentration balance.</li><li>Derive the constant-volume diafiltration washout law.</li><li>Predict residual impurity at three diavolumes.</li><li>Distinguish reversible polarisation from persistent fouling.</li><li>Explain why protein activity is a separate recovery measurement.</li></ol><h3>Mastery checklist</h3><ul><li>Compare MF, UF, NF, RO and dialysis.</li><li>Calculate TMP, flux, rejection and product mass recovery.</li><li>Derive ideal batch concentration and constant-volume diafiltration equations.</li><li>Interpret competing causes of flux decline.</li><li>Connect membrane separation with precipitation and chromatography.</li></ul></section><section id="references"><h2>References</h2><ol><li><a href="https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf">Official revised CSIR–UGC–DBT syllabus, Unit 12.F</a></li><li><a href="https://publications.iupac.org/pac/68/7/1479/index.html">IUPAC Recommendations (1996): Terminology for membranes and membrane processes</a></li><li><a href="https://www.sciencedirect.com/science/article/pii/S2214714422007383">A review of membrane fouling by proteins in ultrafiltration and microfiltration</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11659806/">Buffer effects on protein sieving losses in ultrafiltration and their relationship to biophysical properties</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6165199/">Milk Protein Concentration Using Negatively Charged Ultrafiltration Membranes</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/33289341/">A mechanistic model to account for the Donnan and volume exclusion effects in ultrafiltration/diafiltration process of protein formulations</a></li></ol></section>
+</div>
+</article>
+        <nav class="node-navigation" aria-label="Curriculum navigation" id="chapter-navigation"><a href="./">← Unit 12 curriculum</a></nav>
+      </div>
+    </div>
+    <footer class="site-footer">Life Science Academy · Biochemical Engineering and Industrial Biotechnology</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged scientific diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      // Resolve adjacent chapters from published curriculum links, including later publications.
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");const nav=byId("chapter-navigation");for(const [code,id,label] of [["12.F.02","previous-node","← "],["12.F.04","next-node",""]]){const entry=Array.from(menu.querySelectorAll(".topic-code")).find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.addEventListener("click",()=>location.href=href);if(Array.from(nav.querySelectorAll("a")).some(a=>a.getAttribute("href")===href))continue;const a=document.createElement("a");a.href=href;a.textContent=label+code+" "+link.textContent+(id==="next-node"?" →":"");nav.append(a)}}).catch(()=>{});
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog");
+      document.querySelectorAll(".figure-panel svg").forEach(figure=>{const button=document.createElement("button");button.type="button";button.className="tool-btn";button.textContent="Enlarge diagram";figure.parentNode.append(button);button.addEventListener("click",()=>{if(typeof dialog.showModal!=="function")return;const clone=figure.cloneNode(true);clone.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);clone.querySelectorAll("*").forEach(el=>{for(const attr of Array.from(el.attributes)){if(/url\(#/.test(attr.value))el.setAttribute(attr.name,attr.value.replace(/url\(#([^)]*)\)/g,"url(#zoom-$1)"));if((attr.name==="href"||attr.name==="xlink:href")&&attr.value.startsWith("#"))el.setAttribute(attr.name,"#zoom-"+attr.value.slice(1));}});const refs=clone.getAttribute("aria-labelledby");if(refs)clone.setAttribute("aria-labelledby",refs.split(" ").map(id=>"zoom-"+id).join(" "));byId("zoom-art").replaceChildren(clone);dialog.showModal();});});
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

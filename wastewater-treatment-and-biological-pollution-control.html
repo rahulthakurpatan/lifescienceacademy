@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f6">
+  <meta name="description" content="Study wastewater characteristics, biochemical and chemical oxygen demand, treatment stages, activated sludge, biofilms, anaerobic conversion and biological nutrient removal.">
+  <meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/wastewater-treatment-and-biological-pollution-control.html">
+  <title>Wastewater Treatment and Biological Pollution Control | CSIR-NET Life Sciences | Life Science Academy</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+.source-note{font-size:.78em;color:var(--muted)} .figure-panel svg{width:100%;max-width:700px} .article-content details ol{margin:0.65em 0 0.8em;padding-inline-start:1.6em} .article-content details summary{cursor:pointer} .practice-question{margin:1.5em 0;padding-bottom:1em;border-bottom:1px solid var(--border)}.practice-question h3{font-size:1.03em;margin:0 0 .5em}.practice-question ol{padding-inline-start:1.8em}.practice-question details{margin:.7em 0} .question-block{padding:16px 0;border-bottom:1px solid var(--border)}.question-block h3{font-size:1rem}.question-block details,.article-content details{margin:.7rem 0;padding:.6rem .8rem;background:var(--panel);border:1px solid var(--border);border-radius:8px}.article-content summary{cursor:pointer;font-weight:700}.section-sources{color:var(--muted);font-size:.85em}.table-scroll{overflow-x:auto}.table-scroll table{width:100%;border-collapse:collapse}.table-scroll th,.table-scroll td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}.table-scroll th{background:var(--panel)}.figure-panel,.zoom-art{--reg-green:#116746;--reg-orange:#a45316;--reg-blue:#315f9b}body[data-theme="dark"] .figure-panel,body[data-theme="dark"] .zoom-art{--reg-green:#8be5bb;--reg-orange:#ffc388;--reg-blue:#aec7ff}.figure-panel svg,.zoom-art svg{color:var(--ink)}
+.article-content .question{padding:1em 1.1em;margin:1.2em 0;border:1px solid var(--border);border-radius:12px;background:var(--panel)} .article-content .question h3{margin:0 0 .5em}.article-content .question details{margin-top:.8em}.article-content figure{margin:1.5em 0;padding:1em;border:1px solid var(--border);border-radius:14px;background:var(--panel)}.article-content figure svg{display:block;margin:auto;width:100%;height:auto}.article-content figcaption{font-size:.88em;color:var(--muted);margin-top:.7em}.table-scroll{max-width:100%;overflow-x:auto}.table-scroll table{width:100%;border-collapse:collapse}.table-scroll td,.table-scroll th{padding:.55em;border:1px solid var(--border);text-align:left}.table-scroll caption{font-weight:700;text-align:left;margin:.5em 0}.diagram-zoom{display:block;margin:.5em auto}  .practice-question,.misconception{border-top:1px solid var(--border);padding:1rem 0}.practice-question h4{font-size:1rem;margin:.4rem 0}.practice-question details{padding:.65rem}.figure-panel svg text{font-family:system-ui,sans-serif}.figure-panel svg{width:100%;height:auto;max-height:520px}.figure-panel .diagram-zoom{margin-top:.5rem}.table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px} .article-content .scientific-figure{margin:1.5em 0;padding:.75em;background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.article-content .scientific-figure svg{display:block;max-width:100%;height:auto}
+.article-content .scientific-figure figcaption{font-size:.84em;line-height:1.55;color:var(--muted)}
+.article-content .table-wrap{max-width:100%;overflow-x:auto;margin:1.3em 0}
+.article-content .table-wrap table{width:100%;border-collapse:collapse;min-width:440px}
+.article-content .table-wrap caption{text-align:left;font-weight:700;padding:.5em}
+.article-content .table-wrap th,.article-content .table-wrap td{text-align:left;vertical-align:top;padding:.55em;border:1px solid var(--border)}
+.article-content .table-wrap th{background:var(--panel)}
+.article-content .question-list>li{padding-left:.2em}
+.article-content .misconceptions li,.article-content .active-recall li{margin:.7em 0}
+</style>
+</head>
+<body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>›</span><span>Study Notes</span><span>›</span><span>Unit 13</span><span>›</span><span>Sub-unit 13.F</span><span>›</span><strong>Node 13.F.01</strong></nav>
+    <div class="overview"><div class="meta-row"><span class="pill">Node 13.F.01</span><span>Unit 13 · CSIR-NET &amp; SET Life Sciences</span></div><h1>Wastewater Treatment and Biological Pollution Control</h1><p class="subtitle">Study wastewater characteristics, biochemical and chemical oxygen demand, treatment stages, activated sludge, biofilms, anaerobic conversion and biological nutrient removal.</p></div>
+    <div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous curriculum node">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next curriculum node">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <div class="toc-list"><a href="#foundations">Why wastewater requires treatment</a><a href="#characteristics">Wastewater characteristics and sampling</a><a href="#oxygen-demand">Dissolved oxygen, BOD and COD</a><a href="#stages">Treatment stages and material balances</a><a href="#activated-sludge">Activated sludge and suspended-growth ecology</a><a href="#biofilms">Trickling filters and attached growth</a><a href="#anaerobic">Anaerobic conversion and sludge treatment</a><a href="#nutrients">Biological nitrogen and phosphorus removal</a><a href="#assessment">Effluent assessment and experimental reasoning</a><a href="#practice">Original examination practice</a><a href="#misconceptions">Misconceptions and examination traps</a><a href="#revision">Revision and active recall</a><a href="#references">References</a></div><p class="toc-hint">Jump directly to a section.</p></aside><div class="note-wrap"><article class="reading-paper" aria-label="Wastewater Treatment and Biological Pollution Control study notes"><div class="article-content" id="article">
+<section id="foundations"><h2>Why wastewater requires treatment</h2><p class="teaching-prose">A river receives water that has passed through homes, institutions and industries. Some of the substances entering it are recognisable particles, but much of the burden is invisible: soluble organic molecules, ammonium, phosphate, dissolved salts and microorganisms. The river has its own mechanisms for transformation and dilution, yet those mechanisms have a finite capacity. A discharge can impose a demand on the receiving water faster than natural replenishment and biological processes can accommodate it. Wastewater treatment transfers these transformations to controlled systems where matter can be separated, converted and monitored before release or appropriate reuse.</p>
+<p class="teaching-prose">The word wastewater identifies water whose composition has changed through human use. Sewage is predominantly domestic wastewater, often combined with other flows in a sewer network. Industrial effluents vary enormously with the processes that produced them. A readily biodegradable food-processing effluent and a saline inorganic process stream might have the same volume but demand very different treatment strategies. Municipal treatment therefore cannot be understood as a universal sequence that makes every possible contaminant disappear. Its effectiveness is specific to the characteristics of the feed, the mechanisms provided and the required quality of the final water.</p>
+<p class="teaching-prose">A useful starting principle is conservation of matter. If a plant removes suspended organic matter by sedimentation, the material has not ceased to exist; it has moved into sludge. If microorganisms oxidise that matter, much of its carbon can leave as carbon dioxide, while some becomes cellular material. Nitrogen may be transformed into dissolved nitrate, incorporated into biomass or released as nitrogen gas. Phosphorus does not have a corresponding ordinary gaseous removal pathway in municipal biological treatment. It must generally be transferred into solids or another recoverable stream. Following the fate of elements prevents the common mistake of equating a fall in one measurement with complete destruction of a contaminant.</p>
+<p class="teaching-prose">Microbial physiology provides the central explanatory framework. Organic carbon can supply electrons and carbon skeletons, whereas an electron acceptor permits energy conservation through respiration. Oxygen is an important acceptor, but certain organisms respire using nitrate when oxygen is absent. Fermentation balances oxidation and reduction within organic substrates, and methanogenic archaea participate in anaerobic conversion of intermediates to methane. The engineer arranges physical environments in which different communities carry out these functions. The biological problem is therefore to connect the availability of substrate and electron acceptors with the persistence of the organisms responsible for the desired reactions.</p>
+<p class="teaching-prose">A discharge must ultimately be assessed in relation to the receiving environment. Oxygen-consuming compounds can produce hypoxia downstream; nitrogen and phosphorus can stimulate excessive primary production; pathogens can pose health risks even where the water is transparent. Some toxic compounds harm organisms independently of oxygen depletion. No single measurement represents all of these mechanisms. A good treatment assessment starts by asking which hazard is being reduced, what measurement represents that hazard and where the removed material has gone.</p></section>
+<section id="characteristics"><h2>Wastewater characteristics and sampling</h2><p class="teaching-prose">Wastewater contains a distribution of particle sizes rather than a sharp boundary between solids and dissolved substances. Large debris may be intercepted by screens. Dense mineral particles can settle rapidly, whereas many small organic particles remain suspended. Colloids are particularly persistent because their small size and surface interactions hinder rapid gravitational separation. Truly dissolved ions and organic molecules are not removed merely by allowing the water to stand. These physical distinctions explain why a plant needs several complementary stages.</p>
+<p class="teaching-prose">Total suspended solids, or TSS, is an operational measurement of the solids retained by a specified filtration procedure and quantified by mass. Total dissolved solids represents material passing the relevant separation and remaining after evaporation under specified conditions. The distinction depends on the analytical method, so it must not be treated as a precise molecular classification. Volatile suspended solids, or VSS, represent the mass lost on ignition under the prescribed method. VSS is often a useful approximation to organic solids, but it includes dead organic material and is not a direct count of living microorganisms. Mineral transformations and residual material further complicate the interpretation.</p>
+<p class="teaching-prose">Organic constituents range from small readily assimilated molecules to proteins, fats, polysaccharides and slowly degraded particulate matter. Extracellular enzymes may hydrolyse macromolecules before the products can be transported across microbial membranes. Consequently two samples with equal total organic burden may exhibit different rates of biological oxygen consumption. A high proportion of slowly hydrolysable particles can produce delayed demand even if simple sugars disappear rapidly. Inorganic constituents also matter. Salts affect osmotic conditions, alkalinity governs resistance to acidification, and some dissolved metals can inhibit organisms without making a large contribution to organic oxygen demand.</p>
+<p class="teaching-prose">Water quality also varies through time. A sample taken during a short discharge pulse may not represent the day's average loading. A grab sample describes one moment and may be indispensable for properties that change rapidly, whereas a composite sample combines aliquots over a defined period. If flow varies, equal-time aliquots represent temporal average concentration, not necessarily flow-weighted average concentration. The concentration that corresponds to the total daily mass divided by the daily volume is the flow-weighted average. This distinction becomes especially important during rain, when infiltration into the sewer may dilute concentrations while increasing the volume processed.</p>
+<p class="teaching-prose">Suppose a hypothetical stream carries 100 cubic metres in the first period at 300 milligrams per litre of an indicator and 300 cubic metres in the second at 100 milligrams per litre. The first period carries 30 kilograms and the second also carries 30 kilograms. The arithmetic mean concentration of 200 milligrams per litre overestimates the actual volume-weighted concentration, which is 60 kilograms divided by 400 cubic metres, or 150 milligrams per litre. This example illustrates that concentration, volume and time must all be retained when evaluating a plant's performance.</p></section>
+<section id="oxygen-demand"><h2>Dissolved oxygen, BOD and COD</h2><p class="teaching-prose">Dissolved oxygen is oxygen already present in the aqueous phase. Biochemical oxygen demand, abbreviated BOD, represents the oxygen consumed by biological processes during a specified test. The two quantities describe different properties: present availability and potential consumption. A sample with high dissolved oxygen at collection can still exert substantial oxygen demand. Once discharged to a stream, microbial consumption may exceed replenishment by atmospheric reaeration and photosynthesis.</p>
+<p class="teaching-prose">The conventional five-day BOD test reports oxygen consumption during a standard incubation period, commonly at 20 degrees Celsius. A sufficiently dilute sample is assessed through the change in dissolved oxygen between initial and final measurements, with appropriate corrections for oxygen uptake in the dilution water or inoculum. The test must retain sufficient measurable oxygen for valid interpretation; complete exhaustion makes the true demand indeterminate rather than demonstrating that it equals the oxygen initially present. Darkness avoids oxygen production by photosynthetic organisms. Actual analytical procedures require validated methods and appropriate laboratory oversight.</p>
+<p class="teaching-prose">Consider a simplified illustrative test in which the fraction of wastewater in a diluted sample is 0.025. The initial oxygen concentration is 8.7 milligrams per litre and the final value is 3.7 milligrams per litre. If the blank and seed corrections are negligible, the observed demand in the diluted mixture is 5.0 milligrams per litre. Dividing by 0.025 gives 200 milligrams of oxygen per litre of original wastewater. The dilution factor restores the demand to the original sample-volume basis. The example is not sufficient by itself to determine whether a particular regulatory testing procedure has been met.</p>
+<p class="teaching-prose">Chemical oxygen demand, or COD, expresses the oxygen equivalent of material oxidised by a defined chemical assay. It does not require the same microbial conversion as BOD and can include constituents that are poorly biodegradable during the BOD test interval. Certain inorganic reducing substances contribute to COD, while analytical interferences and compounds resistant to the method affect the result. A difference between COD and BOD therefore cannot be identified precisely with the mass of nonbiodegradable organic carbon. The quantities are oxygen-equivalent measures rather than direct carbon measurements.</p>
+<p class="teaching-prose">When comparing BOD and COD, always retain the assay conditions. A relatively high BOD-to-COD ratio often indicates appreciable biodegradable material, but the ratio can fall because of toxicity to the test organisms, slow hydrolysis, the duration of the test or chemical contributions to COD. Nitrification may increase measured biochemical oxygen consumption if it occurs during the assay; carbonaceous BOD is measured with nitrogenous oxygen demand suppressed by the specified method. A low ratio is evidence warranting investigation, not proof of a particular pollutant.</p>
+<p class="teaching-prose">The first-order oxygen demand model introduces the remaining biodegradable demand L at time t. Under the simplifying assumption of a constant positive rate coefficient k, the differential equation is dL/dt = −kL. Integration gives L(t) = L₀ exp(−kt), and the exerted demand is L₀[1 − exp(−kt)]. The units of k are reciprocal time. If t is in days, k must be expressed per day. Some textbooks use base-ten coefficients; these must be converted before insertion into the natural exponential expression. The model assumes a single effective biodegradable pool and does not faithfully represent all real samples.</p>
+<p class="teaching-prose">For an illustrative ultimate demand of 300 milligrams per litre and k = 0.20 per day, the five-day exerted demand is 300[1 − exp(−1)], or approximately 190 milligrams per litre. It is incorrect to identify the remaining demand, approximately 110 milligrams per litre, with the oxygen already consumed. The two values add to the assumed ultimate demand. Real samples may contain multiple substrate pools, inhibitory substances or a separate nitrogenous demand, so the fitted coefficient should be regarded as an effective description rather than an invariant property of organic matter.</p></section>
+<section id="stages"><h2>Treatment stages and material balances</h2><p class="teaching-prose">Preliminary treatment protects subsequent units. Screens intercept coarse objects that might obstruct equipment, and grit removal preferentially separates dense particles that could abrade pumps or accumulate in tanks. These processes are fundamentally physical; they do not oxidise the dissolved organic molecules responsible for much of the biodegradable load. Primary clarification then permits settleable solids to accumulate as primary sludge while floating material may be separated from the surface. The clarified water still carries dissolved and fine particulate constituents.</p>
+<p class="teaching-prose">Secondary treatment uses biological transformations to reduce biodegradable pollution. Organisms convert substrate into products of metabolism and biomass. However, the production of cells creates a second separation problem: if the organisms are released along with the water, they contribute suspended solids and may exert oxygen demand in the receiving environment. The secondary clarifier in a conventional suspended-growth system is therefore part of the treatment mechanism rather than an optional cosmetic addition. A clear secondary effluent depends on both biological conversion and effective retention of biological solids.</p>
+<p class="teaching-prose">Tertiary or advanced treatment encompasses additional processes selected for the effluent objective. Filtration can reduce remaining particulate matter. Biological or chemical processes may target nutrients, and specialised separation processes can address particular dissolved contaminants. Disinfection is intended to reduce the risk from infectious microorganisms; it does not substitute for organic matter or nutrient removal. Its effectiveness depends in part on the preceding treatment because particles can shield microorganisms and substances in water may interfere with particular disinfection mechanisms. The categories of primary, secondary and tertiary treatment describe functions rather than rigid universal boundaries.</p>
+<p class="teaching-prose">Removal percentages must distinguish stage efficiency from plant-wide efficiency. For constant flow and one indicator, removal efficiency is 100 times the difference between influent and effluent concentration divided by influent concentration. If primary treatment reduces BOD from 250 to 150 milligrams per litre and secondary treatment reduces it from 150 to 30 milligrams per litre, primary efficiency is 40 percent and secondary efficiency relative to its own inlet is 80 percent. The overall efficiency is 88 percent, not 120 percent. Multiplying the remaining fractions, 0.60 by 0.20, yields the overall residual fraction of 0.12.</p>
+<p class="teaching-prose">Where influent and effluent volumes differ significantly, compare the relevant mass flows rather than relying on the concentration ratio. The indicator mass flow in kilograms per day equals flow in cubic metres per day multiplied by concentration in milligrams per litre and divided by 1000. At 2,000 cubic metres per day, a concentration of 250 milligrams per litre corresponds to 500 kilograms per day. An outlet concentration of 30 at the same flow corresponds to 60 kilograms per day. The apparent removed indicator load is 440 kilograms per day. For BOD this is an oxygen-demand equivalent, not a direct mass of carbon.</p><figure class="figure-panel"><svg viewBox="0 0 480 322" role="img" aria-labelledby="fig-flow-title fig-flow-desc" xmlns="http://www.w3.org/2000/svg"><title id="fig-flow-title">Functional stages of municipal treatment</title><desc id="fig-flow-desc">Screening and grit separation then Primary settling then Biological conversion then Secondary solids separation then Selected advanced treatment</desc><rect x="35" y="4" width="410" height="38" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="28" text-anchor="middle" font-size="14" fill="currentColor">Screening and grit separation</text><path d="M240 42 v17 m-5 -5 l5 5 5 -5" stroke="var(--accent)" fill="none" stroke-width="2"/><rect x="35" y="66" width="410" height="38" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="90" text-anchor="middle" font-size="14" fill="currentColor">Primary settling</text><path d="M240 104 v17 m-5 -5 l5 5 5 -5" stroke="var(--accent)" fill="none" stroke-width="2"/><rect x="35" y="128" width="410" height="38" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="152" text-anchor="middle" font-size="14" fill="currentColor">Biological conversion</text><path d="M240 166 v17 m-5 -5 l5 5 5 -5" stroke="var(--accent)" fill="none" stroke-width="2"/><rect x="35" y="190" width="410" height="38" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="214" text-anchor="middle" font-size="14" fill="currentColor">Secondary solids separation</text><path d="M240 228 v17 m-5 -5 l5 5 5 -5" stroke="var(--accent)" fill="none" stroke-width="2"/><rect x="35" y="252" width="410" height="38" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="276" text-anchor="middle" font-size="14" fill="currentColor">Selected advanced treatment</text></svg><figcaption>A representative sequence; actual plants may combine or rearrange functions. Residual solids leave the liquid stream at several stages.</figcaption></figure></section>
+<section id="activated-sludge"><h2>Activated sludge and suspended-growth ecology</h2><p class="teaching-prose">The activated-sludge process relies on a suspension of microorganisms and organic and inorganic particles in wastewater. Aeration supplies oxygen and contributes to mixing, enabling aerobic organisms to encounter dissolved substrates. Microbial communities form aggregates known as flocs. Extracellular polymeric substances help bind cells and particles together, creating a structure that can be separated by gravity. Many flocs contain diverse organisms whose metabolic activities are complementary rather than identical.</p>
+<p class="teaching-prose">During aerobic heterotrophic metabolism, a portion of organic substrate is oxidised to supply energy, and a portion contributes to new biomass. The precise partition depends on substrate characteristics, growth conditions and maintenance requirements. Organic substrate may be removed from the liquid through adsorption or incorporation before it is fully oxidised. Measuring a rapid decrease in soluble COD therefore does not by itself establish complete mineralisation. In a continuous system, biomass produced from treatment must eventually be removed or transformed.</p>
+<p class="teaching-prose">The secondary clarifier separates much of the activated sludge from the treated water. Return activated sludge carries concentrated biomass back to the biological reactor. Waste activated sludge withdraws a fraction from the system so solids do not accumulate indefinitely. Recirculation is not itself net removal: it is an internal flow that retains organisms. Wasting is a net export from the biological treatment system. This distinction clarifies why calculating a solids balance requires deciding exactly where the system boundary lies.</p>
+<p class="teaching-prose">Hydraulic retention time describes the average residence time associated with liquid flow in a defined reactor and is approximated by liquid volume divided by throughflow under simple assumptions. Solids retention time is the mass of retained solids divided by the mass leaving the defined system per unit time. Because solids can be returned from the clarifier, these times need not be equal. The ability to retain organisms longer than the water residence time helps sustain organisms that grow relatively slowly, including many nitrifiers. In actual systems, short circuiting, variable solids inventories and effluent losses require a more careful balance.</p>
+<p class="teaching-prose">For a fictional activated-sludge system, assume a retained solids inventory of 3,000 kilograms and net solids losses of 120 kilograms per day in waste sludge plus 30 kilograms per day in effluent. The solids retention time is 3,000 divided by 150, or 20 days. Neglecting the effluent solids would yield 25 days and overstate retention. If the liquid reactor volume is 1,000 cubic metres and incoming flow is 2,000 cubic metres per day, the nominal hydraulic retention time based on influent flow is one-half day or 12 hours. This contrast is a conceptual consequence of solids recycling, not a prescription for operating a particular facility.</p>
+<p class="teaching-prose">Floc architecture introduces spatial heterogeneity. Oxygen and substrate reach the exterior through the surrounding liquid and diffuse inward while being consumed. A well-oxygenated bulk liquid does not necessarily imply identical oxygen availability inside every aggregate. Microenvironments may support different transformations. Conversely, poor aggregation can lead to loss of biomass with effluent even when cells remain metabolically active. Examination questions often distinguish a loss of reaction capacity from a loss of solids-separation capacity by comparing dissolved substrate measurements with suspended solids in the outlet.</p></section>
+<section id="biofilms"><h2>Trickling filters and attached growth</h2><p class="teaching-prose">An attached-growth treatment system retains a microbial community on a supporting surface rather than relying principally on freely suspended flocs. In a trickling filter, wastewater passes over a permeable bed of media carrying a biological film. The term filter can be misleading because the principal role is not simply mechanical retention of particles. Substrate enters the biofilm and is converted by the resident organisms. Air exchange provides oxygen for aerobic transformations in the film.</p>
+<p class="teaching-prose">Biofilms possess a hydrated extracellular matrix that influences adhesion and diffusion. Cells near the liquid interface have direct access to compounds arriving in the surrounding water, whereas cells deeper within the film depend on diffusion through an environment in which other cells consume and release substances. A gradient can arise between the outside and inside of the film. Thickness alone does not establish performance, because an increase in total biomass may be accompanied by a decrease in the fraction receiving sufficient substrate or electron acceptor.</p>
+<p class="teaching-prose">As attached biomass accumulates, portions can detach and enter the treated liquid. Downstream solids separation is therefore often required. Detachment is a natural feature of biofilm turnover, although excessive solids discharge can compromise effluent quality. The attached-growth principle differs from the suspended-growth principle chiefly in the way the organism inventory is retained. Both still require access to substrates, suitable electron acceptors and a means of managing excess solids.</p>
+<p class="teaching-prose">Rotating biological contactors provide another conceptual example of attached growth. Microbial films grow on rotating surfaces that alternately contact wastewater and air. The geometry differs from a trickling filter, but the underlying need to transport substrate and oxygen to attached cells remains. Comparison questions should focus on the biological retention mechanism, oxygen delivery and separation of detached biomass rather than assuming one technology is universally superior.</p></section>
+<section id="anaerobic"><h2>Anaerobic conversion and sludge treatment</h2><p class="teaching-prose">Anaerobic decomposition of complex organic matter involves a community of organisms carrying out linked reactions. Hydrolytic organisms release smaller molecules from polymers. Fermentative organisms convert those products into organic acids, alcohols, carbon dioxide and hydrogen, among other products. Further transformations generate intermediates that methanogenic archaea can consume. Methanogenesis may proceed through acetate conversion or through reduction of carbon dioxide using hydrogen, among other pathways.</p>
+<p class="teaching-prose">The linked reactions reveal why microbial communities cannot always be represented as independent species performing isolated tasks. Some oxidation reactions are thermodynamically more favourable when a partner organism consumes hydrogen or other products. Such cooperation is termed syntrophy. If intermediates accumulate, changes in acidity and reaction energetics can disrupt the overall conversion. These ecological relationships connect anaerobic wastewater treatment to the principles of free energy, fermentation and microbial interactions.</p>
+<p class="teaching-prose">Anaerobic treatment can convert part of an organic load into methane-containing gas rather than consuming oxygen supplied by mechanical aeration for that conversion. The resulting liquid can nevertheless retain dissolved organic matter, nutrients and other contaminants, and additional treatment may be necessary. Methane is both a potential energy resource and a greenhouse gas if released without appropriate management. Sludge digestion also changes the quantity and composition of solids but does not automatically guarantee that all contaminants or health hazards have been eliminated.</p>
+<p class="teaching-prose">The same conceptual transformations can occur during anaerobic digestion of primary or secondary sludge. Treatment of the water stream and stabilisation of the solid stream are related but distinct tasks. A plant may achieve good liquid quality while still producing a residual that requires careful management. Assessing the complete system means following carbon, nutrients and persistent substances through both streams, including gases. Resource recovery and the detailed energy balance of digestion are developed further in the subsequent waste-management node.</p><figure class="figure-panel"><svg viewBox="0 0 480 322" role="img" aria-labelledby="fig-anaerobic-title fig-anaerobic-desc" xmlns="http://www.w3.org/2000/svg"><title id="fig-anaerobic-title">Linked anaerobic carbon transformations</title><desc id="fig-anaerobic-desc">Complex organic matter then Hydrolysis products then Fermentation products then Acetate / hydrogen / carbon dioxide then Methanogenesis</desc><rect x="35" y="4" width="410" height="38" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="28" text-anchor="middle" font-size="14" fill="currentColor">Complex organic matter</text><path d="M240 42 v17 m-5 -5 l5 5 5 -5" stroke="var(--accent)" fill="none" stroke-width="2"/><rect x="35" y="66" width="410" height="38" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="90" text-anchor="middle" font-size="14" fill="currentColor">Hydrolysis products</text><path d="M240 104 v17 m-5 -5 l5 5 5 -5" stroke="var(--accent)" fill="none" stroke-width="2"/><rect x="35" y="128" width="410" height="38" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="152" text-anchor="middle" font-size="14" fill="currentColor">Fermentation products</text><path d="M240 166 v17 m-5 -5 l5 5 5 -5" stroke="var(--accent)" fill="none" stroke-width="2"/><rect x="35" y="190" width="410" height="38" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="214" text-anchor="middle" font-size="14" fill="currentColor">Acetate / hydrogen / carbon dioxide</text><path d="M240 228 v17 m-5 -5 l5 5 5 -5" stroke="var(--accent)" fill="none" stroke-width="2"/><rect x="35" y="252" width="410" height="38" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="276" text-anchor="middle" font-size="14" fill="currentColor">Methanogenesis</text></svg><figcaption>Successive microbial functions connect complex substrates to methane formation; the branches and intermediate exchange are simplified.</figcaption></figure></section>
+<section id="nutrients"><h2>Biological nitrogen and phosphorus removal</h2><p class="teaching-prose">Ammonium in wastewater can arise from breakdown of nitrogen-containing organic compounds. Nitrification converts reduced inorganic nitrogen to oxidised nitrogen through biological reactions. In the conventional representation, ammonia oxidation yields nitrite and nitrite oxidation yields nitrate. Some microorganisms can perform complete ammonia oxidation. The overall oxidation of ammonium to nitrate requires oxygen and produces acidity; adequate buffering is consequently relevant to sustained nitrification.</p>
+<p class="teaching-prose">For the simplified stoichiometric reaction NH₄⁺ + 2O₂ → NO₃⁻ + 2H⁺ + H₂O, two moles of oxygen are consumed per mole of nitrogen oxidised. Dividing 64 grams of oxygen by 14 grams of nitrogen gives approximately 4.57 grams of oxygen per gram of nitrogen. This idealised stoichiometric value neglects incorporation of nitrogen into biomass and other reactions. The mass units refer to nitrogen itself, not the total mass of the ammonium ion. The production of protons explains why nitrification consumes alkalinity.</p>
+<p class="teaching-prose">Nitrification by itself changes nitrogen speciation but does not remove all nitrogen from water. Denitrification reduces oxidised nitrogen through intermediates toward gaseous products, often nitrogen gas. Many denitrifiers use organic compounds as electron donors and nitrate or nitrite as electron acceptors when dissolved oxygen is not available. An anoxic condition in wastewater terminology lacks free dissolved oxygen but permits oxidised nitrogen as an electron acceptor. In contrast, the anaerobic zone of an enhanced biological phosphorus removal system is intended to lack both dissolved oxygen and oxidised nitrogen acceptors.</p>
+<p class="teaching-prose">If ammonium falls while nitrate rises by an equivalent amount on a nitrogen basis, the simplest interpretation is conversion rather than net nitrogen removal. The total nitrogen balance must include organic nitrogen and all relevant inorganic forms. In a fictional sample with 30 milligrams per litre ammonium nitrogen and 2 milligrams per litre nitrate nitrogen, an outlet containing 2 milligrams per litre ammonium nitrogen and 30 milligrams per litre nitrate nitrogen has not demonstrated a reduction in the sum of these two measured forms. Additional evidence would be needed before concluding that the plant removed total nitrogen.</p>
+<p class="teaching-prose">Anaerobic ammonium oxidation, or anammox, offers a distinct biological route in which ammonium and nitrite are converted mainly into nitrogen gas under appropriate anoxic conditions, with some nitrate and biomass formation. It should not be confused with conventional aerobic ammonia oxidation or with heterotrophic denitrification. The key examination distinction is the electron donor and electron acceptor involved in each process.</p>
+<p class="teaching-prose">Enhanced biological phosphorus removal exploits organisms capable of storing large quantities of intracellular polyphosphate. In an anaerobic phase, typical phosphorus-accumulating organisms take up suitable organic substrates and form intracellular storage polymers while releasing phosphate as they draw on stored energy. In a subsequent aerobic phase, oxidation of stored material supports growth and uptake of phosphate, rebuilding the polyphosphate reserve. Some groups can carry out phosphorus uptake under appropriate anoxic conditions as well. A transient release of phosphate in the anaerobic zone can therefore be consistent with overall removal across the complete cycle.</p>
+<p class="teaching-prose">The actual net export of phosphorus occurs when phosphorus-rich biomass is wasted from the system. Without an outlet for the accumulated phosphorus, repeated uptake and release would merely redistribute it. Chemical precipitation provides another means of transferring soluble phosphorus into solids. Comparing these pathways reveals that the underlying element balance is identical even though the mechanisms of transfer differ. The choice of a particular process must account for the water composition, treatment objective and residuals management.</p><figure class="figure-panel"><svg viewBox="0 0 480 260" role="img" aria-labelledby="fig-nitrogen-title fig-nitrogen-desc" xmlns="http://www.w3.org/2000/svg"><title id="fig-nitrogen-title">Nitrogen transformation through conventional removal</title><desc id="fig-nitrogen-desc">Ammonium nitrogen then Nitrite (aerobic oxidation) then Nitrate (aerobic oxidation) then Nitrogen gas (anoxic reduction)</desc><rect x="35" y="4" width="410" height="38" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="28" text-anchor="middle" font-size="14" fill="currentColor">Ammonium nitrogen</text><path d="M240 42 v17 m-5 -5 l5 5 5 -5" stroke="var(--accent)" fill="none" stroke-width="2"/><rect x="35" y="66" width="410" height="38" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="90" text-anchor="middle" font-size="14" fill="currentColor">Nitrite (aerobic oxidation)</text><path d="M240 104 v17 m-5 -5 l5 5 5 -5" stroke="var(--accent)" fill="none" stroke-width="2"/><rect x="35" y="128" width="410" height="38" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="152" text-anchor="middle" font-size="14" fill="currentColor">Nitrate (aerobic oxidation)</text><path d="M240 166 v17 m-5 -5 l5 5 5 -5" stroke="var(--accent)" fill="none" stroke-width="2"/><rect x="35" y="190" width="410" height="38" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="214" text-anchor="middle" font-size="14" fill="currentColor">Nitrogen gas (anoxic reduction)</text></svg><figcaption>Nitrification changes the chemical form; subsequent gaseous export can reduce total nitrogen. Other biological pathways and biomass assimilation are not shown.</figcaption></figure></section>
+<section id="assessment"><h2>Effluent assessment and experimental reasoning</h2><p class="teaching-prose">A robust monitoring programme distinguishes indicators of process performance from indicators of final environmental risk. BOD and COD describe different aspects of oxygen-demanding material; TSS reflects retained particulate solids; ammonium and nitrate describe nitrogen forms; total phosphorus includes soluble and particulate phosphorus under the applicable analysis. Microbial indicator measurements, pH, dissolved oxygen and relevant contaminant-specific tests answer additional questions. Low BOD cannot establish the absence of infectious microorganisms, toxic metals or dissolved salts.</p>
+<p class="teaching-prose">Consider two fictional treatment outcomes. Plant A reduces filtered COD substantially but exhibits a rise in outlet TSS. Plant B has low TSS but little reduction in filtered COD. In Plant A, one plausible hypothesis is successful removal of soluble substrate followed by poor retention of biological solids. In Plant B, clarification appears comparatively effective but the dissolved burden persists. Neither interpretation is unique. Additional evidence about influent composition, flow, measurement methods and biological activity is necessary. The comparison teaches why total COD and filtered COD should not be treated as interchangeable.</p>
+<p class="teaching-prose">To distinguish transformation from simple dilution, compare flow-weighted mass loads over a suitable observation period. To distinguish biological uptake from abiotic sorption, a conceptual experiment could compare an active biological system with an appropriately matched nonbiological control, taking account of how the control itself changes surface properties. Measurements of substrate disappearance alone do not discriminate among mechanisms. Product measurements, solids balances and independent indicators of activity strengthen an inference. These are principles of experimental design, not a substitute for validated analytical procedures or safe professional practice.</p>
+<p class="teaching-prose">The receiving water can be considered as a second system beyond the treatment plant. Oxygen concentration reflects a balance among oxygen consumption, exchange with the atmosphere, photosynthesis and transport. Nutrients may exert delayed effects by increasing biological production and subsequent decomposition. The response also depends on receiving-water flow, temperature and background conditions. A compliant concentration under one assessment framework should not be interpreted as universal ecological safety; current applicable discharge or reuse criteria depend on jurisdiction, facility type and intended use.</p>
+<p class="teaching-prose">The biological lesson is that wastewater treatment integrates metabolism, microbial ecology, mass transfer and separation. Different stages target different fractions of a heterogeneous feed. Quantitative balances reveal whether an apparent improvement represents true transformation, transfer to another phase or dilution. These distinctions prepare the student for bioremediation, where the same reasoning is applied to pollutants within soils, sediments and other environmental matrices rather than only to engineered wastewater streams.</p></section><section id="practice"><h2>Original examination practice</h2><div class="keybox"><h3>Question 1 · Part B</h3><p>Which measurement indicates the oxygen already present in a wastewater sample?</p><ol type="A"><li>BOD</li><li>COD</li><li>Dissolved oxygen</li><li>TSS</li></ol><details><summary>Answer and reasoning</summary><p><strong>C</strong> — Dissolved oxygen is the present oxygen concentration. BOD and COD are demand measures, and TSS describes particulate solids.</p></details></div><div class="keybox"><h3>Question 2 · Part B</h3><p>What is the main role of return activated sludge?</p><ol type="A"><li>Destroy phosphorus</li><li>Retain biological solids</li><li>Increase dissolved salts</li><li>Replace primary screening</li></ol><details><summary>Answer and reasoning</summary><p><strong>B</strong> — Return sludge recirculates organisms. Net removal requires wasting or other export, not recycling.</p></details></div><div class="keybox"><h3>Question 3 · Part B</h3><p>Which transformation is nitrification?</p><ol type="A"><li>Nitrate to nitrogen gas</li><li>Ammonium to oxidised nitrogen</li><li>Phosphate to nitrogen gas</li><li>Organic carbon directly to methane by all bacteria</li></ol><details><summary>Answer and reasoning</summary><p><strong>B</strong> — Nitrification oxidises reduced nitrogen. Denitrification instead reduces oxidised nitrogen, and methane production is associated with methanogenic archaea.</p></details></div><div class="keybox"><h3>Question 4 · Part B</h3><p>A trickling filter is primarily an example of which biological arrangement?</p><ol type="A"><li>Attached growth</li><li>Sterile filtration</li><li>Pure chemical oxidation</li><li>Gas stripping only</li></ol><details><summary>Answer and reasoning</summary><p><strong>A</strong> — A resident biofilm converts substrate on supporting media; it is not principally a sterile physical barrier.</p></details></div><div class="keybox"><h3>Question 5 · Part C</h3><p>A plant treats 2,000 m³/day. BOD falls from 250 to 30 mg/L at unchanged flow. What is the BOD-equivalent load removed?</p><ol type="A"><li>44 kg/day</li><li>440 kg/day</li><li>500 kg/day</li><li>60 kg/day</li></ol><details><summary>Answer and reasoning</summary><p><strong>B</strong> — The difference is 220 mg/L; 2,000 × 220 ÷ 1,000 = 440 kg/day. 500 and 60 are inlet and outlet loads, respectively.</p></details></div><div class="keybox"><h3>Question 6 · Part C</h3><p>A reactor retains 3,000 kg of solids and loses 120 kg/day by wasting and 30 kg/day in effluent. What is its solids retention time?</p><ol type="A"><li>12 hours</li><li>20 days</li><li>25 days</li><li>100 days</li></ol><details><summary>Answer and reasoning</summary><p><strong>B</strong> — Total solids loss is 150 kg/day, so 3,000 ÷ 150 = 20 days. Ignoring effluent solids incorrectly gives 25 days.</p></details></div><div class="keybox"><h3>Question 7 · Part C</h3><p>A treatment stage removes 40% of incoming BOD and a subsequent stage removes 80% of its own incoming BOD. What is overall removal?</p><ol type="A"><li>120%</li><li>60%</li><li>88%</li><li>48%</li></ol><details><summary>Answer and reasoning</summary><p><strong>C</strong> — Remaining fractions multiply: 0.60 × 0.20 = 0.12. Overall removal is 1 − 0.12 = 0.88; percentages cannot simply be added.</p></details></div><div class="keybox"><h3>Question 8 · Part C</h3><p>Ammonium-N decreases by 25 mg/L while nitrate-N increases by 25 mg/L at unchanged flow. What does this observation establish?</p><ol type="A"><li>All nitrogen is removed</li><li>Measured inorganic nitrogen has shifted form</li><li>All phosphate is removed</li><li>The effluent is sterile</li></ol><details><summary>Answer and reasoning</summary><p><strong>B</strong> — The sum of these two nitrogen forms is unchanged. Conversion is compatible with nitrification, but total nitrogen removal requires additional evidence.</p></details></div></section><section id="misconceptions"><h2>Misconceptions and examination traps</h2><dl><dt><strong>Clear water is safe</strong></dt><dd>Dissolved toxicants and microbial hazards can remain.</dd><dt><strong>BOD equals dissolved oxygen</strong></dt><dd>BOD is demand; DO is oxygen already present.</dd><dt><strong>COD minus BOD gives exact inert carbon</strong></dt><dd>Both report method-dependent oxygen equivalents.</dd><dt><strong>Nitrification removes all nitrogen</strong></dt><dd>It changes speciation; gaseous export or solids export is needed for net removal.</dd><dt><strong>Return sludge is a waste stream</strong></dt><dd>It recycles solids within the system.</dd><dt><strong>Primary sedimentation removes dissolved pollutants completely</strong></dt><dd>It mainly separates settleable and floating fractions.</dd><dt><strong>Phosphate uptake alone removes phosphorus permanently</strong></dt><dd>Net export requires withdrawal of phosphorus-containing material.</dd><dt><strong>Percent removals add across stages</strong></dt><dd>Multiply remaining fractions for sequential stages.</dd></dl></section><section id="revision"><h2>Revision and active recall</h2><p>Follow matter through each treatment stage: physical separation, biological conversion, solids export and selected advanced treatment. Compare processes by their retention mechanism and electron acceptor, and assess final effluent with multiple indicators.</p><ol><li>Distinguish concentration from mass loading.</li><li>Explain why DO and BOD can both be high.</li><li>Derive overall removal from two stage efficiencies.</li><li>Explain why a trickling filter is not merely a physical sieve.</li><li>Distinguish HRT from SRT.</li><li>Trace the fate of carbon in aerobic and anaerobic systems.</li><li>Explain why nitrification consumes alkalinity.</li><li>Compare anoxic and anaerobic environments.</li><li>Explain how phosphorus leaves a biological system.</li><li>Propose measurements that distinguish dilution from pollutant transformation.</li></ol></section><section id="references"><h2>References</h2><ul><li><a href="https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf">CSIR-HRDG: Revised merged Life Sciences and Biotechnology syllabus (21 January 2026), page 14</a></li><li><a href="https://www.usgs.gov/water-science-school/science/biochemical-oxygen-demand-bod-and-water">USGS: Biochemical Oxygen Demand (BOD) and Water</a></li><li><a href="https://www.epa.gov/sites/production/files/2015-09/documents/primer.pdf">US EPA: Primer for Municipal Wastewater Treatment Systems</a></li><li><a href="https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10099PA.TXT">US EPA: Trickling Filters technology fact sheet</a></li><li><a href="https://www.epa.gov/sustainable-water-infrastructure/nutrient-control-design-manual">US EPA: Nutrient Control Design Manual</a></li></ul></section>
+</div></article>
+        <nav class="node-navigation" aria-label="Curriculum navigation" id="chapter-navigation"><a href="./">← Unit 13 curriculum</a></nav>
+      </div>
+    </div>
+    <footer class="site-footer">Life Science Academy · Unit 13 · Advances in Biotechnology</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog");
+      // Resolve adjacent chapters only from published curriculum links.
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");const nav=byId("chapter-navigation");for(const [code,id,label] of [["13.E.06","previous-node","← "],["13.F.02","next-node",""]]){const entry=Array.from(menu.querySelectorAll(".topic-code")).find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.addEventListener("click",()=>location.href=href);const a=document.createElement("a");a.href=href;a.textContent=label+code+" "+link.textContent+(id==="next-node"?" →":"");nav.append(a)}}).catch(()=>{});
+
+
+      document.querySelectorAll(".diagram-zoom").forEach(btn=>btn.addEventListener("click",()=>{
+        if(typeof dialog.showModal!=="function"){inform("Diagram enlargement is unavailable in this browser.");return;}
+        const figure=byId(btn.dataset.figure),copy=figure.cloneNode(true);
+        copy.removeAttribute("id");
+        const labels=copy.getAttribute("aria-labelledby").split(" ");
+        copy.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);
+        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" "));
+        copy.querySelectorAll("*").forEach(el=>Array.from(el.attributes).forEach(a=>{if(a.value.includes("url(#"))el.setAttribute(a.name,a.value.replace(/url\(#([^)]*)\)/g,"url(#zoom-$1)"));}));
+        byId("diagram-dialog-title").textContent=figure.querySelector("title").textContent;
+        byId("zoom-art").replaceChildren(copy);dialog.showModal();
+      }));
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

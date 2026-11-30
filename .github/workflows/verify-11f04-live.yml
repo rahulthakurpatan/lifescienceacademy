@@ -1,0 +1,55 @@
+name: 11.F.04 deployed-content verification
+on:
+  push:
+    branches: [draft/11-f-04-ligand-based-qsar]
+    paths: [.github/workflows/verify-11f04-live.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify actual live chapter and menu
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request,hashlib,re,time
+          from xml.etree import ElementTree as ET
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          chapter='ligand-based-drug-design-and-structure-activity-relationships.html'
+          expected='b8a623fd3cfe55bfeb3e328b309e2069f8e7a49d'
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'Life Science Academy deployment verification','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=20) as resp:
+                  assert resp.status==200
+                  data=resp.read()
+                  print('HTTP',resp.status,url,'bytes',len(data))
+                  return data
+          def verify():
+              b=get(base+chapter)
+              actual=hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest()
+              assert actual==expected,(actual,expected)
+              c=b.decode()
+              assert 'rel="canonical" href="'+base+chapter+'"' in c
+              assert len(re.findall(r'<p class="teaching-prose"[^>]*>',c))==148
+              assert len(re.findall(r'<svg\b',c))==10 and len(re.findall(r'<details\b',c))==50
+              index=get(base).decode()
+              assert '<span class="topic-code">11.F.04</span><span><strong><a href="'+chapter+'">' in index
+              assert '<span class="topic-code">11.F.03</span><span><strong><a href="structure-based-drug-design-and-molecular-docking.html">' in index
+              prev=get(base+'structure-based-drug-design-and-molecular-docking.html').decode()
+              assert '11.F.04' in prev or chapter in prev
+              assert '11.F.03' in c and '11.F.05' in c
+              xml=ET.fromstring(get(base+'sitemap.xml'))
+              assert [e.text for e in xml.iter() if e.tag.endswith('}loc')].count(base+chapter)==1
+              print('LIVE_CHAPTER_BLOB='+actual)
+              print('LIVE_MENU_SITEMAP_PREVIOUS_PASS')
+          for attempt in range(8):
+              try:
+                  verify()
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,repr(e),flush=True)
+                  if attempt==7: raise
+                  time.sleep(5)
+          PY

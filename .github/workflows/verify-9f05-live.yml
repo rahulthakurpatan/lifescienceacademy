@@ -1,0 +1,90 @@
+name: Verify 9.F.05 live independently
+on:
+  push:
+    branches: [draft/node-9-f-05-morphology-20261130]
+    paths: ['.github/workflows/verify-9f05-live.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Independent HTTPS and exact content verification
+        shell: bash
+        run: |
+          python - <<'PY'
+          import urllib.request,hashlib,xml.etree.ElementTree as ET,re,time
+          from html.parser import HTMLParser
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          slug='plant-morphology-and-adaptive-modifications.html'
+          expected='b5aa2d8a6443d79e708b4e028373fe430aa5f00b'
+          def get(path):
+              req=urllib.request.Request(base+path,headers={'User-Agent':'LifeScienceAcademy-QA','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  assert r.status==200
+                  print('HTTP',r.status,r.url,flush=True)
+                  return r.read()
+          for attempt in range(6):
+              try:
+                  body=get(slug)
+                  digest=hashlib.sha1(b'blob '+str(len(body)).encode()+bytes([0])+body).hexdigest()
+                  assert digest==expected,(digest,expected)
+                  break
+              except Exception:
+                  if attempt==5:raise
+                  time.sleep(5)
+          print('Exact deployed chapter Git blob:',digest)
+          chapter=body.decode()
+          assert 'Plant Morphology and Adaptive Modifications' in chapter and '9.F.05' in chapter
+          assert len(re.findall(r'<svg\b',chapter))==12
+          assert chapter.count('<summary>Answer and explanation</summary>')==53
+          assert 'rel="canonical" href="'+base+slug+'"' in chapter
+          menu=get('').decode()
+          entries=dict(re.findall(r'<li><span class="topic-code">([^<]+)</span><span><strong><a href="([^"]+)">',menu))
+          assert entries['9.F.05']==slug
+          prev=entries['9.F.04'];nxt=entries['9.F.06']
+          assert '["9.F.04","previous-node"' in chapter and '["9.F.06","next-node"' in chapter
+          prev_body=get(prev).decode();next_body=get(nxt).decode()
+          assert '["9.F.05","next-node"' in prev_body and '["9.F.05","previous-node"' in next_body
+          sitemap=get('sitemap.xml')
+          locs=[e.text for e in ET.fromstring(sitemap).iter() if e.tag.endswith('loc')]
+          assert locs.count(base+slug)==1
+          print('PASS HTTPS chapter, exact Git blob, content identity, SVGs, questions, canonical, live menu, reciprocal navigation and sitemap.')
+          PY
+      - name: Install browser verification
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Render deployed chapter and reciprocal navigation
+        shell: bash
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          slug='plant-morphology-and-adaptive-modifications.html'
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              for width in (390,1440):
+                  page=browser.new_page(viewport={'width':width,'height':844})
+                  errors=[]
+                  failures=[]
+                  page.on('pageerror',lambda exc: errors.append(str(exc)))
+                  page.on('requestfailed',lambda req:failures.append(req.url))
+                  response=page.goto(base+slug,wait_until='networkidle',timeout=30000)
+                  assert response and response.status==200
+                  assert 'Plant Morphology and Adaptive Modifications' in page.locator('h1').inner_text()
+                  assert page.locator('svg').count()==12
+                  assert page.locator('.question').count()==53
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
+                  assert page.locator('#previous-node').is_enabled() and page.locator('#next-node').is_enabled()
+                  assert page.locator('#chapter-navigation a[href="angiosperm-diversity-and-evolutionary-classification.html"]').count()==1
+                  assert page.locator('#chapter-navigation a[href="plant-anatomy-and-structural-organisation.html"]').count()==1
+                  page.locator('.diagram-zoom').first.click()
+                  assert page.locator('dialog[open]').count()==1
+                  page.keyboard.press('Escape')
+                  assert not errors,errors
+                  assert not failures,failures
+                  print('PASS LIVE viewport',width,'no page overflow, navigation, diagram zoom, no page errors or failed requests')
+                  page.close()
+              browser.close()
+          PY

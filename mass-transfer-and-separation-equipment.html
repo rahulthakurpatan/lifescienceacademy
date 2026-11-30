@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f6">
+  <meta name="description" content="Understand molecular diffusion, Fick’s laws, mass-transfer coefficients, gas–liquid equilibrium and separation equipment.">
+  <meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/mass-transfer-and-separation-equipment.html">
+  <title>Mass Transfer and Separation Equipment | Life Science Academy</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+
+    .figure-panel svg { width:640px; max-width:100%; height:auto; }
+    .question { margin:1.2em 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .question h4 { margin:0 0 .5em; font-size:1em; }
+    .question .answer { margin-bottom:0; }
+    .question .answer p + p { margin-top:.6em; }
+    .article-content dt { font-weight:700; color:var(--ink); }
+    .article-content dd { margin:0 0 .8em 1em; }
+  .exam-question,.misconception{border-bottom:1px solid var(--border);padding:12px 0 20px}.exam-question h4{margin:0 0 10px}.exam-question ol{margin:10px 0 14px}.answer,.active-recall{border:1px solid var(--border);border-radius:9px;background:var(--panel);padding:12px 16px;margin:10px 0}.answer summary,.active-recall summary{cursor:pointer;font-weight:700}.table-wrap{overflow-x:auto;max-width:100%}.table-wrap caption{text-align:left;padding:10px;font-weight:700}svg{max-width:100%;height:auto}
+.table-wrap{overflow-x:auto;max-width:100%}.table-wrap table{width:100%;border-collapse:collapse}.table-wrap th,.table-wrap td{padding:.55em;border:1px solid var(--border);text-align:left}.table-wrap caption{font-weight:700;color:var(--muted);padding:.7em}.question{border-bottom:1px solid var(--border);padding:.5em 0 1em}.question details{background:var(--panel);padding:.7em;border-radius:8px}.question summary{cursor:pointer;font-weight:700}.misconception{margin-bottom:1em}
+ .exam-question{margin:1.25em 0;padding:1em;border:1px solid var(--border);border-radius:12px}.answer-explanation{background:var(--panel);padding:.7em;border-radius:8px}.answer-explanation summary{cursor:pointer;font-family:system-ui,sans-serif;font-weight:700}.misconception{border-left:3px solid var(--accent);padding-left:1em;margin:1.2em 0}.figure-panel [data-zoom]{margin:.5em auto;display:block}.figure-panel svg{color:var(--ink)} .compare-table caption{font-weight:700;text-align:left;margin-bottom:.5em}</style>
+</head>
+<body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>›</span><span>Unit 12</span><span>›</span><span>12.B · Engineering Principles</span><span>›</span><strong>12.B.06</strong></nav>
+    <div class="overview"><div class="meta-row"><span class="pill">12.B.06</span><span>Biochemical Engineering and Industrial Biotechnology</span></div><h1>Mass Transfer and Separation Equipment</h1><p class="subtitle">Connect molecular transport with interphase equilibrium and separation equipment.</p></div><div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous node not yet available">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next node is not yet published">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <div class="toc-list"><a href="#motivation">From molecular movement to engineering separation</a><a href="#flux">Concentrations, velocities and flux reference frames</a><a href="#fick">Fick's first law and steady diffusion</a><a href="#transient">Fick's second law and transient concentration profiles</a><a href="#convection">Convection, film resistance and dimensionless groups</a><a href="#interphase">Interphase equilibrium and two-film resistance</a><a href="#equipment">Packed towers, tray columns and gas–liquid contactors</a><a href="#evidence">Experiments and interpretation of measured transfer</a><a href="#worked">Worked calculations</a><a href="#comparison">Comparison of mass-transfer descriptions</a><a href="#misconceptions">Misconceptions and examination traps</a><a href="#practice">Original analytical and conceptual practice</a><a href="#revision">Revision and mastery</a><a href="#references">References and academic resources</a></div>
+        <p class="toc-hint">Jump directly to a section. Reading progress appears at the top of the screen.</p>
+      </aside>
+      <div class="note-wrap">
+        <article class="reading-paper" aria-label="Mass Transfer and Separation Equipment"><div class="article-content" id="article"><section id="motivation"><h2>From molecular movement to engineering separation</h2><p class="teaching-prose">A dissolved dye placed in one corner of a motionless transparent container slowly spreads throughout the water. If the water is stirred, the same visual uniformity is reached sooner. These observations illustrate two fundamentally different modes by which a constituent can be redistributed. Molecules exchange positions through thermal motion even when the average velocity of the fluid is zero. A moving fluid additionally carries dissolved material with it. In most engineering situations the observed transport results from both mechanisms acting together. The task of mass-transfer analysis is to identify which mechanism controls the rate and which concentration differences are responsible for the observed redistribution.</p>
+<p class="teaching-prose">Consider a second observation: water in an open container can lose a volatile dissolved constituent to the air above it, even though the liquid itself remains largely in the container. The constituent crosses a boundary between phases. Unlike the spreading dye in a homogeneous liquid, the escaping constituent encounters a gas–liquid interface. The molecular environments on the two sides differ. A particular concentration in the gas may be in equilibrium with a very different numerical concentration in the liquid. Consequently, a difference between concentrations expressed in the same units does not necessarily indicate the direction of transfer across phases. We must first establish the equilibrium relation that connects them.</p>
+<p class="teaching-prose">A separation process exploits differences in how components move or distribute between environments. A gas absorber transfers a soluble constituent into a liquid. A stripping device encourages a volatile dissolved constituent to move into a gas. A distillation column repeatedly contacts vapor and liquid to exploit differences in volatility. These devices share a need for interfacial contact, but their thermodynamic objectives and material balances differ. An effective contactor provides access to an interface and allows the components time to approach equilibrium; it cannot abolish the equilibrium constraint simply by making the contact more vigorous.</p>
+<p class="teaching-prose">Three questions guide the study of transport equipment. What is the amount of material transferred per unit area per unit time? What fraction of the total resistance is associated with each region between bulk phases? How do the flow arrangement and available interfacial area influence the integrated transfer over the entire equipment? The first question leads to diffusion laws. The second leads to mass-transfer coefficients. The third leads to equipment concepts and the simultaneous use of balances and equilibrium relations. Together they connect molecular properties to equipment performance without requiring detailed industrial design.</p>
+<p class="teaching-prose">The language of transport phenomena makes a useful connection with the preceding engineering topics. Heat conduction relates a heat flux to a temperature gradient, viscous momentum transport relates shear stress to a velocity gradient, and molecular diffusion relates a species flux to an appropriate composition gradient in simple systems. The equations look similar because each describes a local rate of transport in response to a spatial nonuniformity. They are not interchangeable: temperature is not concentration, viscosity is not molecular diffusivity, and a thermal resistance cannot be inserted into a species balance. The analogy is a guide to the structure of the mathematics rather than an identity between physical processes.</p></section>
+<section id="flux"><h2>Concentrations, velocities and flux reference frames</h2><p class="teaching-prose">Begin by choosing a constituent A and an area perpendicular to the direction in which it moves. Its molar flux is the net quantity of A crossing unit area per unit time. The SI unit is mol per square metre per second. Multiplying a uniform flux by the area gives a molar transfer rate. If flux changes across the area, integrate its normal component over the surface. A concentration in mol per cubic metre describes an inventory density rather than a transport rate. A concentration multiplied by a velocity has the dimensions of a flux, which is why a flowing solution can carry a dissolved species without requiring a concentration gradient.</p>
+<p class="teaching-prose">For a binary mixture of A and B, the total molar concentration is c = c_A + c_B. The mole fractions x_A and x_B are obtained by dividing each species concentration by c, and their sum equals one. Let v_A and v_B represent species-average velocities in a stationary coordinate system. The molar-average velocity is v = x_A v_A + x_B v_B. The total flux of species A in that coordinate system is N_A = c_A v_A. Its diffusive flux relative to the molar-average motion is J_A = c_A(v_A − v). Substituting the definition of J_A gives N_A = J_A + c_A v. This relation does not require the fluid to be stagnant; it is the decomposition of the observed flux into a relative molecular contribution and the contribution associated with bulk motion.</p>
+<p class="teaching-prose">Using the same definitions for B gives J_A + J_B = 0. This statement applies to the molar-average reference frame. It does not imply that the total stationary-frame fluxes sum to zero. Their sum is cv, and this may be nonzero. A mass-average frame is another legitimate convention, but the corresponding mass diffusive fluxes sum to zero in mass units. A student should not combine a mass-based concentration with a molar-average flux formula and expect cancellation to remain valid. First select a basis and then consistently use the velocities and concentrations defined on that basis.</p>
+<p class="teaching-prose">Suppose two species diffuse in opposite directions across an imaginary plane at equal molar rates. The total molar flux across the plane is zero. This is equimolar counterdiffusion, and the stationary-frame flux of A then equals its molar diffusive flux. Now consider a gas A moving through B when the stationary-frame flux of B is zero. The total molar flux is equal to N_A, which is not zero. The motion associated with this total flux modifies the relationship between the stationary-frame flux and the composition gradient. Both cases can arise under steady conditions. A common error is to assume that steady diffusion always means equimolar counterdiffusion.</p>
+<p class="teaching-prose">For an ideal gas at uniform temperature and total pressure, c = P/(RT), using consistent absolute units. The concentration c_A is then cy_A, where y_A denotes the gas mole fraction. Partial pressure is p_A = y_A P. A gradient in the gas mole fraction can therefore be expressed as a concentration gradient when c is constant. This conversion is useful when a gas-phase coefficient is defined using partial pressure while a balance is expressed in molar units. The conversion must be reconsidered if total pressure or temperature changes substantially.</p></section>
+<section id="fick"><h2>Fick's first law and steady diffusion</h2><p class="teaching-prose">In a dilute homogeneous solution under isothermal conditions, an appropriate description of molecular diffusion is Fick's first law: J_A = −D_AB dc_A/dz. The coordinate z increases in a chosen direction, and D_AB is the binary diffusivity. Its SI unit is square metre per second. Multiplying D_AB by the concentration gradient, measured in mol per fourth power of metre, gives the correct flux dimensions. If concentration decreases in the positive direction, the derivative is negative and the positive diffusivity makes the diffusive flux positive. The minus sign therefore expresses the tendency to redistribute solute from higher to lower concentration under the stated conditions.</p>
+<p class="teaching-prose">The concentration gradient in this law is local. Two containers might have the same overall difference between their boundary concentrations but different thicknesses separating the boundaries. The thinner interval has a steeper gradient when the profile is linear. It can sustain a greater flux with the same diffusivity. The overall difference is not an adequate rate descriptor without the distance, geometry and transport properties. In more complicated mixtures the chemical potential provides a more general description of the thermodynamic driving force. For charged species, electrical effects may matter. The elementary Fickian expression is not intended to replace such descriptions outside its assumptions.</p>
+<p class="teaching-prose">The planar steady-state solution follows directly from conservation. Consider a layer extending from z = 0 to z = L, with a uniform cross-sectional area and no production or consumption of A. At steady state, the amount entering a thin differential slice equals the amount leaving it. Hence the stationary-frame flux is independent of z. If the bulk-motion contribution is absent and D is constant, the concentration derivative is constant. Integration with concentrations c_1 and c_2 at the two boundaries gives c(z) = c_1 + (c_2 − c_1)z/L. The resulting flux is J_A = D(c_1 − c_2)/L. The line connecting the boundary concentrations is a consequence of the constant area, constant diffusivity and absence of reaction, not a universal feature of all diffusion problems.</p>
+<p class="teaching-prose">If two planar layers lie in series and concentration is continuous at their common boundary, the same steady flux must cross both layers. Write the concentration drop in layer i as J L_i/D_i. Summing both drops gives J = (c_1 − c_3)/(L_1/D_1 + L_2/D_2). Each term in the denominator has units of seconds per metre and acts as a resistance to the concentration-based driving force. The layer with the largest resistance accounts for the largest concentration drop. When the layers represent different phases, concentration need not be continuous across their interface; an equilibrium partition relation must be included before adding resistances on a common basis.</p>
+<p class="teaching-prose">Geometry can change the profile even when the diffusivity is constant. For diffusion radially outward through a cylindrical shell, the area available to a molecule crossing a cylindrical surface increases with radius. At steady state the total molar rate is constant, but the radial flux decreases with increasing area. With inner radius r_1, outer radius r_2 and length l, the area is 2πrl. Substitution of the Fickian gradient and integration gives rate = 2πlD(c_1 − c_2)/ln(r_2/r_1). This illustrates why a straight concentration line should not be imposed on curved geometry merely because the problem is steady.</p>
+<p class="teaching-prose">For a binary ideal gas mixture with constant c and D, the relative molar flux is J_A = −cD dy_A/dz. When N_B = 0, the flux decomposition gives N_A = −cD dy_A/dz + y_A N_A. Rearrangement gives N_A(1 − y_A) = −cD dy_A/dz. With fixed boundary mole fractions y_1 greater than y_2 and constant N_A, integration gives N_A = (cD/L) ln[(1 − y_2)/(1 − y_1)]. This expression is larger than the equimolar linear result for the same positive difference in mole fractions, because the net molar flow contributes to the transport of A. In the very dilute limit the logarithmic expression approaches the linear difference. It is a useful demonstration that the reference-frame distinction has measurable consequences.</p><figure class="figure-panel"><svg viewBox="0 0 520 240" role="img" aria-label="Linear concentration profiles in steady planar diffusion" style="width:100%;height:auto;color:var(--ink)"><path d="M70 25V195H470" fill="none" stroke="currentColor" stroke-width="2"/><path d="M90 50L435 165" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="M90 50V195M435 165V195" stroke="currentColor" stroke-dasharray="4 4"/><g fill="currentColor" font-size="14"><text x="12" y="20">c</text><text x="74" y="43">c₁</text><text x="440" y="160">c₂</text><text x="84" y="215">0</text><text x="432" y="215">L</text><text x="475" y="200">z</text><text x="180" y="95">slope = (c₂ − c₁)/L</text><text x="190" y="185">net diffusion →</text></g></svg><figcaption>For constant diffusivity and a stationary planar medium, steady conservation produces a straight concentration profile and spatially uniform flux.</figcaption></figure></section>
+<section id="transient"><h2>Fick's second law and transient concentration profiles</h2><p class="teaching-prose">A steady gradient is maintained only when the boundary conditions support it and the system has had sufficient time to settle. In the dye example the concentration field evolves until the redistribution is nearly complete. To predict this evolution, a constitutive law for flux is not enough: a species conservation equation must be included.</p>
+<p class="teaching-prose">Take a planar control volume of cross-sectional area S and thickness Δz. With no chemical production, the accumulation of A inside it equals the incoming rate minus the outgoing rate. For a stationary medium this gives S Δz ∂c_A/∂t = S[J_A(z) − J_A(z + Δz)]. Division by S Δz followed by the limit of small thickness yields ∂c_A/∂t = −∂J_A/∂z. Substitution of the first law, for constant D, gives ∂c_A/∂t = D ∂²c_A/∂z². This is the one-dimensional second law of Fick. The left side describes the change in local concentration per time. The second spatial derivative on the right describes curvature in the concentration profile.</p>
+<p class="teaching-prose">Curvature rather than slope determines accumulation. A straight line can have a substantial negative slope and thus a positive flux, yet its curvature is zero. Every differential slice receives precisely the amount that leaves it, so its concentration does not change. A local maximum generally has negative curvature and loses concentration as diffusion carries material away on both sides. A local minimum generally has positive curvature and gains concentration from neighboring regions. This reasoning connects the differential equation to the visual evolution of a concentration graph and is particularly useful in examination questions that ask whether a profile is stationary.</p>
+<p class="teaching-prose">To solve the equation one needs an initial concentration distribution and appropriate boundary conditions. A fixed-concentration boundary is a model of contact with a sufficiently large reservoir that keeps its boundary concentration constant. A no-flux boundary represents an impermeable surface in the simple diffusion model and imposes a zero normal derivative. A boundary with convective exchange relates the flux to a difference between the surface concentration and the surrounding bulk concentration. Choosing the wrong boundary condition produces a wrong solution even if the governing equation is correct.</p>
+<p class="teaching-prose">For diffusion over a characteristic distance L, the ratio L²/D supplies a useful time scale. It follows from comparing the magnitudes of the time derivative and the second spatial derivative in the diffusion equation. If the length scale increases by a factor of ten while D remains unchanged, the characteristic diffusion time increases by a factor of one hundred. Diffusion alone is therefore efficient over microscopic distances but can become slow across large unstirred volumes. This is one reason biological transport often combines bulk flow with local diffusion. The estimate is a scale rather than the exact time required to reach a specified concentration; numerical factors depend on the geometry, boundary conditions and definition of completion.</p>
+<p class="teaching-prose">A classic solution describes a semi-infinite medium initially at uniform concentration c_0, whose boundary at z = 0 is suddenly maintained at c_s. With constant diffusivity, the normalized concentration change is (c − c_0)/(c_s − c_0) = erfc[z/(2√(Dt))]. The complementary error function decreases from one at zero argument to zero at large argument. At a fixed time the profile approaches the initial concentration far from the surface. At a fixed distance from the surface, the concentration approaches the imposed boundary value as time increases. The semi-infinite approximation ceases to be satisfactory when diffusion reaches another physical boundary that materially affects the profile.</p></section>
+<section id="convection"><h2>Convection, film resistance and dimensionless groups</h2><p class="teaching-prose">In a moving fluid a component is carried in the direction of average motion while molecular diffusion also acts relative to that motion. For a dilute solute in a constant-density incompressible fluid, a simple conservation model gives ∂c/∂t + u · ∇c = D∇²c + r, where u is the velocity field and r is a volumetric source of the solute. This expression assumes a constant scalar diffusivity. If the medium has no motion and no production, it reduces to the diffusion equation. If diffusion is negligible on the relevant scale, the equation instead describes transport mainly by advection. The two mechanisms coexist in many real processes.</p>
+<p class="teaching-prose">Fluid moving past a solid or another phase can have a relatively well-mixed bulk region and a near-interface region in which the concentration changes sharply. A concentration boundary layer is a description of that spatial pattern. It is not necessarily a separate material coating. Molecular diffusion remains essential within this region because fluid elements cannot automatically cross an impermeable solid boundary just because they move rapidly parallel to it. The thickness and structure of the boundary layer depend on the flow, the geometry, diffusivity and the imposed interfacial conditions.</p>
+<p class="teaching-prose">The elementary film model idealizes this complexity as an equivalent stagnant layer of thickness δ with a linear concentration profile. If a constituent moves from a bulk liquid at c_b toward a surface at c_s, define the positive flux toward the surface as N = k_c(c_b − c_s). Comparison with the planar Fickian solution gives k_c = D/δ. The concentration-based coefficient has dimensions of velocity. It is a proportionality between flux and a bulk-to-surface concentration difference; it is not the actual speed of a molecule or of the fluid. A measured coefficient generally includes the effect of the flow and geometry and need not correspond to a physical film of uniform thickness.</p>
+<p class="teaching-prose">A useful dimensionless measure of this transfer is the Sherwood number, Sh = k_c L/D. It compares the coefficient to the characteristic diffusive velocity D/L. Its reference length L must match the definition used in any correlation. For a sphere the diameter is often used, whereas a flow over a plate might use the distance from its leading edge for a local coefficient. The Schmidt number, Sc = ν/D = μ/(ρD), compares momentum diffusivity to molecular mass diffusivity. A large Sc means that momentum spreads by molecular processes more rapidly than composition does. A liquid with a slowly diffusing dissolved molecule can therefore have a relatively thin concentration layer compared with its velocity boundary layer under certain flow conditions; the precise relation depends on the flow and boundary conditions.</p>
+<p class="teaching-prose">The Reynolds number, Re = ρuL/μ, compares inertial and viscous effects on fluid motion. Multiplying Re by Sc gives the mass-transfer Péclet number Pe = uL/D. This number compares a characteristic advective transport rate with a characteristic molecular diffusive transport rate over the same length scale. A large Pe does not mean diffusion can be discarded everywhere. Close to an interface, the relevant gradient length can be much smaller than the overall characteristic length, and transfer normal to an interface can still depend on molecular diffusion. Dimensionless groups organize the problem; they do not eliminate the need to reason about geometry.</p>
+<p class="teaching-prose">Correlations for Sherwood number often take a form such as Sh = a Re^b Sc^d. The constants and exponents depend on the experiment or theoretical model from which the correlation was obtained. One should check the geometry, characteristic length, applicable flow regime, boundary condition, and range of the dimensionless groups before applying it. Even a dimensionally correct correlation can give an invalid prediction if transferred to a system unlike the one for which it was established. A correlation for external flow past an isolated object is not a universal formula for a packed tower.</p>
+<p class="teaching-prose">For a useful comparison, the steady diffusion solution outside an isolated sphere of radius R in an infinite stagnant medium with fixed surface concentration gives a total transfer rate of 4πRD(c_s − c_∞). Dividing by the sphere area and identifying k_c yields k_c = D/R. When the characteristic length is the sphere diameter 2R, the Sherwood number is exactly two for this ideal diffusion-only limit. This result demonstrates that a Sherwood number different from one does not necessarily prove the presence of convection. Its numerical baseline depends on geometry and the choice of reference length.</p></section>
+<section id="interphase"><h2>Interphase equilibrium and two-film resistance</h2><p class="teaching-prose">Suppose a dilute gas constituent A is absorbed into a liquid. At the gas–liquid interface, molecules cross in both directions. If the interface itself can be treated as locally equilibrated, the compositions immediately adjacent to it satisfy an equilibrium relation. For a dilute system at a fixed temperature, Henry's law can be written p_i = H c_i, where p_i is the interfacial partial pressure and c_i is the interfacial liquid concentration. Here H has units Pa m³ per mol. Other textbooks define the Henry constant as the inverse ratio or use mole fractions; a larger constant under one convention may mean the opposite of a larger constant under another convention. Always start from the defined equation.</p>
+<p class="teaching-prose">Away from the interface, the gas and liquid bulk concentrations need not be at equilibrium with one another. If p_b is the gas bulk partial pressure and c_b is the liquid bulk concentration, the direction of absorption is determined by the sign of p_b − H c_b. The hypothetical equilibrium liquid concentration corresponding to p_b is c* = p_b/H. If c* exceeds c_b, absorption into the liquid is favored. If c* is less than c_b, desorption is favored. Numerical equality of the actual concentrations in the two phases is not the condition for equilibrium. Equality of chemical potential is the more general condition, and Henry's law represents an experimentally accessible dilute relation consistent with it.</p>
+<p class="teaching-prose">In the two-film model, consider a steady positive molar flux N from the gas bulk toward the liquid bulk. Define a pressure-based gas coefficient k_G by N = k_G(p_b − p_i), and a concentration-based liquid coefficient k_L by N = k_L(c_i − c_b). Assume no accumulation or reaction at the interface, a common transfer area, linear equilibrium and coefficients that are independent of the local driving force in the considered interval. Both film fluxes must agree because the same constituent crosses the interface without accumulating there.</p>
+<p class="teaching-prose">Multiply the liquid-film concentration drop by H so that it is expressed on the gas pressure basis. The sum of the two pressure-equivalent drops is p_b − H c_b = (p_b − p_i) + H(c_i − c_b). Inserting the film expressions gives p_b − H c_b = N(1/k_G + H/k_L). Define the overall gas coefficient K_G through N = K_G(p_b − H c_b). It follows that 1/K_G = 1/k_G + H/k_L. The two terms can be added because their dimensions and driving-force bases agree.</p>
+<p class="teaching-prose">On the liquid concentration basis, divide the gas-film pressure drop by H and add the liquid-film concentration drop. Define N = K_L(c* − c_b). The result is 1/K_L = 1/(H k_G) + 1/k_L. The two overall coefficients have different units and satisfy K_L = H K_G. Neither overall coefficient alone tells us what portion of the resistance is in each phase. That information requires the individual coefficients and the equilibrium slope. A comparison of the numerical values of k_G and k_L without converting their bases is dimensionally meaningless.</p>
+<p class="teaching-prose">This reasoning also applies on a mole-fraction basis. With interfacial equilibrium y_i = m x_i and flux laws N = k_y(y_b − y_i) = k_x(x_i − x_b), the overall resistances are 1/K_y = 1/k_y + m/k_x and 1/K_x = 1/(m k_y) + 1/k_x. Here m is dimensionless. The coefficients have flux units because the driving-force differences are dimensionless. For nonlinear equilibrium, one must use the actual equilibrium curve, and an overall coefficient inferred over a finite driving-force interval is not necessarily constant. A local tangent slope may be useful for a differential treatment but is not always appropriate for an entire contactor.</p>
+<p class="teaching-prose">If the gas-side resistance dominates, changing the liquid coefficient alone has little effect on the overall rate under otherwise fixed conditions. The converse holds if the liquid resistance dominates. This observation illustrates a general series-resistance principle: improving an already small resistance produces a smaller improvement than addressing the controlling resistance. It is not a license to treat equilibrium or interfacial area as irrelevant, because a high coefficient multiplied by a small driving force or very small area can still give a small overall rate.</p><figure class="figure-panel"><svg viewBox="0 0 520 260" role="img" aria-label="Two film resistances with gas and liquid driving forces on a common gas pressure basis" style="width:100%;height:auto"><path d="M65 30V205H470" stroke="var(--ink)" fill="none" stroke-width="2"/><path d="M260 25V205" stroke="var(--muted)" stroke-dasharray="6 4"/><path d="M80 65H145L260 105L385 165H450" fill="none" stroke="var(--accent)" stroke-width="4"/><g fill="var(--ink)" font-size="13"><text x="72" y="52">p bulk</text><text x="263" y="96">pᵢ = Hcᵢ</text><text x="385" y="154">Hc bulk</text><text x="100" y="230">Gas film</text><text x="302" y="230">Liquid film</text><text x="238" y="18">Interface</text><text x="75" y="185">transfer →</text></g></svg><figcaption>Gas-side pressure and liquid concentration multiplied by H are shown on the same basis. The interface is assumed locally equilibrated; the two bulk-to-interface drops are resistances in series.</figcaption></figure></section>
+<section id="equipment"><h2>Packed towers, tray columns and gas–liquid contactors</h2><p class="teaching-prose">A packed tower contains a region filled with structures that create wetted surfaces for contact between gas and liquid. In a conceptual countercurrent absorber, gas moves upward through the available void space while liquid moves downward over packing surfaces under gravity. The two bulk compositions vary continuously with height. Solute may move between the phases as they encounter one another. The packing does not provide an unlimited capacity for absorption; it provides interfacial area and a contacting pattern through which the liquid and gas can exchange material.</p>
+<p class="teaching-prose">The relevant area is the effective area available for mass transfer. It may differ from the geometric surface area of the packing if surfaces are not wetted uniformly or liquid follows preferential paths. The volumetric coefficient K a combines an overall transfer coefficient K and effective interfacial area per equipment volume a. For a concentration-based coefficient in metres per second and an area density in square metres per cubic metre, K a has units of reciprocal seconds. Multiplication by a concentration driving force gives a molar transfer rate per volume. The product can change even if the individual coefficient does not, because contact area changes.</p>
+<p class="teaching-prose">A plate or tray column instead divides contacting into distinct stages. In a common conceptual arrangement gas passes through openings in a tray and contacts liquid held on the tray; liquid then travels to another tray through a separate passage. A theoretical equilibrium stage is an idealized contact in which the exiting phases attain equilibrium with one another. A real tray can fall short because contact is incomplete, compositions vary spatially, or residence and mixing do not match the ideal assumptions. A tray count is therefore not automatically a theoretical stage count.</p>
+<p class="teaching-prose">Countercurrent arrangement means the bulk streams flow in opposite directions along the contacting device. Cocurrent arrangement means they flow in the same direction. In a countercurrent absorber the incoming lean liquid can contact the outgoing, relatively depleted gas, while the richer liquid near the other end contacts richer incoming gas. This pairing can maintain a useful driving force along the equipment and permit an outlet composition that is difficult to achieve with cocurrent contact under the same inlet conditions. But equilibrium and material balances still constrain the achievable composition. Countercurrent flow is not a guarantee of a given removal efficiency.</p>
+<p class="teaching-prose">The operating line in a simple graphical absorption analysis represents the relation between phase compositions imposed by the material balance. The equilibrium line represents the compositions at which local net interphase transfer vanishes. In an absorber drawn with gas composition y versus liquid composition x, the vertical separation y − y*(x) is a gas-side mole-fraction driving force when the equilibrium curve is written as y*(x). At a pinch where the lines meet, this driving force tends to zero. Under a finite transfer coefficient the local net flux tends to zero too. Increasing area can allow closer approach to equilibrium but cannot sustain a finite net flux at exactly zero driving force in this model.</p>
+<p class="teaching-prose">A bubble column disperses gas as bubbles through a liquid, providing moving gas–liquid interfaces. A spray contactor disperses liquid as drops through a gas. A stirred gas–liquid vessel may contain dispersed bubbles in an agitated liquid. These arrangements differ in which phase is dispersed, how interfaces move, how much area is created and how contact time is distributed. Their names alone do not determine the phase that controls transfer. That conclusion requires an equilibrium relation and an assessment of the film resistances.</p>
+<p class="teaching-prose">Equipment selection is also influenced by hydrodynamic limits. In a countercurrent packed tower, gas can oppose liquid drainage; severe interaction can produce flooding, a state in which normal countercurrent contacting is disrupted. In a tray device, inadequate gas support may allow liquid to leak through openings, while excessive entrainment can carry liquid into the neighboring gas stream. These are conceptual examples of why more flow or turbulence is not universally beneficial. Pressure drop, liquid distribution, phase carryover and compatibility with the material all matter. Detailed plant sizing and operating limits are outside the intended introductory equipment scope.</p>
+<p class="teaching-prose">Distillation is conceptually different from absorption even when the same tray or packing architecture is used. Distillation relies on vapor–liquid equilibrium and relative volatility, typically involving vaporization and condensation within a broader thermal process. Absorption transfers a constituent from gas into a receiving liquid, and stripping removes a volatile constituent from a liquid. A student should identify the separation objective and thermodynamic basis before choosing a model. The physical shape of a column does not by itself distinguish its purpose.</p><figure class="figure-panel"><svg viewBox="0 0 520 300" role="img" aria-label="Countercurrent packed tower beside a tray contactor" style="width:100%;height:auto"><g stroke="var(--ink)" stroke-width="2" fill="none"><rect x="65" y="45" width="140" height="205" rx="10"/><rect x="315" y="45" width="140" height="205" rx="10"/><path d="M330 100H440M330 150H440M330 200H440M440 100V130M330 150V180M440 200V230" /><path d="M80 90l25-15 25 15 25-15 25 15M80 120l25-15 25 15 25-15 25 15M80 150l25-15 25 15 25-15 25 15M80 180l25-15 25 15 25-15 25 15M80 210l25-15 25 15 25-15 25 15"/></g><g fill="var(--ink)" font-size="13"><text x="85" y="25">Packed tower</text><text x="330" y="25">Tray column</text><text x="16" y="75">L ↓</text><text x="215" y="230">G ↑</text><text x="270" y="75">L ↓</text><text x="460" y="230">G ↑</text><text x="77" y="274">Continuous contact</text><text x="328" y="274">Stagewise contact</text></g></svg><figcaption>Conceptual comparison: wetted packing supports distributed contact; trays divide contact into successive zones. Arrows indicate opposite bulk flow directions.</figcaption></figure></section>
+<section id="evidence"><h2>Experiments and interpretation of measured transfer</h2><p class="teaching-prose">An elementary way to examine molecular diffusion is to follow a concentration distribution in a stationary transparent medium using an appropriate nonreactive tracer. The recorded optical signal must first be related to concentration through calibration, and the measurement must be checked for saturation, background signal and any effects of the tracer itself. Temperature and initial conditions are important because both can influence the rate. An experiment intended to test diffusion should distinguish spreading caused by molecular motion from spreading due to unnoticed bulk flow. Density differences can generate convection even in a vessel that is not mechanically stirred.</p>
+<p class="teaching-prose">For a semi-infinite, constant-boundary diffusion model, the profile at a given time is predicted to depend on the scaled coordinate z/√t when D remains constant. Consequently, profiles recorded at different times should approximately superimpose when plotted against the appropriate scaled coordinate. This is a stronger test than observing that the tracer moves away from the boundary. A departure from superposition could indicate a time-dependent boundary, variable diffusivity, a finite vessel boundary, convection or a measurement artifact. The shape of the residuals and independent information about the experiment are needed to decide among these alternatives.</p>
+<p class="teaching-prose">The classical wetted-wall contactor is another pedagogically important example. A liquid film flows along a defined wall, contacting a gas phase over a known geometric region. By measuring inlet and outlet compositions and using a species balance, the mean transfer rate can be inferred. Interpreting it as a coefficient additionally requires an estimate of the appropriate driving force. A bulk concentration measurement at just one location cannot separately reveal the two interfacial concentrations, because those are usually not directly sampled. Separate measurements or a defensible model are required to distinguish individual film resistances.</p>
+<p class="teaching-prose">For a nonreacting idealized well-mixed liquid exposed to a gas that maintains constant equilibrium concentration c*, the balance is dc/dt = K_L a(c* − c), if the effective liquid-basis overall coefficient is constant. Separation of variables gives c* − c(t) = [c* − c(0)] exp(−K_L a t). Thus a plot of ln[(c* − c(t))/(c* − c(0))] against t should be linear with slope −K_L a. The estimate combines transfer coefficient and interfacial area; the same slope could arise from different combinations of the two. This identification problem is important when interpreting experimental results. It also assumes that the measurement responds rapidly, the bulk liquid is adequately mixed and there is no unmodeled solute source or sink.</p>
+<p class="teaching-prose">As a deliberately illustrative dataset, suppose normalized deficits of 1.000, 0.607, 0.368 and 0.223 are observed at times 0, 10, 20 and 30 s. The logarithms are approximately zero, −0.50, −1.00 and −1.50. A fitted straight line would have a slope of about −0.05 s⁻¹, giving K_L a about 0.05 s⁻¹. These values are constructed from a simple exponential and are not published experimental measurements. Their purpose is to demonstrate how a kinetic model can be tested by transforming a measured variable, and why a fitted parameter must retain its physical units.</p>
+<p class="teaching-prose">A good scientific analysis includes a check of conservation, measurement uncertainty and model assumptions. For example, a transfer rate inferred from the gas inlet and outlet streams should be compatible with a rate inferred independently from the liquid balance when the system is steady and no other sinks are present. Failure of closure is evidence of a problem to investigate, not a justification for changing the fitted coefficient until the rates agree. This approach prepares the student for later studies of non-equilibrium thermodynamics, oxygen transfer and downstream separation mechanisms.</p><figure class="figure-panel"><svg viewBox="0 0 520 240" role="img" aria-label="Illustrative exponential deficit and transformed linear deficit plot" style="width:100%;height:auto"><g stroke="var(--ink)" stroke-width="2" fill="none"><path d="M45 25V195H235M295 25V195H490"/></g><path d="M45 40C85 100 125 145 235 175" stroke="var(--accent)" stroke-width="4" fill="none"/><path d="M295 40L480 180" stroke="var(--accent)" stroke-width="4" fill="none"/><g fill="var(--ink)" font-size="13"><text x="45" y="15">Normalized deficit</text><text x="295" y="15">ln(deficit)</text><text x="150" y="218">Time</text><text x="400" y="218">Time</text><text x="340" y="125">slope = −Kₗa</text></g></svg><figcaption>Illustrative exponential approach toward equilibrium and its logarithmic transform. A straight transformed plot is consistent with, but does not alone establish, a constant-coefficient model.</figcaption></figure></section><section id="worked"><h2>Worked calculations</h2><ol><li><strong>Planar layer.</strong> D = 2 × 10⁻⁹ m²/s, L = 0.002 m, c₁ = 8 and c₂ = 2 mol/m³. J = D(8 − 2)/L = 6 × 10⁻⁶ mol m⁻² s⁻¹. For area 0.5 m², rate = 3 × 10⁻⁶ mol/s.</li><li><strong>Diffusion scale.</strong> For L = 10⁻⁴ m and D = 10⁻⁹ m²/s, L²/D = 10 s. Increasing length to 10⁻³ m gives 1000 s, a hundredfold increase.</li><li><strong>Series layers.</strong> L₁ = 0.001 m, D₁ = 10⁻⁹ m²/s, L₂ = 0.002 m, D₂ = 10⁻⁸ m²/s. Total resistance = 10⁶ + 2 × 10⁵ = 1.2 × 10⁶ s/m. For Δc = 12 mol/m³, J = 10⁻⁵ mol m⁻² s⁻¹. The first layer accounts for five sixths of the concentration drop.</li><li><strong>Dimensionless groups.</strong> u = 0.1 m/s, L = 0.02 m, ν = 10⁻⁶ m²/s, D = 2 × 10⁻⁹ m²/s. Re = 2000, Sc = 500, Pe = 10⁶, consistent with uL/D. These numbers alone do not specify the flow regime without geometry.</li><li><strong>Overall resistance on the mole-fraction basis.</strong> m = 2, k_y = 0.04 and k_x = 0.02 mol m⁻² s⁻¹ per unit fraction. 1/K_y = 25 + 100 = 125, hence K_y = 0.008 in the same units. If y_b − mx_b = 0.10, flux is 0.0008 mol m⁻² s⁻¹.</li><li><strong>Volumetric transfer.</strong> For K_L = 10⁻⁵ m/s and effective a = 200 m⁻¹, K_La = 0.002 s⁻¹. With an illustrative driving force of 3 mol/m³, rate per volume is 0.006 mol m⁻³ s⁻¹. This is a local rate, not a whole-column outlet prediction.</li></ol></section>
+<section id="comparison"><h2>Comparison of mass-transfer descriptions</h2><div class="table-wrap"><table><thead><tr><th scope="col">Description</th><th scope="col">Principal quantity</th><th scope="col">Key assumption or limitation</th></tr></thead><tbody><tr><td>First law</td><td>Diffusive flux</td><td>Local gradient, specified reference frame</td></tr><tr><td>Second law</td><td>Concentration evolution</td><td>Conservation plus constitutive law</td></tr><tr><td>Film model</td><td>Individual coefficient</td><td>Equivalent near-interface resistance</td></tr><tr><td>Two-film model</td><td>Overall coefficient</td><td>Local interfacial equilibrium and consistent driving-force basis</td></tr><tr><td>Packed tower</td><td>Distributed interphase transfer</td><td>Effective area and local driving force vary</td></tr><tr><td>Tray tower</td><td>Stagewise contacting</td><td>Real stages need not reach equilibrium</td></tr></tbody></table></div></section>
+<section id="misconceptions"><h2>Misconceptions and examination traps</h2><ol><li><strong>No bulk flow means no diffusion.</strong> Random molecular motion persists in a stationary fluid; a net gradient-driven flux can exist. A question about a still vial tests the difference between convection and diffusion.</li><li><strong>Steady state means equilibrium.</strong> A stationary profile can sustain a nonzero flux if reservoirs maintain the gradient. Check accumulation rather than assume flux vanishes.</li><li><strong>A constant gradient causes local accumulation.</strong> Constant flux produces no net accumulation in a constant-area slice; concentration curvature determines transient change in the simple diffusion equation.</li><li><strong>Fick's minus sign makes diffusivity negative.</strong> Diffusivity is positive; the minus sign makes flux oppose the concentration gradient. Assign the coordinate first.</li><li><strong>Diffusion time is proportional to distance.</strong> The characteristic time scales as distance squared. Doubling the distance makes the time scale fourfold.</li><li><strong>Flux is total transfer rate.</strong> Flux is normalized by area. A question giving two different areas requires multiplying the flux by each area.</li><li><strong>A high Pe eliminates diffusion.</strong> Diffusion remains important in near-interface regions. Compare the relevant local lengths and directions of transfer.</li><li><strong>Sh equals Sc.</strong> Sherwood measures dimensionless transfer coefficient; Schmidt compares momentum and mass diffusivities. Their dimensions cancel for different reasons.</li><li><strong>A large k is a large molecular speed.</strong> The coefficient relates flux and a bulk driving force. Its units can resemble speed without implying a particle velocity.</li><li><strong>Equal concentrations imply interphase equilibrium.</strong> The equilibrium relation is phase-specific. Calculate the hypothetical equilibrium value in a common phase before assigning the direction.</li><li><strong>Henry constants always use the same convention.</strong> Some definitions invert others. Read the equation and units before inferring which gas is more soluble.</li><li><strong>Film resistances can be added in any units.</strong> Convert to a common driving-force basis with the equilibrium slope. Otherwise the sum is physically undefined.</li><li><strong>A large liquid coefficient always controls absorption.</strong> A large coefficient corresponds to small resistance on the same basis. Compare both converted resistances.</li><li><strong>A packed tower and a tray tower have identical flow descriptions.</strong> Packing provides distributed contacting, while trays approximate successive stages. Match the model to the actual arrangement.</li><li><strong>A theoretical stage is any physical tray.</strong> An equilibrium stage is idealized. A real tray may give less than an equilibrium change in composition.</li><li><strong>Increasing area changes equilibrium.</strong> Area changes the transfer rate and approach to equilibrium, not the equilibrium relationship itself at fixed thermodynamic conditions.</li></ol></section>
+<section id="practice"><h2>Original analytical and conceptual practice</h2><p>These questions are original teaching exercises, not previous examination questions.</p><div class="exam-question"><h3>Question 1 · Part B</h3><p>What are the SI units of a molar flux?</p><ol type="A"><li>mol m⁻² s⁻¹</li><li>mol/m³</li><li>m²/s</li><li>mol/s</li></ol><details><summary>Answer and reasoning</summary><p><strong>A.</strong> Flux is rate per area; the other choices describe concentration, diffusivity and total rate.</p></details></div><div class="exam-question"><h3>Question 2 · Part B</h3><p>For a positive concentration gradient in the positive z direction, what is the sign of J under Fick's law?</p><ol type="A"><li>Positive</li><li>Negative</li><li>Zero</li><li>Undefined</li></ol><details><summary>Answer and reasoning</summary><p><strong>B.</strong> D is positive and the minus sign reverses the gradient direction.</p></details></div><div class="exam-question"><h3>Question 3 · Part B</h3><p>Which group equals ν/D?</p><ol type="A"><li>Reynolds</li><li>Sherwood</li><li>Schmidt</li><li>Biot</li></ol><details><summary>Answer and reasoning</summary><p><strong>C.</strong> Schmidt is momentum diffusivity divided by mass diffusivity, not a measure of the coefficient itself.</p></details></div><div class="exam-question"><h3>Question 4 · Part B</h3><p>Which condition defines an ideal equilibrium stage?</p><ol type="A"><li>Zero total flow</li><li>Equal inlet compositions</li><li>Equal exit temperatures alone</li><li>Exiting phases at mutual equilibrium</li></ol><details><summary>Answer and reasoning</summary><p><strong>D.</strong> The defining condition concerns equilibrium of the exiting phases.</p></details></div><div class="exam-question"><h3>Question 5 · Part B</h3><p>What is the physical meaning of a concentration-based transfer coefficient?</p><ol type="A"><li>A flux-to-driving-force proportionality</li><li>Total area</li><li>Equilibrium composition</li><li>Molecular mass</li></ol><details><summary>Answer and reasoning</summary><p><strong>A.</strong> The coefficient includes near-interface transport effects and does not specify area or equilibrium by itself.</p></details></div><div class="exam-question"><h3>Question 6 · Part B</h3><p>At an absorption pinch, what happens to the local model driving force?</p><ol type="A"><li>Becomes infinite</li><li>Tends to zero</li><li>Equals the column height</li><li>Must become negative</li></ol><details><summary>Answer and reasoning</summary><p><strong>B.</strong> The operating and equilibrium compositions approach one another, making the local difference vanish.</p></details></div><div class="exam-question"><h3>Question 7 · Part C</h3><p>Two layers of equal thickness have diffusivities D and 4D. What fraction of the total drop occurs in the first layer at steady state with continuous interfacial concentration?</p><ol type="A"><li>1/5</li><li>1/2</li><li>4/5</li><li>1</li></ol><details><summary>Answer and reasoning</summary><p><strong>C.</strong> Resistances are L/D and L/(4D), so the first accounts for 1/(1+1/4)=4/5. Equal thickness does not imply equal resistance.</p></details></div><div class="exam-question"><h3>Question 8 · Part C</h3><p>A linear concentration profile has a nonzero slope in a stationary constant-D planar medium with no reaction. What is its local time derivative?</p><ol type="A"><li>Positive</li><li>Negative</li><li>Proportional to slope</li><li>Zero</li></ol><details><summary>Answer and reasoning</summary><p><strong>D.</strong> The second derivative is zero, hence no local accumulation. The nonzero slope still sustains flux.</p></details></div><div class="exam-question"><h3>Question 9 · Part C</h3><p>A solute has a diffusion time scale of 5 s across a distance L. Estimate the time scale across 3L at the same D.</p><ol type="A"><li>45 s</li><li>15 s</li><li>5/3 s</li><li>135 s</li></ol><details><summary>Answer and reasoning</summary><p><strong>A.</strong> The time scale is L²/D, so the factor is 9, not 3 or 27.</p></details></div><div class="exam-question"><h3>Question 10 · Part C</h3><p>For y*=2x, k_y=0.04 and k_x=0.02 on a consistent mole-fraction basis, which resistance dominates?</p><ol type="A"><li>Gas, because k_y is larger</li><li>Liquid, because m/k_x = 100 exceeds 1/k_y = 25</li><li>Both equal</li><li>Cannot compare after conversion</li></ol><details><summary>Answer and reasoning</summary><p><strong>B.</strong> The pressure-independent mole-fraction resistance sum gives 125, of which the liquid contribution is 100. The raw coefficient values alone do not decide the controlling resistance.</p></details></div><div class="exam-question"><h3>Question 11 · Part C</h3><p>Two otherwise identical model contactors have equal K_L, but effective area densities are 100 and 200 m⁻¹. At the same local driving force, what is the rate-per-volume ratio for second:first?</p><ol type="A"><li>1:2</li><li>1:1</li><li>2:1</li><li>4:1</li></ol><details><summary>Answer and reasoning</summary><p><strong>C.</strong> The volumetric rate is K_L a Δc. Doubling area density doubles this rate, provided the coefficient and driving force are unchanged.</p></details></div><div class="exam-question"><h3>Question 12 · Part C</h3><p>In a nonreacting well-mixed uptake experiment, ln(normalized concentration deficit) has slope −0.04 s⁻¹. Which conclusion is supported by the constant-coefficient model?</p><ol type="A"><li>D = 0.04 m²/s</li><li>H = 0.04 Pa m³/mol</li><li>k_L = 0.04 m/s</li><li>K_La = 0.04 s⁻¹</li></ol><details><summary>Answer and reasoning</summary><p><strong>D.</strong> The slope estimates the volumetric overall coefficient. It cannot separate coefficient and area density or determine diffusivity and Henry constant independently.</p></details></div></section>
+<section id="revision"><h2>Revision and mastery</h2><p>Connect conservation with a constitutive law before attempting a transport calculation. Distinguish local diffusive flux from total flux; distinguish a transient profile from steady throughput; and express interphase driving forces on a consistent equilibrium basis. The coefficient and area determine the rate for a given driving force. Material balances and equilibrium constrain separation.</p><h3>Active recall</h3><ol><li>Derive the planar steady concentration profile from conservation.</li><li>Why can steady diffusion continue without accumulation?</li><li>Explain the flux reference frame for a binary mixture.</li><li>Derive the transient diffusion equation from a thin control volume.</li><li>How does diffusion time depend on transport distance?</li><li>Distinguish Re, Sc, Sh and Pe.</li><li>Explain why a film thickness is an effective model parameter.</li><li>Define a Henry constant and state its units in that convention.</li><li>Derive the overall gas and liquid resistance formulas.</li><li>Compare packed and tray contactors by contacting pattern.</li><li>Interpret a pinch in a gas–liquid composition diagram.</li><li>Why does a fitted K_La not uniquely identify K_L?</li></ol><h3>Mastery checklist</h3><ul><li>Choose a reference frame and verify flux units.</li><li>Apply the correct geometry and boundary conditions.</li><li>Derive overall resistance on a single basis.</li><li>Interpret an illustrative concentration profile and identify competing explanations.</li><li>Explain equipment principles and link them to thermodynamics rather than confusing contact rate with equilibrium.</li></ul></section>
+<section id="references"><h2>References and academic resources</h2><ol><li><a href="https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf">CSIR-HRDG, merged Life Sciences and Biotechnology syllabus, January 2026, Unit 12.B, p. 13.</a></li><li><a href="https://www.sciencedirect.com/book/9780122208515/bioprocess-engineering-principles">Pauline M. Doran, Bioprocess Engineering Principles, second edition, Elsevier.</a></li><li><a href="https://nptel.ac.in/courses/103103035">NPTEL, Mass Transfer Operations I: diffusion, coefficients, interphase mass transfer and absorption equipment.</a></li></ol></section></div></article>
+        <nav class="node-navigation" id="chapter-navigation" aria-label="Adjacent published chapters"><a href="./">Academy curriculum</a></nav>
+      </div>
+    </div>
+    <footer class="site-footer">Life Science Academy · Biochemical Engineering and Industrial Biotechnology</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog"); document.querySelectorAll("[data-zoom]").forEach(btn=>btn.addEventListener("click",()=>{if(typeof dialog.showModal!=="function")return; const clone=byId(btn.dataset.zoom).cloneNode(true); const elements=[clone,...clone.querySelectorAll("[id]")]; elements.forEach(el=>{el.id="enlarged-"+el.id}); for(const key of ["aria-labelledby","aria-describedby"]){const val=clone.getAttribute(key);if(val)clone.setAttribute(key,val.split(" ").map(x=>"enlarged-"+x).join(" "));} [clone,...clone.querySelectorAll("*")].forEach(el=>{for(const attr of [...el.attributes]){if(attr.value.includes("url(#")) el.setAttribute(attr.name,attr.value.replace(/url\(#([^)]*)\)/g,"url(#enlarged-$1)"));}}); byId("zoom-art").replaceChildren(clone);dialog.showModal();})); dialog.addEventListener("close",()=>byId("zoom-art").replaceChildren()); byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");for(const[code,id]of[["12.A.06","previous-node"],["12.B.02","next-node"]]){const entry=[...menu.querySelectorAll(".topic-code")].find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.onclick=()=>location.href=href;const a=document.createElement("a");a.href=href;a.textContent=(id==="previous-node"?"← ":"")+code+" "+link.textContent+(id==="next-node"?" →":"");byId("chapter-navigation").append(a)}}).catch(()=>{});
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content > section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

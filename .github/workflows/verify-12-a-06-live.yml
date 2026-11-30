@@ -1,0 +1,68 @@
+name: Verify 12.A.06 live content independently
+on:
+  push:
+    branches:
+      - development/12-a-06-numerical-methods
+    paths:
+      - .github/workflows/verify-12-a-06-live.yml
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check actual public Pages responses
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, hashlib, re, time, xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          base = "https://rahulthakurpatan.github.io/lifescienceacademy/"
+          chapter = "numerical-methods-and-computational-problem-solving.html"
+          expected = "45e3fe437539baafa3ad181532b138632061a640"
+          title = "Numerical Methods and Computational Problem Solving"
+          def fetch(path):
+              req = urllib.request.Request(base + path + "?lsa_verify_12a06=" + str(time.time_ns()), headers={"User-Agent":"LifeScienceAcademy-Verification/1.0","Cache-Control":"no-cache"})
+              with urllib.request.urlopen(req, timeout=12) as response:
+                  assert response.status == 200, (path, response.status)
+                  data=response.read()
+                  print("HTTP", response.status, path, "bytes",len(data), "final",response.geturl(), flush=True)
+                  return data
+          def verify():
+              raw=fetch(chapter)
+              sha=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+              assert sha==expected, ("chapter blob mismatch",sha,expected)
+              html=raw.decode("utf-8")
+              assert "<h1>"+title+"</h1>" in html and "12.A.06" in html
+              assert 'rel="canonical" href="'+base+chapter+'"' in html
+              assert html.count('class="teaching-prose"')==129
+              assert html.count('class="practice-item"')==52
+              assert html.count("<svg ")==10
+              assert '["12.A.05","previous-node"]' in html and '["12.B.01","next-node"]' in html
+              assert '<style>' in html and '<script>' in html
+              index=fetch("").decode("utf-8")
+              rows={code:re.search(r'<a href="([^"]+)"',body) for code,body in re.findall(r'<li><span class="topic-code">([^<]+)</span><span><strong>(.*?)</strong>',index)}
+              assert rows["12.A.06"] and rows["12.A.06"][1]==chapter
+              next_path=rows["12.B.01"][1]
+              neighbor=fetch(next_path).decode("utf-8")
+              assert '["12.A.06","previous-node"]' in neighbor
+              if rows.get("12.A.05"):
+                  previous=fetch(rows["12.A.05"][1]).decode("utf-8")
+                  assert '["12.A.06","next-node"]' in previous
+                  print("Previous published reciprocal link verified",flush=True)
+              else:
+                  assert 'id="previous-node" disabled' in html
+                  print("Previous node unlinked; disabled control verified",flush=True)
+              sitemap=ET.fromstring(fetch("sitemap.xml"))
+              urls=[el.text for el in sitemap.iter() if el.tag.endswith("}loc") or el.tag=="loc"]
+              assert urls.count(base+chapter)==1
+              print("PASS: exact deployed chapter blob",sha,"menu, sitemap, inline reader assets, next reciprocal navigation",flush=True)
+          for attempt in range(1,7):
+              try:
+                  verify()
+                  break
+              except Exception as err:
+                  print("Attempt",attempt,"not verified:",repr(err),flush=True)
+                  if attempt==6: raise
+                  time.sleep(5)
+          PY

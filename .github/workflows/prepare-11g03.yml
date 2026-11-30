@@ -1,0 +1,91 @@
+name: Prepare 11.G.03 atomic publication
+on:
+  push:
+    branches:
+      - draft/11.G.03-mathematical-modelling-20261130
+    paths:
+      - .github/workflows/prepare-11g03.yml
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Construct production candidate without changing main
+        shell: bash
+        run: |
+          set -euo pipefail
+          draft=$(git rev-parse HEAD)
+          git fetch origin main
+          baseline=$(git rev-parse origin/main)
+          git checkout --detach "$baseline"
+          git show "$draft:mathematical-modelling-of-biological-systems.html" > mathematical-modelling-of-biological-systems.html
+          git show "$draft:curriculum/qa/11.G.03-publication-audit.md" > curriculum/qa/11.G.03-publication-audit.md
+          test "$(git hash-object mathematical-modelling-of-biological-systems.html)" = c30cf7a7b5d4aefb22acbec834503b403e52234d
+          export BASELINE="$baseline"
+          python3 - <<'PY'
+          import json, re, os
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          node='11.G.03'
+          title='Mathematical Modelling of Biological Systems'
+          path='mathematical-modelling-of-biological-systems.html'
+          url='https://rahulthakurpatan.github.io/lifescienceacademy/'+path
+          audit='curriculum/qa/11.G.03-publication-audit.md'
+          index=Path('index.html')
+          old=index.read_text()
+          marker='<span class="topic-code">11.G.03</span><span><strong>'+title+'</strong>'
+          assert old.count(marker)==1
+          new=old.replace(marker,'<span class="topic-code">11.G.03</span><span><strong><a href="'+path+'">'+title+'</a></strong>')
+          def menu(s):
+              return dict(re.findall(r'<span class="topic-code">([^<]+)</span><span><strong><a href="([^"]+)"',s))
+          before,after=menu(old),menu(new)
+          assert node not in before and len(after)==len(before)+1 and all(after.get(k)==v for k,v in before.items())
+          site=Path('sitemap.xml')
+          oldsite=site.read_text()
+          assert url not in oldsite
+          newsite=oldsite.replace('</urlset>','  <url><loc>'+url+'</loc><lastmod>2026-11-30</lastmod></url>\n</urlset>')
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          locs=lambda xml:[x.text for x in ET.fromstring(xml).findall('s:url/s:loc',ns)]
+          assert len(locs(newsite))==len(locs(oldsite))+1 and len(set(locs(newsite)))==len(locs(newsite)) and url in locs(newsite)
+          cp=Path('curriculum/academy-progress.json')
+          p=json.loads(cp.read_text())
+          assert not p.get('quality_hold') and set(p['published_node_ids'])==set(before)
+          assert p['published_node_count']==len(before)
+          q=dict(node_id=node,title=title,chapter_path=path,chapter_blob_sha='c30cf7a7b5d4aefb22acbec834503b403e52234d',working_branch='draft/11.G.03-mathematical-modelling-20261130',working_commit_sha='3aa164e8b155ffc2baaffda4e0f84ff1c9c761e0',initial_main_head='2ad5e78457e089300c5585c5aba5feb3685fd64a',publication_base_sha=os.environ['BASELINE'],review_date='2026-11-30',quality_score=95,quality_rubric=dict(scientific_accuracy=19,syllabus_coverage=15,teaching_depth=15,pedagogy=10,illustrations=9,examination=9,experimental_reasoning=5,revision=5,reader_accessibility=4,technical_seo=4),academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=13785,teaching_paragraphs=146,teaching_sections=14,microtopics_covered=9,svg_count=13,graph_count=9,table_count=3,worked_numerical_examples_minimum=10,numerical_assertions_passed=45,questions_total=54,part_b_questions=25,part_c_questions=25,other_questions=4,answer_explanations=54,misconceptions=17,active_recall=14,reference_entries=7,audit_path=audit,scientific_review='Internal source and mechanism review; 45 numerical assertions',editorial_review='Separate internal editorial and static markup review',limitations=['Current official-host MP SET edition not established; archived 2024 crosswalk','No physical-device, browser runtime, screen reader, formal validator or exhaustive reference HTTP audit','Pages/live verification pending'],status='published_deployment_verification_pending')
+          def add(ids): return sorted(set(ids+[node]),key=lambda x:(int(x.split('.')[0]),x.split('.')[1],int(x.split('.')[2])))
+          u=p['unit_11']; g=u['subunit_11g']
+          assert set(u['published_node_ids'])=={k for k in before if k.startswith('11.')}
+          assert set(g['published_node_ids'])=={k for k in before if k.startswith('11.G.')}
+          p['published_node_ids']=add(p['published_node_ids'])
+          p['published_node_count']=len(p['published_node_ids'])
+          p['unit11g_published_node_ids']=add(p['unit11g_published_node_ids'])
+          p['qa_history_by_node'][node]=q
+          u['previous_last_qa']=u['last_qa']; u['qa_by_node'][node]=q
+          for obj in [u,g]:
+              obj['published_node_ids']=add(obj['published_node_ids'])
+              obj['published_node_count']=len(obj['published_node_ids'])
+              obj['complete']=obj['published_node_count']==obj['planned_node_count']
+              obj.update(last_published_node_id=node,last_qa=q,updated_at='2026-11-30',status=q['status'])
+          # Keep unrelated global work and pending-node pointers intact.
+          p['prior_publication_qa']=p['last_qa']; p['previous_last_qa']=p['last_qa']; p['last_qa']=q
+          p.update(updated_at='2026-11-30',unit='11',status=q['status'],published=True,node_id=node,title=title,subunit='11.G',topic='Systems Biology',slug=path[:-5],url=url,main_baseline_sha=os.environ['BASELINE'],planned_node_count=u['planned_node_count'],planned_subunit_count=u['planned_subunit_count'],architecture_version='unit-11-bioinformatics-computational-biology-subunit-map',curriculum_roadmap='curriculum/unit-11-bioinformatics-computational-biology-subunit-map.md',last_node_roadmap='curriculum/subunit-11g-systems-biology-node-map.md',next_required_action='Verify GitHub Pages deployment and live chapter')
+          assert set(p['published_node_ids'])==set(after)
+          assert p['published_node_count']==len(after)
+          assert u['published_node_count']==sum(k.startswith('11.') for k in after)
+          assert g['published_node_count']==sum(k.startswith('11.G.') for k in after)
+          index.write_text(new)
+          site.write_text(newsite)
+          cp.write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n')
+          print('Reconciled counts:',p['published_node_count'],u['published_node_count'],g['published_node_count'])
+          PY
+          git config user.name "Life Science Academy QA"
+          git config user.email "actions@users.noreply.github.com"
+          git add mathematical-modelling-of-biological-systems.html curriculum/qa/11.G.03-publication-audit.md index.html sitemap.xml curriculum/academy-progress.json
+          git diff --cached --stat
+          git commit -m "Publish 11.G.03 Mathematical Modelling of Biological Systems atomically"
+          git push origin HEAD:refs/heads/publish/11.G.03-20261130
+          echo "Candidate: $(git rev-parse HEAD); parent: $baseline"

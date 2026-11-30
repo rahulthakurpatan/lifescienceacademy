@@ -98,7 +98,7 @@ Examine agricultural biodiversity and plant genetic resources through germplasm 
 
 - 10.G.01 — **Agricultural Biodiversity and Plant Genetic Resources:** Relate crop diversity, Vavilov's centres of origin and diversity, landraces, crop wild relatives and germplasm to genetic erosion, sustainable agriculture and food security.
 - 10.G.02 — **[Seed Gene Banks and Climate-Resilient Germplasm Conservation](../seed-gene-banks-and-climate-resilient-germplasm-conservation.html):** Trace germplasm exploration, accessions, seed viability, base and active collections, regeneration, field and in-vitro banks, cryopreservation and climate-resilient conservation.
-- 10.G.03 — **International Treaty on Plant Genetic Resources for Food and Agriculture:** Explain ITPGRFA conservation and sustainable-use objectives, the Multilateral System, Annex I crops, SMTA, access and benefit sharing, Farmers' Rights and germplasm exchange.
+- 10.G.03 — **[International Treaty on Plant Genetic Resources for Food and Agriculture](../international-treaty-on-plant-genetic-resources-for-food-and-agriculture.html):** Explain ITPGRFA conservation and sustainable-use objectives, the Multilateral System, Annex I crops, SMTA, access and benefit sharing, Farmers' Rights and germplasm exchange.
 - 10.G.04 — **[Biological Diversity Act 2002 and Biodiversity Governance in India](../biological-diversity-act-2002-and-biodiversity-governance-in-india.html):** Examine India's Biological Diversity Act, subsequent amendments and rules, NBA, SBBs, BMCs, People's Biodiversity Registers, access and benefit sharing and traditional knowledge.
 - 10.G.05 — **[Protection of Plant Varieties and Farmers' Rights and Integrated Conservation Policies](../protection-of-plant-varieties-and-farmers-rights-and-integrated-conservation-policies.html):** Compare breeders', farmers' and researchers' rights under the PPV&FR framework, plant variety registration, DUS criteria, benefit sharing and the National Gene Fund.
 
@@ -411,3 +411,9 @@ Organism–environment relations → population dynamics → community interacti
 - [10.E.05 — Applied Ecology, Environmental Monitoring and Restoration](../applied-ecology-environmental-monitoring-and-restoration.html) — production publication; Pages/live verification pending.
 - [Publication audit](qa/10.E.05-publication-audit.md): 14,418 genuine teaching words; 10 captioned SVGs (3 graphs); 6 tables; 8 worked examples; 50 explained questions (20 B, 20 C, 10 SET); 15 misconceptions; 12 recall prompts; 17 references; internal QA 95/100.
 - Academy 597/723; Unit 10 48/49; Subunit 10.E 5/5 (complete). Next unpublished Unit 10 node: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture. Concurrent publications preserved.
+
+
+## Alternate publication checkpoint — 2026-11-30 — 10.G.03
+- [10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture](../international-treaty-on-plant-genetic-resources-for-food-and-agriculture.html) — production chapter, menu and sitemap prepared together; live verification pending.
+- [Publication audit](qa/10.G.03-publication-audit.md): 14,608 teaching words; 14 SVGs; 55 explained questions; internal QA 95/100.
+- Unit 10 curriculum menu now contains all 49 chapter links; Subunit 10.G contains all five. Shared academy-progress.json intentionally preserved after repeated transport failures. Machine-readable counters may lag; reconcile from current main without discarding historical QA records. See [pending progress reconciliation](pending-publication-reconciliation/10.G.03.json).

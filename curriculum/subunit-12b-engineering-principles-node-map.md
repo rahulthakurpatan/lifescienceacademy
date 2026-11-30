@@ -45,7 +45,7 @@ Establish physical and engineering principles for biological production through 
 
 **Progression:** Build on 12.B.02. Prepare 12.B.04.
 
-### 12.B.04 — Momentum Transfer and Fluid Mechanics
+### 12.B.04 — [Momentum Transfer and Fluid Mechanics](../momentum-transfer-and-fluid-mechanics.html)
 
 **Student-facing description:** Newton's law of viscosity, laminar and turbulent flow, Reynolds number, continuity, Bernoulli and Hagen–Poiseuille equations, pressure drop and frictional losses.
 
@@ -99,3 +99,10 @@ Establish physical and engineering principles for biological production through 
 - 14062 teaching words; 12 SVGs; 3 tables; 55 explained questions (22 B, 29 C, 4 other); 17 misconceptions; 14 recall prompts; 9 references; prior internal QA 95/100.
 - Academy 642/723; Unit 12 8/48; Subunit 12.B 2/6. Next global pending: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture.
 - Audit: `curriculum/qa/12.B.03-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-30 — 12.B.04
+
+- [Momentum Transfer and Fluid Mechanics](https://rahulthakurpatan.github.io/lifescienceacademy/momentum-transfer-and-fluid-mechanics.html) — source publication; Pages verification pending.
+- 13919 teaching words, 14 SVGs, 52 explained questions; existing exact-blob QA 95/100.
+- Reconciled source progress: Academy 644/723; Unit 12 10/48; Subunit 12.B 3/6.
+- Audit: `curriculum/qa/12.B.04-publication-audit.md`.

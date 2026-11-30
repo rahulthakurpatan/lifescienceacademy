@@ -41,7 +41,7 @@ Establish physical and engineering principles for biological production through 
 - 12.B.01 — **Material Properties, Engineering Units and Process Fundamentals:** SI units, dimensional analysis, density, specific gravity, viscosity, pressure, concentration, ideal and real gases, phase behaviour and heat capacity.
 - 12.B.02 — **Material Balance and Process Stoichiometry:** Mass conservation, system boundaries, steady and unsteady-state balances, reacting and non-reacting systems, limiting reactants, conversion, yield, selectivity, recycle, bypass and purge.
 - 12.B.03 — **[Energy Balance and Thermal Process Calculations](../energy-balance-and-thermal-process-calculations.html):** Internal energy, enthalpy, sensible and latent heat, heat of reaction, steady and unsteady-state energy balances and integrated mass–energy calculations.
-- 12.B.04 — **Momentum Transfer and Fluid Mechanics:** Newton's law of viscosity, laminar and turbulent flow, Reynolds number, continuity, Bernoulli and Hagen–Poiseuille equations, pressure drop and frictional losses.
+- 12.B.04 — **[Momentum Transfer and Fluid Mechanics](../momentum-transfer-and-fluid-mechanics.html):** Newton's law of viscosity, laminar and turbulent flow, Reynolds number, continuity, Bernoulli and Hagen–Poiseuille equations, pressure drop and frictional losses.
 - 12.B.05 — **Heat Transfer and Thermal Engineering:** Conduction, convection, radiation, Fourier's law, Newton's law of cooling, thermal resistance, overall heat-transfer coefficients, heat exchangers and log mean temperature difference.
 - 12.B.06 — **Mass Transfer and Separation Equipment:** Molecular diffusion, Fick's laws, convective and interphase mass transfer, coefficients, Sherwood and Schmidt numbers, packed towers, plate columns and gas–liquid contactors.
 
@@ -206,3 +206,10 @@ Mathematics → engineering properties, balances and transport → biological th
 - 13771 teaching words; 13 SVGs; 4 graphs; 4 tables; 54 explained questions (25 B, 25 C, 4 other); 21 misconceptions; 18 recall prompts; 7 references; prior internal QA 95/100.
 - Academy 643/723; Unit 12 9/48; Subunit 12.A 6/6. Next global pending: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture.
 - Audit: `curriculum/qa/12.A.05-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-30 — 12.B.04
+
+- [Momentum Transfer and Fluid Mechanics](https://rahulthakurpatan.github.io/lifescienceacademy/momentum-transfer-and-fluid-mechanics.html) — source publication; Pages verification pending.
+- 13919 teaching words, 14 SVGs, 52 explained questions; existing exact-blob QA 95/100.
+- Reconciled source progress: Academy 644/723; Unit 12 10/48; Subunit 12.B 3/6.
+- Audit: `curriculum/qa/12.B.04-publication-audit.md`.

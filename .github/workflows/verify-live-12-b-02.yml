@@ -1,0 +1,59 @@
+name: Verify actual published 12.B.02 content
+on:
+  push:
+    branches: [recovery/12-b-02-atomic-preparation-20261130]
+    paths: [.github/workflows/verify-live-12-b-02.yml]
+permissions:
+  contents: read
+jobs:
+  live-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Read-only HTTP and content checks against the public Pages site
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, hashlib, time, re
+          from xml.etree import ElementTree as ET
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          file='material-balance-and-process-stoichiometry.html'
+          title='Material Balance and Process Stoichiometry'
+          expected='d6339b5ba5b6f89c5a1f1222dc897801068b7e65'
+          def get(path):
+              req=urllib.request.Request(base+path,headers={'Cache-Control':'no-cache','User-Agent':'LSA-public-content-verification/1.0'})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  assert r.status==200
+                  data=r.read()
+                  print('HTTP',r.status,r.url,len(data),flush=True)
+                  return data
+          for attempt in range(4):
+              try:
+                  raw=get(file)
+                  sha=hashlib.sha1(('blob '+str(len(raw))+'\0').encode()+raw).hexdigest()
+                  assert sha==expected, 'Published bytes differ from the audited Git blob: '+sha
+                  body=raw.decode()
+                  assert '<h1>'+title+'</h1>' in body or re.search(r'<h1[^>]*>'+title+r'</h1>',body)
+                  assert '12.B.02' in body and len(re.findall(r'<svg\b',body))==10
+                  assert len(re.findall(r'class="question"',body))==56
+                  assert '["12.B.01","previous-node"]' in body and '["12.B.03","next-node"]' in body
+                  menu=get('index.html').decode()
+                  assert re.search(r'<span class="topic-code">12\.B\.02</span>\s*<span><strong><a href="'+re.escape(file)+r'">'+title+r'</a>',menu)
+                  for code,expected_file in [('12.B.01','material-properties-engineering-units-and-process-fundamentals.html'),('12.B.03','energy-balance-and-thermal-process-calculations.html')]:
+                      assert re.search(r'<span class="topic-code">'+re.escape(code)+r'</span>\s*<span><strong><a href="'+re.escape(expected_file)+r'">',menu)
+                      adjacent=get(expected_file).decode()
+                      assert code in adjacent and re.search(r'<h1\b',adjacent)
+                  xml=ET.fromstring(get('sitemap.xml'))
+                  ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+                  assert [x.text for x in xml.findall('s:url/s:loc',ns)].count(base+file)==1
+                  # This exact chapter has inline reader CSS and JS; external prerequisite HTML paths are checked separately.
+                  assert '<style>' in body and '<script>' in body
+                  for path in ['biological-solutions-ph-and-buffer-systems.html','chemical-kinetics-and-reaction-dynamics.html','batch-culture-and-the-microbial-growth-curve.html']:
+                      assert '<h1' in get(path).decode()
+                  print('LIVE VERIFIED: exact Git blob',sha,'title, node ID, menu, sitemap, adjacent chapters and prerequisites. Static HTTP check; browser runtime not tested.',flush=True)
+                  break
+              except Exception as exc:
+                  print('Attempt',attempt+1,'not verified:',repr(exc),flush=True)
+                  if attempt==3: raise
+                  time.sleep(8)
+          PY

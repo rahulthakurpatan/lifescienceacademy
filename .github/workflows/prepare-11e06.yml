@@ -1,0 +1,140 @@
+name: Prepare isolated 11.E.06 publication candidate
+on:
+  push:
+    branches: [recovery/11e06-atomic-preparation-20261130]
+    paths: [.github/workflows/prepare-11e06.yml]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Build candidate against current main, preserving unrelated records
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate=refs/heads/recovery/11e06-atomic-candidate-20261130
+          test -z "$(git ls-remote origin "$candidate")"
+          git fetch --depth=1 origin main
+          base=$(git rev-parse FETCH_HEAD)
+          git checkout --detach "$base"
+          git fetch --depth=1 origin development/11e06-ai-structure-prediction
+          draft=$(git rev-parse FETCH_HEAD)
+          chapter=artificial-intelligence-based-protein-structure-prediction.html
+          audit=curriculum/qa/11.E.06-publication-audit.md
+          test ! -e "$chapter"
+          test "$(git rev-parse "$draft:$chapter")" = 6a3e5812bff3062f922aadb2f99e6e670317cf41
+          test "$(git rev-parse "$draft:$audit")" = fe4970189c15e021e0349853a8774989b8177798
+          git checkout "$draft" -- "$chapter" "$audit"
+          export BASE_SHA="$base"
+          python3 - <<'PY'
+          import os,json,re,html,copy
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          node='11.E.06'
+          title='Artificial Intelligence-Based Protein Structure Prediction'
+          slug='artificial-intelligence-based-protein-structure-prediction'
+          file=slug+'.html'
+          url='https://rahulthakurpatan.github.io/lifescienceacademy/'+file
+          base=os.environ['BASE_SHA']
+          audit='curriculum/qa/11.E.06-publication-audit.md'
+          unit_path='curriculum/unit-11-bioinformatics-computational-biology-subunit-map.md'
+          sub_path='curriculum/subunit-11e-protein-3d-structures-node-map.md'
+          content=Path(file).read_text()
+          clean=lambda s: html.unescape(re.sub(r'<[^>]+>',' ',s))
+          prose=re.findall(r'<p class="teaching-prose">(.*?)</p>',content,re.S)
+          words=sum(len(re.findall(r"[^\W_]+(?:['’\-][^\W_]+)*",clean(p))) for p in prose)
+          whitespace=sum(len(clean(p).split()) for p in prose)
+          assert 13000<=words<=15000 and 13000<=whitespace<=15000 and len(prose)==138 and len(set(prose))==138
+          assert len(re.findall(r'<svg\b',content))==13
+          assert all('<title' in x and '<desc' in x and 'viewBox=' in x and 'aria-labelledby=' in x for x in re.findall(r'<svg\b.*?</svg>',content,re.S))
+          assert f'href="{url}"' in content and node in content and title in content
+          for part,n in [('B',25),('C',25),('Other',5)]:
+              assert len(re.findall(f'class="exam-question" data-part="{part}"',content))==n
+          assert content.count('class="exam-question"')==55 and content.count('<summary>Answer and explanation</summary>')==55
+          for heading,n in [('Misconceptions and examination traps</h2>',15),('Active recall</h3>',14),('References and further reading</h2>',15)]:
+              assert content.split(heading,1)[1].split('</ol>',1)[0].count('<li>')==n
+          assert len(re.findall(r'<table\b',content))==6
+          ids_html=re.findall(r'\bid="([^"]+)"',content)
+          assert len(ids_html)==len(set(ids_html))
+          assert all(x in ids_html for x in re.findall(r'href="#([^"]+)"',content))
+          assert not any(re.search(r'\b(?:TODO|TBD|Lorem ipsum)\b',p) for p in prose)
+          assert 'Total 95/100' in Path(audit).read_text()
+          def once(text,needle,replacement):
+              assert text.count(needle)==1,needle
+              return text.replace(needle,replacement,1)
+          idx=Path('index.html')
+          old=idx.read_text()
+          pattern=r'<span class="topic-code">([^<]+)</span>\s*<span><strong>(.*?)</strong>'
+          def rows(markup):
+              return [(n,bool(re.search(r'<a\b',t)),clean(t).strip()) for n,t in re.findall(pattern,markup,re.S)]
+          before=rows(old)
+          assert len({x[0] for x in before})==len(before)
+          oldids=sorted(n for n,l,t in before if l)
+          needle=f'<span class="topic-code">{node}</span><span><strong>{title}</strong>'
+          new=once(old,needle,f'<span class="topic-code">{node}</span><span><strong><a href="{file}">{title}</a></strong>')
+          after=rows(new)
+          ids=sorted(n for n,l,t in after if l)
+          assert set(ids)==set(oldids)|{node} and len(ids)==len(oldids)+1
+          assert [(n,l,t) for n,l,t in before if n!=node]==[(n,l,t) for n,l,t in after if n!=node]
+          sitemap=Path('sitemap.xml')
+          original=sitemap.read_text()
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          def locs(s): return [e.text for e in ET.fromstring(s).findall('s:url/s:loc',ns)]
+          before_urls=locs(original)
+          assert url not in before_urls
+          sm=once(original,'</urlset>',f'  <url><loc>{url}</loc><lastmod>2026-11-30</lastmod></url>\n</urlset>')
+          assert locs(sm)==before_urls+[url]
+          cp=Path('curriculum/academy-progress.json')
+          p=json.loads(cp.read_text())
+          assert sorted(p['published_node_ids'])==oldids and p['published_node_count']==len(oldids) and not p['quality_hold']
+          assert node not in p['qa_history_by_node']
+          history=copy.deepcopy(p['qa_history_by_node'])
+          unrelated={k:copy.deepcopy(v) for k,v in p.items() if re.fullmatch(r'unit_\d+',k) and k!='unit_11'}
+          u=[n for n in ids if n.startswith('11.')]
+          s=[n for n in ids if n.startswith('11.E.')]
+          assert len(s)==6
+          def pending(prefix=''):
+              return next(((n,t) for n,l,t in after if not l and n.startswith(prefix)),(None,None))
+          gn,gt=pending()
+          un,ut=pending('11.')
+          sn,st=pending('11.E.')
+          status='published_deployment_verification_pending'
+          a=dict(node_id=node,title=title,chapter_path=file,chapter_blob_sha='6a3e5812bff3062f922aadb2f99e6e670317cf41',working_branch='development/11e06-ai-structure-prediction',working_commit_sha='d5b89baf7fa6a8497c303562a6474cc2ca397927',audit_path=audit,publication_base_sha=base,quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=words,teaching_words_whitespace=whitespace,teaching_paragraphs=138,teaching_sections=13,microtopics_covered=13,svg_count=13,graph_count=4,table_count=6,worked_numerical_examples_minimum=20,numerical_assertions_passed=20,questions_total=55,part_b_questions=25,part_c_questions=25,other_questions=5,answer_explanations=55,misconceptions=15,active_recall=14,reference_entries=15,status=status,review_provenance='Existing exact-blob two-pass academic audit; recovery independently verified saved counts, anchors and revised official NET syllabus; no newly awarded QA score.')
+          p.update(previous_last_qa=p['last_qa'],prior_publication_qa=p['last_qa'],updated_at='2026-11-30',unit='11',status=status,published=True,node_id=node,title=title,subunit='11.E',topic='Classification and Comparison of Protein 3D Structures',slug=slug,url=url,next_pending_node_id=gn,next_pending_node_title=gt,published_node_count=len(ids),published_node_ids=ids,publication_allowed=True,main_baseline_sha=base,next_required_action='Verify GitHub Pages deployment and live chapter',last_qa=a,last_node_roadmap=sub_path,unit11e_published_node_ids=s,unit11e_planned_node_count=6,planned_node_count=42,planned_subunit_count=7,architecture_version='unit-11-bioinformatics-computational-biology-subunit-map',curriculum_roadmap=unit_path)
+          p['qa_history_by_node'][node]=a
+          unit=p['unit_11']
+          sub=unit['subunit_11e']
+          common=dict(last_published_node_id=node,updated_at='2026-11-30',status=status,last_qa=a)
+          unit.update(previous_last_qa=unit['last_qa'],**common,published_node_ids=u,published_node_count=len(u),next_pending_node_id=un,next_pending_node_title=ut,complete=un is None)
+          unit['qa_by_node'][node]=a
+          sub.update(previous_last_qa=sub['last_qa'],**common,published_node_ids=s,published_node_count=len(s),next_pending_node_id=sn,next_pending_node_title=st,complete=sn is None)
+          assert all(p['qa_history_by_node'][k]==v for k,v in history.items())
+          assert len(p['qa_history_by_node'])==len(history)+1
+          assert all(p[k]==v for k,v in unrelated.items())
+          for i,r in enumerate([sub_path,unit_path]):
+              dest=Path(r)
+              needle=f'### {node} — {title}' if i==0 else f'- {node} — **{title}:**'
+              replacement=f'### {node} — [{title}](../{file})' if i==0 else f'- {node} — **[{title}](../{file}):**'
+              dest.write_text(once(dest.read_text(),needle,replacement)+f'\n\n## Publication record — 2026-11-30\n\n- {node} — [{title}](../{file}): academically reviewed; [saved-HTML QA](qa/11.E.06-publication-audit.md). Subunit 11.E: 6/6 linked chapters after integration. Deployment/live verification separate.\n')
+          idx.write_text(new)
+          sitemap.write_text(sm)
+          cp.write_text(json.dumps(p,ensure_ascii=False,separators=(',',':'))+'\n')
+          assert json.loads(cp.read_text())==p
+          print('Baseline:',base,'Before:',len(oldids),'Candidate:',len(ids),'Unit:',len(u),'Subunit:',len(s),'Next:',gn,un,sn,'Words:',words)
+          PY
+          git add index.html sitemap.xml curriculum/academy-progress.json curriculum/subunit-11e-protein-3d-structures-node-map.md curriculum/unit-11-bioinformatics-computational-biology-subunit-map.md "$chapter" "$audit"
+          git diff --cached --check -- . ':!artificial-intelligence-based-protein-structure-prediction.html'
+          test "$(git rev-parse :artificial-intelligence-based-protein-structure-prediction.html)" = 6a3e5812bff3062f922aadb2f99e6e670317cf41
+          git config user.name "Life Science Academy recovery"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Prepare audited 11.E.06 atomic publication"
+          test "$(git rev-parse HEAD^)" = "$base"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
+          test -z "$(git ls-remote origin "$candidate")"
+          git push origin "HEAD:$candidate"
+          echo "Candidate only: $(git rev-parse HEAD). Production main has not been modified."

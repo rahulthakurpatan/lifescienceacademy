@@ -1,0 +1,64 @@
+name: Prepare isolated 11.F.04 publication candidate
+on:
+  push:
+    branches: [draft/11-f-04-ligand-based-qsar]
+    paths: [.github/workflows/prepare-11f04.yml]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Reconcile audited chapter against latest main
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate=refs/heads/recovery/11f04-atomic-candidate-20261130
+          test -z "$(git ls-remote origin "$candidate")"
+          git fetch --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          git fetch --depth=1 origin refs/heads/draft/11-f-04-ligand-based-qsar:refs/remotes/origin/draft/11-f-04-ligand-based-qsar
+          base=$(git rev-parse origin/main)
+          draft=$(git rev-parse origin/draft/11-f-04-ligand-based-qsar)
+          chapter=ligand-based-drug-design-and-structure-activity-relationships.html
+          audit=curriculum/qa/11.F.04-publication-audit.md
+          test "$(git rev-parse "$draft:$chapter")" = b8a623fd3cfe55bfeb3e328b309e2069f8e7a49d
+          test "$(git rev-parse "$draft:$audit")" = aa1d78df4f23fbf8bb7be40bcb2271b3456b2438
+          git show "$draft:curriculum/qa/prepare-11-f-04-publication.py" > "$RUNNER_TEMP/prepare-11f04.py"
+          git switch -c recovery-local "$base"
+          python3 "$RUNNER_TEMP/prepare-11f04.py"
+          python3 - <<'PY'
+          import json,re,html
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          p=Path('ligand-based-drug-design-and-structure-activity-relationships.html')
+          s=p.read_text()
+          paras=re.findall(r'<p class="teaching-prose"[^>]*>(.*?)</p>',s,re.S)
+          words=sum(len(re.findall(r"[^\W_]+(?:['’\-][^\W_]+)*",html.unescape(re.sub(r'<[^>]+>',' ',x)))) for x in paras)
+          assert 13000<=words<=15000 and len(paras)==148 and len(set(paras))==148
+          assert len(re.findall(r'<svg\b',s))==10 and len(re.findall(r'<details\b',s))==50
+          ids=re.findall(r'\bid="([^"]+)"',s)
+          assert len(ids)==len(set(ids))
+          assert all(x in ids for x in re.findall(r'href="#([^"]+)"',s))
+          ET.parse('sitemap.xml')
+          r=Path('curriculum/subunit-11f-drug-design-node-map.md')
+          old=r.read_text()
+          title='Ligand-Based Drug Design and Structure–Activity Relationships'
+          needle='### 11.F.04 — '+title
+          assert old.count(needle)==1
+          r.write_text(old.replace(needle,'### 11.F.04 — ['+title+'](../'+p.name+')',1))
+          print('Verified teaching words:',words,'SVGs:',10,'questions:',50)
+          PY
+          git add "$chapter" "$audit" index.html sitemap.xml curriculum/academy-progress.json curriculum/subunit-11f-drug-design-node-map.md
+          git diff --cached --check -- . ':!ligand-based-drug-design-and-structure-activity-relationships.html'
+          test "$(git rev-parse :$chapter)" = b8a623fd3cfe55bfeb3e328b309e2069f8e7a49d
+          git config user.name "Life Science Academy recovery"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Prepare audited 11.F.04 atomic publication"
+          test "$(git rev-parse HEAD^)" = "$base"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
+          git push origin "HEAD:$candidate"
+          echo "Candidate only: $(git rev-parse HEAD); main unchanged."

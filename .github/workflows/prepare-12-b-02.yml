@@ -1,0 +1,124 @@
+name: Prepare isolated 12.B.02 publication candidate
+on:
+  push:
+    branches: [recovery/12-b-02-atomic-preparation-20261130]
+    paths: [.github/workflows/prepare-12-b-02.yml]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Reconcile current main in detached workspace and prepare candidate only
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate=refs/heads/recovery/12-b-02-atomic-candidate-20261130
+          test -z "$(git ls-remote origin "$candidate")"
+          git fetch --depth=1 origin main
+          base=$(git rev-parse FETCH_HEAD)
+          git checkout --detach "$base"
+          git fetch --depth=1 origin draft/12-b-02-material-balance-20261130
+          draft=$(git rev-parse FETCH_HEAD)
+          chapter=material-balance-and-process-stoichiometry.html
+          audit=curriculum/qa/12.B.02-publication-audit.md
+          test ! -e "$chapter"
+          test "$(git rev-parse "$draft:$chapter")" = d6339b5ba5b6f89c5a1f1222dc897801068b7e65
+          test "$(git rev-parse "$draft:$audit")" = 881fef1ea809c8fc11407d5734ebdd15cc455f3b
+          git checkout "$draft" -- "$chapter" "$audit"
+          export BASE_SHA="$base"
+          python3 - <<'PY'
+          import os, json, re, html
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          from html.parser import HTMLParser
+          node='12.B.02'
+          title='Material Balance and Process Stoichiometry'
+          slug='material-balance-and-process-stoichiometry'
+          file=slug+'.html'
+          url='https://rahulthakurpatan.github.io/lifescienceacademy/'+file
+          base=os.environ['BASE_SHA']
+          audit='curriculum/qa/12.B.02-publication-audit.md'
+          content=Path(file).read_text()
+          prose=re.findall(r'<p\b[^>]*class="[^"]*\bteaching-prose\b[^"]*"[^>]*>(.*?)</p>',content,re.S)
+          words=sum(len(re.findall(r"[^\W_]+(?:['’\-][^\W_]+)*",html.unescape(re.sub(r'<[^>]+>',' ',p)))) for p in prose)
+          assert 13000<=words<=15000 and len(prose)==138 and len(set(prose))==138
+          assert len(re.findall(r'<svg\b',content))==10
+          assert f'href="{url}"' in content and node in content
+          idx=Path('index.html')
+          old=idx.read_text()
+          pattern=r'<span class="topic-code">([^<]+)</span>\s*<span><strong>(.*?)</strong>'
+          def rows(markup):
+              return [(n, bool(re.search(r'<a\b',t)),html.unescape(re.sub(r'<[^>]*>','',t))) for n,t in re.findall(pattern,markup,re.S)]
+          before=rows(old)
+          assert len({x[0] for x in before})==len(before)
+          oldids=sorted(n for n,l,t in before if l)
+          needle=f'<span class="topic-code">{node}</span><span><strong>{title}</strong>'
+          assert old.count(needle)==1
+          new=old.replace(needle,f'<span class="topic-code">{node}</span><span><strong><a href="{file}">{title}</a></strong>',1)
+          after=rows(new)
+          ids=sorted(n for n,l,t in after if l)
+          assert set(ids)==set(oldids)|{node} and len(ids)==len(oldids)+1
+          assert [(n,l,t) for n,l,t in before if n!=node]==[(n,l,t) for n,l,t in after if n!=node]
+          sitemap=Path('sitemap.xml')
+          original=sitemap.read_text()
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          def locs(s): return [e.text for e in ET.fromstring(s).findall('s:url/s:loc',ns)]
+          before_urls=locs(original)
+          assert url not in before_urls and original.count('</urlset>')==1
+          sm=original.replace('</urlset>',f'  <url><loc>{url}</loc><lastmod>2026-11-30</lastmod></url>\n</urlset>')
+          assert locs(sm)==before_urls+[url]
+          cp=Path('curriculum/academy-progress.json')
+          p=json.loads(cp.read_text())
+          assert sorted(p['published_node_ids'])==oldids and not p['quality_hold']
+          assert node not in p['qa_history_by_node']
+          history=dict(p['qa_history_by_node'])
+          u=[n for n in ids if n.startswith('12.')]
+          s=[n for n in ids if n.startswith('12.B.')]
+          def pending(prefix=''):
+              return next(((n,t) for n,l,t in after if not l and n.startswith(prefix)),(None,None))
+          gn,gt=pending()
+          un,ut=pending('12.')
+          sn,st=pending('12.B.')
+          assert gn==p['next_pending_node_id'], 'Global roadmap changed; requires manual reconciliation'
+          status='published_deployment_verification_pending'
+          a=dict(node_id=node,title=title,chapter_path=file,chapter_blob_sha='d6339b5ba5b6f89c5a1f1222dc897801068b7e65',working_branch='draft/12-b-02-material-balance-20261130',working_commit_sha='4611e5ecb2278e5aa343943b422f973f7d8a7333',audit_path=audit,publication_base_sha=base,quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=14215,teaching_paragraphs=138,teaching_sections=18,microtopics_covered=10,svg_count=10,graph_count=2,table_count=7,worked_numerical_examples=8,questions_total=56,part_b_questions=26,part_c_questions=26,other_questions=4,answer_explanations=56,misconceptions=16,active_recall=12,reference_entries=8,status=status,review_provenance='Existing exact-blob academic audit, recovered and statically recounted')
+          p.update(previous_last_qa=p['last_qa'],prior_publication_qa=p['last_qa'],updated_at='2026-11-30',unit='12',status=status,published=True,node_id=node,title=title,subunit='12.B',topic='Engineering Principles',slug=slug,url=url,next_pending_node_id=gn,next_pending_node_title=gt,published_node_count=len(ids),published_node_ids=ids,publication_allowed=True,main_baseline_sha=base,next_required_action='Verify GitHub Pages deployment and live chapter',last_qa=a,last_node_roadmap='curriculum/subunit-12b-engineering-principles-node-map.md',unit12b_published_node_ids=s)
+          p['qa_history_by_node'][node]=a
+          unit=p['unit_12']
+          sub=unit['subunit_12b']
+          common=dict(last_published_node_id=node,updated_at='2026-11-30',status=status,last_qa=a)
+          unit.update(previous_last_qa=unit['last_qa'],**common,published_node_ids=u,published_node_count=len(u),next_pending_node_id=un,next_pending_node_title=ut,complete=un is None)
+          unit['qa_by_node'][node]=a
+          sub.update(**common,published_node_ids=s,published_node_count=len(s),next_pending_node_id=sn,next_pending_node_title=st,complete=sn is None)
+          assert all(p['qa_history_by_node'][k]==v for k,v in history.items())
+          assert len(p['qa_history_by_node'])==len(history)+1
+          roadmap_paths=['curriculum/subunit-12b-engineering-principles-node-map.md','curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md']
+          record=f'\n\n## Publication checkpoint — 2026-11-30 — {node}\n\n- [{title}]({url}) — source publication; Pages verification pending.\n- 14215 teaching words, 10 SVGs, 56 explained questions; existing exact-blob QA 95/100.\n- Reconciled source progress: Academy {len(ids)}/{p["academy_planned_node_count"]}; Unit 12 {len(u)}/{unit["planned_node_count"]}; Subunit 12.B {len(s)}/{sub["planned_node_count"]}.\n- Audit: ' + chr(96)+audit+chr(96)+'.\n'
+          for i,r in enumerate(roadmap_paths):
+              path=Path(r)
+              raw=path.read_text()
+              needle=f'### {node} — {title}' if i==0 else f'- {node} — **{title}:**'
+              replacement=f'### {node} — [{title}](../{file})' if i==0 else f'- {node} — **[{title}](../{file}):**'
+              assert raw.count(needle)==1
+              path.write_text(raw.replace(needle,replacement,1).rstrip()+record)
+          idx.write_text(new)
+          sitemap.write_text(sm)
+          cp.write_text(json.dumps(p,ensure_ascii=False,separators=(',',':'))+'\n')
+          assert json.loads(cp.read_text())==p
+          print('Verified baseline:',base,'Published IDs:',len(oldids),'Candidate IDs:',len(ids),'Unit:',len(u),'Subunit:',len(s),'Next:',gn,un,sn,'Teaching words:',words)
+          PY
+          git add index.html sitemap.xml curriculum/academy-progress.json curriculum/subunit-12b-engineering-principles-node-map.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md "$chapter" "$audit"
+          git diff --cached --check
+          git config user.name "Life Science Academy recovery"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Prepare audited 12.B.02 atomic publication"
+          test "$(git rev-parse HEAD^)" = "$base"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
+          test -z "$(git ls-remote origin "$candidate")"
+          git push origin "HEAD:$candidate"
+          echo "Candidate only: $(git rev-parse HEAD). Production main has not been modified."

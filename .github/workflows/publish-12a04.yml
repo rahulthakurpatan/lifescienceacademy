@@ -83,7 +83,7 @@ jobs:
               assert m,n
               return n,html.unescape(m.group(1))
           g,gt=pending(); up,ut=pending('12.'); sp,st=pending('12.A.')
-          qa=dict(node_id=N,title=T,chapter_path=F,chapter_blob_sha='891d2e80885af53b2f8829c7a9714e427106fd00',working_branch='recovery/12-a-04-atomic-prep-2ad5e78',working_commit_sha='6676c8feffba2f171f008c08d9b7c8803ba40bde',initial_main_head='df2bc8b98a9d31af0cd235e4d7c304d1f1fb93bf',publication_base_sha=base,audit_path=A,quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=words,teaching_paragraphs=120,microtopics_covered=7,svg_count=10,table_count=3,questions_total=58,part_b_questions=29,part_c_questions=29,answer_explanations=58,misconceptions=18,active_recall=13,reference_entries=9,status='published_deployment_verification_pending',review_provenance='Prior two internal academic/editorial reviews; static recovery audit; browser and external reference tests not exhaustive.')
+          qa=dict(node_id=N,title=T,chapter_path=F,chapter_blob_sha=os.environ['CHAPTER_BLOB'],working_branch='recovery/12-a-04-atomic-prep-2ad5e78',working_commit_sha='6676c8feffba2f171f008c08d9b7c8803ba40bde',initial_main_head='df2bc8b98a9d31af0cd235e4d7c304d1f1fb93bf',publication_base_sha=base,audit_path=A,quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=words,teaching_paragraphs=120,microtopics_covered=7,svg_count=10,table_count=3,questions_total=58,part_b_questions=29,part_c_questions=29,answer_explanations=58,misconceptions=18,active_recall=13,reference_entries=9,status='published_deployment_verification_pending',review_provenance='Prior two internal academic/editorial reviews; static recovery audit; browser and external reference tests not exhaustive.')
           if g!=p.get('next_pending_node_id'):
               candidates=list(pathlib.Path('curriculum').glob('subunit-'+g.split('.')[0]+g.split('.')[1].lower()+'-*-node-map.md')) if g else []
               assert not g or len(candidates)==1
@@ -104,7 +104,7 @@ jobs:
               pathlib.Path(path).write_text(txt.rstrip()+checkpoint)
           pathlib.Path('index.html').write_text(edited);pathlib.Path('sitemap.xml').write_text(new_s)
           pathlib.Path(P).write_text(json.dumps(p,ensure_ascii=False,separators=(',',':'))+'\n')
-          with open(A,'a') as f:f.write(f'\n## Recovery transaction\nBase {base}; exact reviewed production blob; {words} teaching words; {len(before)} to {len(after)} linked nodes; Unit 12 {len(u_ids)}/48; 12.A {len(s_ids)}/6. Next pending {g} — {gt}. Prior links and sitemap preserved. Non-force production push required.\n')
+          with open(A,'a') as f:f.write(f'\n## Recovery transaction\nBase {base}; reviewed production blob with trailing whitespace only removed; new blob {os.environ["CHAPTER_BLOB"]}; {words} teaching words; {len(before)} to {len(after)} linked nodes; Unit 12 {len(u_ids)}/48; 12.A {len(s_ids)}/6. Next pending {g} — {gt}. Prior links and sitemap preserved. Non-force production push required.\n')
           print(f'PASS saved chapter; {words} words; global {len(before)} -> {len(after)}; Unit 12 {len(u_ids)}; 12.A {len(s_ids)}; next {g}')
           PY
           for attempt in 1 2 3 4; do
@@ -120,6 +120,10 @@ jobs:
             git show 6676c8feffba2f171f008c08d9b7c8803ba40bde:"$CHAPTER" > "$CHAPTER"
             git show f61da90819f3ce70c51787024d45be7fde53c8e2:"$AUDIT" > "$AUDIT"
             test "$(git hash-object "$CHAPTER")" = 891d2e80885af53b2f8829c7a9714e427106fd00
+            sed -i 's/[[:blank:]]*$//' "$CHAPTER"
+            git show 6676c8feffba2f171f008c08d9b7c8803ba40bde:"$CHAPTER" | diff -Z - "$CHAPTER"
+            CHAPTER_BLOB=$(git hash-object "$CHAPTER")
+            export CHAPTER_BLOB
             python /tmp/publish12a04.py
             git add -- "$CHAPTER" "$AUDIT" index.html sitemap.xml curriculum/academy-progress.json curriculum/subunit-12a-introductory-mathematics-node-map.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md
             test "$(git diff --cached --name-only | wc -l | tr -d ' ')" = 7
@@ -131,7 +135,7 @@ jobs:
             if ! git push origin HEAD:refs/heads/main; then continue; fi
             git fetch origin main
             git merge-base --is-ancestor "$CANDIDATE" origin/main
-            test "$(git rev-parse origin/main:"$CHAPTER")" = 891d2e80885af53b2f8829c7a9714e427106fd00
+            test "$(git rev-parse origin/main:"$CHAPTER")" = "$CHAPTER_BLOB"
             echo "PRODUCTION_COMMIT=$CANDIDATE"
             echo "VERIFIED_MAIN=$(git rev-parse origin/main)"
             exit 0

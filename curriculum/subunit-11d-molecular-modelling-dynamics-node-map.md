@@ -98,3 +98,7 @@ Explore computational representations of biomolecules, molecular mechanics, forc
 ## Publication record — 2026-11-30
 
 - 11.D.06 — [Molecular Dynamics Analysis and Model Validation](../molecular-dynamics-analysis-and-model-validation.html): academically reviewed, saved-HTML gate passed; production publication record, deployment and live verification pending. See [saved-HTML QA](qa/11.D.06-publication-audit.md).
+
+## Publication record — 2026-11-30
+
+- 11.D.03 — [Force Fields and Molecular Environment Modelling](../force-fields-and-molecular-environment-modelling.html): internally reviewed; saved-HTML audit and isolated Chromium desktop/mobile-window reader checks passed. See [publication QA](qa/11.D.03-publication-audit.md). Subunit 11.D: 6/6 chapters after integration. Deployment and live verification remain separate.

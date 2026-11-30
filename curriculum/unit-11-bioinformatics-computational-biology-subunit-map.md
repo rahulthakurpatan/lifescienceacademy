@@ -187,3 +187,7 @@ Biological data and database records → sequence comparison and search → gene
 ## Publication record — 2026-11-30
 
 - 11.E.06 — [Artificial Intelligence-Based Protein Structure Prediction](../artificial-intelligence-based-protein-structure-prediction.html): academically reviewed; [saved-HTML QA](qa/11.E.06-publication-audit.md). Subunit 11.E: 6/6 linked chapters after integration. Deployment/live verification separate.
+
+## Publication record — 2026-11-30
+
+- 11.D.03 — [Force Fields and Molecular Environment Modelling](../force-fields-and-molecular-environment-modelling.html): internally reviewed; saved-HTML audit and isolated Chromium desktop/mobile-window reader checks passed. See [publication QA](qa/11.D.03-publication-audit.md). Subunit 11.D: 6/6 chapters after integration. Deployment and live verification remain separate.

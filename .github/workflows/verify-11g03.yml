@@ -1,0 +1,73 @@
+name: Verify 11.G.03 live content
+on:
+  push:
+    branches:
+      - draft/11.G.03-mathematical-modelling-20261130
+    paths:
+      - .github/workflows/verify-11g03.yml
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify live HTTP, exact content and integration
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, hashlib, time, re, xml.etree.ElementTree as ET
+          root='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          path='mathematical-modelling-of-biological-systems.html'
+          expected='c30cf7a7b5d4aefb22acbec834503b403e52234d'
+          def get(name):
+              req=urllib.request.Request(root+name,headers={'User-Agent':'Life Science Academy independent verification','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=15) as response:
+                  assert response.status==200
+                  print('HTTP',response.status,response.url,flush=True)
+                  return response.read()
+          def blob(data): return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+          for attempt in range(4):
+              try:
+                  data=get(path)
+                  assert blob(data)==expected,blob(data)
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,str(e),flush=True)
+                  if attempt==3: raise
+                  time.sleep(5)
+          html=data.decode()
+          assert 'Mathematical Modelling of Biological Systems' in html and '11.G.03' in html
+          assert len(re.findall(r'<svg\b',html))==13
+          assert len(re.findall(r'class="practice-question question"',html))==54
+          assert '["11.G.04","next-node"]' in html and '["11.G.02","previous-node"]' in html
+          menu=get('index.html').decode()
+          assert '<a href="'+path+'">Mathematical Modelling of Biological Systems</a>' in menu
+          assert '<span class="topic-code">11.G.02</span><span><strong>Biological Data Science and Multi-Omics Integration</strong>' in menu or re.search(r'<span class="topic-code">11\.G\.02</span><span><strong><a href=',menu)
+          next_page=get('computational-modelling-of-metabolic-pathways-and-fluxes.html').decode()
+          assert '11.G.03' in next_page
+          sitemap=ET.fromstring(get('sitemap.xml'))
+          locs=[e.text for e in sitemap.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+          assert locs.count(root+path)==1
+          assert '<style>' in html and '<script>' in html
+          print('PASS exact Git blob:',blob(data),'13 SVGs, 54 questions, live menu, sitemap, reader CSS/JS inline and adjacent chapter')
+          PY
+      - name: Headless browser runtime and mobile viewport smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          chrome="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$chrome" ]; then echo "Browser not installed; runtime not verified"; exit 0; fi
+          "$chrome" --headless --no-sandbox --disable-dev-shm-usage --window-size=390,844 --virtual-time-budget=8000 --dump-dom "https://rahulthakurpatan.github.io/lifescienceacademy/mathematical-modelling-of-biological-systems.html" > /tmp/chapter-dom.html 2>/tmp/browser.log
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          class Parser(HTMLParser):
+              def __init__(self): super().__init__(); self.next=None; self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if a.get('id')=='next-node': self.next=a
+                  if tag=='a': self.links.append(a.get('href'))
+          p=Parser();p.feed(open('/tmp/chapter-dom.html').read())
+          assert p.next is not None and 'disabled' not in p.next
+          assert 'computational-modelling-of-metabolic-pathways-and-fluxes.html' in p.links
+          print('PASS headless browser executed reader navigation at 390x844 viewport; next-node enabled')
+          PY

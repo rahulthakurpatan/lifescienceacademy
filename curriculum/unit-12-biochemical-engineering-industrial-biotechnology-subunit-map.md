@@ -31,7 +31,7 @@ Develop mathematical foundations for biochemical engineering through calculus, d
 - 12.A.02 — **Integral Calculus and Engineering Applications:** Indefinite and definite integration, substitution, integration by parts, multiple integrals, accumulated quantities and applications in biological processes.
 - 12.A.03 — **First-Order Ordinary Differential Equations:** Order and degree, initial conditions, separable and first-order linear equations, integrating factors, growth, decay and reaction kinetics models.
 - 12.A.04 — **[Second and Higher-Order Differential Equations](../second-and-higher-order-differential-equations.html):** Homogeneous and non-homogeneous equations, characteristic equations, complementary and particular solutions, boundary conditions, Laplace transforms and oscillatory systems.
-- 12.A.05 — **Linear Algebra and Matrix-Based Biological Analysis:** Vectors, matrices, determinants, rank, inverse, simultaneous equations, Gaussian elimination, eigenvalues, eigenvectors and systems of differential equations.
+- 12.A.05 — **[Linear Algebra and Matrix-Based Biological Analysis](../linear-algebra-and-matrix-based-biological-analysis.html):** Vectors, matrices, determinants, rank, inverse, simultaneous equations, Gaussian elimination, eigenvalues, eigenvectors and systems of differential equations.
 - 12.A.06 — **Numerical Methods and Computational Problem Solving:** Numerical errors, convergence, bisection, Newton–Raphson, interpolation, numerical differentiation, trapezoidal and Simpson's rules, Euler and Runge–Kutta methods.
 
 ### 12.B — Engineering Principles
@@ -199,3 +199,10 @@ Mathematics → engineering properties, balances and transport → biological th
 - 14062 teaching words; 12 SVGs; 3 tables; 55 explained questions (22 B, 29 C, 4 other); 17 misconceptions; 14 recall prompts; 9 references; prior internal QA 95/100.
 - Academy 642/723; Unit 12 8/48; Subunit 12.B 2/6. Next global pending: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture.
 - Audit: `curriculum/qa/12.B.03-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-30 — 12.A.05
+
+- [12.A.05 — Linear Algebra and Matrix-Based Biological Analysis](https://rahulthakurpatan.github.io/lifescienceacademy/linear-algebra-and-matrix-based-biological-analysis.html) — source publication; Pages/live verification pending.
+- 13771 teaching words; 13 SVGs; 4 graphs; 4 tables; 54 explained questions (25 B, 25 C, 4 other); 21 misconceptions; 18 recall prompts; 7 references; prior internal QA 95/100.
+- Academy 643/723; Unit 12 9/48; Subunit 12.A 6/6. Next global pending: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture.
+- Audit: `curriculum/qa/12.A.05-publication-audit.md`.

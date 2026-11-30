@@ -99,3 +99,10 @@ Develop mathematical foundations for biochemical engineering through calculus, d
 - 14768 teaching words; 10 SVGs; 3 tables; 58 explained questions (29 B, 29 C); 18 misconceptions; 13 recall prompts; 9 references; prior internal QA 95/100.
 - Academy 641/723; Unit 12 7/48; Subunit 12.A 5/6. Next global pending: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture.
 - Audit: `curriculum/qa/12.A.04-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-30 — 12.A.05
+
+- [12.A.05 — Linear Algebra and Matrix-Based Biological Analysis](https://rahulthakurpatan.github.io/lifescienceacademy/linear-algebra-and-matrix-based-biological-analysis.html) — source publication; Pages/live verification pending.
+- 13771 teaching words; 13 SVGs; 4 graphs; 4 tables; 54 explained questions (25 B, 25 C, 4 other); 21 misconceptions; 18 recall prompts; 7 references; prior internal QA 95/100.
+- Academy 643/723; Unit 12 9/48; Subunit 12.A 6/6. Next global pending: 10.G.03 — International Treaty on Plant Genetic Resources for Food and Agriculture.
+- Audit: `curriculum/qa/12.A.05-publication-audit.md`.

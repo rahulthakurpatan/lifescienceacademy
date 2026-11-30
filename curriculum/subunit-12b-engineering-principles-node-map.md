@@ -55,7 +55,7 @@ Establish physical and engineering principles for biological production through 
 
 **Progression:** Build on 12.B.03. Prepare 12.B.05.
 
-### 12.B.05 — Heat Transfer and Thermal Engineering
+### 12.B.05 — [Heat Transfer and Thermal Engineering](../heat-transfer-and-thermal-engineering.html)
 
 **Student-facing description:** Conduction, convection, radiation, Fourier's law, Newton's law of cooling, thermal resistance, overall heat-transfer coefficients, heat exchangers and log mean temperature difference.
 
@@ -113,3 +113,10 @@ Establish physical and engineering principles for biological production through 
 - 14215 teaching words, 10 SVGs, 56 explained questions; existing exact-blob QA 95/100.
 - Reconciled source progress: Academy 645/723; Unit 12 11/48; Subunit 12.B 4/6.
 - Audit: `curriculum/qa/12.B.02-publication-audit.md`.
+
+## Publication checkpoint — 2026-11-30 — 12.B.05
+
+- [Heat Transfer and Thermal Engineering](https://rahulthakurpatan.github.io/lifescienceacademy/heat-transfer-and-thermal-engineering.html) — source publication; Pages verification pending.
+- 13924 teaching words, 12 SVGs, 55 explained questions; existing exact-blob QA 95/100.
+- Reconciled source progress: Academy 646/723; Unit 12 12/48; Subunit 12.B 5/6.
+- Audit: `curriculum/qa/12.B.05-publication-audit.md`.

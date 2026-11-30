@@ -31,9 +31,9 @@ jobs:
           test ! -e "$CHAPTER"
           test ! -e "$AUDIT"
           mkdir -p curriculum/qa
-          git show c27eec4075f2d54a90fdc6e6950e2141e9c81abc:"$CHAPTER" > "$CHAPTER"
-          git show b8ebae16e9d904d43ba599656759594a88b6e9ef:"$AUDIT" > "$AUDIT"
-          test "$(git hash-object "$CHAPTER")" = 58dcdf09bb3fff67cfdd083243bf2ea83c075fb4
+          git show 4cde537de5bf0f2cd5ebebf84f4436d5de164f20:"$CHAPTER" > "$CHAPTER"
+          git show 7021de01f1c60d3f7e4d0b37910509baadf72f1f:"$AUDIT" > "$AUDIT"
+          test "$(git hash-object "$CHAPTER")" = d92e145a838c8156d47e6abdb0424eac13a5ad56
           python - <<'PY'
           import re, json, os, html, pathlib, xml.etree.ElementTree as ET
           from html.parser import HTMLParser
@@ -100,8 +100,8 @@ jobs:
           p=json.loads(pathlib.Path(P).read_text())
           assert not p.get('quality_hold')
           assert set(p['published_node_ids'])==set(before) and len(p['published_node_ids'])==len(before)
-          qa={'node_id':N,'title':T,'chapter_path':F,'chapter_blob_sha':'58dcdf09bb3fff67cfdd083243bf2ea83c075fb4',
-              'working_branch':'draft/12c01-classical-thermodynamics','working_commit_sha':'c27eec4075f2d54a90fdc6e6950e2141e9c81abc','audit_path':AUDIT,
+          qa={'node_id':N,'title':T,'chapter_path':F,'chapter_blob_sha':'d92e145a838c8156d47e6abdb0424eac13a5ad56',
+              'working_branch':'draft/12c01-classical-thermodynamics','working_commit_sha':'4cde537de5bf0f2cd5ebebf84f4436d5de164f20','audit_path':AUDIT,
               'quality_score':95,'academic_gate_passed':True,'saved_html_audit_passed':True,'teaching_words':words,'teaching_paragraphs':120,
               'teaching_sections':7,'microtopics_covered':13,'svg_count':10,'graph_count':5,'table_count':5,'numerical_assertions_passed':56,
               'questions_total':52,'part_b_questions':25,'part_c_questions':25,'other_questions':2,'answer_explanations':52,'misconceptions':16,'active_recall':12,'reference_entries':15,
@@ -159,6 +159,6 @@ jobs:
           git push origin HEAD:refs/heads/main
           git fetch origin main
           git merge-base --is-ancestor "$CANDIDATE" origin/main
-          test "$(git rev-parse origin/main:"$CHAPTER")" = 58dcdf09bb3fff67cfdd083243bf2ea83c075fb4
+          test "$(git rev-parse origin/main:"$CHAPTER")" = d92e145a838c8156d47e6abdb0424eac13a5ad56
           echo "PRODUCTION_COMMIT=$CANDIDATE"
           echo "VERIFIED_MAIN=$(git rev-parse origin/main)"

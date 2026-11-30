@@ -23,7 +23,7 @@ jobs:
           p=pathlib.Path('plant-morphology-and-adaptive-modifications.html')
           data=p.read_bytes()
           digest=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
-          assert digest=='912df81f2eeabc3653ad606805b662af6e93b3cc',digest
+          assert digest=='b5aa2d8a6443d79e708b4e028373fe430aa5f00b',digest
           print('Verified source blob:',digest)
           server=subprocess.Popen([sys.executable,'-m','http.server','8765'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
           try:

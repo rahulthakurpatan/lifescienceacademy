@@ -45,7 +45,7 @@ Investigate computational drug discovery through chemical information resources,
 
 **Progression:** Build on 11.F.02. Prepare 11.F.04.
 
-### 11.F.04 — Ligand-Based Drug Design and Structure–Activity Relationships
+### 11.F.04 — [Ligand-Based Drug Design and Structure–Activity Relationships](../ligand-based-drug-design-and-structure-activity-relationships.html)
 
 **Student-facing description:** Explain molecular descriptors, chemical similarity, SAR, QSAR, regression, 2D/3D QSAR, model validation and applicability domains.
 

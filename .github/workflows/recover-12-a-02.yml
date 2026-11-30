@@ -1,0 +1,62 @@
+name: Isolated 12.A.02 checkpoint recovery
+on:
+  push:
+    branches:
+      - recovery/12-a-02-checkpoint-20261130
+    paths:
+      - '.github/workflows/recover-12-a-02.yml'
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    if: github.ref == 'refs/heads/recovery/12-a-02-checkpoint-20261130'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile and validate the staged checkpoint
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re
+          p=pathlib.Path("curriculum/academy-progress.json")
+          d=json.loads(p.read_text())
+          html=pathlib.Path("index.html").read_text()
+          rows=[(m[0],m[1],m[2] or m[3]) for m in re.findall(r'<span class="topic-code">(\d+\.[A-Z]+\.\d+)</span>\s*<span>\s*<strong>(?:<a href="([^"]+)">([^<]+)</a>|([^<]+))</strong>',html)]
+          node="12.A.02"
+          title="Integral Calculus and Engineering Applications"
+          chapter="integral-calculus-and-engineering-applications.html"
+          status="published_deployment_verification_pending"
+          ids=[i for i,link,_ in rows if link]
+          old=d["published_node_ids"]
+          assert len(rows)==723 and len(ids)==len(set(ids)) and set(ids)==set(old)|{node} and node not in old and not d["quality_hold"]
+          assert len(old)==d["published_node_count"]
+          assert [link for i,link,_ in rows if i==node]==[chapter]
+          assert pathlib.Path("sitemap.xml").read_text().count("<loc>")==len(ids)+1
+          qa={"node_id":node,"title":title,"chapter_path":chapter,"chapter_blob_sha":"3583d6a6537c09c814dfe9bedaa9129a53be6608","working_branch":"draft/12-a-02-integral-calculus","working_commit_sha":"e8caf8a78a8c30450b44c2e627f545ce25fbb347","audit_path":"curriculum/qa/12.A.02-publication-audit.md","quality_score":95,"academic_gate_passed":True,"saved_html_audit_passed":True,"teaching_words":14354,"teaching_words_whitespace":13838,"teaching_paragraphs":148,"microtopics_covered":6,"svg_count":12,"graph_count":7,"table_count":3,"numerical_assertions_passed":38,"questions_total":58,"part_b_questions":26,"part_c_questions":28,"other_questions":4,"answer_explanations":58,"misconceptions":15,"active_recall":12,"reference_entries":10,"status":status,"review_provenance":"Prior two internal reviews and saved-HTML audit; chapter blob reverified; browser and Pages pending."}
+          small={k:qa[k] for k in ("node_id","audit_path","quality_score","teaching_words","status")}
+          unit=[x for x in rows if x[0].startswith("12.")]
+          sub=[x for x in unit if x[0].startswith("12.A.")]
+          def published(rs): return [i for i,link,_ in rs if link]
+          def pending(rs): return next((i,t) for i,link,t in rs if not link)
+          g,gt=pending(rows)
+          d["previous_last_qa"]=d["last_qa"]
+          d.update(updated_at="2026-11-30",unit="12",status=status,published=True,node_id=node,title=title,subunit="12.A",topic="Introductory Mathematics",slug=chapter[:-5],url="https://rahulthakurpatan.github.io/lifescienceacademy/"+chapter,next_pending_node_id=g,next_pending_node_title=gt,published_node_count=len(ids),main_baseline_sha="1a1c78115dd6280a90ca1a7aecadc3d5caf5da7f",last_qa=qa,published_node_ids=ids,unit12a_published_node_ids=published(sub),unit12a_planned_node_count=len(sub),last_node_roadmap="curriculum/subunit-12a-introductory-mathematics-node-map.md",next_required_action="Verify GitHub Pages deployment and live chapter")
+          d["qa_history_by_node"][node]=qa
+          u=d["unit_12"]
+          u["previous_last_qa"]=u["last_qa"]
+          u["qa_by_node"][node]=small
+          for obj,rs in [(u,unit),(u["subunit_12a"],sub)]:
+              n,nt=pending(rs)
+              obj.update(published_node_ids=published(rs),published_node_count=len(published(rs)),last_published_node_id=node,next_pending_node_id=n,next_pending_node_title=nt,complete=False,updated_at="2026-11-30",status=status,last_qa=small)
+          p.write_text(json.dumps(d,ensure_ascii=False,separators=(",",":"))+"\n")
+          assert json.loads(p.read_text())==d
+          print("Reconciled",len(ids),"nodes; checkpoint bytes",p.stat().st_size)
+          
+          PY
+      - name: Commit only the checkpoint to the isolated branch
+        run: |
+          test "$(git branch --show-current)" = 'recovery/12-a-02-checkpoint-20261130'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add curriculum/academy-progress.json
+          git commit -m "Reconcile 12.A.02 progress checkpoint without discarding history"
+          git push origin HEAD:refs/heads/recovery/12-a-02-checkpoint-20261130

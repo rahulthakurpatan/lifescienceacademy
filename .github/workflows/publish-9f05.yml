@@ -31,9 +31,9 @@ jobs:
           test ! -e "$CHAPTER"
           test ! -e "$AUDIT"
           mkdir -p curriculum/qa
-          git show 1b64b3b2cc3d032fe2cd2709ec5cd91d35382406:"$CHAPTER" > "$CHAPTER"
-          git show a504803dbddf5b5c3929b58dd4fd6ab5034b9586:"$AUDIT" > "$AUDIT"
-          test "$(git hash-object "$CHAPTER")" = 912df81f2eeabc3653ad606805b662af6e93b3cc
+          git show 09e88b6a845514db10c9c963253e1d3703d53271:"$CHAPTER" > "$CHAPTER"
+          git show 686aaae3a7b3bc56f0efb35f1a84f96e57d02913:"$AUDIT" > "$AUDIT"
+          test "$(git hash-object "$CHAPTER")" = b5aa2d8a6443d79e708b4e028373fe430aa5f00b
           python - <<'PY'
           import re,json,os,html,pathlib,xml.etree.ElementTree as ET
           from html.parser import HTMLParser
@@ -103,13 +103,13 @@ jobs:
           p=json.loads(pathlib.Path(P).read_text())
           assert not p.get('quality_hold')
           assert set(p['published_node_ids'])==set(before) and len(p['published_node_ids'])==len(before)
-          qa={'node_id':N,'title':T,'chapter_path':F,'chapter_blob_sha':'912df81f2eeabc3653ad606805b662af6e93b3cc',
-              'working_branch':'draft/node-9-f-05-morphology-20261130','working_commit_sha':'1b64b3b2cc3d032fe2cd2709ec5cd91d35382406',
+          qa={'node_id':N,'title':T,'chapter_path':F,'chapter_blob_sha':'b5aa2d8a6443d79e708b4e028373fe430aa5f00b',
+              'working_branch':'draft/node-9-f-05-morphology-20261130','working_commit_sha':'09e88b6a845514db10c9c963253e1d3703d53271',
               'initial_main_head':'2ad5e78457e089300c5585c5aba5feb3685fd64a','publication_base_sha':base,'audit_path':A,
               'quality_score':95,'academic_gate_passed':True,'saved_html_audit_passed':True,'teaching_words':13461,'teaching_paragraphs':118,
               'teaching_sections':15,'microtopics_covered':12,'svg_count':12,'graph_count':1,'table_count':3,'worked_numerical_examples_minimum':8,
               'questions_total':53,'part_b_questions':24,'part_c_questions':25,'other_questions':4,'answer_explanations':53,'misconceptions':18,
-              'active_recall':12,'reference_entries':12,'browser_qa_run':46368696275,'status':'published_deployment_verification_pending',
+              'active_recall':12,'reference_entries':12,'browser_qa_run':46369139173,'status':'published_deployment_verification_pending',
               'review_provenance':'Two internal review passes; saved HTML and Chromium QA at three widths. External reference HTTP availability not exhaustive.'}
           all_ids=re.findall(r'<span class="topic-code">(\d+\.[A-Z]\.\d+)</span>',edited)
           assert len(all_ids)==len(set(all_ids))
@@ -174,6 +174,6 @@ jobs:
           git push origin HEAD:refs/heads/main
           git fetch origin main
           git merge-base --is-ancestor "$CANDIDATE" origin/main
-          test "$(git rev-parse origin/main:"$CHAPTER")" = 912df81f2eeabc3653ad606805b662af6e93b3cc
+          test "$(git rev-parse origin/main:"$CHAPTER")" = b5aa2d8a6443d79e708b4e028373fe430aa5f00b
           echo "PRODUCTION_COMMIT=$CANDIDATE"
           echo "VERIFIED_MAIN=$(git rev-parse origin/main)"

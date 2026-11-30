@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f6">
+  <meta name="description" content="Learn product isolation by salt, pH and solvent precipitation, partition balances, aqueous two-phase systems and supercritical extraction.">
+  <meta name="robots" content="noindex,follow">
+  <title>Product Isolation by Precipitation and Extraction | Life Science Academy</title><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/product-isolation-by-precipitation-and-extraction.html">
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+</style>
+</head>
+<body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>›</span><span>Unit 12</span><span>›</span><span>Downstream Processing in Biotechnology</span><span>›</span><strong>12.F.02</strong></nav>
+    <div class="overview"><div class="meta-row"><span class="pill">12.F.02</span><span>Unit 12 · Downstream Processing in Biotechnology</span></div><h1>Product Isolation by Precipitation and Extraction</h1><p class="subtitle">Solubility, selective precipitation and phase partitioning in biological product recovery.</p></div><div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous node not yet available">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next node is not yet published">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <div class="toc-list"><a href="#foundation">1. From clarified broth to a recoverable product</a>
+<a href="#solubility">2. Solubility, hydration and ionic strength</a>
+<a href="#salt">3. Ammonium sulfate and differential precipitation</a>
+<a href="#ph-solvent">4. Isoelectric and solvent precipitation</a>
+<a href="#partition">5. Liquid–liquid extraction and equilibrium balances</a>
+<a href="#transport">6. Extraction kinetics and experimental interpretation</a>
+<a href="#atps">7. Aqueous two-phase extraction</a>
+<a href="#supercritical">8. Supercritical fluid extraction</a>
+<a href="#evidence">9. Selecting a capture method and evaluating the evidence</a><a href="#practice">Practice</a><a href="#references">References</a></div>
+        <p class="toc-hint">Jump directly to a section. Reading progress appears at the top of the screen.</p>
+      </aside>
+      <div class="note-wrap">
+        <article class="reading-paper" aria-label="Chapter reading material"><div class="article-content" id="article"><section id="foundation"><h2>1. From clarified broth to a recoverable product</h2><p class="teaching-prose">A clear fermentation liquid is not necessarily a purified product. Clarification removes suspended particles, but dissolved salts, nutrients, soluble proteins, pigments and metabolites can remain together in the filtrate. If the desired molecule represents only a small proportion of that dissolved material, evaporating the water would concentrate many of the unwanted substances along with it. The next separation therefore needs a property that distinguishes the product from at least some of the impurities. Precipitation exploits differences in solubility; extraction exploits differences in affinity for coexisting phases. Both are often capture operations rather than final polishing operations.</p>
+<p class="teaching-prose">Imagine a clarified liquid containing an active food-processing enzyme, several inactive soluble proteins and residual sugar. The desired enzyme may be folded and active even though the liquid is coloured by unrelated compounds. A suitable capture method might concentrate the enzyme into a recoverable solid while leaving most sugar in solution, or transfer it to a second liquid enriched in the enzyme. The first route is called precipitation and the second is called extraction. Neither route creates additional enzyme. The measured concentration can increase because the volume of the collected fraction is smaller, even while the absolute enzyme mass decreases. This distinction is central to interpreting any downstream-processing problem.</p>
+<p class="teaching-prose">For an extracellular enzyme, the starting feed normally lies in the liquid after biomass removal. An intracellular product may instead require cell disruption and subsequent separation of insoluble debris. Disruption changes the impurity profile: membrane fragments, nucleic acids and soluble host proteins may appear together with the product. A capture method established for a secretion broth cannot automatically be transferred to a disrupted-cell feed. The physical and chemical state of the feed matters just as much as the molecular identity of the target. A process scientist therefore defines the feed, the desired product form and the quality required by the next operation before choosing a separation method.</p>
+<p class="teaching-prose">A phase is a region of material with approximately uniform physical and chemical properties. A clear homogeneous solution constitutes one liquid phase; a sedimented suspension of protein particles and its surrounding mother liquor constitute solid-rich and liquid regions. Two immiscible liquids form distinct phases even when they are temporarily dispersed as small droplets. Extraction usually transfers the product between liquids without requiring a solid product. Precipitation changes the state of dissolved product molecules to a separate solid-rich or aggregated phase. The product may remain chemically identical in both cases, but its conformation or biological activity can change if its environment is unsuitable.</p>
+<p class="teaching-prose">The first accounting principle is conservation of material. If a feed volume V contains product at mass concentration C, its initial product mass is CV. Suppose 500 mL of clarified fluid contains 2 mg/mL of target enzyme. The feed contains 1000 mg. If the collected fraction contains 800 mg in 100 mL, recovery is 80 percent and the final concentration is 8 mg/mL, four times the original. The missing 200 mg has not been created or destroyed by the arithmetic: it may remain in rejected streams, adhere to equipment or be converted to an unmeasured form. In an enzyme process, a separate activity balance is necessary because inactive enzyme can still contribute to the mass balance.</p>
+<p class="teaching-prose">Purity measures the relative amount of product in the collected mixture. Recovery measures how much of the initial product has been retained. A fraction containing 80 mg target and 20 mg impurities has an 80 percent mass purity; if the feed contained 160 mg target, recovery is only 50 percent. A method that retains 95 percent of the target but also retains nearly all impurities may be a valuable concentration step but a poor purification step. Conversely, a very pure fraction can be economically unattractive if almost all product was discarded. Selectivity describes the ability to discriminate between product and impurity rather than the sheer amount transferred.</p></section>
+<section id="solubility"><h2>2. Solubility, hydration and ionic strength</h2><p class="teaching-prose">Dissolution is not merely the breaking apart of visible particles. It requires interactions between solute and solvent that compete with interactions among solute molecules and among solvent molecules. A protein presents polar groups, charged groups and nonpolar surface regions to water. Water molecules form hydrogen bonds and electrostatic interactions with exposed polar and ionic groups. Nonpolar groups also influence the organisation of surrounding water. A native folded protein may contain a hydrophobic core and a hydrated surface; its behaviour in solution reflects both features and the possibility of contact with other proteins.</p>
+<p class="teaching-prose">Solubility is the equilibrium amount of a particular substance that can remain dissolved under specified conditions. It is not simply the concentration a solution happens to have. A solution may be undersaturated, saturated or temporarily supersaturated. If equilibrium solubility is 3 mg/mL and the actual concentration is 2 mg/mL, no precipitation is demanded by that solubility limit. Lowering the solubility to 0.5 mg/mL makes the original concentration exceed the new limit. In a simple equilibrium calculation at constant volume, up to 1.5 mg/mL then becomes available for a separate phase. The time needed to form that phase is a kinetic question, distinct from the equilibrium limit.</p>
+<p class="teaching-prose">Chemical potential provides a general thermodynamic language for this behaviour. At equilibrium a transferable component has equal chemical potential in the two phases. In a solution the chemical potential depends on the standard state and on activity, a measure of effective concentration that accounts for interactions. A change in salt concentration, solvent composition or temperature may change the activity coefficient of the protein and the free-energy advantage of remaining in solution. Precipitation can become favourable without breaking the peptide backbone. The equilibrium model predicts the direction of redistribution but does not alone predict the rate, the particle structure or whether a protein remains folded.</p>
+<p class="teaching-prose">A useful measure of an ionic solution is ionic strength, I = ½ Σ cᵢ zᵢ², where cᵢ is the molar concentration of ionic species i and zᵢ is its signed charge number. The square means that both anions and cations contribute positively and that a divalent ion contributes four times as much per mole as a monovalent ion. For idealised complete dissociation of 0.10 M NaCl, the sodium and chloride concentrations are each 0.10 M, so I = 0.10 M. For 0.10 M ammonium sulfate, ammonium is 0.20 M and sulfate is 0.10 M; the calculation is ½(0.20 × 1 + 0.10 × 4) = 0.30 M. This comparison assumes the stated ionic forms and ignores ion pairing. At high salt levels, ionic strength remains a useful compositional index but cannot substitute for measured activities or protein-specific solubility curves.</p>
+<p class="teaching-prose">Adding a little salt can sometimes increase protein solubility, a phenomenon called salting-in. Screening of electrostatic interactions may reduce attractions between complementary charge patches on neighbouring protein molecules, making self-association less favourable. The same screening also weakens repulsion, so the direction is not universal. The shape of a solubility curve at low ionic strength depends on the protein, pH, salt type and initial solution conditions. In an examination, the statement that all proteins invariably become more soluble when any salt is added is too strong.</p>
+<p class="teaching-prose">At sufficiently high concentrations of many salts, protein solubility often decreases: salting-out. Specific ion effects, hydration, preferential interactions and the thermodynamics of protein exposure to solvent are involved. The familiar description that salt competes with protein for water is a useful first approximation, but water is not literally removed from the solution as a fixed number of permanently bound molecules. The solvent environment changes, and association of protein surfaces can become relatively favourable. A salt can stabilise the folded conformation while decreasing the solubility of folded molecules. Thus conformational stability and colloidal solubility are different properties, even though both depend on the surrounding solution.</p>
+<p class="teaching-prose">An empirical relation for a limited salting-out regime is log₁₀ S = b − kI, with S the solubility in a specified concentration unit, b an intercept for the chosen conditions and k a positive salting-out coefficient with units reciprocal to I. More rigorously the logarithm is taken of S divided by a specified reference concentration. If I is expressed in mol/L, k has units L/mol. The slope is measured, not calculated from ionic charge alone. With k = 0.8 L/mol, increasing ionic strength by 0.5 mol/L changes the ratio of solubilities to 10⁻⁰·⁴, approximately 0.398. If the starting equilibrium solubility is 5 mg/mL, the model predicts roughly 1.99 mg/mL at the higher ionic strength. This illustrative calculation is meaningful only within the fitted region and at unchanged temperature and pH.</p><figure class="figure-panel"><svg id="salt-curve" viewBox="0 0 500 270" role="img" aria-labelledby="salt-curve-title salt-curve-desc"><title id="salt-curve-title">Illustrative salt dependence</title><desc id="salt-curve-desc">Solubility initially rises, then falls at high ionic strength.</desc><g stroke="currentColor" fill="none"><path d="M75 35V210H445" stroke-width="1.5"/></g><polyline fill="none" stroke="#258b73" stroke-width="3" points="75,144 111,102.75 147,84.6 201,92.85000000000001 255,130.8 327,167.1 435,195.15"/><g fill="currentColor" font-size="15" font-family="Arial"><text x="260" y="251" text-anchor="middle">Ionic strength →</text><text x="18" y="125" text-anchor="middle" transform="rotate(-90 18 125)">Relative solubility</text><text x="260" y="25" text-anchor="middle">Illustrative salt dependence</text></g></svg><figcaption>Conceptual salting-in followed by salting-out. Actual curves depend on protein and solution conditions.</figcaption><button class="tool-btn" type="button" data-zoom="salt-curve">⊕ Enlarge diagram</button></figure></section>
+<section id="salt"><h2>3. Ammonium sulfate and differential precipitation</h2><p class="teaching-prose">Ammonium sulfate is a classical reagent for protein fractionation because it is highly soluble in water and can produce substantial salting-out effects. Its use in protein science is documented in Wingfield's account of ammonium sulfate precipitation [2]. It is often possible to recover active protein from a precipitate, but this is an empirical possibility rather than a guarantee. Protein identity, cofactors, quaternary structure and the chemical history of the sample determine whether activity returns after salt removal and redissolution.</p>
+<p class="teaching-prose">Fractionation differs from indiscriminate precipitation. Consider a mixture in which contaminant A reaches a low solubility at a lower salt level than target B, while contaminant C remains soluble at much higher salt. An early fraction can remove A while B and C stay mostly in solution. A later fraction can then recover much of B while leaving some C in the mother liquor. The selectivity is imperfect because solubility curves overlap, proteins may associate with one another, and liquid trapped in the solid carries dissolved contaminants. A fraction is named by its range of conditions, not by an assumption that it contains only a single protein.</p>
+<p class="teaching-prose">Percent saturation of ammonium sulfate expresses salt concentration relative to its saturation under specified conditions according to the relevant convention. It is not the mass percentage of salt in solution, nor is it the fraction of protein precipitated. The saturation concentration varies with temperature. Equal increments of nominal percent saturation need not correspond to equal masses of added salt because the solution volume and initial concentration matter. Published tables or calibrated methods, not a linear percentage shortcut, are necessary for actual reagent calculations. For exam problems, use the supplied concentration or saturation relationship and avoid inventing a conversion.</p>
+<p class="teaching-prose">Consider an illustrative equilibrium fractionation of a 1 L feed containing 500 mg target P and 1500 mg unwanted protein Q. At condition A, 100 mg P and 900 mg Q enter the first solid fraction. The remaining liquid contains 400 mg P and 600 mg Q. At condition B, a second solid fraction contains 320 mg P and 120 mg Q. If that second fraction alone is collected, target recovery from the original feed is 320/500 = 64 percent. Target purity among the two proteins is 320/(320 + 120) = 72.7 percent, compared with 25 percent initially. The first fraction is useful for impurity removal even though it sacrifices some target. The second fraction retains 80 percent of the target entering condition B, but its cumulative recovery is only 64 percent. Mixing the two percentages without identifying their denominators is a common numerical error.</p>
+<p class="teaching-prose">The precipitated fraction must be separated from the remaining liquid. Particle formation and particle collection are separate events. A solution can become cloudy because many small particles have formed, yet some particles may remain suspended after a separation operation. Larger aggregates are not necessarily purer, and fine aggregates are not necessarily inactive. Product lost in the liquid retained within a wet solid also affects interpretation. If a wet precipitate weighs 20 g, that mass includes water and dissolved components; it cannot be equated with 20 g of target protein. The target should be measured specifically in the recovered and rejected streams.</p>
+<p class="teaching-prose">After recovery, residual salt may be incompatible with the intended assay or later operation. A high salt concentration can reduce binding to an ion-exchange medium by screening electrostatic interactions and competing for charged sites. Salt removal or buffer exchange may therefore be necessary; membrane-based methods are treated in the next chapter. An activity assay performed directly on two fractions with different salt concentrations can report different apparent activities even when the enzyme mass and intrinsic catalytic capability are unchanged. Comparing activities in a common assay environment helps distinguish reversible assay interference from genuine loss of active enzyme.</p></section>
+<section id="ph-solvent"><h2>4. Isoelectric and solvent precipitation</h2><p class="teaching-prose">The isoelectric point, pI, is the pH at which a molecule has zero average net charge. For a protein this does not mean that all its acidic and basic groups are uncharged. Instead, the positive and negative contributions approximately balance. At pH values below its pI a typical protein has net positive charge, whereas above its pI it has net negative charge. Local charge patches, permanent charges and protonation equilibria still matter. pI is a property of a particular molecular form and can shift when chemical modifications alter its ionisable groups.</p>
+<p class="teaching-prose">Near its pI a protein often has a reduced tendency to repel other molecules of the same kind electrostatically. Attractive contacts can then favour association and precipitation, producing a minimum in its solubility curve. Casein in dairy systems offers a familiar illustration of acid-induced separation, with a characteristic precipitation region near pH 4.6; its micellar structure and mineral associations mean that this is not simply a solution of identical independent globular proteins. The broader lesson is that pH affects both interparticle interactions and molecular organisation. Not all proteins exhibit an equally sharp solubility minimum at pI, and a protein that remains soluble at pI is not a contradiction of the definition.</p>
+<p class="teaching-prose">A hypothetical mixture contains P with pI 5 and Q with pI 8. At pH 5, P may be less soluble and Q may remain positively charged and soluble. This creates a plausible selectivity hypothesis, not a complete prediction. If Q is unstable at that pH or binds to P, it may co-precipitate. If P has a low concentration that does not exceed its equilibrium solubility, little P may precipitate even at the pI. A scientist tests the hypothesis by measuring target and impurity distributions across fractions instead of relying on pI values alone.</p>
+<p class="teaching-prose">A weak acid in solution provides another illustration of pH-dependent molecular form. Its uncharged form HA and charged form A⁻ have different solvation properties. The Henderson–Hasselbalch relation, pH = pKa + log₁₀([A⁻]/[HA]), predicts their concentration ratio under ideal dilute assumptions. When pH equals pKa, the two forms are equally abundant. This pKa is not equivalent to a protein's pI: pKa describes an acid–base equilibrium of an ionisable group or molecular species, while pI describes zero average net molecular charge. A molecule can have several pKa values but a single commonly defined isoelectric point under a specified set of conditions.</p>
+<p class="teaching-prose">Solvent precipitation exploits a change in the solvent environment rather than the need to reach a particular pI. Addition of a water-miscible organic solvent can decrease the solubility of many macromolecules. Changes in dielectric response, hydration, solvent–solute interactions and protein–protein contacts contribute. Lower dielectric permittivity changes electrostatic interactions; it does not imply that every charged group suddenly becomes neutral. In addition, altered solvent composition can destabilise some folded proteins, so a high recovered mass may correspond to low recovered activity. The identity of the solvent, target and impurities controls whether the resulting precipitate is useful.</p>
+<p class="teaching-prose">Alcohol precipitation of nucleic acids illustrates the dependence of separation on more than one variable: the polyanionic backbone, counterions and solvent composition all influence association and solubility. It is conceptually different from precipitating a protein at its isoelectric point, because the nucleic acid need not be rendered uncharged by balancing acidic and basic groups. For proteins, classical cold ethanol fractionation of plasma proteins illustrates how multiple physicochemical factors can be combined to separate protein groups. These examples explain principles rather than prescribe operating conditions.</p>
+<p class="teaching-prose">The stability of a protein must be examined separately from its solubility. Denaturation is loss of native structural organisation; precipitation is separation into a solid-rich phase. Some native proteins precipitate reversibly. Some denatured proteins remain soluble as unfolded molecules or small oligomers. Irreversible aggregates may form when nonnative surfaces associate, but the presence of a precipitate alone cannot establish this mechanism. A comparison of total protein, target-specific mass, biological activity and the ability to redissolve the collected material supplies stronger evidence than a photograph of a cloudy tube.</p><figure class="figure-panel"><svg id="pi-curve" viewBox="0 0 500 270" role="img" aria-labelledby="pi-curve-title pi-curve-desc"><title id="pi-curve-title">Solubility near pI</title><desc id="pi-curve-desc">A U-shaped curve with a minimum near the isoelectric point.</desc><g stroke="currentColor" fill="none"><path d="M75 35V210H445" stroke-width="1.5"/></g><polyline fill="none" stroke="#258b73" stroke-width="3" points="75,68.1 147,114.30000000000001 219,173.7 255,190.2 291,177 363,119.24999999999999 435,69.75"/><g fill="currentColor" font-size="15" font-family="Arial"><text x="260" y="251" text-anchor="middle">pH increasing →</text><text x="18" y="125" text-anchor="middle" transform="rotate(-90 18 125)">Relative solubility</text><text x="260" y="25" text-anchor="middle">Solubility near pI</text></g></svg><figcaption>Schematic solubility minimum near pI for a protein exhibiting this behaviour.</figcaption><button class="tool-btn" type="button" data-zoom="pi-curve">⊕ Enlarge diagram</button></figure></section>
+<section id="partition"><h2>5. Liquid–liquid extraction and equilibrium balances</h2><p class="teaching-prose">Two liquids can coexist when their mutual miscibility is limited. Each liquid may contain some of the other, but the equilibrium compositions differ sufficiently to form distinct phases. A dissolved component can be present in both, with its distribution determined by relative molecular interactions. Conventional liquid–liquid extraction frequently uses an aqueous phase and an organic-rich phase. For small hydrophobic food-derived molecules, transfer to the organic-rich phase can be favourable; for a folded water-soluble enzyme the same environment may be unfavourable. The general thermodynamic principle is shared, but the solvent choice and suitability differ greatly.</p>
+<p class="teaching-prose">Define the distribution ratio D as total analytical concentration of the target in the extracting phase divided by total analytical concentration in the retained feed phase at equilibrium. Concentrations must use consistent units. If only one chemical form of the target exists in each phase and dilute behaviour is applicable, D coincides with the concentration-based partition coefficient for that form. If ionisation, association or complex formation occurs, the distribution ratio includes all forms measured by the analytical method, whereas the partition coefficient for a particular species does not. This distinction becomes important when extraction is manipulated by pH.</p>
+<p class="teaching-prose">Let Vₐ denote the volume of aqueous feed phase and Vₑ denote the equilibrium extracting phase volume. Let Cₐ and Cₑ denote their respective target concentrations after contact. Under a simple model with no reaction, loss, phase-volume change or product in the fresh extractant, the initial target mass M₀ equals CₐVₐ + CₑVₑ. By definition Cₑ = DCₐ. Substitution gives M₀ = Cₐ(Vₐ + DVₑ). Therefore the fraction remaining in the aqueous phase is fₐ = Vₐ/(Vₐ + DVₑ), and the fraction extracted is fₑ = DVₑ/(Vₐ + DVₑ). Their sum is unity. This relation is dimensionless because both terms in the denominator have units of volume. The product DVₑ is not a real additional phase volume; it expresses the extracting capacity relative to the feed phase on the model's concentration basis.</p>
+<p class="teaching-prose">For 100 mL aqueous feed and 50 mL extracting phase, suppose D = 4. Then DVₑ = 200 mL on the equivalent-volume basis and the fraction extracted is 200/(100 + 200) = 2/3. If the feed initially contained 90 mg target, 60 mg enters the extract and 30 mg remains. Their respective concentrations are 1.2 mg/mL and 0.3 mg/mL, whose ratio is indeed 4. A partition coefficient of four does not mean that four times as much total mass enters the extract irrespective of volume. With a much smaller extracting phase, the concentration ratio can be large while most mass remains in the feed.</p>
+<p class="teaching-prose">For a fixed total volume of fresh extractant, multiple independent contacts may yield higher equilibrium recovery than a single contact. If n equal portions, each volume v, are used in sequence with unchanged Vₐ and D, the fraction left after each stage is r = Vₐ/(Vₐ + Dv). After the first stage M₁ = M₀r; after the second M₂ = M₁r = M₀r². Repetition gives Mₙ = M₀rⁿ. The cumulative fraction extracted is 1 − rⁿ. For the previous example, two 25 mL portions give r = 100/(100 + 4 × 25) = 1/2. After two contacts, 25 percent remains and 75 percent has been extracted, compared with 66.7 percent for one contact of 50 mL. The pooled extract contains 67.5 mg. Its volume is 50 mL, giving average concentration 1.35 mg/mL.</p>
+<p class="teaching-prose">This improvement presumes that fresh solvent is available for each stage and equilibrium is approached, that all phases are separated without entrainment and that the distribution ratio remains constant. It is not a universal guarantee for real equipment. Each transfer can incur losses, require settling time or expose the target to an interface. The recovery advantage may become small as the number of contacts increases. The mathematical limiting result for total solvent volume Vₜ split into infinitely many fresh portions is fₐ → exp(−DVₜ/Vₐ), obtained from the limit of (1 + x/n)⁻ⁿ. For D = 4 and Vₜ/Vₐ = 0.5, the residual limit is exp(−2) = 0.1353, so even infinitely many idealised cross-current contacts with this fixed solvent total do not attain complete extraction.</p>
+<p class="teaching-prose">For a weak acid whose neutral HA form alone enters the organic-rich phase, suppose its species partition coefficient is K = [HA]ₑ/[HA]ₐ. If ionised A⁻ remains in water, the total aqueous concentration is [HA]ₐ + [A⁻]ₐ. Dividing gives D = K/(1 + 10^(pH − pKa)). At pH one unit below pKa, D is about 0.909K; one unit above pKa, D is about 0.0909K. For a weak base B whose neutral form alone partitions appreciably, the analogous denominator is 1 + 10^(pKa − pH), using the pKa of its conjugate acid BH⁺. Real ionic species may enter the extracting phase through ion pairing or other interactions, so the simplified equations require their stated assumptions.</p>
+<p class="teaching-prose">The ratio of distribution ratios for two solutes, α = Dₚ/Dᵢ, provides a useful equilibrium selectivity measure, where P is product and I is impurity. If Dₚ = 6 and Dᵢ = 0.5, α = 12. At equal phase volumes, product recovery is 6/7 = 85.7 percent while impurity recovery is 0.5/1.5 = 33.3 percent. The separation factor is not the purification fold and is not the ratio of fractional recoveries. If the initial impurity mass greatly exceeds the product mass, considerable impurity can remain in the collected extract despite a favourable α. Selectivity, solvent capacity, recovery and starting composition must all be considered together.</p><figure class="figure-panel"><svg id="recovery-curve" viewBox="0 0 500 270" role="img" aria-labelledby="recovery-curve-title recovery-curve-desc"><title id="recovery-curve-title">Extraction recovery</title><desc id="recovery-curve-desc">Recovery rises with extracting phase volume; the higher distribution ratio gives the upper curve.</desc><g stroke="currentColor" fill="none"><path d="M75 35V210H445" stroke-width="1.5"/></g><polyline fill="none" stroke="#258b73" stroke-width="3" points="75,210 111,162.85714285714286 147,136.66666666666666 183,120 219,108.46153846153845 255,100 327,88.42105263157896 435,78"/><polyline fill="none" stroke="#c87931" stroke-width="3" points="75,210 111,195 147,182.5 183,171.92307692307693 219,162.85714285714286 255,155 327,142.05882352941177 435,127.5"/><g fill="currentColor" font-size="15" font-family="Arial"><text x="260" y="251" text-anchor="middle">Extract/feed volume ratio →</text><text x="18" y="125" text-anchor="middle" transform="rotate(-90 18 125)">Fraction recovered</text><text x="260" y="25" text-anchor="middle">Extraction recovery</text></g></svg><figcaption>Illustrative model: green D = 4; orange D = 1. Horizontal range Vextract/Vfeed = 0 to 1; vertical range 0 to 1.</figcaption><button class="tool-btn" type="button" data-zoom="recovery-curve">⊕ Enlarge diagram</button></figure></section>
+<section id="transport"><h2>6. Extraction kinetics and experimental interpretation</h2><p class="teaching-prose">The preceding balances describe an equilibrium destination, not the speed of reaching it. A molecule moving from the feed into the extract must approach a liquid–liquid interface, cross the interface and diffuse or be transported away on the receiving side. Fluid motion changes the thickness of concentration boundary layers. Dispersing one phase as droplets increases contact area and may reduce the time required for transfer. Yet very small droplets may separate slowly, and surface-active impurities can stabilise emulsions. Increased interfacial contact can also expose a fragile enzyme to conditions that alter its structure.</p>
+<p class="teaching-prose">A simple mass-transfer expression is N = kAΔC, where N is the amount transferred per time, k an appropriate mass-transfer coefficient, A the interfacial area and ΔC a concentration driving force expressed on a consistent phase basis. If k has units m/s, A m² and ΔC mol/m³, N has units mol/s. The driving force decreases as the system approaches equilibrium. An increase in area can increase transfer rate without changing the final equilibrium distribution ratio, provided temperature, phase compositions and product state remain the same. In a real dispersion, changes in droplet size, coalescence or composition can make the apparent coefficient vary.</p>
+<p class="teaching-prose">A hypothetical time-course experiment provides concentrations from each phase at successive contact times. At the beginning no target is in the extract, so Cₑ/Cₐ = 0. At later times the measured ratios might be 1.8, 3.1, 3.8 and 4.0, eventually approaching a plateau near 4.0. The early ratios are not equilibrium partition coefficients. If a replicate experiment with greater interfacial area approaches the same plateau more rapidly, the observations support a kinetic limitation rather than a change of equilibrium preference. If instead the final plateau differs reproducibly, test whether phase composition, pH, product integrity or phase volumes also changed before assigning a new distribution ratio.</p>
+<p class="teaching-prose">A mass balance is an essential experimental control. Suppose 100 mg target was fed and the measured phases contain 65 and 25 mg. The 90 percent total closure leaves 10 mg unaccounted for. Sampling error, adsorption, loss into a persistent interfacial layer, target degradation or calibration differences could explain it. Reporting 65/(65 + 25) as the overall extraction recovery would hide the missing mass. That number is the fraction of measured recovered material in the extract, while true feed-based recovery of extract is 65 percent. This distinction is especially important when phase-specific matrix effects alter analytical response. Blank samples and spike-recovery checks can help identify such measurement artefacts.</p>
+<p class="teaching-prose">In counter-current arrangements, the extracting liquid and feed move through a sequence of contacts in opposite overall directions. Fresh extractant encounters relatively depleted feed, while more loaded extracting liquid encounters richer feed. The arrangement can maintain useful driving forces across multiple stages, whereas cross-current contacts use fresh extractant in each separate stage. The simple equal-portion formula from the preceding section is for cross-current equilibrium contacts and must not be reused as a general counter-current equation. A complete counter-current calculation requires stagewise or overall balances plus equilibrium relationships and boundary stream conditions.</p><figure class="figure-panel"><svg id="transfer-curve" viewBox="0 0 500 270" role="img" aria-labelledby="transfer-curve-title transfer-curve-desc"><title id="transfer-curve-title">Approach to equilibrium</title><desc id="transfer-curve-desc">Fast and slow mass-transfer curves approach the same equilibrium plateau.</desc><g stroke="currentColor" fill="none"><path d="M75 35V210H445" stroke-width="1.5"/></g><polyline fill="none" stroke="#258b73" stroke-width="3" points="75,210 111,136.90418611051263 147,100.60587916432127 183,82.58067338233298 219,73.62962109318164 291,66.97735775433335 363,65.33692981163333 435,64.93240526139851"/><polyline fill="none" stroke="#c87931" stroke-width="3" points="75,210 111,162.1304706843748 147,130.04256558982058 183,108.53339956965175 219,94.11537441282397 291,77.97224681762268 363,70.71867201765878 435,67.4594307666442"/><g fill="currentColor" font-size="15" font-family="Arial"><text x="260" y="251" text-anchor="middle">Contact time →</text><text x="18" y="125" text-anchor="middle" transform="rotate(-90 18 125)">Relative transfer</text><text x="260" y="25" text-anchor="middle">Approach to equilibrium</text></g></svg><figcaption>Illustrative time courses. The two curves differ in rate but have the same asymptotic equilibrium value.</figcaption><button class="tool-btn" type="button" data-zoom="transfer-curve">⊕ Enlarge diagram</button></figure></section>
+<section id="atps"><h2>7. Aqueous two-phase extraction</h2><p class="teaching-prose">An aqueous two-phase system is surprising at first because water is the major solvent in both phases. Certain water-soluble polymers, or combinations of polymers and salts, can become mutually incompatible at suitable overall compositions. The mixture separates into two water-rich phases with different concentrations of the phase-forming components. Polyethylene glycol and dextran are a classical polymer–polymer example; polyethylene glycol and certain salts form polymer–salt systems. A modern review of aqueous two-phase systems for enzyme extraction [4] describes their use as an alternative to conventional organic-rich extraction. The water-rich environments can benefit many biomolecules, but not all proteins tolerate all systems.</p>
+<p class="teaching-prose">A binodal curve in a composition diagram separates the single-phase region from the region in which two phases coexist for the specified temperature and composition variables. On a diagram with mass fraction of polymer A on one axis and mass fraction of polymer B on the other, a point gives the overall mixture composition. Inside the two-phase region, the overall point is not the composition of either equilibrium phase. A tie line connects the two coexisting phase compositions. The overall composition lies on the tie line when the two phases account for the entire mixture. The lengths of its two segments determine phase proportions by mass through the lever rule.</p>
+<p class="teaching-prose">For an illustrative tie line, let the polymer-A mass fractions in the lower and upper phases be 0.05 and 0.25 respectively, and suppose the overall polymer-A mass fraction is 0.13. The upper-phase mass fraction of the entire mixture is (0.13 − 0.05)/(0.25 − 0.05) = 0.40. The lower-phase fraction is 0.60. A 100 g system then has 40 g upper phase and 60 g lower phase. The calculation is valid when these are the endpoints of the actual tie line and the overall mixture composition is compatible with the other component balances. The volume ratio is not necessarily 40:60 because the phases can have different densities. Converting mass fractions to volumes requires density information.</p>
+<p class="teaching-prose">Define Kₜᵦ = Ctop/Cbottom for the target measured at equilibrium. The amount of product in the top phase depends on both this ratio and the phase volumes. Using Vtop and Vbottom, the ideal top-phase recovery is KₜᵦVtop/(KₜᵦVtop + Vbottom), assuming no losses or separate interfacial accumulation. If Kₜᵦ = 3, Vtop = 20 mL and Vbottom = 80 mL, the top phase contains 60/(60 + 80) = 42.9 percent of the target even though the top concentration is threefold higher. Increasing the top volume fraction can improve top-phase recovery at the same partition ratio, but changing the overall mixture composition may also change the equilibrium phase compositions and the partition ratio itself.</p>
+<p class="teaching-prose">Protein partitioning in an aqueous two-phase system cannot generally be predicted from molecular weight alone. Charge, hydrophobic surface exposure, size, polymer exclusion, salt distribution and specific affinities can all contribute. Changing pH can change protein charge and the electrostatic component of partitioning. Changing polymer molecular mass can affect excluded-volume interactions and phase compositions. Polymer-rich phases are sometimes viscous, which can slow mixing or phase disengagement. Thus conditions yielding an attractive equilibrium partition coefficient may still be unsuitable if the system is slow to separate or the final protein is difficult to recover from the phase-forming material.</p>
+<p class="teaching-prose">An experimental comparison should determine product concentration and activity in both phases, measure their volumes, and include the interface when material accumulates there. If two systems give the same target partition coefficient but different impurity partition coefficients, the more selective system may be preferable. If an assay is suppressed by polymer in one phase, an apparent preference may be an analytical artefact. Matching assay matrices or using suitable calibration and controls helps prevent this error. Aqueous two-phase extraction can combine concentration and partial purification, but the extracted product commonly needs additional operations to remove polymers, salts and remaining impurities.</p></section>
+<section id="supercritical"><h2>8. Supercritical fluid extraction</h2><p class="teaching-prose">A substance can exist as a gas, liquid or solid depending on pressure and temperature. The liquid–vapour coexistence line on a pressure–temperature diagram ends at the critical point. Beyond both the critical temperature and critical pressure, a pure fluid is in the supercritical region and there is no distinct equilibrium liquid–vapour interface for that pure substance. The fluid is not a mixture of tiny liquid and gas droplets. Its density and transport properties vary continuously with thermodynamic conditions. It can have substantial solvent power while retaining relatively favourable diffusional properties compared with many ordinary liquids.</p>
+<p class="teaching-prose">Carbon dioxide is a widely used supercritical extracting fluid for food and natural products. Its critical temperature is approximately 31.1 °C and critical pressure approximately 7.38 MPa, as discussed in reviews of alternative extraction solvents [5]. These are thermodynamic properties of pure carbon dioxide, not a suggested operating recipe. High-pressure systems require specialised engineered equipment, qualified procedures and appropriate hazard controls. Carbon dioxide's relatively low polarity makes it useful for various lipophilic compounds but limits its affinity for many highly polar or ionic substances. Being above the critical point does not guarantee that the fluid dissolves every biological molecule.</p>
+<p class="teaching-prose">Supercritical extraction often begins with a material containing a desired compound within a solid matrix, such as plant-derived food material. Transfer requires access to the compound and movement through the matrix and into the fluid. Fluid density influences solvent power, while diffusion and the structure of the feed influence transfer kinetics. A change in pressure or temperature can alter solubility and selectivity. Temperature can affect both fluid density and the solute's tendency to escape its condensed state, so the net effect on extraction is not universally monotonic. This is one reason that a simple rule such as higher temperature always gives better extraction is scientifically unreliable.</p>
+<p class="teaching-prose">A conceptual process contains a contacting region, a product-separation region and potentially a fluid-recovery loop. In the contacting region, the target moves into the fluid. A subsequent change in thermodynamic state reduces solvent power so that target is recovered in a separate stream. The fluid can then be recovered for reuse where process design permits. This conceptual contrast with ordinary solvent extraction is important: removal of a conventional liquid extractant may require evaporation or another separation, whereas carbon dioxide can be separated by changing its state and density. The energy required for compression and circulation, equipment costs and product quality still determine whether the process is advantageous.</p>
+<p class="teaching-prose">Food aroma recovery and coffee decaffeination are classical applications, although the exact process depends on the material and extraction conditions. A folded hydrophilic enzyme in a dilute water-rich broth is generally a poor candidate for direct recovery by pure supercritical carbon dioxide. Aqueous two-phase extraction or precipitation may offer a more plausible starting route. Product classes are not interchangeable merely because the same term extraction applies. The comparison illustrates the essential skill of matching solute properties and desired product quality to the physical basis of separation.</p></section>
+<section id="evidence"><h2>9. Selecting a capture method and evaluating the evidence</h2><p class="teaching-prose">A successful isolation method is identified by measurements that answer different questions. Target-specific concentration measures product mass per volume. Total protein or total solids can provide a denominator for a purity estimate. Biological activity measures functional performance under defined assay conditions. An enzyme can be present in a fraction yet inactive, and a high activity per millilitre can arise simply from reduced volume. Specific activity, expressed as units of activity per mass of total protein, can indicate enrichment of an active enzyme relative to other proteins when assay conditions are comparable. It is not a universal measure of chemical purity.</p>
+<p class="teaching-prose">Suppose an enzyme feed contains 1000 total activity units and 200 mg total protein. The initial specific activity is 5 units/mg. The collected fraction has 700 units and 35 mg total protein, so its specific activity is 20 units/mg. The activity recovery is 70 percent, and the purification fold by specific activity is 20/5 = 4. A second method yielding 900 units and 150 mg total protein has higher activity recovery but only 6 units/mg specific activity, a 1.2-fold increase. Choosing between the two requires knowing how much activity can be lost, how much impurity the next operation can tolerate and what costs are associated with each route. These are illustrative data, not experimental results from a published study.</p>
+<p class="teaching-prose">A useful screen for precipitation compares several otherwise equivalent feed samples under different chemical conditions, measuring the target separately in the solid-rich and liquid fractions. A control without the change in conditions provides the baseline. The total target balance distinguishes redistribution from unexplained loss. Activity after transfer into a common assay environment tests whether functional changes persist. For extraction, phase volumes and concentrations must both be measured. Replicate measurements provide an estimate of variability, and independent measurement of the feed allows a closure check. The best experimental conclusion is often narrower than the mechanism initially proposed: a reproducible solubility minimum near pI supports charge-related association but does not identify every intermolecular force involved.</p>
+<p class="teaching-prose">Process compatibility extends beyond the immediate capture. A salt-rich precipitate may require desalting; an organic-rich extract may require solvent recovery; a polymer-rich aqueous phase may require polymer removal; a supercritical process requires appropriate pressure-rated infrastructure. High product recovery at one operation can cause low cumulative recovery if the material is poorly suited to the next step. For consecutive operations with independent step recoveries of 0.80 and 0.90 on their respective incoming streams, the cumulative recovery is 0.72, not 0.85 or 1.70. For this reason the most effective process is not always the one that maximises recovery at the first isolated step.</p>
+<p class="teaching-prose">The next node examines membrane-based operations, which separate components through a barrier with differential transport properties. That provides a complementary route for recovering products and removing dissolved salts or other impurities. Precipitation and extraction are governed primarily by redistribution between phases, whereas membrane processing also depends on barrier selectivity, flux and driving force. Keeping these physical mechanisms distinct makes it easier to design a coherent separation train and to solve integrated examination questions.</p><div class="table-scroll"><table class="compare-table"><caption>Comparison of isolation mechanisms</caption><thead><tr><th scope="col">Method</th><th scope="col">Physical basis</th><th scope="col">Key concern</th></tr></thead><tbody><tr><td>Salting-out</td><td>Salt-dependent solubility</td><td>Salt carryover and activity</td></tr><tr><td>Isoelectric precipitation</td><td>pH-dependent charge and association</td><td>Co-precipitation and pH stability</td></tr><tr><td>Solvent precipitation</td><td>Solvent-dependent solubility</td><td>Conformational change</td></tr><tr><td>Liquid–liquid extraction</td><td>Equilibrium distribution</td><td>Phase separation and solvent removal</td></tr><tr><td>Aqueous two-phase extraction</td><td>Partition between water-rich phases</td><td>Polymer/salt removal</td></tr><tr><td>Supercritical extraction</td><td>Fluid solvent power and transport</td><td>Product polarity and pressure-rated equipment</td></tr></tbody></table></div></section><section id="practice"><h2>Examination practice</h2><details class="question" data-part="B"><summary>B1. Which measure depends on ionic charge squared?</summary><ol type="A"><li>Ionic strength</li><li>pI</li><li>Product purity</li><li>Specific activity</li></ol><p class="answer"><strong>Answer: A.</strong> Ionic strength weights each ionic concentration by the square of its charge number. The other terms describe charge neutrality, composition and functional enrichment respectively.</p></details><details class="question" data-part="B"><summary>B2. At the isoelectric point, a protein necessarily has what property?</summary><ol type="A"><li>No tertiary structure</li><li>Zero average net charge</li><li>No charged groups</li><li>Zero solubility</li></ol><p class="answer"><strong>Answer: B.</strong> Positive and negative charge contributions balance. Charged groups, native structure and nonzero solubility can remain.</p></details><details class="question" data-part="B"><summary>B3. Which phenomenon can increase solubility at low salt concentration?</summary><ol type="A"><li>Solvent evaporation</li><li>Supercritical extraction</li><li>Salting-in</li><li>Denaturation</li></ol><p class="answer"><strong>Answer: C.</strong> Salting-in reflects favourable changes in solution interactions; none of the other choices defines this low-salt effect.</p></details><details class="question" data-part="B"><summary>B4. What does an ammonium sulfate saturation percentage describe?</summary><ol type="A"><li>Percentage of product recovered</li><li>Percentage of enzyme activity retained</li><li>Protein mass percentage</li><li>Salt level relative to saturation under specified conditions</li></ol><p class="answer"><strong>Answer: D.</strong> Saturation refers to the salt, not protein yield, activity or composition.</p></details><details class="question" data-part="B"><summary>B5. For two liquid phases at equilibrium, what determines the total fraction extracted in the simple model?</summary><ol type="A"><li>Distribution ratio and phase volume ratio</li><li>Distribution ratio only</li><li>Mixing time only</li><li>Density only</li></ol><p class="answer"><strong>Answer: A.</strong> The mass balance uses concentrations times volumes. Mixing time affects whether equilibrium is reached.</p></details><details class="question" data-part="B"><summary>B6. Which pair forms a classical aqueous two-phase system?</summary><ol type="A"><li>Sodium chloride crystals and dry protein</li><li>Polyethylene glycol and dextran</li><li>Water and fully miscible ethanol at arbitrary composition</li><li>Pure carbon dioxide and air</li></ol><p class="answer"><strong>Answer: B.</strong> Compatible ranges of PEG–dextran mixtures separate into two water-rich liquid phases.</p></details><details class="question" data-part="B"><summary>B7. What is true of a pure fluid beyond both critical temperature and critical pressure?</summary><ol type="A"><li>It is a mixture of liquid droplets and gas</li><li>It dissolves all polar compounds</li><li>No distinct liquid–vapour equilibrium boundary exists</li><li>It is always an ideal gas</li></ol><p class="answer"><strong>Answer: C.</strong> A supercritical fluid is a single fluid state, not an ideal gas by definition or universally effective solvent.</p></details><details class="question" data-part="B"><summary>B8. What does specific activity of an enzyme fraction measure?</summary><ol type="A"><li>Product mass per volume</li><li>Mass of salt per volume</li><li>Total volume per mass of protein</li><li>Activity per mass of total protein</li></ol><p class="answer"><strong>Answer: D.</strong> Specific activity tracks functional enrichment relative to total protein in comparable assays.</p></details><details class="question" data-part="C"><summary>C1. A 100 mL feed contacts 50 mL solvent with D = 3. What fraction is extracted?</summary><ol type="A"><li>60%</li><li>75%</li><li>33.3%</li><li>90%</li></ol><p class="answer"><strong>Answer: A.</strong> Use DV/(Va+DV) = 150/250 = 0.60. 75% ignores phase ratio; 33.3% is unrelated to the weighted capacity.</p></details><details class="question" data-part="C"><summary>C2. The same 100 mL feed and D = 3 are used with two 25 mL fresh contacts. What cumulative fraction is extracted?</summary><ol type="A"><li>85.72%</li><li>67.35%</li><li>60%</li><li>42.86%</li></ol><p class="answer"><strong>Answer: B.</strong> Residual fraction per stage is 100/175 = 4/7; final residual is 16/49. Recovery is 33/49, about 67.35%. Adding per-stage percentages ignores depletion.</p></details><details class="question" data-part="C"><summary>C3. A feed has 200 mg target, of which 90 mg is collected, 80 mg remains in liquid and 30 mg is unaccounted for. What is feed-based recovery?</summary><ol type="A"><li>85%</li><li>90%</li><li>45%</li><li>52.94%</li></ol><p class="answer"><strong>Answer: C.</strong> 90/200 = 45%. The value 52.94% is the fraction of measured material collected, and 85% is total mass closure.</p></details><details class="question" data-part="C"><summary>C4. A weak acid has pKa 5 and neutral-species K = 11. At pH 6, with only neutral acid entering extractant, what is D?</summary><ol type="A"><li>10</li><li>11</li><li>0.1</li><li>1</li></ol><p class="answer"><strong>Answer: D.</strong> D = 11/(1+10^(6−5)) = 1. The species K does not equal total D when most aqueous acid is ionised.</p></details><details class="question" data-part="C"><summary>C5. A top phase has 30 mL, bottom phase 70 mL, and Ktop/bottom = 2. What percentage is in top phase?</summary><ol type="A"><li>46.15%</li><li>66.67%</li><li>70%</li><li>30%</li></ol><p class="answer"><strong>Answer: A.</strong> Top recovery is 60/(60+70) = 46.15%. The larger concentration does not imply majority mass in the smaller phase.</p></details><details class="question" data-part="C"><summary>C6. Feed has 1200 U activity and 300 mg protein; a fraction has 600 U and 30 mg protein. What are activity recovery and purification fold?</summary><ol type="A"><li>100%, 2-fold</li><li>50%, 5-fold</li><li>50%, 10-fold</li><li>20%, 5-fold</li></ol><p class="answer"><strong>Answer: B.</strong> Initial specific activity is 4 U/mg; final is 20 U/mg. Recovery = 600/1200 = 50%; fold = 20/4 = 5.</p></details><details class="question" data-part="C"><summary>C7. An extraction with larger interfacial area reaches the same plateau sooner. Which conclusion is best supported?</summary><ol type="A"><li>Product purity must be higher</li><li>Solvent polarity increased</li><li>Transfer kinetics improved without evidence of changed equilibrium</li><li>Equilibrium ratio doubled</li></ol><p class="answer"><strong>Answer: C.</strong> The same plateau is consistent with unchanged equilibrium distribution under the model. The time course, not plateau, changed.</p></details><details class="question" data-part="C"><summary>C8. Two proteins have pI values of 5 and 8. At pH 5 the target with pI 5 stays soluble. Which explanation is compatible?</summary><ol type="A"><li>pI requires every protein to precipitate</li><li>Its charged groups vanished</li><li>It must be covalently degraded</li><li>Its concentration is below equilibrium solubility</li></ol><p class="answer"><strong>Answer: D.</strong> Zero average net charge does not imply zero solubility; precipitation requires exceeding the relevant solubility limit and sufficient kinetics.</p></details></section><section id="references"><h2>References</h2><ol><li><a href="https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf">Official revised CSIR–UGC–DBT NET LS&amp;BT syllabus, p. 13, Unit 12.F</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4817497/">Wingfield, Protein Precipitation Using Ammonium Sulfate, Current Protocols in Protein Science</a></li><li><a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_2.1_%28Harvey%29/07%3A_Obtaining_and_Preparing_Samples_for_Analysis/7.07%3A_Liquid-Liquid_Extractions">Harvey, Analytical Chemistry 2.1, Liquid–Liquid Extractions</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11357509/">Advancements in Aqueous Two-Phase Systems for Enzyme Extraction, Purification, and Biotransformation</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6721174/">Review of Alternative Solvents for Green Extraction of Food and Natural Products: Panorama, Principles, Applications and Prospects</a></li></ol></section></div></article>
+        <div class="node-navigation" aria-label="Node navigation"><a href="./">Return to Academy</a></div>
+      </div>
+    </div>
+    <footer class="site-footer">Life Science Academy · Biochemical Engineering and Industrial Biotechnology</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged scientific diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog");document.querySelectorAll("[data-zoom]").forEach(button=>button.addEventListener("click",()=>{const figure=byId(button.dataset.zoom);if(!figure||typeof dialog.showModal!=="function")return;const clone=figure.cloneNode(true);clone.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);clone.removeAttribute("id");clone.setAttribute("aria-labelledby","zoom-"+figure.id+"-title zoom-"+figure.id+"-desc");byId("zoom-art").replaceChildren(clone);dialog.showModal();}));
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

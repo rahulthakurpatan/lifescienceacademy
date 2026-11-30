@@ -1,0 +1,67 @@
+name: Prepare atomic checkpoint for 11.D.03
+on:
+  push:
+    branches: ['draft/11.D.03-force-fields']
+    paths: ['.github/workflows/qa-11-d-03-checkpoint.yml']
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Build and store one validated Git blob (no branch update)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, re, os, urllib.request, hashlib, subprocess
+          from pathlib import Path
+          repo=os.environ['GITHUB_REPOSITORY']
+          head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          source=Path('curriculum/academy-progress.json')
+          old_blob=subprocess.check_output(['git','hash-object',str(source)],text=True).strip()
+          p=json.loads(source.read_text())
+          idx=Path('index.html').read_text()
+          node='11.D.03'
+          title='Force Fields and Molecular Environment Modelling'
+          path='force-fields-and-molecular-environment-modelling.html'
+          url='https://rahulthakurpatan.github.io/lifescienceacademy/'+path
+          assert not Path(path).exists(), 'target already on main'
+          assert node not in p['published_node_ids'], 'target already in checkpoint'
+          assert '<span class="topic-code">11.D.03</span><span><strong>'+title+'</strong>' in idx
+          menu=len(re.findall(r'<li><span class="topic-code">([^<]+)</span><span><strong><a href="([^"]+)"',idx))
+          old_ids=set(p['published_node_ids'])
+          assert len(old_ids)==len(p['published_node_ids'])==p['published_node_count']==menu
+          U=p['unit_11']; D=U['subunit_11d']
+          assert D['published_node_count']==5 and node not in D['published_node_ids']
+          qa=dict(node_id=node,title=title,chapter_path=path,chapter_blob_sha='2cbcce6df9bb909867c7bada7502e0b391a8259b',working_branch='draft/11.D.03-force-fields',working_commit_sha='42f6a2d28d21815ec024df39ba50eccd804c4849',audit_path='curriculum/qa/11.D.03-publication-audit.md',publication_base_sha=head,review_date='2026-11-30',quality_score=95,quality_rubric=dict(scientific_accuracy=19,syllabus_microtopic_coverage=15,genuine_teaching_depth=15,pedagogical_quality=10,scientific_illustrations=9,examination_questions_answers=9,experimental_analytical_reasoning=5,revision_mastery=5,reader_architecture_accessibility=4,technical_integrity_seo=4),academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=14453,teaching_words_whitespace=14293,teaching_paragraphs=104,svg_count=10,graph_count=3,table_count=4,questions_total=51,part_b_questions=22,part_c_questions=29,answer_explanations=51,misconceptions=15,active_recall=12,reference_entries=8,reader_test_run=46391292817,reader_test_conclusion='success',review_provenance='Recovered documented scientific/editorial corrective reviews, independently rechecked saved HTML, repaired successor navigation and verified targeted Chromium desktop/mobile-window smoke tests.',limitations=['Internal review; no external peer review or full visual, screen-reader or real-device certification.','No exhaustive external HTTP validation; Pages deployment/live verification separate.'],status='published_deployment_verification_pending')
+          def add(xs): return sorted(set(xs)|{node})
+          p.update(previous_last_qa=p.get('last_qa'),last_qa=qa,updated_at='2026-11-30',unit='11',status=qa['status'],published=True,node_id=node,title=title,subunit='11.D',topic='Molecular Modelling and Dynamics',slug=path[:-5],url=url,main_baseline_sha=head,publication_allowed=True,quality_hold=False,next_required_action='Verify GitHub Pages deployment and live chapter',planned_node_count=42,planned_subunit_count=7,architecture_version='unit-11-bioinformatics-computational-biology-subunit-map',curriculum_roadmap='curriculum/unit-11-bioinformatics-computational-biology-subunit-map.md',last_node_roadmap='curriculum/subunit-11d-molecular-modelling-dynamics-node-map.md')
+          p['published_node_ids']=add(p['published_node_ids']);p['published_node_count']=len(p['published_node_ids'])
+          p.setdefault('qa_history_by_node',{})[node]=qa;p['unit11d_published_node_ids']=add(p['unit11d_published_node_ids'])
+          U.update(previous_last_qa=U.get('last_qa'),last_qa=qa,published_node_ids=add(U['published_node_ids']),last_published_node_id=node,updated_at='2026-11-30',status=qa['status'])
+          U['published_node_count']=len(U['published_node_ids']);U.setdefault('qa_by_node',{})[node]=qa
+          U['complete']=U['published_node_count']==U['planned_node_count']
+          D.update(published_node_ids=add(D['published_node_ids']),published_node_count=6,complete=True,next_pending_node_id=None,next_pending_node_title=None,last_published_node_id=node,last_qa=qa,updated_at='2026-11-30',status=qa['status'])
+          candidates=[f'11.{letter}.{i:02}' for letter,n in zip('ABCDEFG',[5,7,6,6,6,6,6]) for i in range(1,n+1)]
+          next_node=next((x for x in candidates if x not in U['published_node_ids']),None)
+          U['next_pending_node_id']=next_node
+          m=re.search(r'<span class="topic-code">'+re.escape(next_node)+r'</span><span><strong>(?:<a[^>]*>)?([^<]+)',idx) if next_node else None
+          U['next_pending_node_title']=m.group(1) if m else None
+          if p.get('next_pending_node_id')==node:
+              p['next_pending_node_id']=next_node;p['next_pending_node_title']=U['next_pending_node_title']
+          assert set(p['published_node_ids'])==old_ids|{node}
+          assert p['published_node_count']==menu+1 and len(D['published_node_ids'])==6
+          data=(json.dumps(p,ensure_ascii=False,separators=(',',':'))+'\n').encode()
+          expected=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+          payload=json.dumps({'content':data.decode(),'encoding':'utf-8'},ensure_ascii=False).encode()
+          req=urllib.request.Request('https://api.github.com/repos/'+repo+'/git/blobs',data=payload,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},method='POST')
+          with urllib.request.urlopen(req,timeout=60) as response: result=json.load(response)
+          assert result['sha']==expected
+          print('CHECKPOINT_RESULT '+json.dumps(dict(base=head,old_blob=old_blob,checkpoint_blob=expected,global_count=p['published_node_count'],unit11_count=U['published_node_count'],subunit_count=D['published_node_count'],next_unit_node=next_node,global_next=p.get('next_pending_node_id')),separators=(',',':')))
+          PY

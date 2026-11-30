@@ -1,0 +1,47 @@
+name: Verify 12.C.01 live
+on:
+  push:
+    branches: [draft/12c01-classical-thermodynamics]
+    paths: ['.github/workflows/verify-12c01-live.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Independent HTTPS and content verification
+        shell: bash
+        run: |
+          python - <<'PY'
+          import urllib.request, hashlib, xml.etree.ElementTree as ET, re, time
+          from html.parser import HTMLParser
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          slug='classical-thermodynamics-and-biological-energy-principles.html'
+          expected='d92e145a838c8156d47e6abdb0424eac13a5ad56'
+          def get(path):
+              req=urllib.request.Request(base+path,headers={'User-Agent':'LifeScienceAcademy-QA','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  assert r.status==200
+                  print('HTTP',r.status,r.url,flush=True)
+                  return r.read()
+          for attempt in range(3):
+              try:
+                  body=get(slug)
+                  digest=hashlib.sha1(b'blob '+str(len(body)).encode()+bytes([0])+body).hexdigest()
+                  assert digest==expected,(digest,expected)
+                  break
+              except Exception:
+                  if attempt==2: raise
+                  time.sleep(5)
+          print('Exact published chapter Git blob:',digest)
+          page=body.decode()
+          assert 'Classical Thermodynamics and Biological Energy Principles' in page
+          assert '12.C.01' in page
+          assert len(re.findall(r'<svg\b',page))==10
+          menu=get('').decode()
+          assert slug in menu
+          sitemap=get('sitemap.xml')
+          locs=[e.text for e in ET.fromstring(sitemap).iter() if e.tag.endswith('loc')]
+          assert locs.count(base+slug)==1
+          print('PASS: chapter identity and full content hash, ten SVGs, homepage link and unique sitemap URL.')
+          PY

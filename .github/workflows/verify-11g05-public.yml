@@ -1,0 +1,46 @@
+name: Verify public 11.G.05 deployment
+on:
+  push:
+    branches:
+      - recovery/11g05-checkpoint-20261130
+    paths:
+      - '.github/workflows/verify-11g05-public.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public HTML, menu and sitemap
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, hashlib, time, re
+          base="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          path="disease-modelling-artificial-intelligence-and-systems-drug-discovery.html"
+          def fetch(path):
+              req=urllib.request.Request(base+path+"?verify=11g05-b24c3c72",headers={"Cache-Control":"no-cache","User-Agent":"LifeScienceAcademy-PublicationQA"})
+              with urllib.request.urlopen(req, timeout=15) as response:
+                  assert response.status == 200
+                  return response.read()
+          for attempt in range(12):
+              try:
+                  raw=fetch(path)
+                  sha=hashlib.sha1(("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()
+                  assert sha=="bb06e331891f54e013b6153c03366e82a8ad721f",sha
+                  page=raw.decode("utf-8")
+                  menu=fetch("index.html").decode("utf-8")
+                  sitemap=fetch("sitemap.xml").decode("utf-8")
+                  assert menu.count('href="'+path+'"')==1
+                  assert sitemap.count(base+path)==1
+                  assert '11.G.04' in page and '11.G.06' in page
+                  assert re.search(r'topic-code">11\.G\.04</span><span><strong><a href="computational-modelling-of-metabolic-pathways-and-fluxes.html"',menu)
+                  assert re.search(r'topic-code">11\.G\.06</span><span><strong>Precision Medicine',menu) or re.search(r'topic-code">11\.G\.06</span><span><strong><a href=',menu)
+                  print("PASS: public HTTP 200, exact chapter blob "+sha+", single menu and sitemap links, adjacent navigation targets")
+                  break
+              except Exception as exc:
+                  print("Attempt",attempt+1,str(exc),flush=True)
+                  if attempt==11: raise
+                  time.sleep(8)
+          PY

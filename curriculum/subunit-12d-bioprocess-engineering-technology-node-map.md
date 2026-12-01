@@ -35,7 +35,7 @@ Explain upstream bioprocess fundamentals through microbial growth, substrate use
 
 **Progression:** Build on 12.D.01. Prepare 12.D.03.
 
-### 12.D.03 — Bioreactor Design and Operating Configurations
+### 12.D.03 — [Bioreactor Design and Operating Configurations](../bioreactor-design-and-operating-configurations.html)
 
 **Student-facing description:** Stirred-tank, airlift, bubble-column, packed and fluidised beds, batch, fed-batch, continuous, plug-flow and enzyme reactors, chemostats, turbidostats, dilution and washout.
 

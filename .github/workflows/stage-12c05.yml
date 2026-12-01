@@ -22,8 +22,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main recovery/12c05-thermodynamic-analysis-20261130
-          git merge --no-edit origin/main
           export BASE="$(git rev-parse origin/main)"
+          git worktree add --detach "$RUNNER_TEMP/lsa-stage" "$BASE"
+          cd "$RUNNER_TEMP/lsa-stage"
           test ! -e thermodynamic-analysis-of-oxidative-phosphorylation.html
           git cat-file blob cf16c6262fee488d1b0691a9ed95676b0a242015 > thermodynamic-analysis-of-oxidative-phosphorylation.html
           git cat-file blob e5aa20ca2fc644af2f9ef0a7d9dcde18adee6684 > curriculum/qa/12.C.05-publication-audit.md
@@ -32,6 +33,8 @@ jobs:
           P=pathlib.Path
           cp=P("curriculum/academy-progress.json")
           p=json.loads(cp.read_text())
+          old_qa=dict(p["qa_history_by_node"])
+          old_ids=set(p["published_node_ids"])
           assert not p["quality_hold"]
           index=P("index.html")
           idx=index.read_text()
@@ -82,6 +85,8 @@ jobs:
           rm=rm.replace(f"### {node} — {title}",f"### {node} — [{title}](../{path})")
           assert p["published_node_count"]==len(linked)+1
           assert set(p["published_node_ids"])==set(linked)|{node}
+          assert all(p["qa_history_by_node"][k]==v for k,v in old_qa.items())
+          assert old_ids.issubset(p["published_node_ids"])
           cp.write_text(json.dumps(p,ensure_ascii=False,separators=(",",":")))
           index.write_text(idx)
           sitemap.write_text(sm)
@@ -92,4 +97,5 @@ jobs:
           test "$(git hash-object thermodynamic-analysis-of-oxidative-phosphorylation.html)" = cf16c6262fee488d1b0691a9ed95676b0a242015
           git diff --cached --check -- . ':!thermodynamic-analysis-of-oxidative-phosphorylation.html'
           git commit -m "Stage audited 12.C.05 atomic integration against latest main"
-          git push origin HEAD:refs/heads/recovery/12c05-atomic-integration-20261201
+          git push origin "HEAD:refs/heads/recovery/12c05-staged-${GITHUB_RUN_ID}"
+          git rev-parse HEAD

@@ -97,7 +97,7 @@ Integrate biological datasets, network analysis, mathematical models and data sc
 - 11.G.03 — **Mathematical Modelling of Biological Systems:** Compare deterministic and stochastic models, mass-action kinetics, ODEs, steady states, feedback, numerical simulation, parameter estimation and sensitivity.
 - 11.G.04 — **Computational Modelling of Metabolic Pathways and Fluxes:** Connect stoichiometric matrices, mass balance, steady-state constraints, flux balance analysis, objectives, metabolic control analysis, KEGG, BioModels and SBML.
 - 11.G.05 — **Disease Modelling, Artificial Intelligence and Systems Drug Discovery:** Connect disease networks and biomarkers with mathematical disease models, supervised and unsupervised learning, neural networks, target identification, repurposing and drug–target prediction.
-- 11.G.06 — **Precision Medicine and Integrated Computational Biology:** Integrate personalised medicine, pharmacogenomics, multi-omics biomarkers, digital health, electronic health records, wearables, predictive modelling, privacy, bias and reproducibility.
+- 11.G.06 — **[Precision Medicine and Integrated Computational Biology](../precision-medicine-and-integrated-computational-biology.html):** Integrate personalised medicine, pharmacogenomics, multi-omics biomarkers, digital health, electronic health records, wearables, predictive modelling, privacy, bias and reproducibility.
 
 ## Revised syllabus traceability
 
@@ -191,3 +191,8 @@ Biological data and database records → sequence comparison and search → gene
 ## Publication record — 2026-11-30
 
 - 11.D.03 — [Force Fields and Molecular Environment Modelling](../force-fields-and-molecular-environment-modelling.html): internally reviewed; saved-HTML audit and isolated Chromium desktop/mobile-window reader checks passed. See [publication QA](qa/11.D.03-publication-audit.md). Subunit 11.D: 6/6 chapters after integration. Deployment and live verification remain separate.
+
+## Recovery publication — 2026-12-01 — 11.G.06
+
+- [Precision Medicine and Integrated Computational Biology](../precision-medicine-and-integrated-computational-biology.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/11.G.06-publication-audit.md): exact reviewed source c606beb0873dad3a399ee418214b5eec950b1f56; production blob c606beb0873dad3a399ee418214b5eec950b1f56.

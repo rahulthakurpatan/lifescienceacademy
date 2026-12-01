@@ -27,7 +27,7 @@ Connect oceanographic conditions and marine biological diversity with resource a
 
 **Progression:** Build on preceding relevant units and the subunit's prerequisite concepts. Prepare 13.E.02.
 
-### 13.E.02 — Marine Organisms, Biology and Behaviour
+### 13.E.02 — [Marine Organisms, Biology and Behaviour](../marine-organisms-biology-and-behaviour.html)
 
 **Student-facing description:** Plankton, nekton and benthos, algae, marine invertebrates, fishes and representative marine mammals, adaptation, reproduction, movement and behaviour.
 
@@ -47,7 +47,7 @@ Connect oceanographic conditions and marine biological diversity with resource a
 
 **Progression:** Build on 13.E.02. Prepare 13.E.04.
 
-### 13.E.04 — Marine Microbiology and Microbial Metabolites
+### 13.E.04 — [Marine Microbiology and Microbial Metabolites](../marine-microbiology-and-microbial-metabolites.html)
 
 **Student-facing description:** Marine microbial diversity, microbial loop, nutrient cycling, symbiosis, extremophile adaptations, microbial metabolites, enzymes and bioresource discovery.
 
@@ -57,7 +57,7 @@ Connect oceanographic conditions and marine biological diversity with resource a
 
 **Progression:** Build on 13.E.03. Prepare 13.E.05.
 
-### 13.E.05 — Seafood Microbiology and Marine Pharmacology
+### 13.E.05 — [Seafood Microbiology and Marine Pharmacology](../seafood-microbiology-and-marine-pharmacology.html)
 
 **Student-facing description:** Seafood spoilage, foodborne hazards, quality indicators and safety principles, marine natural products, pharmacological discovery, bioactivity and evidence limitations.
 
@@ -67,7 +67,7 @@ Connect oceanographic conditions and marine biological diversity with resource a
 
 **Progression:** Build on 13.E.04. Prepare 13.E.06.
 
-### 13.E.06 — Marine Biofilms, Biofouling and Biocorrosion
+### 13.E.06 — [Marine Biofilms, Biofouling and Biocorrosion](../marine-biofilms-biofouling-and-biocorrosion.html)
 
 **Student-facing description:** Biofilm formation concepts, surface colonisation, macrofouling, microbially influenced corrosion, environmental and economic effects and sustainable prevention approaches.
 
@@ -95,3 +95,23 @@ Connect oceanographic conditions and marine biological diversity with resource a
 - Unit 13 owns biotechnology application and conceptual comparison; Unit 14 owns measurement principles, experimental evidence, instrumentation, statistical interpretation and ethical governance. Unit 3 owns molecular mechanisms, Unit 4 immunology, Unit 5 development, Unit 8 inheritance, Unit 10 ecology, Unit 11 algorithms and Unit 12 industrial engineering. Preview later methods when needed without duplicating full chapters.
 - Use benign educational examples, abstract models and published high-level evidence. No actionable pathogen culture or engineering, harmful genetic modification, production recipes, invasive experimentation, radioisotope handling or medical treatment instructions. Research involving biological hazards, animals, humans or radiation requires trained personnel and authorised oversight.
 - Verify current laws, biosafety rules, regulatory bodies and journal AI policies at actual publication; distinguish prediction from experimental or clinical validation. Maintain provenance and research integrity.
+
+## Recovery publication — 2026-12-01 — 13.E.02
+
+- [Marine Organisms, Biology and Behaviour](../marine-organisms-biology-and-behaviour.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.E.02-publication-audit.md): exact reviewed source 931f3a49fb0ae1f82e8fd991988f4addce6ec2d1; production blob 931f3a49fb0ae1f82e8fd991988f4addce6ec2d1.
+
+## Recovery publication — 2026-12-01 — 13.E.04
+
+- [Marine Microbiology and Microbial Metabolites](../marine-microbiology-and-microbial-metabolites.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.E.04-publication-audit.md): exact reviewed source 96486fe72499111659e85bd7865159b8c5be35ff; production blob 96486fe72499111659e85bd7865159b8c5be35ff.
+
+## Recovery publication — 2026-12-01 — 13.E.05
+
+- [Seafood Microbiology and Marine Pharmacology](../seafood-microbiology-and-marine-pharmacology.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.E.05-publication-audit.md): exact reviewed source ddf2fdf1555c74d80e25a22d728b34eb3d9670f9; production blob ddf2fdf1555c74d80e25a22d728b34eb3d9670f9.
+
+## Recovery publication — 2026-12-01 — 13.E.06
+
+- [Marine Biofilms, Biofouling and Biocorrosion](../marine-biofilms-biofouling-and-biocorrosion.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.E.06-publication-audit.md): exact reviewed source 4310e9662ec3f78dd70074970144c6ecc53379ed; production blob 4310e9662ec3f78dd70074970144c6ecc53379ed.

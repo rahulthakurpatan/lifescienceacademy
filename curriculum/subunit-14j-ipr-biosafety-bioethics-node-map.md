@@ -27,7 +27,7 @@ Connect intellectual property, biological safety, animal and human research ethi
 
 **Progression:** Build on preceding relevant units and the subunit's prerequisite concepts. Prepare 14.J.02.
 
-### 14.J.02 — Biosafety, Containment and Regulatory Governance
+### 14.J.02 — [Biosafety, Containment and Regulatory Governance](../biosafety-containment-and-regulatory-governance.html)
 
 **Student-facing description:** Biological risk assessment, biological safety measures, biosafety levels BSL-1–4, containment principles, institutional oversight, Indian DBT biosafety framework and relevant regulatory guidelines, dual-use awareness.
 
@@ -91,3 +91,8 @@ Connect intellectual property, biological safety, animal and human research ethi
 - [14.J.05 — Responsible Use of AI and Reproducible Scientific Practice](https://rahulthakurpatan.github.io/lifescienceacademy/responsible-use-of-ai-and-reproducible-scientific-practice.html) — production source publication; Pages/live verification separate.
 - 13,854 genuine teaching words, 120 paragraphs, 11 SVGs including 1 graph, 5 tables, 54 explained questions (25 B, 25 C, 4 other), 15 misconceptions, 12 recall prompts, 12 reference entries and 28 numerical checks; internal static QA 95/100.
 - Reconciled source progress: Academy 598/723; Unit 14 58/60; Subunit 14.J 4/5. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.J 14.J.02. Audit: [14.J.05-publication-audit.md](qa/14.J.05-publication-audit.md).
+
+## Recovery publication — 2026-12-01 — 14.J.02
+
+- [Biosafety, Containment and Regulatory Governance](../biosafety-containment-and-regulatory-governance.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/14.J.02-publication-audit.md): exact reviewed source a81f967e2ed07e75b5a5752c4fda32e8c6ddf198; production blob c414c0fa8c191e2a77b847f8e7a40d682fdd91ec.

@@ -37,7 +37,7 @@ Connect animal cell systems and genetic technologies with breeding, germplasm pr
 
 **Progression:** Build on 13.C.01. Prepare 13.C.03.
 
-### 13.C.03 — Transgenic and Genome-Modified Animals
+### 13.C.03 — [Transgenic and Genome-Modified Animals](../transgenic-and-genome-modified-animals.html)
 
 **Student-facing description:** Transgenic, knockout, knock-in and conditional model concepts, animal models, recombinant product applications, phenotype validation and welfare and containment considerations.
 
@@ -107,3 +107,8 @@ Connect animal cell systems and genetic technologies with breeding, germplasm pr
 - [Animal Breeding and Marker-Assisted Selection](../animal-breeding-and-marker-assisted-selection.html) — source publication; Pages verification pending.
 - 13,583 teaching words; 10 SVGs; 54 explained questions (26 B, 28 C); internal scientific/editorial and static QA 95/100.
 - Reconciled Academy 671/723; Unit 13 13/40; Subunit 13.C 5/6.
+
+## Recovery publication — 2026-12-01 — 13.C.03
+
+- [Transgenic and Genome-Modified Animals](../transgenic-and-genome-modified-animals.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.C.03-publication-audit.json): exact reviewed source 4633e6c6e5a2cbe7d3ab92558fc253b6fec557f0; production blob 4633e6c6e5a2cbe7d3ab92558fc253b6fec557f0.

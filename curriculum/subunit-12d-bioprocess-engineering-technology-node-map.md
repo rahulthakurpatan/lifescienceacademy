@@ -65,7 +65,7 @@ Explain upstream bioprocess fundamentals through microbial growth, substrate use
 
 **Progression:** Build on 12.D.04. Prepare 12.D.06.
 
-### 12.D.06 — Oxygen Transfer, Aeration, Agitation and Fluid Rheology
+### 12.D.06 — [Oxygen Transfer, Aeration, Agitation and Fluid Rheology](../oxygen-transfer-aeration-agitation-and-fluid-rheology.html)
 
 **Student-facing description:** Dissolved oxygen, oxygen uptake and transfer, volumetric transfer coefficient, oxygen limitation, mixing, power and Newtonian/non-Newtonian broth rheology.
 
@@ -85,7 +85,7 @@ Explain upstream bioprocess fundamentals through microbial growth, substrate use
 
 **Progression:** Build on 12.D.06. Prepare 12.D.08.
 
-### 12.D.08 — Integrated Fermentation Processes and Process Economics
+### 12.D.08 — [Integrated Fermentation Processes and Process Economics](../integrated-fermentation-processes-and-process-economics.html)
 
 **Student-facing description:** Integrate upstream and downstream flow sheets, titre, yield, productivity, raw materials, utilities, capital and operating costs and industrial feasibility.
 
@@ -115,3 +115,13 @@ Explain upstream bioprocess fundamentals through microbial growth, substrate use
 - Keep approved 48 nodes and 5–8 distribution; preserve all explicit syllabus topics. Chapter workload is conceptual, not identical word count.
 - Unit 1 owns core biochemistry, enzymes and bioenergetics; Unit 2 microbial physiology; Unit 3 gene expression; Units 6–7 physiological mechanisms; Unit 11 computational modelling; Unit 13 biotechnology applications; Unit 14 analytical methods, statistics and ethics. Unit 12 owns engineering balances, transport, process interpretation and industrial biotechnology.
 - Educational descriptions and benign illustrative datasets only. Do not include actionable pathogen cultivation, operational bioreactor optimisation for organisms or harmful products, genetic engineering protocols, or hazardous process recipes. Distinguish conceptual classroom models from qualified plant design, validated procedures and current regulations.
+
+## Recovery publication — 2026-12-01 — 12.D.06
+
+- [Oxygen Transfer, Aeration, Agitation and Fluid Rheology](../oxygen-transfer-aeration-agitation-and-fluid-rheology.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/12.D.06-publication-audit.md): exact reviewed source b70b9683f598da6ab83cb7fe3f4477f7e2087b72; production blob b70b9683f598da6ab83cb7fe3f4477f7e2087b72.
+
+## Recovery publication — 2026-12-01 — 12.D.08
+
+- [Integrated Fermentation Processes and Process Economics](../integrated-fermentation-processes-and-process-economics.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/12.D.08-publication-audit.md): exact reviewed source 102de5f5232065edc614ac5d193e306cc04644e1; production blob 102de5f5232065edc614ac5d193e306cc04644e1.

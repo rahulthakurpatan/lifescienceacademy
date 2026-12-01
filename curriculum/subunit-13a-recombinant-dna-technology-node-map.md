@@ -37,7 +37,7 @@ Connect molecular cloning, recombinant expression, functional genetic perturbati
 
 **Progression:** Build on 13.A.01. Prepare 13.A.03.
 
-### 13.A.03 — Recombinant Protein Expression and Product Characterisation
+### 13.A.03 — [Recombinant Protein Expression and Product Characterisation](../recombinant-protein-expression-and-product-characterisation.html)
 
 **Student-facing description:** Bacterial, animal and plant expression systems, regulatory elements, fusion tags, folding, post-translational modifications, product identity and expression versus biological activity.
 
@@ -111,3 +111,8 @@ Connect molecular cloning, recombinant expression, functional genetic perturbati
 - [13.A.01 — Foundations of Recombinant DNA and Molecular Cloning](../foundations-of-recombinant-dna-and-molecular-cloning.html) — production publication; deployment/live verification pending.
 - [Publication audit](qa/13.A.01-publication-audit.md): 14,527 genuine teaching words, 14 SVGs (1 graph), 4 tables, 8 worked examples, 52 explained questions (24 B, 28 C), 15 misconceptions, 10 recall prompts; internal QA 95/100.
 - Academy 602/723; Unit 13 4/40; Subunit 13.A 1/7. Next unpublished Unit 13 and Subunit 13.A: 13.A.02 — Genomic and cDNA Libraries and Gene Retrieval. Global next: 9.F.04 — Angiosperm Diversity and Evolutionary Classification. Concurrent publications preserved.
+
+## Recovery publication — 2026-12-01 — 13.A.03
+
+- [Recombinant Protein Expression and Product Characterisation](../recombinant-protein-expression-and-product-characterisation.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.A.03-working-branch-audit.md): exact reviewed source 0e8fc82579312935e4312aa6774e969888690e16; production blob 0e8fc82579312935e4312aa6774e969888690e16.

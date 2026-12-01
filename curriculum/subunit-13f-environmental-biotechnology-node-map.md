@@ -37,7 +37,7 @@ Apply biological principles to wastewater, pollution control, resource recovery,
 
 **Progression:** Build on 13.F.01. Prepare 13.F.03.
 
-### 13.F.03 — Phytoremediation and Plant-Based Environmental Recovery
+### 13.F.03 — [Phytoremediation and Plant-Based Environmental Recovery](../phytoremediation-and-plant-based-environmental-recovery.html)
 
 **Student-facing description:** Phytoextraction, phytostabilisation, rhizofiltration, phytodegradation, rhizosphere interactions, contaminant fate and plant-based restoration limitations.
 
@@ -47,7 +47,7 @@ Apply biological principles to wastewater, pollution control, resource recovery,
 
 **Progression:** Build on 13.F.02. Prepare 13.F.04.
 
-### 13.F.04 — Biosurfactants, Biofertilisers and Biopesticides
+### 13.F.04 — [Biosurfactants, Biofertilisers and Biopesticides](../biosurfactants-biofertilisers-and-biopesticides.html)
 
 **Student-facing description:** Biological surfactants, nutrient-mobilising biofertilisers, nitrogen-fixing associations, biological pest control concepts, ecological benefits, specificity and safety evaluation.
 
@@ -67,7 +67,7 @@ Apply biological principles to wastewater, pollution control, resource recovery,
 
 **Progression:** Build on 13.F.04. Prepare 13.F.06.
 
-### 13.F.06 — Microbially Enhanced Oil Recovery and Sustainable Technology Assessment
+### 13.F.06 — [Microbially Enhanced Oil Recovery and Sustainable Technology Assessment](../microbially-enhanced-oil-recovery-and-sustainable-technology-assessment.html)
 
 **Student-facing description:** Concepts of microbial effects on oil displacement, biosurfactant roles, environmental constraints, integrated pollution control, resource recovery and sustainability assessment.
 
@@ -101,3 +101,18 @@ Apply biological principles to wastewater, pollution control, resource recovery,
 - [Bioremediation and Microbial Pollution Transformation](../bioremediation-and-microbial-pollution-transformation.html) — source publication; Pages verification pending.
 - [Publication audit](qa/13.F.02-publication-audit.md): 14,744 genuine teaching words; 10 original SVGs (3 graphs); 4 tables; 59 explained questions (24 B, 35 C); 15 misconceptions; 14 recall prompts; 12 references; 41 numerical checks; internal static QA 95/100.
 - Reconciled Academy 673/723; Unit 13 15/40; Subunit 13.F 1/6. Concurrent publications preserved.
+
+## Recovery publication — 2026-12-01 — 13.F.03
+
+- [Phytoremediation and Plant-Based Environmental Recovery](../phytoremediation-and-plant-based-environmental-recovery.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.F.03-publication-audit.md): exact reviewed source bb561044e188f49979601b3f082304459c6973c8; production blob bb561044e188f49979601b3f082304459c6973c8.
+
+## Recovery publication — 2026-12-01 — 13.F.04
+
+- [Biosurfactants, Biofertilisers and Biopesticides](../biosurfactants-biofertilisers-and-biopesticides.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.F.04-publication-audit.md): exact reviewed source 4d4989c3806976c34ea2ce1abd22414660ae8aee; production blob 14c2d96008509ceed1d8b5c306df10068c5f674f.
+
+## Recovery publication — 2026-12-01 — 13.F.06
+
+- [Microbially Enhanced Oil Recovery and Sustainable Technology Assessment](../microbially-enhanced-oil-recovery-and-sustainable-technology-assessment.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.F.06-publication-audit.md): exact reviewed source d87ded0a51da74a7d3685696b79ff21c59d74b5b; production blob d87ded0a51da74a7d3685696b79ff21c59d74b5b.

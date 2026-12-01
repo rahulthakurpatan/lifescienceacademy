@@ -66,7 +66,7 @@ Connect genome-level measurements, molecular identity, expression, protein inter
 
 Understand biological tracer measurements, isotope detection, interpretation, molecular imaging and radiation protection in authorised research settings.
 
-- 14.D.01 — **Radioisotopes and Principles of Biological Tracing:** Isotopes, radioactive decay, alpha, beta and gamma emissions, half-life, activity units, specific activity and tracer versus stable isotope concepts.
+- 14.D.01 — **[Radioisotopes and Principles of Biological Tracing](../radioisotopes-and-principles-of-biological-tracing.html):** Isotopes, radioactive decay, alpha, beta and gamma emissions, half-life, activity units, specific activity and tracer versus stable isotope concepts.
 - 14.D.02 — **Radiation Detection and Quantitative Measurement:** Geiger–Müller and scintillation detection principles, counting efficiency, background, quenching, count statistics and measurement uncertainty.
 - 14.D.03 — **Radiolabel Incorporation and Biological Tracer Analysis:** Conceptual incorporation of labels in biological molecules, cells and tissues, pulse–chase logic, turnover, distribution and metabolic tracing.
 - 14.D.04 — **Autoradiography and Molecular Imaging:** Autoradiographic localisation, spatial resolution, radiotracer imaging, PET and SPECT principles, signal interpretation and limitations.
@@ -132,7 +132,7 @@ Build statistical reasoning from measurement quality and probability to sampling
 Connect intellectual property, biological safety, animal and human research ethics, publication integrity and responsible AI use to scientific practice.
 
 - 14.J.01 — **Intellectual Property Rights and Patent Information:** Patents, copyright, trademarks, designs, trade secrets and plant variety protection, novelty, inventive step, industrial applicability, patent databases including Indian Patent Advanced Search, WIPO PATENTSCOPE and Espacenet.
-- 14.J.02 — **Biosafety, Containment and Regulatory Governance:** Biological risk assessment, biological safety measures, biosafety levels BSL-1–4, containment principles, institutional oversight, Indian DBT biosafety framework and relevant regulatory guidelines, dual-use awareness.
+- 14.J.02 — **[Biosafety, Containment and Regulatory Governance](../biosafety-containment-and-regulatory-governance.html):** Biological risk assessment, biological safety measures, biosafety levels BSL-1–4, containment principles, institutional oversight, Indian DBT biosafety framework and relevant regulatory guidelines, dual-use awareness.
 - 14.J.03 — **Animal Ethics and Responsible Biomedical Research:** 3Rs, animal welfare, ethical review, humane endpoints as governance concepts, CCSEA and IAEC context, informed consent, human research ethics, vulnerable participants and privacy.
 - 14.J.04 — **Research Integrity, Publication Ethics and Plagiarism:** Study design integrity, falsification, fabrication, plagiarism, citation, authorship, conflicts, peer review, duplicate publication, corrections, retractions and data management.
 - 14.J.05 — **Responsible Use of AI and Reproducible Scientific Practice:** AI in research and publication, hallucinations, disclosure, verification, authorship limitations, confidentiality, bias, reproducibility, data and code provenance and journal policies.
@@ -516,3 +516,13 @@ Molecular sample preparation and separation → biophysical measurements → omi
 - [14.J.05 — Responsible Use of AI and Reproducible Scientific Practice](https://rahulthakurpatan.github.io/lifescienceacademy/responsible-use-of-ai-and-reproducible-scientific-practice.html) — production source publication; Pages/live verification separate.
 - 13,854 genuine teaching words, 120 paragraphs, 11 SVGs including 1 graph, 5 tables, 54 explained questions (25 B, 25 C, 4 other), 15 misconceptions, 12 recall prompts, 12 reference entries and 28 numerical checks; internal static QA 95/100.
 - Reconciled source progress: Academy 598/723; Unit 14 58/60; Subunit 14.J 4/5. Next global 9.F.04; Unit 14 14.D.01; Subunit 14.J 14.J.02. Audit: [14.J.05-publication-audit.md](qa/14.J.05-publication-audit.md).
+
+## Recovery publication — 2026-12-01 — 14.D.01
+
+- [Radioisotopes and Principles of Biological Tracing](../radioisotopes-and-principles-of-biological-tracing.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/14.D.01-publication-audit.md): exact reviewed source bd8fdc088b37a6b080591c962d4f80f06224a831; production blob 14dfa19b6b8a66d907e3460b2edf3eb6586127e6.
+
+## Recovery publication — 2026-12-01 — 14.J.02
+
+- [Biosafety, Containment and Regulatory Governance](../biosafety-containment-and-regulatory-governance.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/14.J.02-publication-audit.md): exact reviewed source a81f967e2ed07e75b5a5752c4fda32e8c6ddf198; production blob c414c0fa8c191e2a77b847f8e7a40d682fdd91ec.

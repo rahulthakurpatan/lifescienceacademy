@@ -17,7 +17,7 @@ Understand biological tracer measurements, isotope detection, interpretation, mo
 
 ## Node contracts
 
-### 14.D.01 — Radioisotopes and Principles of Biological Tracing
+### 14.D.01 — [Radioisotopes and Principles of Biological Tracing](../radioisotopes-and-principles-of-biological-tracing.html)
 
 **Student-facing description:** Isotopes, radioactive decay, alpha, beta and gamma emissions, half-life, activity units, specific activity and tracer versus stable isotope concepts.
 
@@ -97,3 +97,8 @@ Understand biological tracer measurements, isotope detection, interpretation, mo
 - [14.D.05 — Radiation Safety and Responsible Radioisotope Research](https://rahulthakurpatan.github.io/lifescienceacademy/radiation-safety-and-responsible-radioisotope-research.html) — production source publication; Pages deployment/live verification pending.
 - 14,101 genuine teaching words, 12 original SVGs, 7 tables, 50 explained questions (20 B, 25 C, 5 other), 18 misconceptions, 14 recall prompts, 12 references. Internal static QA 95/100.
 - Reconciled source progress: Academy 555/723; Unit 14 26/60; Subunit 14.D 4/5. Earliest pending 14.D: 14.D.01; Unit 14: 14.D.01; global: 9.F.04. Audit: `qa/14.D.05-publication-audit.md`.
+
+## Recovery publication — 2026-12-01 — 14.D.01
+
+- [Radioisotopes and Principles of Biological Tracing](../radioisotopes-and-principles-of-biological-tracing.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/14.D.01-publication-audit.md): exact reviewed source bd8fdc088b37a6b080591c962d4f80f06224a831; production blob 14dfa19b6b8a66d907e3460b2edf3eb6586127e6.

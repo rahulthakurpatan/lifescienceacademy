@@ -25,7 +25,7 @@ Understand biological product recovery from biomass separation and cellular disr
 
 **Progression:** Build on relevant preceding engineering and biological foundations. Prepare 12.F.02.
 
-### 12.F.02 — Product Isolation by Precipitation and Extraction
+### 12.F.02 — [Product Isolation by Precipitation and Extraction](../product-isolation-by-precipitation-and-extraction.html)
 
 **Student-facing description:** Salting-in/out, ammonium sulfate, isoelectric and solvent precipitation, partition coefficients, liquid–liquid, aqueous two-phase and supercritical extraction.
 
@@ -93,3 +93,8 @@ Understand biological product recovery from biomass separation and cellular disr
 - Keep approved 48 nodes and 5–8 distribution; preserve all explicit syllabus topics. Chapter workload is conceptual, not identical word count.
 - Unit 1 owns core biochemistry, enzymes and bioenergetics; Unit 2 microbial physiology; Unit 3 gene expression; Units 6–7 physiological mechanisms; Unit 11 computational modelling; Unit 13 biotechnology applications; Unit 14 analytical methods, statistics and ethics. Unit 12 owns engineering balances, transport, process interpretation and industrial biotechnology.
 - Educational descriptions and benign illustrative datasets only. Do not include actionable pathogen cultivation, operational bioreactor optimisation for organisms or harmful products, genetic engineering protocols, or hazardous process recipes. Distinguish conceptual classroom models from qualified plant design, validated procedures and current regulations.
+
+## Recovery publication — 2026-12-01 — 12.F.02
+
+- [Product Isolation by Precipitation and Extraction](../product-isolation-by-precipitation-and-extraction.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/12.F.02-publication-audit.md): exact reviewed source dcc98937cbe67c922b62857f18efe65aefe646b5; production blob dcc98937cbe67c922b62857f18efe65aefe646b5.

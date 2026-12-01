@@ -65,18 +65,18 @@ Explain upstream bioprocess fundamentals through microbial growth, substrate use
 - 12.D.03 — **[Bioreactor Design and Operating Configurations](../bioreactor-design-and-operating-configurations.html):** Stirred-tank, airlift, bubble-column, packed and fluidised beds, batch, fed-batch, continuous, plug-flow and enzyme reactors, chemostats, turbidostats, dilution and washout.
 - 12.D.04 — **[Sterilisation and Aseptic Bioprocess Technology](../sterilisation-and-aseptic-bioprocess-technology.html):** Thermal inactivation concepts, D-, Z- and F-values, batch and continuous sterilisation principles, media and air filtration, contamination control, aseptic design and CIP/SIP.
 - 12.D.05 — **[Material and Energy Balances in Microbial Processes](../material-and-energy-balances-in-microbial-processes.html):** Growth stoichiometry, elemental balances, respiratory quotient, oxygen demand, biomass and product yields, degree of reduction, metabolic heat and cooling requirements.
-- 12.D.06 — **Oxygen Transfer, Aeration, Agitation and Fluid Rheology:** Dissolved oxygen, oxygen uptake and transfer, volumetric transfer coefficient, oxygen limitation, mixing, power and Newtonian/non-Newtonian broth rheology.
+- 12.D.06 — **[Oxygen Transfer, Aeration, Agitation and Fluid Rheology](../oxygen-transfer-aeration-agitation-and-fluid-rheology.html):** Dissolved oxygen, oxygen uptake and transfer, volumetric transfer coefficient, oxygen limitation, mixing, power and Newtonian/non-Newtonian broth rheology.
 - 12.D.07 — **Industrial Fermentation and Microbial Product Technology:** Compare industrial production principles and process flow sheets for antibiotics, organic acids, alcohols, vitamins, enzymes, bioplastics and microbial steroid biotransformation.
-- 12.D.08 — **Integrated Fermentation Processes and Process Economics:** Integrate upstream and downstream flow sheets, titre, yield, productivity, raw materials, utilities, capital and operating costs and industrial feasibility.
+- 12.D.08 — **[Integrated Fermentation Processes and Process Economics](../integrated-fermentation-processes-and-process-economics.html):** Integrate upstream and downstream flow sheets, titre, yield, productivity, raw materials, utilities, capital and operating costs and industrial feasibility.
 
 ### 12.E — Enzymes and Microbial Technology
 
 Explore industrial biocatalysis through enzyme properties, alternative reaction media, protein engineering, immobilisation, reactor kinetics and diffusion limitations.
 
 - 12.E.01 — **[Industrial Enzymes and Fundamentals of Biocatalysis](../industrial-enzymes-and-fundamentals-of-biocatalysis.html):** Microbial enzymes, industrial biocatalysts, activity, specificity, stability, catalytic efficiency, cofactors, enzyme selection and industrial applications.
-- 12.E.02 — **Enzymes in Organic Solvents and Ionic Liquids:** Non-aqueous enzymology, water activity, solvent polarity, organic solvent effects, ionic liquids, biphasic reactions, selectivity and limitations.
-- 12.E.03 — **Enzyme Engineering and Protein Engineering Strategies:** Structure–function relationships, random mutagenesis, directed evolution, rational and semi-rational design, screening and computational approaches to activity, specificity and stability.
-- 12.E.04 — **Immobilisation of Enzymes and Whole Cells:** Adsorption, covalent attachment, entrapment, encapsulation, cross-linking, carrier materials, whole-cell immobilisation, recovery, reuse and stability.
+- 12.E.02 — **[Enzymes in Organic Solvents and Ionic Liquids](../enzymes-in-organic-solvents-and-ionic-liquids.html):** Non-aqueous enzymology, water activity, solvent polarity, organic solvent effects, ionic liquids, biphasic reactions, selectivity and limitations.
+- 12.E.03 — **[Enzyme Engineering and Protein Engineering Strategies](../enzyme-engineering-and-protein-engineering-strategies.html):** Structure–function relationships, random mutagenesis, directed evolution, rational and semi-rational design, screening and computational approaches to activity, specificity and stability.
+- 12.E.04 — **[Immobilisation of Enzymes and Whole Cells](../immobilisation-of-enzymes-and-whole-cells.html):** Adsorption, covalent attachment, entrapment, encapsulation, cross-linking, carrier materials, whole-cell immobilisation, recovery, reuse and stability.
 - 12.E.05 — **Immobilised Enzyme Kinetics and Reactor Engineering:** Free versus immobilised kinetics, apparent Michaelis–Menten parameters, batch and continuous reactors, packed/fluidised beds, residence time, conversion and deactivation.
 - 12.E.06 — **[Diffusional Resistance, Thiele Modulus and Effectiveness Factor](../diffusional-resistance-thiele-modulus-and-effectiveness-factor.html):** External and internal mass-transfer resistance, diffusion in porous matrices, reaction–diffusion equations, Thiele modulus, effectiveness factor and concentration profiles.
 
@@ -85,7 +85,7 @@ Explore industrial biocatalysis through enzyme properties, alternative reaction 
 Understand biological product recovery from biomass separation and cellular disruption through isolation, purification, concentration, drying and integrated recovery evaluation.
 
 - 12.F.01 — **Biomass Removal and Cell Disruption Technologies:** Product location, sedimentation, flocculation, filtration, centrifugation, mechanical and non-mechanical disruption, homogenisation and bead milling.
-- 12.F.02 — **Product Isolation by Precipitation and Extraction:** Salting-in/out, ammonium sulfate, isoelectric and solvent precipitation, partition coefficients, liquid–liquid, aqueous two-phase and supercritical extraction.
+- 12.F.02 — **[Product Isolation by Precipitation and Extraction](../product-isolation-by-precipitation-and-extraction.html):** Salting-in/out, ammonium sulfate, isoelectric and solvent precipitation, partition coefficients, liquid–liquid, aqueous two-phase and supercritical extraction.
 - 12.F.03 — **Membrane-Based Separation and Purification:** Microfiltration, ultrafiltration, nanofiltration, reverse osmosis, dialysis, diafiltration, molecular-weight cut-off, flux, rejection, concentration polarisation and fouling.
 - 12.F.04 — **Adsorption and Chromatographic Purification:** Adsorption isotherms, ion exchange, affinity, size exclusion, hydrophobic interaction and reverse-phase chromatography, capacity, breakthrough and resolution.
 - 12.F.05 — **Product Concentration, Crystallisation and Drying:** Evaporation, concentration, crystallisation, moisture removal, drying kinetics, spray, freeze and fluidised-bed drying, stability and formulation.
@@ -248,3 +248,33 @@ Mathematics → engineering properties, balances and transport → biological th
 - 14,428 teaching words; 13 SVGs; 55 questions (25 B, 25 C, 5 other); 16 misconceptions; 12 recall; internal static QA 95/100.
 - Reconciled candidate source progress: Academy 669/723; Unit 12 26/48; subunit 12.C 6/6.
 - Audit: `curriculum/qa/12.C.06-publication-audit.md`.
+
+## Recovery publication — 2026-12-01 — 12.D.06
+
+- [Oxygen Transfer, Aeration, Agitation and Fluid Rheology](../oxygen-transfer-aeration-agitation-and-fluid-rheology.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/12.D.06-publication-audit.md): exact reviewed source b70b9683f598da6ab83cb7fe3f4477f7e2087b72; production blob b70b9683f598da6ab83cb7fe3f4477f7e2087b72.
+
+## Recovery publication — 2026-12-01 — 12.D.08
+
+- [Integrated Fermentation Processes and Process Economics](../integrated-fermentation-processes-and-process-economics.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/12.D.08-publication-audit.md): exact reviewed source 102de5f5232065edc614ac5d193e306cc04644e1; production blob 102de5f5232065edc614ac5d193e306cc04644e1.
+
+## Recovery publication — 2026-12-01 — 12.E.02
+
+- [Enzymes in Organic Solvents and Ionic Liquids](../enzymes-in-organic-solvents-and-ionic-liquids.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/12.E.02-publication-audit.md): exact reviewed source 80bc44da7b2ebc9d1c20a979f8401ea936181e37; production blob 80bc44da7b2ebc9d1c20a979f8401ea936181e37.
+
+## Recovery publication — 2026-12-01 — 12.E.03
+
+- [Enzyme Engineering and Protein Engineering Strategies](../enzyme-engineering-and-protein-engineering-strategies.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/12.E.03-publication-audit.md): exact reviewed source 022e2456e8690b86f1b3468dae548c0e23d5fa19; production blob 022e2456e8690b86f1b3468dae548c0e23d5fa19.
+
+## Recovery publication — 2026-12-01 — 12.E.04
+
+- [Immobilisation of Enzymes and Whole Cells](../immobilisation-of-enzymes-and-whole-cells.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/12.E.04-publication-audit.md): exact reviewed source 6d9ab10a19707faaf98483a15f937892fc4b3f1a; production blob d5fcbc7786c1411ec7885cbc8a7d68a7e85aeaf5.
+
+## Recovery publication — 2026-12-01 — 12.F.02
+
+- [Product Isolation by Precipitation and Extraction](../product-isolation-by-precipitation-and-extraction.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/12.F.02-publication-audit.md): exact reviewed source dcc98937cbe67c922b62857f18efe65aefe646b5; production blob dcc98937cbe67c922b62857f18efe65aefe646b5.

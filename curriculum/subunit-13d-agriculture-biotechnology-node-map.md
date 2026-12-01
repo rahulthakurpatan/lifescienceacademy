@@ -47,7 +47,7 @@ Link plant culture, transformation, agricultural genomics, molecular diagnostics
 
 **Progression:** Build on 13.D.02. Prepare 13.D.04.
 
-### 13.D.04 — Molecular Diagnosis, Strain Identification and Plant Genotyping
+### 13.D.04 — [Molecular Diagnosis, Strain Identification and Plant Genotyping](../molecular-diagnosis-strain-identification-and-plant-genotyping.html)
 
 **Student-facing description:** Molecular approaches to crop disease diagnosis and strain identification, RFLP, RAPD, AFLP, SSR and SNP markers, non-gel techniques including SNP arrays, KASP and sequencing-based genotyping.
 
@@ -77,7 +77,7 @@ Link plant culture, transformation, agricultural genomics, molecular diagnostics
 
 **Progression:** Build on 13.D.05. Prepare 13.D.07.
 
-### 13.D.07 — GE Crops, Biodiversity and Responsible Agricultural Innovation
+### 13.D.07 — [GE Crops, Biodiversity and Responsible Agricultural Innovation](../ge-crops-biodiversity-and-responsible-agricultural-innovation.html)
 
 **Student-facing description:** Environmental assessment of genetically engineered crops, gene flow concepts, non-target effects, biodiversity, agricultural sustainability, comparative risk assessment and regulatory context.
 
@@ -118,3 +118,13 @@ Link plant culture, transformation, agricultural genomics, molecular diagnostics
 - [Foreground and Background Selection, Introgression and Pyramiding](../foreground-and-background-selection-introgression-and-pyramiding.html) — source publication; Pages verification pending.
 - [Publication audit](qa/13.D.06-publication-audit.md): 14,304 genuine teaching words; 13 original SVGs (4 graphs); 5 tables; 52 explained questions (26 B, 26 C); 15 misconceptions; 12 recall prompts; 13 references; 47 numerical checks; internal static QA 95/100.
 - Reconciled Academy 674/723; Unit 13 16/40; Subunit 13.D 3/7. First pending subunit node 13.D.03 remains unchanged. Prior publications preserved.
+
+## Recovery publication — 2026-12-01 — 13.D.04
+
+- [Molecular Diagnosis, Strain Identification and Plant Genotyping](../molecular-diagnosis-strain-identification-and-plant-genotyping.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.D.04-publication-audit.md): exact reviewed source 85a9ed4bcfc197960d56ce49d4ba1b635c3621f1; production blob 85a9ed4bcfc197960d56ce49d4ba1b635c3621f1.
+
+## Recovery publication — 2026-12-01 — 13.D.07
+
+- [GE Crops, Biodiversity and Responsible Agricultural Innovation](../ge-crops-biodiversity-and-responsible-agricultural-innovation.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.D.07-publication-audit.md): exact reviewed source fd67f4524c86e7392451a2bd18752507cd32a4ec; production blob fd67f4524c86e7392451a2bd18752507cd32a4ec.

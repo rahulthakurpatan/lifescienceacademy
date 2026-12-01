@@ -17,7 +17,7 @@ Apply immunology, molecular medicine, regenerative biology, neural research and 
 
 ## Node contracts
 
-### 13.B.01 — Applied Immunology and Transplantation Biology
+### 13.B.01 — [Applied Immunology and Transplantation Biology](../applied-immunology-and-transplantation-biology.html)
 
 **Student-facing description:** Immunological applications in autoimmunity, transplantation, HLA compatibility, rejection, tolerance, tumour immunology and immune monitoring; mechanisms in Unit 4.
 
@@ -37,7 +37,7 @@ Apply immunology, molecular medicine, regenerative biology, neural research and 
 
 **Progression:** Build on 13.B.01. Prepare 13.B.03.
 
-### 13.B.03 — Antibody Engineering and Immunotherapy
+### 13.B.03 — [Antibody Engineering and Immunotherapy](../antibody-engineering-and-immunotherapy.html)
 
 **Student-facing description:** Monoclonal antibodies, humanisation, antibody fragments, bispecific antibodies, phage display libraries, checkpoint immunotherapy, target specificity and therapeutic evidence.
 
@@ -47,7 +47,7 @@ Apply immunology, molecular medicine, regenerative biology, neural research and 
 
 **Progression:** Build on 13.B.02. Prepare 13.B.04.
 
-### 13.B.04 — Recombinant DNA-Based Therapies and Molecular Medicine
+### 13.B.04 — [Recombinant DNA-Based Therapies and Molecular Medicine](../recombinant-dna-based-therapies-and-molecular-medicine.html)
 
 **Student-facing description:** Recombinant therapeutic proteins, gene addition and correction concepts, somatic gene therapy, delivery categories, RNA-based therapies, genomic medicine, evidence, safety and limitations.
 
@@ -77,7 +77,7 @@ Apply immunology, molecular medicine, regenerative biology, neural research and 
 
 **Progression:** Build on 13.B.05. Prepare 13.B.07.
 
-### 13.B.07 — Neurobiotechnology and Behavioural Assessment
+### 13.B.07 — [Neurobiotechnology and Behavioural Assessment](../neurobiotechnology-and-behavioural-assessment.html)
 
 **Student-facing description:** Brain electrophysiology, neural activity recording, behavioural tests, neurological disease models, experimental design and links between neural and behavioural evidence.
 
@@ -134,3 +134,23 @@ Apply immunology, molecular medicine, regenerative biology, neural research and 
 - [Medical Devices, Implants and Biosensors](../medical-devices-implants-and-biosensors.html) — source publication; Pages verification pending.
 - [Publication audit](qa/13.B.08-publication-audit.md): 14,650 genuine teaching words; 15 original SVGs (5 graphs); 7 tables; 52 explained questions (25 B, 25 C, 2 other); 18 misconceptions; 14 recall prompts; 19 references; 20 numerical checks; internal static QA 95/100.
 - Reconciled Academy 672/723; Unit 13 14/40; Subunit 13.B 4/8. Concurrent publications preserved.
+
+## Recovery publication — 2026-12-01 — 13.B.01
+
+- [Applied Immunology and Transplantation Biology](../applied-immunology-and-transplantation-biology.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.B.01-publication-audit.md): exact reviewed source 56a1b86c16538c84045af59177c7c1b9a9a7b1cc; production blob 56a1b86c16538c84045af59177c7c1b9a9a7b1cc.
+
+## Recovery publication — 2026-12-01 — 13.B.03
+
+- [Antibody Engineering and Immunotherapy](../antibody-engineering-and-immunotherapy.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.B.03-publication-audit.md): exact reviewed source 3e9f6a60c69529920785be5a7ab32456a17a5a79; production blob 3e9f6a60c69529920785be5a7ab32456a17a5a79.
+
+## Recovery publication — 2026-12-01 — 13.B.04
+
+- [Recombinant DNA-Based Therapies and Molecular Medicine](../recombinant-dna-based-therapies-and-molecular-medicine.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.B.04-publication-audit.md): exact reviewed source 5eb132ab2b393e97d7a929052b38aaebc6a3a2a1; production blob 5eb132ab2b393e97d7a929052b38aaebc6a3a2a1.
+
+## Recovery publication — 2026-12-01 — 13.B.07
+
+- [Neurobiotechnology and Behavioural Assessment](../neurobiotechnology-and-behavioural-assessment.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.B.07-publication-audit.md): exact reviewed source 2729712aa947d6e60f6e62516899afa1b055a255; production blob 2729712aa947d6e60f6e62516899afa1b055a255.

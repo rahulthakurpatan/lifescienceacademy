@@ -29,7 +29,7 @@ Connect molecular cloning, recombinant expression, functional genetic perturbati
 
 - 13.A.01 — **Foundations of Recombinant DNA and Molecular Cloning:** Restriction enzymes, DNA ligases, cloning concepts, plasmid and other vector features, insert–vector relationships, bacterial and eukaryotic cloning and isolation of specific nucleic acid sequences.
 - 13.A.02 — **Genomic and cDNA Libraries and Gene Retrieval:** Genomic versus cDNA libraries, plasmid, phage, cosmid, BAC and YAC vector classes, representation, library screening principles, nucleic acid hybridisation and sequence-specific retrieval.
-- 13.A.03 — **Recombinant Protein Expression and Product Characterisation:** Bacterial, animal and plant expression systems, regulatory elements, fusion tags, folding, post-translational modifications, product identity and expression versus biological activity.
+- 13.A.03 — **[Recombinant Protein Expression and Product Characterisation](../recombinant-protein-expression-and-product-characterisation.html):** Bacterial, animal and plant expression systems, regulatory elements, fusion tags, folding, post-translational modifications, product identity and expression versus biological activity.
 - 13.A.04 — **In Vitro Mutagenesis, Deletion and Functional Gene Knockout:** Random and targeted mutation concepts, deletion analysis, bacterial and eukaryotic knockout, knockdown, conditional loss of function, complementation and rescue as evidence of gene function.
 - 13.A.05 — **Genome Editing and Functional Genome Modification:** Conceptual comparison of ZFN, TALEN, CRISPR-associated editing, repair outcomes, base and prime editing, off-target uncertainty, mosaicism, verification and ethical constraints.
 - 13.A.06 — **DNA and Protein Sequencing Technologies:** Sanger, historical chemical cleavage sequencing, next-generation and long-read sequencing, Edman degradation, mass-spectrometric peptide sequencing and post-translational modification detection.
@@ -39,13 +39,13 @@ Connect molecular cloning, recombinant expression, functional genetic perturbati
 
 Apply immunology, molecular medicine, regenerative biology, neural research and biomedical devices to human health, distinguishing experimental promise from validated interventions.
 
-- 13.B.01 — **Applied Immunology and Transplantation Biology:** Immunological applications in autoimmunity, transplantation, HLA compatibility, rejection, tolerance, tumour immunology and immune monitoring; mechanisms in Unit 4.
+- 13.B.01 — **[Applied Immunology and Transplantation Biology](../applied-immunology-and-transplantation-biology.html):** Immunological applications in autoimmunity, transplantation, HLA compatibility, rejection, tolerance, tumour immunology and immune monitoring; mechanisms in Unit 4.
 - 13.B.02 — **Vaccines, Adjuvants and Immunodiagnostics:** Live, killed, attenuated, subunit, recombinant protein, nucleic acid and cell-based vaccine concepts, immune memory, adjuvants, diagnostic sensitivity and specificity and validation.
-- 13.B.03 — **Antibody Engineering and Immunotherapy:** Monoclonal antibodies, humanisation, antibody fragments, bispecific antibodies, phage display libraries, checkpoint immunotherapy, target specificity and therapeutic evidence.
-- 13.B.04 — **Recombinant DNA-Based Therapies and Molecular Medicine:** Recombinant therapeutic proteins, gene addition and correction concepts, somatic gene therapy, delivery categories, RNA-based therapies, genomic medicine, evidence, safety and limitations.
+- 13.B.03 — **[Antibody Engineering and Immunotherapy](../antibody-engineering-and-immunotherapy.html):** Monoclonal antibodies, humanisation, antibody fragments, bispecific antibodies, phage display libraries, checkpoint immunotherapy, target specificity and therapeutic evidence.
+- 13.B.04 — **[Recombinant DNA-Based Therapies and Molecular Medicine](../recombinant-dna-based-therapies-and-molecular-medicine.html):** Recombinant therapeutic proteins, gene addition and correction concepts, somatic gene therapy, delivery categories, RNA-based therapies, genomic medicine, evidence, safety and limitations.
 - 13.B.05 — **Cell Therapy and Stem Cell Technology:** Cell-based therapies, adult and pluripotent stem cells, induced pluripotent stem cells, guided/directed differentiation, lineage identity, potency, quality and regenerative applications.
 - 13.B.06 — **Tissue Engineering, Organoids and Disease Models:** Cells, scaffolds, extracellular matrix, biomaterials, self-organising stem-cell-derived 3D organoids, developmental and disease models, drug screening and model limitations.
-- 13.B.07 — **Neurobiotechnology and Behavioural Assessment:** Brain electrophysiology, neural activity recording, behavioural tests, neurological disease models, experimental design and links between neural and behavioural evidence.
+- 13.B.07 — **[Neurobiotechnology and Behavioural Assessment](../neurobiotechnology-and-behavioural-assessment.html):** Brain electrophysiology, neural activity recording, behavioural tests, neurological disease models, experimental design and links between neural and behavioural evidence.
 - 13.B.08 — **[Medical Devices, Implants and Biosensors](../medical-devices-implants-and-biosensors.html):** Biocompatibility, implant interfaces, medical devices, biosensor biorecognition and transduction, electrochemical and optical sensors, calibration, sensitivity, selectivity and clinical validation.
 
 ### 13.C — Animal Biotechnology
@@ -54,7 +54,7 @@ Connect animal cell systems and genetic technologies with breeding, germplasm pr
 
 - 13.C.01 — **Animal Cell and Tissue Culture Applications:** Primary and established cell lines, tissue explants, 2D/3D models, anchorage dependence, cell identity, viability, contamination awareness and applications in animal biotechnology.
 - 13.C.02 — **Cell Cloning, Selection and Animal Reproductive Biotechnology:** Clonal populations, cell selection concepts, somatic cell nuclear transfer, embryo transfer, IVF concepts, cloning versus transgenesis, developmental limitations and animal welfare.
-- 13.C.03 — **Transgenic and Genome-Modified Animals:** Transgenic, knockout, knock-in and conditional model concepts, animal models, recombinant product applications, phenotype validation and welfare and containment considerations.
+- 13.C.03 — **[Transgenic and Genome-Modified Animals](../transgenic-and-genome-modified-animals.html):** Transgenic, knockout, knock-in and conditional model concepts, animal models, recombinant product applications, phenotype validation and welfare and containment considerations.
 - 13.C.04 — **[Animal Breeding and Marker-Assisted Selection](../animal-breeding-and-marker-assisted-selection.html):** Selection, mating systems, crossbreeding, estimated breeding values, heritability, genomic selection, marker-assisted breeding and livestock trait trade-offs.
 - 13.C.05 — **[Animal Germplasm Conservation and Genetic Health Monitoring](../animal-germplasm-conservation-and-genetic-health-monitoring.html):** Germplasm banks, semen, oocytes and embryos, cryopreservation concepts, pedigree and genomic diversity, inherited disorders, genetic erosion and conservation breeding.
 - 13.C.06 — **Veterinary Molecular Diagnosis, Medicine and Surgery:** Molecular diagnosis of animal pathogens, strain identification, genetic health screening, molecular medicine, biomaterials and molecularly informed surgery concepts, test accuracy and welfare.
@@ -66,21 +66,21 @@ Link plant culture, transformation, agricultural genomics, molecular diagnostics
 - 13.D.01 — **Plant Tissue and Cell Culture Biotechnology:** Totipotency, explants, callus, organogenesis, somatic embryogenesis, micropropagation, meristem culture, haploids and doubled haploids, protoplast and somatic hybridisation concepts.
 - 13.D.02 — **Transgenic Plants and Plant Molecular Farming:** Genetic transformation and transgenic plant concepts, Agrobacterium-mediated and physical delivery categories, trait validation, representative GE crop traits, plantibodies and molecular farming.
 - 13.D.03 — **Agricultural Genomics and Expressed Sequence Tags:** Plant genome organisation, sequencing resources, EST development concepts, transcript-derived markers, functional genomics, comparative genomics and crop trait associations.
-- 13.D.04 — **Molecular Diagnosis, Strain Identification and Plant Genotyping:** Molecular approaches to crop disease diagnosis and strain identification, RFLP, RAPD, AFLP, SSR and SNP markers, non-gel techniques including SNP arrays, KASP and sequencing-based genotyping.
+- 13.D.04 — **[Molecular Diagnosis, Strain Identification and Plant Genotyping](../molecular-diagnosis-strain-identification-and-plant-genotyping.html):** Molecular approaches to crop disease diagnosis and strain identification, RFLP, RAPD, AFLP, SSR and SNP markers, non-gel techniques including SNP arrays, KASP and sequencing-based genotyping.
 - 13.D.05 — **Germplasm Analysis and Marker-Assisted Breeding:** Genetic diversity, germplasm characterisation, linkage and QTL prerequisites, marker-assisted selection, marker–trait association, trait improvement and comparison with genomic selection.
 - 13.D.06 — **Foreground and Background Selection, Introgression and Pyramiding:** Marker-assisted backcrossing concepts, foreground and background selection, recombinant selection, linkage drag, introgression, gene pyramiding and multiple-trait selection.
-- 13.D.07 — **GE Crops, Biodiversity and Responsible Agricultural Innovation:** Environmental assessment of genetically engineered crops, gene flow concepts, non-target effects, biodiversity, agricultural sustainability, comparative risk assessment and regulatory context.
+- 13.D.07 — **[GE Crops, Biodiversity and Responsible Agricultural Innovation](../ge-crops-biodiversity-and-responsible-agricultural-innovation.html):** Environmental assessment of genetically engineered crops, gene flow concepts, non-target effects, biodiversity, agricultural sustainability, comparative risk assessment and regulatory context.
 
 ### 13.E — Marine Biotechnology
 
 Connect oceanographic conditions and marine biological diversity with resource assessment, microbial functions, seafood quality, bioactive compounds and marine protection.
 
 - 13.E.01 — **Oceanography and Marine Environmental Foundations:** Physical, chemical and biological oceanography, salinity, temperature, pressure, currents, tides, stratification, upwelling, dissolved oxygen and marine ecological zones.
-- 13.E.02 — **Marine Organisms, Biology and Behaviour:** Plankton, nekton and benthos, algae, marine invertebrates, fishes and representative marine mammals, adaptation, reproduction, movement and behaviour.
+- 13.E.02 — **[Marine Organisms, Biology and Behaviour](../marine-organisms-biology-and-behaviour.html):** Plankton, nekton and benthos, algae, marine invertebrates, fishes and representative marine mammals, adaptation, reproduction, movement and behaviour.
 - 13.E.03 — **Marine Resource Assessment and Population Protection:** Marine bioresources, biodiversity uses, fish-stock concepts, abundance and population assessment, sampling, sustainable harvest, habitat protection and marine conservation.
-- 13.E.04 — **Marine Microbiology and Microbial Metabolites:** Marine microbial diversity, microbial loop, nutrient cycling, symbiosis, extremophile adaptations, microbial metabolites, enzymes and bioresource discovery.
-- 13.E.05 — **Seafood Microbiology and Marine Pharmacology:** Seafood spoilage, foodborne hazards, quality indicators and safety principles, marine natural products, pharmacological discovery, bioactivity and evidence limitations.
-- 13.E.06 — **Marine Biofilms, Biofouling and Biocorrosion:** Biofilm formation concepts, surface colonisation, macrofouling, microbially influenced corrosion, environmental and economic effects and sustainable prevention approaches.
+- 13.E.04 — **[Marine Microbiology and Microbial Metabolites](../marine-microbiology-and-microbial-metabolites.html):** Marine microbial diversity, microbial loop, nutrient cycling, symbiosis, extremophile adaptations, microbial metabolites, enzymes and bioresource discovery.
+- 13.E.05 — **[Seafood Microbiology and Marine Pharmacology](../seafood-microbiology-and-marine-pharmacology.html):** Seafood spoilage, foodborne hazards, quality indicators and safety principles, marine natural products, pharmacological discovery, bioactivity and evidence limitations.
+- 13.E.06 — **[Marine Biofilms, Biofouling and Biocorrosion](../marine-biofilms-biofouling-and-biocorrosion.html):** Biofilm formation concepts, surface colonisation, macrofouling, microbially influenced corrosion, environmental and economic effects and sustainable prevention approaches.
 
 ### 13.F — Environmental Biotechnology
 
@@ -88,10 +88,10 @@ Apply biological principles to wastewater, pollution control, resource recovery,
 
 - 13.F.01 — **Wastewater Treatment and Biological Pollution Control:** Wastewater characteristics, BOD/COD, primary, secondary and tertiary treatment, activated sludge, trickling filters, anaerobic treatment concepts, nutrient removal and effluent assessment.
 - 13.F.02 — **[Bioremediation and Microbial Pollution Transformation](../bioremediation-and-microbial-pollution-transformation.html):** Biodegradation, bioaugmentation and biostimulation concepts, in-situ/ex-situ remediation, organic contaminants, metals, biosorption, bioavailability, monitoring and limitations.
-- 13.F.03 — **Phytoremediation and Plant-Based Environmental Recovery:** Phytoextraction, phytostabilisation, rhizofiltration, phytodegradation, rhizosphere interactions, contaminant fate and plant-based restoration limitations.
-- 13.F.04 — **Biosurfactants, Biofertilisers and Biopesticides:** Biological surfactants, nutrient-mobilising biofertilisers, nitrogen-fixing associations, biological pest control concepts, ecological benefits, specificity and safety evaluation.
+- 13.F.03 — **[Phytoremediation and Plant-Based Environmental Recovery](../phytoremediation-and-plant-based-environmental-recovery.html):** Phytoextraction, phytostabilisation, rhizofiltration, phytodegradation, rhizosphere interactions, contaminant fate and plant-based restoration limitations.
+- 13.F.04 — **[Biosurfactants, Biofertilisers and Biopesticides](../biosurfactants-biofertilisers-and-biopesticides.html):** Biological surfactants, nutrient-mobilising biofertilisers, nitrogen-fixing associations, biological pest control concepts, ecological benefits, specificity and safety evaluation.
 - 13.F.05 — **Integrated Waste Management, Biogas and Biofuels:** Waste hierarchy, segregation, composting, anaerobic digestion, biogas, biofuel from waste, circular economy, energy recovery and life-cycle assessment boundaries.
-- 13.F.06 — **Microbially Enhanced Oil Recovery and Sustainable Technology Assessment:** Concepts of microbial effects on oil displacement, biosurfactant roles, environmental constraints, integrated pollution control, resource recovery and sustainability assessment.
+- 13.F.06 — **[Microbially Enhanced Oil Recovery and Sustainable Technology Assessment](../microbially-enhanced-oil-recovery-and-sustainable-technology-assessment.html):** Concepts of microbial effects on oil displacement, biosurfactant roles, environmental constraints, integrated pollution control, resource recovery and sustainability assessment.
 
 ## Revised syllabus traceability
 
@@ -241,3 +241,78 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 - [Foreground and Background Selection, Introgression and Pyramiding](../foreground-and-background-selection-introgression-and-pyramiding.html) — source publication; Pages verification pending.
 - [Publication audit](qa/13.D.06-publication-audit.md): 14,304 genuine teaching words; 13 original SVGs (4 graphs); 5 tables; 52 explained questions (26 B, 26 C); 15 misconceptions; 12 recall prompts; 13 references; 47 numerical checks; internal static QA 95/100.
 - Reconciled Academy 674/723; Unit 13 16/40; Subunit 13.D 3/7. First pending subunit node 13.D.03 remains unchanged. Prior publications preserved.
+
+## Recovery publication — 2026-12-01 — 13.A.03
+
+- [Recombinant Protein Expression and Product Characterisation](../recombinant-protein-expression-and-product-characterisation.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.A.03-working-branch-audit.md): exact reviewed source 0e8fc82579312935e4312aa6774e969888690e16; production blob 0e8fc82579312935e4312aa6774e969888690e16.
+
+## Recovery publication — 2026-12-01 — 13.B.01
+
+- [Applied Immunology and Transplantation Biology](../applied-immunology-and-transplantation-biology.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.B.01-publication-audit.md): exact reviewed source 56a1b86c16538c84045af59177c7c1b9a9a7b1cc; production blob 56a1b86c16538c84045af59177c7c1b9a9a7b1cc.
+
+## Recovery publication — 2026-12-01 — 13.B.03
+
+- [Antibody Engineering and Immunotherapy](../antibody-engineering-and-immunotherapy.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.B.03-publication-audit.md): exact reviewed source 3e9f6a60c69529920785be5a7ab32456a17a5a79; production blob 3e9f6a60c69529920785be5a7ab32456a17a5a79.
+
+## Recovery publication — 2026-12-01 — 13.B.04
+
+- [Recombinant DNA-Based Therapies and Molecular Medicine](../recombinant-dna-based-therapies-and-molecular-medicine.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.B.04-publication-audit.md): exact reviewed source 5eb132ab2b393e97d7a929052b38aaebc6a3a2a1; production blob 5eb132ab2b393e97d7a929052b38aaebc6a3a2a1.
+
+## Recovery publication — 2026-12-01 — 13.B.07
+
+- [Neurobiotechnology and Behavioural Assessment](../neurobiotechnology-and-behavioural-assessment.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.B.07-publication-audit.md): exact reviewed source 2729712aa947d6e60f6e62516899afa1b055a255; production blob 2729712aa947d6e60f6e62516899afa1b055a255.
+
+## Recovery publication — 2026-12-01 — 13.C.03
+
+- [Transgenic and Genome-Modified Animals](../transgenic-and-genome-modified-animals.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.C.03-publication-audit.json): exact reviewed source 4633e6c6e5a2cbe7d3ab92558fc253b6fec557f0; production blob 4633e6c6e5a2cbe7d3ab92558fc253b6fec557f0.
+
+## Recovery publication — 2026-12-01 — 13.D.04
+
+- [Molecular Diagnosis, Strain Identification and Plant Genotyping](../molecular-diagnosis-strain-identification-and-plant-genotyping.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.D.04-publication-audit.md): exact reviewed source 85a9ed4bcfc197960d56ce49d4ba1b635c3621f1; production blob 85a9ed4bcfc197960d56ce49d4ba1b635c3621f1.
+
+## Recovery publication — 2026-12-01 — 13.D.07
+
+- [GE Crops, Biodiversity and Responsible Agricultural Innovation](../ge-crops-biodiversity-and-responsible-agricultural-innovation.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.D.07-publication-audit.md): exact reviewed source fd67f4524c86e7392451a2bd18752507cd32a4ec; production blob fd67f4524c86e7392451a2bd18752507cd32a4ec.
+
+## Recovery publication — 2026-12-01 — 13.E.02
+
+- [Marine Organisms, Biology and Behaviour](../marine-organisms-biology-and-behaviour.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.E.02-publication-audit.md): exact reviewed source 931f3a49fb0ae1f82e8fd991988f4addce6ec2d1; production blob 931f3a49fb0ae1f82e8fd991988f4addce6ec2d1.
+
+## Recovery publication — 2026-12-01 — 13.E.04
+
+- [Marine Microbiology and Microbial Metabolites](../marine-microbiology-and-microbial-metabolites.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.E.04-publication-audit.md): exact reviewed source 96486fe72499111659e85bd7865159b8c5be35ff; production blob 96486fe72499111659e85bd7865159b8c5be35ff.
+
+## Recovery publication — 2026-12-01 — 13.E.05
+
+- [Seafood Microbiology and Marine Pharmacology](../seafood-microbiology-and-marine-pharmacology.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.E.05-publication-audit.md): exact reviewed source ddf2fdf1555c74d80e25a22d728b34eb3d9670f9; production blob ddf2fdf1555c74d80e25a22d728b34eb3d9670f9.
+
+## Recovery publication — 2026-12-01 — 13.E.06
+
+- [Marine Biofilms, Biofouling and Biocorrosion](../marine-biofilms-biofouling-and-biocorrosion.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.E.06-publication-audit.md): exact reviewed source 4310e9662ec3f78dd70074970144c6ecc53379ed; production blob 4310e9662ec3f78dd70074970144c6ecc53379ed.
+
+## Recovery publication — 2026-12-01 — 13.F.03
+
+- [Phytoremediation and Plant-Based Environmental Recovery](../phytoremediation-and-plant-based-environmental-recovery.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.F.03-publication-audit.md): exact reviewed source bb561044e188f49979601b3f082304459c6973c8; production blob bb561044e188f49979601b3f082304459c6973c8.
+
+## Recovery publication — 2026-12-01 — 13.F.04
+
+- [Biosurfactants, Biofertilisers and Biopesticides](../biosurfactants-biofertilisers-and-biopesticides.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.F.04-publication-audit.md): exact reviewed source 4d4989c3806976c34ea2ce1abd22414660ae8aee; production blob 14c2d96008509ceed1d8b5c306df10068c5f674f.
+
+## Recovery publication — 2026-12-01 — 13.F.06
+
+- [Microbially Enhanced Oil Recovery and Sustainable Technology Assessment](../microbially-enhanced-oil-recovery-and-sustainable-technology-assessment.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.F.06-publication-audit.md): exact reviewed source d87ded0a51da74a7d3685696b79ff21c59d74b5b; production blob d87ded0a51da74a7d3685696b79ff21c59d74b5b.

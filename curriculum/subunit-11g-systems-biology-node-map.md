@@ -65,7 +65,7 @@ Integrate biological datasets, network analysis, mathematical models and data sc
 
 **Progression:** Build on 11.G.04. Prepare 11.G.06.
 
-### 11.G.06 — Precision Medicine and Integrated Computational Biology
+### 11.G.06 — [Precision Medicine and Integrated Computational Biology](../precision-medicine-and-integrated-computational-biology.html)
 
 **Student-facing description:** Integrate personalised medicine, pharmacogenomics, multi-omics biomarkers, digital health, electronic health records, wearables, predictive modelling, privacy, bias and reproducibility.
 
@@ -91,3 +91,8 @@ Integrate biological datasets, network analysis, mathematical models and data sc
 - Balanced conceptual workload: 5–7 nodes per subunit, 42 total. Retain all approved topics and explicit digital health coverage. Examples and tool names support scientific concepts; verify current versions before publication and avoid presenting predictions as experimental proof.
 - Boundaries: Unit 1 owns biomolecular chemistry and structure foundations; Units 2–3 genome organisation and molecular mechanisms; Unit 4 signalling and disease biology; Unit 8 inheritance/mutation mechanisms; Unit 9 taxonomy/evolution; Unit 10 ecological models; Unit 14 experimental and statistical methods. Unit 11 owns computational representation, inference, algorithms, validation and systems integration.
 - Computational results are hypotheses or evidence with stated assumptions, uncertainty, provenance and validation. Use public non-sensitive educational examples; protect health-data privacy and distinguish model outputs from clinical decisions. No actionable optimisation of harmful agents or personal clinical guidance.
+
+## Recovery publication — 2026-12-01 — 11.G.06
+
+- [Precision Medicine and Integrated Computational Biology](../precision-medicine-and-integrated-computational-biology.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/11.G.06-publication-audit.md): exact reviewed source c606beb0873dad3a399ee418214b5eec950b1f56; production blob c606beb0873dad3a399ee418214b5eec950b1f56.

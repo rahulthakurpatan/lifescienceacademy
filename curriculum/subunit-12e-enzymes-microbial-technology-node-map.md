@@ -25,7 +25,7 @@ Explore industrial biocatalysis through enzyme properties, alternative reaction 
 
 **Progression:** Build on relevant preceding engineering and biological foundations. Prepare 12.E.02.
 
-### 12.E.02 — Enzymes in Organic Solvents and Ionic Liquids
+### 12.E.02 — [Enzymes in Organic Solvents and Ionic Liquids](../enzymes-in-organic-solvents-and-ionic-liquids.html)
 
 **Student-facing description:** Non-aqueous enzymology, water activity, solvent polarity, organic solvent effects, ionic liquids, biphasic reactions, selectivity and limitations.
 
@@ -35,7 +35,7 @@ Explore industrial biocatalysis through enzyme properties, alternative reaction 
 
 **Progression:** Build on 12.E.01. Prepare 12.E.03.
 
-### 12.E.03 — Enzyme Engineering and Protein Engineering Strategies
+### 12.E.03 — [Enzyme Engineering and Protein Engineering Strategies](../enzyme-engineering-and-protein-engineering-strategies.html)
 
 **Student-facing description:** Structure–function relationships, random mutagenesis, directed evolution, rational and semi-rational design, screening and computational approaches to activity, specificity and stability.
 
@@ -45,7 +45,7 @@ Explore industrial biocatalysis through enzyme properties, alternative reaction 
 
 **Progression:** Build on 12.E.02. Prepare 12.E.04.
 
-### 12.E.04 — Immobilisation of Enzymes and Whole Cells
+### 12.E.04 — [Immobilisation of Enzymes and Whole Cells](../immobilisation-of-enzymes-and-whole-cells.html)
 
 **Student-facing description:** Adsorption, covalent attachment, entrapment, encapsulation, cross-linking, carrier materials, whole-cell immobilisation, recovery, reuse and stability.
 
@@ -93,3 +93,18 @@ Explore industrial biocatalysis through enzyme properties, alternative reaction 
 - Keep approved 48 nodes and 5–8 distribution; preserve all explicit syllabus topics. Chapter workload is conceptual, not identical word count.
 - Unit 1 owns core biochemistry, enzymes and bioenergetics; Unit 2 microbial physiology; Unit 3 gene expression; Units 6–7 physiological mechanisms; Unit 11 computational modelling; Unit 13 biotechnology applications; Unit 14 analytical methods, statistics and ethics. Unit 12 owns engineering balances, transport, process interpretation and industrial biotechnology.
 - Educational descriptions and benign illustrative datasets only. Do not include actionable pathogen cultivation, operational bioreactor optimisation for organisms or harmful products, genetic engineering protocols, or hazardous process recipes. Distinguish conceptual classroom models from qualified plant design, validated procedures and current regulations.
+
+## Recovery publication — 2026-12-01 — 12.E.02
+
+- [Enzymes in Organic Solvents and Ionic Liquids](../enzymes-in-organic-solvents-and-ionic-liquids.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/12.E.02-publication-audit.md): exact reviewed source 80bc44da7b2ebc9d1c20a979f8401ea936181e37; production blob 80bc44da7b2ebc9d1c20a979f8401ea936181e37.
+
+## Recovery publication — 2026-12-01 — 12.E.03
+
+- [Enzyme Engineering and Protein Engineering Strategies](../enzyme-engineering-and-protein-engineering-strategies.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/12.E.03-publication-audit.md): exact reviewed source 022e2456e8690b86f1b3468dae548c0e23d5fa19; production blob 022e2456e8690b86f1b3468dae548c0e23d5fa19.
+
+## Recovery publication — 2026-12-01 — 12.E.04
+
+- [Immobilisation of Enzymes and Whole Cells](../immobilisation-of-enzymes-and-whole-cells.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/12.E.04-publication-audit.md): exact reviewed source 6d9ab10a19707faaf98483a15f937892fc4b3f1a; production blob d5fcbc7786c1411ec7885cbc8a7d68a7e85aeaf5.

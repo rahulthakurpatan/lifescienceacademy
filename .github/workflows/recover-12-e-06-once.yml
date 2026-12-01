@@ -1,0 +1,168 @@
+name: One-time 12.E.06 atomic publication recovery
+on:
+  push:
+    branches:
+      - publish/12-e-06-checkpoint-recovery
+    paths:
+      - .github/workflows/recover-12-e-06-once.yml
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reconcile verified chapter against current main
+        shell: bash
+        run: |
+          set -euo pipefail
+          chapter=diffusional-resistance-thiele-modulus-and-effectiveness-factor.html
+          audit=curriculum/qa/12.E.06-publication-audit.md
+          source=79920edcb33e6e9853117e44b59a14b2d896cfbb
+          git fetch origin refs/heads/recovery/12-e-06-dec01-depth
+          test "$(git rev-parse "$source:$chapter")" = 3d3420174ccb072dba71cc28c27ed9de3bc0efe2
+          test "$(git rev-parse "$source:$audit")" = 5eec50adf35a14b3690aba80451c34066246c7f4
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cat > /tmp/reconcile-12e06.py <<'PY'
+          import copy, html, json, pathlib, re, subprocess
+          from xml.etree import ElementTree as ET
+          P=pathlib.Path
+          node='12.E.06'
+          title='Diffusional Resistance, Thiele Modulus and Effectiveness Factor'
+          chapter='diffusional-resistance-thiele-modulus-and-effectiveness-factor.html'
+          audit='curriculum/qa/12.E.06-publication-audit.md'
+          source='79920edcb33e6e9853117e44b59a14b2d896cfbb'
+          work='e8c20fda67e8602d927d3f8f1d811ed4a1ff221f'
+          blob='3d3420174ccb072dba71cc28c27ed9de3bc0efe2'
+          master='curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md'
+          roadmap='curriculum/subunit-12e-enzymes-microbial-technology-node-map.md'
+          checkpoint='curriculum/academy-progress.json'
+          url='https://rahulthakurpatan.github.io/lifescienceacademy/'+chapter
+          def read(p): return P(p).read_text(encoding='utf-8')
+          def write(p,s): P(p).write_text(s,encoding='utf-8')
+          def once(s,a,b):
+              assert s.count(a)==1,(a,s.count(a))
+              return s.replace(a,b,1)
+          def git(*args): return subprocess.check_output(['git',*args],text=True).strip()
+          def add_id(seq):
+              assert len(seq)==len(set(seq))
+              return sorted(set(seq)|{node},key=lambda x:(int(x.split('.')[0]),x.split('.')[1],int(x.split('.')[2])))
+          base=git('rev-parse','HEAD')
+          h=read(chapter)
+          assert git('hash-object',chapter)==blob
+          assert '95/100' in read(audit)
+          prose=[html.unescape(re.sub(r'<[^>]+>',' ',p)).strip() for p in re.findall(r'<p class="teaching-prose">([\s\S]*?)</p>',h)]
+          words=sum(sum(any(c.isalpha() or c.isnumeric() for c in w) for w in p.split()) for p in prose)
+          assert 13000<=words<=15000 and len(prose)==len(set(prose))==119,words
+          assert len(re.findall(r'<svg\b',h))==10
+          assert len(re.findall(r'data-part="B"',h))==25
+          assert len(re.findall(r'data-part="C"',h))==25
+          assert len(re.findall(r'data-part="SET"',h))==5
+          assert h.count('class="answer-explanation"')==55
+          assert h.count('class="misconception"')==15
+          assert h.count('class="active-recall"')==12
+          assert '<h1>'+title+'</h1>' in h
+          assert 'rel="canonical" href="'+url+'"' in h
+          ids=re.findall(r'\bid="([^"]+)"',h)
+          assert len(ids)==len(set(ids))
+          assert set(re.findall(r'href="#([^"]+)"',h))<=set(ids)
+          p=json.loads(read(checkpoint))
+          before=copy.deepcopy(p)
+          assert not p.get('quality_hold')
+          oldids=set(p['published_node_ids'])
+          assert len(oldids)==len(p['published_node_ids'])==p['published_node_count']
+          assert node not in oldids
+          assert not ({'12.E.05','12.F.01'} & oldids),'Immediate neighbour now published; re-audit reciprocal navigation before proceeding'
+          old=read('index.html')
+          row='<span class="topic-code">'+node+'</span><span><strong>'+title+'</strong>'
+          newrow='<span class="topic-code">'+node+'</span><span><strong><a href="'+chapter+'">'+title+'</a></strong>'
+          new=once(old,row,newrow)
+          assert new.replace(newrow,row,1)==old
+          write('index.html',new)
+          sm=read('sitemap.xml')
+          assert url not in sm
+          newsm=once(sm,'</urlset>','  <url><loc>'+url+'</loc><lastmod>2026-12-01</lastmod></url>\n</urlset>')
+          ET.fromstring(newsm)
+          write('sitemap.xml',newsm)
+          q={'node_id':node,'title':title,'chapter_path':chapter,'chapter_blob_sha':blob,'working_branch':'recovery/12-e-06-dec01-depth','working_commit_sha':work,'audit_path':audit,'publication_base_sha':base,'quality_score':95,'academic_gate_passed':True,'saved_html_audit_passed':True,'teaching_words':words,'teaching_paragraphs':119,'teaching_sections':19,'microtopics_covered':8,'svg_count':10,'graph_count':8,'table_count':2,'numerical_assertions_passed':32,'questions_total':55,'part_b_questions':25,'part_c_questions':25,'other_questions':5,'answer_explanations':55,'misconceptions':15,'active_recall':12,'reference_entries':5,'status':'published_deployment_verification_pending','review_provenance':'Existing exact-blob two-pass internal QA and 32 numerical checks; static recovery audit; current MP SET PDF unavailable; browser/live testing separate.'}
+          p['qa_history_by_node'][node]=q
+          p['previous_last_qa']=p.get('last_qa')
+          p['last_qa']=q
+          p['published_node_ids']=add_id(p['published_node_ids'])
+          p['published_node_count']=len(p['published_node_ids'])
+          u=p['unit_12']
+          u['previous_last_qa']=u.get('last_qa')
+          u['last_qa']=q
+          u.setdefault('qa_by_node',{})[node]=q
+          u['published_node_ids']=add_id(u['published_node_ids'])
+          u['published_node_count']=len(u['published_node_ids'])
+          u['complete']=u['published_node_count']==u['planned_node_count']
+          s=u['subunit_12e']
+          s['previous_last_qa']=s.get('last_qa')
+          s['last_qa']=q
+          s['published_node_ids']=add_id(s['published_node_ids'])
+          s['published_node_count']=len(s['published_node_ids'])
+          s['complete']=s['published_node_count']==s['planned_node_count']
+          p['unit12e_published_node_ids']=s['published_node_ids']
+          assert set(u['published_node_ids'])=={x for x in p['published_node_ids'] if x.startswith('12.')}
+          assert set(s['published_node_ids'])=={x for x in p['published_node_ids'] if x.startswith('12.E.')}
+          entries=re.findall(r'<span class="topic-code">(\d+\.[A-Z]\.\d+)</span><span><strong>(.*?)</strong>',new)
+          def first_pending(prefix):
+              for code,t in entries:
+                  if code.startswith(prefix) and code not in p['published_node_ids']:
+                      return code,html.unescape(re.sub(r'<[^>]+>','',t))
+              return None,None
+          for obj,prefix in [(p,''),(u,'12.'),(s,'12.E.')]:
+              obj['next_pending_node_id'],obj['next_pending_node_title']=first_pending(prefix)
+              obj['updated_at']='2026-12-01'
+              obj['status']=q['status']
+          u['last_published_node_id']=node
+          s['last_published_node_id']=node
+          p.update(unit='12',subunit='12.E',topic='Enzymes and Microbial Technology',node_id=node,title=title,slug=chapter[:-5],url=url,published=True,publication_allowed=True,main_baseline_sha=base,planned_node_count=48,planned_subunit_count=8,architecture_version='unit-12-biochemical-engineering-industrial-biotechnology-subunit-map',curriculum_roadmap=master,last_node_roadmap=roadmap,next_required_action='Verify GitHub Pages deployment and live chapter')
+          assert set(p['published_node_ids'])==oldids|{node}
+          for k,v in before['qa_history_by_node'].items(): assert p['qa_history_by_node'][k]==v
+          for k,v in before.items():
+              if re.fullmatch(r'unit_\d+',k) and k!='unit_12': assert p[k]==v
+              if re.fullmatch(r'unit\d+[a-z]_published_node_ids',k) and k!='unit12e_published_node_ids': assert p[k]==v
+          write(checkpoint,json.dumps(p,ensure_ascii=False,indent=2)+'\n')
+          assert json.loads(read(checkpoint))==p
+          write(master,once(read(master),'- '+node+' — **'+title+':**','- '+node+' — **['+title+'](../'+chapter+'):**'))
+          write(roadmap,once(read(roadmap),'### '+node+' — '+title,'### '+node+' — ['+title+'](../'+chapter+')'))
+          a=read(audit).split('## Publication state')[0]
+          write(audit,a+'## Atomic recovery\n\nExact audited chapter retained. Reconciled against '+base+' with '+str(words)+' teaching words, 10 SVGs, 55 explained questions and all prior QA entries preserved. Prior internal QA 95/100 retained. Main publication candidate prepared; deployment and live verification remain separate.\n')
+          print(json.dumps({'base':base,'words':words,'global':p['published_node_count'],'unit12':u['published_node_count'],'subunit12e':s['published_node_count'],'next':p['next_pending_node_id']}))
+          PY
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout --detach origin/main
+            base=$(git rev-parse HEAD)
+            if git cat-file -e "HEAD:$chapter" 2>/dev/null; then
+              echo 'Target exists on main; stop to avoid duplicate publication.'
+              exit 1
+            fi
+            git show "$source:$chapter" > "$chapter"
+            mkdir -p curriculum/qa
+            git show "$source:$audit" > "$audit"
+            python /tmp/reconcile-12e06.py
+            git add -- "$chapter" "$audit" index.html sitemap.xml curriculum/academy-progress.json curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md curriculum/subunit-12e-enzymes-microbial-technology-node-map.md
+            test "$(git rev-parse ":$chapter")" = 3d3420174ccb072dba71cc28c27ed9de3bc0efe2
+            git diff --cached --check -- index.html sitemap.xml curriculum/academy-progress.json curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md curriculum/subunit-12e-enzymes-microbial-technology-node-map.md "$audit"
+            git commit -m 'Publish audited 12.E.06 diffusional resistance and effectiveness factor atomically'
+            candidate=$(git rev-parse HEAD)
+            git fetch origin main
+            if [ "$(git rev-parse origin/main)" = "$base" ] && git push origin HEAD:refs/heads/main; then
+              git fetch origin main
+              git merge-base --is-ancestor "$candidate" origin/main
+              test "$(git rev-parse "origin/main:$chapter")" = 3d3420174ccb072dba71cc28c27ed9de3bc0efe2
+              echo "PRODUCTION_COMMIT=$candidate"
+              echo "VERIFIED_MAIN=$(git rev-parse origin/main)"
+              exit 0
+            fi
+            echo 'Concurrent update; reconcile from newest main.'
+          done
+          exit 1
+          

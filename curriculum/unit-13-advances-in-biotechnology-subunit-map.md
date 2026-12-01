@@ -86,7 +86,7 @@ Connect oceanographic conditions and marine biological diversity with resource a
 
 Apply biological principles to wastewater, pollution control, resource recovery, environmentally friendly products and remediation while evaluating ecological outcomes.
 
-- 13.F.01 — **Wastewater Treatment and Biological Pollution Control:** Wastewater characteristics, BOD/COD, primary, secondary and tertiary treatment, activated sludge, trickling filters, anaerobic treatment concepts, nutrient removal and effluent assessment.
+- 13.F.01 — **[Wastewater Treatment and Biological Pollution Control](../wastewater-treatment-and-biological-pollution-control.html):** Wastewater characteristics, BOD/COD, primary, secondary and tertiary treatment, activated sludge, trickling filters, anaerobic treatment concepts, nutrient removal and effluent assessment.
 - 13.F.02 — **[Bioremediation and Microbial Pollution Transformation](../bioremediation-and-microbial-pollution-transformation.html):** Biodegradation, bioaugmentation and biostimulation concepts, in-situ/ex-situ remediation, organic contaminants, metals, biosorption, bioavailability, monitoring and limitations.
 - 13.F.03 — **[Phytoremediation and Plant-Based Environmental Recovery](../phytoremediation-and-plant-based-environmental-recovery.html):** Phytoextraction, phytostabilisation, rhizofiltration, phytodegradation, rhizosphere interactions, contaminant fate and plant-based restoration limitations.
 - 13.F.04 — **[Biosurfactants, Biofertilisers and Biopesticides](../biosurfactants-biofertilisers-and-biopesticides.html):** Biological surfactants, nutrient-mobilising biofertilisers, nitrogen-fixing associations, biological pest control concepts, ecological benefits, specificity and safety evaluation.
@@ -321,3 +321,8 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 
 - [Germplasm Analysis and Marker-Assisted Breeding](../germplasm-analysis-and-marker-assisted-breeding.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/13.D.05-publication-audit.md): exact reviewed source 8940e68110cc27c483547db71241890ca346c617; production blob 8940e68110cc27c483547db71241890ca346c617.
+
+## Recovery publication — 2026-12-01 — 13.F.01
+
+- [Wastewater Treatment and Biological Pollution Control](../wastewater-treatment-and-biological-pollution-control.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.F.01-publication-audit.md): exact reviewed source 7384b233441b76ff3d93b04688736f7f521f9708; production blob 7384b233441b76ff3d93b04688736f7f521f9708.

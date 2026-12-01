@@ -17,7 +17,7 @@ Apply biological principles to wastewater, pollution control, resource recovery,
 
 ## Node contracts
 
-### 13.F.01 — Wastewater Treatment and Biological Pollution Control
+### 13.F.01 — [Wastewater Treatment and Biological Pollution Control](../wastewater-treatment-and-biological-pollution-control.html)
 
 **Student-facing description:** Wastewater characteristics, BOD/COD, primary, secondary and tertiary treatment, activated sludge, trickling filters, anaerobic treatment concepts, nutrient removal and effluent assessment.
 
@@ -116,3 +116,8 @@ Apply biological principles to wastewater, pollution control, resource recovery,
 
 - [Microbially Enhanced Oil Recovery and Sustainable Technology Assessment](../microbially-enhanced-oil-recovery-and-sustainable-technology-assessment.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/13.F.06-publication-audit.md): exact reviewed source d87ded0a51da74a7d3685696b79ff21c59d74b5b; production blob d87ded0a51da74a7d3685696b79ff21c59d74b5b.
+
+## Recovery publication — 2026-12-01 — 13.F.01
+
+- [Wastewater Treatment and Biological Pollution Control](../wastewater-treatment-and-biological-pollution-control.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.F.01-publication-audit.md): exact reviewed source 7384b233441b76ff3d93b04688736f7f521f9708; production blob 7384b233441b76ff3d93b04688736f7f521f9708.

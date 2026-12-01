@@ -24,9 +24,9 @@ jobs:
           helper=curriculum/drafts/12.F.01-atomic-integration.py
           git fetch --no-tags --depth=1 origin "$source_commit"
           git show "$source_commit:$candidate" > "$RUNNER_TEMP/chapter.html"
-          git show "$source_commit:$audit" > "$RUNNER_TEMP/audit.md"
           # Helper is on the later preserved recovery checkpoint, not necessarily on the chapter commit.
           git fetch --no-tags --depth=1 origin 019a52803d81df14559b33d4b9cc32d8667acbf6
+          git show "019a52803d81df14559b33d4b9cc32d8667acbf6:$audit" > "$RUNNER_TEMP/audit.md"
           git show "019a52803d81df14559b33d4b9cc32d8667acbf6:$helper" > "$RUNNER_TEMP/integrate.py"
           test "$(git hash-object "$RUNNER_TEMP/chapter.html")" = 5cd8fca0412dfdc342f0a9504e5b5c2b2d941b48
           test "$(git hash-object "$RUNNER_TEMP/audit.md")" = 51aa0f19fbc8d6924cd27c0f9c89ebe7e40bad61

@@ -1,0 +1,60 @@
+name: Verify public 12.E.01 deployment
+on:
+  push:
+    branches: [recovery/12e01-atomic-runner-20261201]
+    paths: ['.github/workflows/verify-12-e-01.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact public chapter, menu, sitemap and navigation
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, hashlib, time, re, xml.etree.ElementTree as ET
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          path='industrial-enzymes-and-fundamentals-of-biocatalysis.html'
+          expected='f794b320a31860f636c0da611197bea80269aac8'
+          def fetch(p):
+              req=urllib.request.Request(base+p+'?verify=12e01-4a03f48b',headers={'Cache-Control':'no-cache','User-Agent':'LifeScienceAcademy-PublicationQA'})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  assert r.status==200
+                  raw=r.read()
+                  print('HTTP',r.status,p,len(raw),'bytes',flush=True)
+                  return raw
+          for attempt in range(12):
+              try:
+                  raw=fetch(path)
+                  sha=hashlib.sha1(('blob '+str(len(raw))+'\0').encode()+raw).hexdigest()
+                  assert sha==expected,sha
+                  page=raw.decode('utf-8')
+                  assert '12.E.01' in page and 'Industrial Enzymes and Fundamentals of Biocatalysis' in page
+                  assert len(re.findall(r'<p class="teaching-prose">',page))==112
+                  assert len(re.findall(r'<svg\b',page))==11
+                  assert len(re.findall(r'class="question" data-part=',page))==54
+                  assert '<style>' in page and '<script>' in page
+                  assert '12.D.08' in page and '12.E.02' in page and 'previous-node' in page and 'next-node' in page
+                  menu=fetch('index.html').decode('utf-8')
+                  sitemap=fetch('sitemap.xml').decode('utf-8')
+                  ET.fromstring(sitemap)
+                  assert menu.count('href="'+path+'"')==1 and sitemap.count(base+path)==1
+                  assert re.search(r'topic-code">12\.E\.01</span><span><strong><a href="'+re.escape(path)+'"',menu)
+                  for code in ['12.D.08','12.E.02']:
+                      m=re.search(r'topic-code">'+re.escape(code)+r'</span><span><strong><a href="([^"]+)"',menu)
+                      if m:
+                          neighbor=fetch(m.group(1)).decode('utf-8')
+                          assert code in neighbor
+                          print('Published neighbor verified',code,flush=True)
+                      else:
+                          assert re.search(r'topic-code">'+re.escape(code)+r'</span><span><strong>[^<]+</strong>',menu)
+                          print('Immediate neighbor planned; disabled navigation expected:',code,flush=True)
+                  print('PASS: exact public audited blob',sha,'; HTTP 200 chapter, menu and sitemap; 112 paragraphs, 11 SVGs, 54 questions, inline reader CSS/JS and menu-resolved neighbor status.',flush=True)
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,str(e),flush=True)
+                  if attempt==11: raise
+                  time.sleep(8)
+          PY

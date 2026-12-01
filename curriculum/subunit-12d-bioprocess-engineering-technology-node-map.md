@@ -45,7 +45,7 @@ Explain upstream bioprocess fundamentals through microbial growth, substrate use
 
 **Progression:** Build on 12.D.02. Prepare 12.D.04.
 
-### 12.D.04 — Sterilisation and Aseptic Bioprocess Technology
+### 12.D.04 — [Sterilisation and Aseptic Bioprocess Technology](../sterilisation-and-aseptic-bioprocess-technology.html)
 
 **Student-facing description:** Thermal inactivation concepts, D-, Z- and F-values, batch and continuous sterilisation principles, media and air filtration, contamination control, aseptic design and CIP/SIP.
 

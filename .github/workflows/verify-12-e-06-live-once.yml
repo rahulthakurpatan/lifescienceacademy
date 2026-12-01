@@ -1,0 +1,68 @@
+name: 12.E.06 live content verification
+on:
+  push:
+    branches:
+      - publish/12-e-06-checkpoint-recovery
+    paths:
+      - .github/workflows/verify-12-e-06-live-once.yml
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify actual public HTTP responses and record result
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/verify-12e06.py <<'PY'
+          import urllib.request, hashlib, json, re, time, pathlib
+          from xml.etree import ElementTree as ET
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          chapter='diffusional-resistance-thiele-modulus-and-effectiveness-factor.html'
+          expected='3d3420174ccb072dba71cc28c27ed9de3bc0efe2'
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'Life Science Academy deployment verification','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  assert r.status==200,(url,r.status)
+                  return r.read()
+          def verify():
+              b=get(base+chapter)
+              actual=hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest()
+              assert actual==expected,('live blob mismatch',actual,expected)
+              c=b.decode()
+              assert '<h1>Diffusional Resistance, Thiele Modulus and Effectiveness Factor</h1>' in c
+              assert '12.E.06' in c
+              assert c.count('class="teaching-prose"')==119
+              assert len(re.findall(r'<svg\b',c))==10
+              assert 'rel="canonical" href="'+base+chapter+'"' in c
+              i=get(base).decode()
+              assert '<span class="topic-code">12.E.06</span><span><strong><a href="'+chapter+'">' in i
+              root=ET.fromstring(get(base+'sitemap.xml'))
+              assert [e.text for e in root.iter() if e.tag.endswith('}loc')].count(base+chapter)==1
+              assert 'id="reader-tools"' in c
+              return {'status':'LIVE_CONTENT_VERIFIED','chapter_http':200,'menu_http':200,'sitemap_http':200,'live_blob_sha':actual,'chapter_url':base+chapter,'chapter_bytes':len(b),'teaching_paragraphs':119,'svg_count':10,'menu_link':True,'sitemap_entry':True,'reader_controls_markup':True,'browser_interaction_test':'not performed','production_commit':'f751006c993d1f256919b718b3a2bcaad8cde2a6'}
+          result={}
+          for attempt in range(4):
+              try:
+                  result=verify()
+                  break
+              except Exception as e:
+                  result={'status':'LIVE_VERIFICATION_PENDING_OR_FAILED','error':repr(e),'attempt':attempt+1,'chapter_url':base+chapter}
+                  print(result,flush=True)
+                  if attempt<3: time.sleep(5)
+          p=pathlib.Path('curriculum/qa/12.E.06-live-verification.json')
+          p.parent.mkdir(parents=True,exist_ok=True)
+          p.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps(result),flush=True)
+          PY
+          python /tmp/verify-12e06.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- curriculum/qa/12.E.06-live-verification.json
+          git commit -m 'Record independent 12.E.06 live HTTP and content verification'
+          git push origin HEAD:refs/heads/publish/12-e-06-checkpoint-recovery
+          python -c "import json; assert json.load(open('curriculum/qa/12.E.06-live-verification.json'))['status']=='LIVE_CONTENT_VERIFIED'"
+          

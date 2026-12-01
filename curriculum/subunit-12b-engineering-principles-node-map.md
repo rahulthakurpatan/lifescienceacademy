@@ -65,7 +65,7 @@ Establish physical and engineering principles for biological production through 
 
 **Progression:** Build on 12.B.04. Prepare 12.B.06.
 
-### 12.B.06 — Mass Transfer and Separation Equipment
+### 12.B.06 — [Mass Transfer and Separation Equipment](../mass-transfer-and-separation-equipment.html)
 
 **Student-facing description:** Molecular diffusion, Fick's laws, convective and interphase mass transfer, coefficients, Sherwood and Schmidt numbers, packed towers, plate columns and gas–liquid contactors.
 
@@ -120,3 +120,10 @@ Establish physical and engineering principles for biological production through 
 - 13924 teaching words, 12 SVGs, 55 explained questions; existing exact-blob QA 95/100.
 - Reconciled source progress: Academy 646/723; Unit 12 12/48; Subunit 12.B 5/6.
 - Audit: `curriculum/qa/12.B.05-publication-audit.md`.
+
+## Publication checkpoint — 2026-12-01 — 12.B.06
+
+- [Mass Transfer and Separation Equipment](https://rahulthakurpatan.github.io/lifescienceacademy/mass-transfer-and-separation-equipment.html) — source publication candidate; Pages verification pending.
+- 14124 teaching words; 11 SVGs; 58 explained questions (25 B, 33 C); 16 misconceptions; 12 recall prompts; prior exact-blob internal QA 95/100.
+- Reconciled source progress: Academy 656/723; Unit 12 14/48; Subunit 12.B 6/6. Next global pending: 11.F.05 — Pharmacophore Modelling and Computational Lead Optimisation.
+- Audit: curriculum/qa/12.B.06-publication-audit.md.

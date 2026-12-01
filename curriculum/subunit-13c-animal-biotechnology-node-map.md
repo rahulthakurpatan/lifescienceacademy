@@ -57,7 +57,7 @@ Connect animal cell systems and genetic technologies with breeding, germplasm pr
 
 **Progression:** Build on 13.C.03. Prepare 13.C.05.
 
-### 13.C.05 — Animal Germplasm Conservation and Genetic Health Monitoring
+### 13.C.05 — [Animal Germplasm Conservation and Genetic Health Monitoring](../animal-germplasm-conservation-and-genetic-health-monitoring.html)
 
 **Student-facing description:** Germplasm banks, semen, oocytes and embryos, cryopreservation concepts, pedigree and genomic diversity, inherited disorders, genetic erosion and conservation breeding.
 
@@ -95,3 +95,9 @@ Connect animal cell systems and genetic technologies with breeding, germplasm pr
 - Unit 13 owns biotechnology application and conceptual comparison; Unit 14 owns measurement principles, experimental evidence, instrumentation, statistical interpretation and ethical governance. Unit 3 owns molecular mechanisms, Unit 4 immunology, Unit 5 development, Unit 8 inheritance, Unit 10 ecology, Unit 11 algorithms and Unit 12 industrial engineering. Preview later methods when needed without duplicating full chapters.
 - Use benign educational examples, abstract models and published high-level evidence. No actionable pathogen culture or engineering, harmful genetic modification, production recipes, invasive experimentation, radioisotope handling or medical treatment instructions. Research involving biological hazards, animals, humans or radiation requires trained personnel and authorised oversight.
 - Verify current laws, biosafety rules, regulatory bodies and journal AI policies at actual publication; distinguish prediction from experimental or clinical validation. Maintain provenance and research integrity.
+
+## Publication checkpoint — 2026-12-01 — 13.C.05
+
+- [Animal Germplasm Conservation and Genetic Health Monitoring](../animal-germplasm-conservation-and-genetic-health-monitoring.html) — source publication; Pages verification pending.
+- 14,150 teaching words; 10 SVGs; 52 explained questions (26 B, 26 C); recovered internal static QA 95/100.
+- Reconciled Academy 670/723; Unit 13 12/40; Subunit 13.C 4/6.

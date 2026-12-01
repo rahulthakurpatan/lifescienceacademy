@@ -56,7 +56,7 @@ Connect animal cell systems and genetic technologies with breeding, germplasm pr
 - 13.C.02 — **Cell Cloning, Selection and Animal Reproductive Biotechnology:** Clonal populations, cell selection concepts, somatic cell nuclear transfer, embryo transfer, IVF concepts, cloning versus transgenesis, developmental limitations and animal welfare.
 - 13.C.03 — **Transgenic and Genome-Modified Animals:** Transgenic, knockout, knock-in and conditional model concepts, animal models, recombinant product applications, phenotype validation and welfare and containment considerations.
 - 13.C.04 — **Animal Breeding and Marker-Assisted Selection:** Selection, mating systems, crossbreeding, estimated breeding values, heritability, genomic selection, marker-assisted breeding and livestock trait trade-offs.
-- 13.C.05 — **Animal Germplasm Conservation and Genetic Health Monitoring:** Germplasm banks, semen, oocytes and embryos, cryopreservation concepts, pedigree and genomic diversity, inherited disorders, genetic erosion and conservation breeding.
+- 13.C.05 — **[Animal Germplasm Conservation and Genetic Health Monitoring](../animal-germplasm-conservation-and-genetic-health-monitoring.html):** Germplasm banks, semen, oocytes and embryos, cryopreservation concepts, pedigree and genomic diversity, inherited disorders, genetic erosion and conservation breeding.
 - 13.C.06 — **Veterinary Molecular Diagnosis, Medicine and Surgery:** Molecular diagnosis of animal pathogens, strain identification, genetic health screening, molecular medicine, biomaterials and molecularly informed surgery concepts, test accuracy and welfare.
 
 ### 13.D — Agriculture Biotechnology
@@ -211,3 +211,9 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 - [13.D.01 — Plant Tissue and Cell Culture Biotechnology](../plant-tissue-and-cell-culture-biotechnology.html) — production publication, deployment verification pending.
 - [QA audit](qa/13.D.01-publication-audit.md): 14,491 prose words, 12 SVGs (2 graphs), 4 tables, 52 explained questions (26 B/26 C), 18 misconceptions, 14 recalls, 17 references, 47 numerical checks; internal QA 95/100.
 - Academy 607/723; Unit 13 9/40; Subunit 13.D 1/7. Next subunit: 13.D.02. Global next unchanged: 9.F.04. Concurrent entries preserved.
+
+## Publication checkpoint — 2026-12-01 — 13.C.05
+
+- [Animal Germplasm Conservation and Genetic Health Monitoring](../animal-germplasm-conservation-and-genetic-health-monitoring.html) — source publication; Pages verification pending.
+- 14,150 teaching words; 10 SVGs; 52 explained questions (26 B, 26 C); recovered internal static QA 95/100.
+- Reconciled Academy 670/723; Unit 13 12/40; Subunit 13.C 4/6.

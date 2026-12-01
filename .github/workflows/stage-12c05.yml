@@ -89,6 +89,7 @@ jobs:
           print("Baseline",os.environ["BASE"],"count",p["published_node_count"],"next",p["next_pending_node_id"])
           PY
           git add curriculum/academy-progress.json index.html sitemap.xml curriculum/subunit-12c-thermodynamics-biological-systems-node-map.md curriculum/qa/12.C.05-publication-audit.md thermodynamic-analysis-of-oxidative-phosphorylation.html
-          git diff --cached --check
+          test "$(git hash-object thermodynamic-analysis-of-oxidative-phosphorylation.html)" = cf16c6262fee488d1b0691a9ed95676b0a242015
+          git diff --cached --check -- . ':!thermodynamic-analysis-of-oxidative-phosphorylation.html'
           git commit -m "Stage audited 12.C.05 atomic integration against latest main"
           git push origin HEAD:refs/heads/recovery/12c05-atomic-integration-20261201

@@ -15,7 +15,7 @@ Investigate computational drug discovery through chemical information resources,
 
 ## Node contracts
 
-### 11.F.01 — Foundations of Computational Drug Discovery and Chemical Databases
+### 11.F.01 — [Foundations of Computational Drug Discovery and Chemical Databases](../foundations-of-computational-drug-discovery-and-chemical-databases.html)
 
 **Student-facing description:** Explore target identification, hits, leads and optimisation, using NCI resources, PubChem, ChEMBL, DrugBank, ZINC, SMILES, InChI and fingerprints.
 

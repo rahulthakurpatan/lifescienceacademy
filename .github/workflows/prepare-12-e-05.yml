@@ -36,7 +36,9 @@ jobs:
           python "$script"
           rm "$script"
           git add -- "$chapter" "$audit" index.html sitemap.xml curriculum/academy-progress.json
-          git diff --cached --check
+          git diff --cached --check -- index.html sitemap.xml curriculum/academy-progress.json "$audit"
+          git -c core.whitespace=-blank-at-eol diff --cached --check -- "$chapter"
+          test "$(git hash-object "$chapter")" = 44e679b17d4b7bd6f131afdbebcced19da5ddf2d
           git diff --cached --stat
           test "$(git diff --cached --name-only | wc -l)" -eq 5
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish audited 12.E.05 immobilised enzyme kinetics and reactor engineering'

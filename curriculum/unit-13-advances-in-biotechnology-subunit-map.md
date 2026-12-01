@@ -90,7 +90,7 @@ Apply biological principles to wastewater, pollution control, resource recovery,
 - 13.F.02 — **[Bioremediation and Microbial Pollution Transformation](../bioremediation-and-microbial-pollution-transformation.html):** Biodegradation, bioaugmentation and biostimulation concepts, in-situ/ex-situ remediation, organic contaminants, metals, biosorption, bioavailability, monitoring and limitations.
 - 13.F.03 — **[Phytoremediation and Plant-Based Environmental Recovery](../phytoremediation-and-plant-based-environmental-recovery.html):** Phytoextraction, phytostabilisation, rhizofiltration, phytodegradation, rhizosphere interactions, contaminant fate and plant-based restoration limitations.
 - 13.F.04 — **[Biosurfactants, Biofertilisers and Biopesticides](../biosurfactants-biofertilisers-and-biopesticides.html):** Biological surfactants, nutrient-mobilising biofertilisers, nitrogen-fixing associations, biological pest control concepts, ecological benefits, specificity and safety evaluation.
-- 13.F.05 — **Integrated Waste Management, Biogas and Biofuels:** Waste hierarchy, segregation, composting, anaerobic digestion, biogas, biofuel from waste, circular economy, energy recovery and life-cycle assessment boundaries.
+- 13.F.05 — **[Integrated Waste Management, Biogas and Biofuels](../integrated-waste-management-biogas-and-biofuels.html):** Waste hierarchy, segregation, composting, anaerobic digestion, biogas, biofuel from waste, circular economy, energy recovery and life-cycle assessment boundaries.
 - 13.F.06 — **[Microbially Enhanced Oil Recovery and Sustainable Technology Assessment](../microbially-enhanced-oil-recovery-and-sustainable-technology-assessment.html):** Concepts of microbial effects on oil displacement, biosurfactant roles, environmental constraints, integrated pollution control, resource recovery and sustainability assessment.
 
 ## Revised syllabus traceability
@@ -331,3 +331,8 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 
 - [In Vitro Mutagenesis, Deletion and Functional Gene Knockout](../in-vitro-mutagenesis-deletion-and-functional-gene-knockout.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/13.A.04-publication-audit.md): exact reviewed source 1998be829eba6f596748120f8c9878d1dc36c2b9; production blob acc5ce5b71f678a813797b2a76bf73e5b48ad65a.
+
+## Recovery publication — 2026-12-01 — 13.F.05
+
+- [Integrated Waste Management, Biogas and Biofuels](../integrated-waste-management-biogas-and-biofuels.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.F.05-publication-audit.md): exact reviewed source 88d26a82691b987698ce776d0f1ac6872b4d06b9; production blob f10c517e6cad91d997d6f07ee73d3ef8f19e19ea.

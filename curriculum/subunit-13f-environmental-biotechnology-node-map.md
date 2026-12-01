@@ -57,7 +57,7 @@ Apply biological principles to wastewater, pollution control, resource recovery,
 
 **Progression:** Build on 13.F.03. Prepare 13.F.05.
 
-### 13.F.05 — Integrated Waste Management, Biogas and Biofuels
+### 13.F.05 — [Integrated Waste Management, Biogas and Biofuels](../integrated-waste-management-biogas-and-biofuels.html)
 
 **Student-facing description:** Waste hierarchy, segregation, composting, anaerobic digestion, biogas, biofuel from waste, circular economy, energy recovery and life-cycle assessment boundaries.
 
@@ -121,3 +121,8 @@ Apply biological principles to wastewater, pollution control, resource recovery,
 
 - [Wastewater Treatment and Biological Pollution Control](../wastewater-treatment-and-biological-pollution-control.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/13.F.01-publication-audit.md): exact reviewed source 7384b233441b76ff3d93b04688736f7f521f9708; production blob 7384b233441b76ff3d93b04688736f7f521f9708.
+
+## Recovery publication — 2026-12-01 — 13.F.05
+
+- [Integrated Waste Management, Biogas and Biofuels](../integrated-waste-management-biogas-and-biofuels.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.F.05-publication-audit.md): exact reviewed source 88d26a82691b987698ce776d0f1ac6872b4d06b9; production blob f10c517e6cad91d997d6f07ee73d3ef8f19e19ea.

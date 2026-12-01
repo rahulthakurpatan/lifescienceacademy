@@ -45,7 +45,7 @@ Extend classical thermodynamics to living open systems through irreversibility, 
 
 **Progression:** Build on 12.C.02. Prepare 12.C.04.
 
-### 12.C.04 — Thermodynamics of Coupled Biochemical Reactions
+### 12.C.04 — [Thermodynamics of Coupled Biochemical Reactions](../thermodynamics-of-coupled-biochemical-reactions.html)
 
 **Student-facing description:** Exergonic and endergonic reactions, reaction affinity, ATP coupling, phosphorylation potential, chemical and transport coupling, coupling coefficients and efficiency.
 

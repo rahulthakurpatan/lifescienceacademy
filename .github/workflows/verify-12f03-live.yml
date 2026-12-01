@@ -1,0 +1,47 @@
+name: Verify public 12.F.03 deployment
+on:
+  push:
+    branches: [work/12f03-v11-recovery-20261201]
+    paths: ['.github/workflows/verify-12f03-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify deployed chapter bytes and navigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://rahulthakurpatan.github.io/lifescienceacademy
+          name=membrane-based-separation-and-purification.html
+          expected=da10620dc65ac56984fd2b4301044830ed0f7251
+          for attempt in $(seq 1 15); do
+            code=$(curl --location --silent --show-error --max-time 15 -H 'Cache-Control: no-cache' -o chapter.html -w '%{http_code}' "$base/$name?verify=77e5f5349045599b6fa067dc0caaab18d72a450c" || true)
+            if [ "$code" = 200 ] && [ "$(git hash-object chapter.html)" = "$expected" ]; then
+              echo "PUBLIC chapter HTTP $code, exact Git blob $expected"
+              break
+            fi
+            echo "Attempt $attempt: HTTP $code; exact content not yet verified"
+            if [ "$attempt" = 15 ]; then exit 1; fi
+            sleep 5
+          done
+          curl --fail --silent --show-error --location --max-time 20 -o menu.html "$base/?verify=77e5f5349045599b6fa067dc0caaab18d72a450c"
+          curl --fail --silent --show-error --location --max-time 20 -o sitemap.xml "$base/sitemap.xml?verify=77e5f5349045599b6fa067dc0caaab18d72a450c"
+          curl --fail --silent --show-error --location --max-time 20 -o neighbor.html "$base/product-isolation-by-precipitation-and-extraction.html"
+          python - <<'PY'
+          from pathlib import Path
+          import re,xml.etree.ElementTree as ET
+          c=Path("chapter.html").read_text()
+          m=Path("menu.html").read_text()
+          n=Path("neighbor.html").read_text()
+          assert "Membrane-Based Separation and Purification" in c and "12.F.03" in c
+          assert len(re.findall(r'data-question="[BC]"',c))==50
+          assert len(re.findall(r'<svg\b',c))==10
+          assert re.search(r'<span class="topic-code">12\.F\.03</span>\s*<span><strong><a href="membrane-based-separation-and-purification.html"',m)
+          urls=[x.text for x in ET.parse("sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+          assert urls.count("https://rahulthakurpatan.github.io/lifescienceacademy/membrane-based-separation-and-purification.html")==1
+          assert 'product-isolation-by-precipitation-and-extraction.html' in c and "12.F.02" in n
+          print("PUBLIC verified: exact chapter bytes, node/title, 50 questions, 10 SVGs, menu link, sitemap entry and previous chapter HTTP success.")
+          PY

@@ -1,0 +1,94 @@
+name: Stage 12.C.05 atomic integration
+on:
+  push:
+    branches:
+      - recovery/12c05-atomic-integration-20261201
+    paths:
+      - .github/workflows/stage-12c05.yml
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Reconcile exact audited chapter on isolated branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = recovery/12c05-atomic-integration-20261201
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main recovery/12c05-thermodynamic-analysis-20261130
+          git merge --no-edit origin/main
+          export BASE="$(git rev-parse origin/main)"
+          test ! -e thermodynamic-analysis-of-oxidative-phosphorylation.html
+          git cat-file blob cf16c6262fee488d1b0691a9ed95676b0a242015 > thermodynamic-analysis-of-oxidative-phosphorylation.html
+          git cat-file blob e5aa20ca2fc644af2f9ef0a7d9dcde18adee6684 > curriculum/qa/12.C.05-publication-audit.md
+          python3 - <<'PY'
+          import json, re, os, pathlib
+          P=pathlib.Path
+          cp=P("curriculum/academy-progress.json")
+          p=json.loads(cp.read_text())
+          assert not p["quality_hold"]
+          index=P("index.html")
+          idx=index.read_text()
+          sitemap=P("sitemap.xml")
+          sm=sitemap.read_text()
+          road=P("curriculum/subunit-12c-thermodynamics-biological-systems-node-map.md")
+          rm=road.read_text()
+          node="12.C.05"
+          title="Thermodynamic Analysis of Oxidative Phosphorylation"
+          path="thermodynamic-analysis-of-oxidative-phosphorylation.html"
+          url="https://rahulthakurpatan.github.io/lifescienceacademy/"+path
+          date="2026-12-01"
+          status="published_deployment_verification_pending"
+          menu=re.findall(r'<li><span class="topic-code">([^<]+)</span><span><strong>(?:<a href="([^"]+)">)?([^<]+)',idx)
+          linked={n: f for n,f,t in menu if f}
+          assert len(menu)==723 and len(linked)==len(p["published_node_ids"]) and set(linked)==set(p["published_node_ids"])
+          assert all(P(f).is_file() for f in linked.values())
+          assert node not in linked and url not in sm
+          def add(ids):
+              return sorted(set(ids+[node]),key=lambda n:(int(n.split(".")[0]),n.split(".")[1],int(n.split(".")[2])))
+          def nxt(prefix=""):
+              return next(((n,t) for n,f,t in menu if not f and n!=node and n.startswith(prefix)),(None,None))
+          def setnext(obj,prefix=""):
+              obj["next_pending_node_id"],obj["next_pending_node_title"]=nxt(prefix)
+          qa=dict(node_id=node,title=title,chapter_path=path,chapter_blob_sha="cf16c6262fee488d1b0691a9ed95676b0a242015",working_branch="recovery/12c05-thermodynamic-analysis-20261130",working_commit_sha="5fa046f52512524958ef405ddffb63e33de4c75e",audit_path="curriculum/qa/12.C.05-publication-audit.md",publication_base_sha=os.environ["BASE"],review_date="2026-11-30",quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=13799,teaching_paragraphs=120,microtopics_covered=8,svg_count=10,graph_count=5,table_count=3,worked_numerical_examples_minimum=7,numerical_assertions_passed=63,questions_total=54,part_b_questions=24,part_c_questions=27,other_questions=3,answer_explanations=54,misconceptions=17,active_recall=12,reference_entries=8,status=status,review_provenance="Existing exact-blob two-pass audit; counts independently rechecked 2026-12-01.")
+          p["published_node_ids"]=add(p["published_node_ids"])
+          p["published_node_count"]=len(p["published_node_ids"])
+          p["unit12c_published_node_ids"]=add(p["unit12c_published_node_ids"])
+          u=p["unit_12"]
+          sub=u["subunit_12c"]
+          for obj,prefix in [(u,"12."),(sub,"12.C.")]:
+              obj["published_node_ids"]=add(obj["published_node_ids"])
+              obj["published_node_count"]=len(obj["published_node_ids"])
+              obj["complete"]=obj["published_node_count"]==obj["planned_node_count"]
+              obj.update(last_published_node_id=node,previous_last_qa=obj["last_qa"],last_qa=qa,updated_at=date,status=status)
+              setnext(obj,prefix)
+          u["qa_by_node"][node]=qa
+          p["qa_history_by_node"][node]=qa
+          p.update(updated_at=date,unit="12",status=status,published=True,node_id=node,title=title,subunit="12.C",topic="Thermodynamics in Biological Systems",slug=path[:-5],url=url,publication_allowed=True,main_baseline_sha=os.environ["BASE"],next_required_action="Verify GitHub Pages deployment and live chapter",planned_node_count=48,planned_subunit_count=8,architecture_version="unit-12-biochemical-engineering-industrial-biotechnology-subunit-map",curriculum_roadmap="curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md",last_node_roadmap=str(road),previous_last_qa=p["last_qa"],last_qa=qa)
+          setnext(p)
+          maps={"11.F":"curriculum/subunit-11f-drug-design-node-map.md","11.G":"curriculum/subunit-11g-systems-biology-node-map.md","12.C":str(road)}
+          p["next_topic_roadmap"]=maps[p["next_pending_node_id"].rsplit(".",1)[0]]
+          old=f'<li><span class="topic-code">{node}</span><span><strong>{title}</strong>'
+          new=f'<li><span class="topic-code">{node}</span><span><strong><a href="{path}">{title}</a></strong>'
+          assert idx.count(old)==1 and sm.count("</urlset>")==1 and rm.count(f"### {node} — {title}")==1
+          idx=idx.replace(old,new)
+          sm=sm.replace("</urlset>",f"  <url><loc>{url}</loc><lastmod>{date}</lastmod></url>\n</urlset>")
+          rm=rm.replace(f"### {node} — {title}",f"### {node} — [{title}](../{path})")
+          assert p["published_node_count"]==len(linked)+1
+          assert set(p["published_node_ids"])==set(linked)|{node}
+          cp.write_text(json.dumps(p,ensure_ascii=False,separators=(",",":")))
+          index.write_text(idx)
+          sitemap.write_text(sm)
+          road.write_text(rm)
+          print("Baseline",os.environ["BASE"],"count",p["published_node_count"],"next",p["next_pending_node_id"])
+          PY
+          git add curriculum/academy-progress.json index.html sitemap.xml curriculum/subunit-12c-thermodynamics-biological-systems-node-map.md curriculum/qa/12.C.05-publication-audit.md thermodynamic-analysis-of-oxidative-phosphorylation.html
+          git diff --cached --check
+          git commit -m "Stage audited 12.C.05 atomic integration against latest main"
+          git push origin HEAD:refs/heads/recovery/12c05-atomic-integration-20261201

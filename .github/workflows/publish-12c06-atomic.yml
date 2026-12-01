@@ -1,0 +1,123 @@
+name: Atomic 12.C.06 publication recovery
+on:
+  push:
+    branches:
+      - recovery/12-c-06-atomic-20261201
+    paths:
+      - .github/workflows/publish-12c06-atomic.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile and publish only the verified 12.C.06 files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/recovery/12-c-06-atomic-20261201"
+          export CHAPTER="glycolytic-oscillations-and-biological-clocks.html"
+          export AUDIT="curriculum/qa/12.C.06-publication-audit.md"
+          git fetch --no-tags origin development/12.C.06-glycolytic-clocks-20261130
+          src=$(git rev-parse FETCH_HEAD)
+          git show "$src:$CHAPTER" > "$RUNNER_TEMP/12c06.html"
+          test "$(git hash-object "$RUNNER_TEMP/12c06.html")" = "a5837c39126bb62895f89edc3bd3384b144c6204"
+          git show "$src:$AUDIT" > "$RUNNER_TEMP/12c06-audit.md"
+          cat > "$RUNNER_TEMP/reconcile-12c06.py" <<'PY'
+          import json, os, re
+          from pathlib import Path
+          node="12.C.06"
+          title="Glycolytic Oscillations and Biological Clocks"
+          slug="glycolytic-oscillations-and-biological-clocks"
+          chapter=slug+".html"
+          audit="curriculum/qa/12.C.06-publication-audit.md"
+          base=os.environ["BASE"]
+          url="https://rahulthakurpatan.github.io/lifescienceacademy/"+chapter
+          roadmap="curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md"
+          submap="curriculum/subunit-12c-thermodynamics-biological-systems-node-map.md"
+          progress="curriculum/academy-progress.json"
+          def read(n): return Path(n).read_text(encoding="utf-8")
+          def write(n,s): Path(n).write_text(s,encoding="utf-8")
+          def one(s,a,b):
+              assert s.count(a)==1, a
+              return s.replace(a,b,1)
+          def records(s):
+              return re.findall(r'<span class="topic-code">([\d.A-Z]+)</span>\s*<span><strong>(?:<a href="([^"]+)">)?([^<]+)',s)
+          j=json.loads(read(progress))
+          ix=read("index.html")
+          before=records(ix)
+          assert len(before)==723 and len({x[0] for x in before})==723
+          prior=[x[0] for x in before if x[1]]
+          oldids=j["published_node_ids"]
+          assert not j["quality_hold"] and node not in oldids
+          assert len(prior)==len(oldids)==j["published_node_count"] and set(prior)==set(oldids)
+          assert sum(x[0]==node and not x[1] for x in before)==1
+          ix2=one(ix,f'<span class="topic-code">{node}</span><span><strong>{title}</strong>',f'<span class="topic-code">{node}</span><span><strong><a href="{chapter}">{title}</a></strong>')
+          after=records(ix2)
+          assert len(after)==723 and all(x==y for x,y in zip(before,after) if x[0]!=node)
+          ids=[x[0] for x in after if x[1]]
+          assert len(ids)==len(prior)+1 and set(ids)==set(prior)|{node}
+          uids=[x for x in ids if x.startswith("12.")]
+          sids=[x for x in ids if x.startswith("12.C.")]
+          assert len(sids)==6
+          assert set(j["unit_12"]["published_node_ids"])==set(x for x in prior if x.startswith("12."))
+          ng=next((x for x in after if not x[1]),None)
+          nu=next((x for x in after if x[0].startswith("12.") and not x[1]),None)
+          sm=read("sitemap.xml")
+          assert url not in sm
+          sm2=one(sm,"</urlset>",f'  <url><loc>{url}</loc><lastmod>2026-12-01</lastmod></url>\n</urlset>')
+          assert re.findall(r'<loc>(.*?)</loc>',sm2)[:-1]==re.findall(r'<loc>(.*?)</loc>',sm)
+          qa=dict(node_id=node,title=title,chapter_path=chapter,chapter_blob_sha="a5837c39126bb62895f89edc3bd3384b144c6204",working_branch="development/12.C.06-glycolytic-clocks-20261130",working_commit_sha="29d8e9f4688e4b200a578c171f10e544c674eb02",audit_path=audit,publication_base_sha=base,review_date="2026-12-01",quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=14428,teaching_words_lexical=14498,teaching_paragraphs=134,teaching_sections=17,microtopics_covered=8,svg_count=13,graph_count=7,table_count=4,numerical_assertions_passed=44,questions_total=55,part_b_questions=25,part_c_questions=25,other_questions=5,answer_explanations=55,misconceptions=16,active_recall=12,reference_entries=15,status="published_deployment_verification_pending",review_provenance="Two internal review passes and exact saved HTML static audit; browser/mobile/runtime tests unavailable.")
+          prevqa=j["last_qa"]
+          j.update(updated_at="2026-12-01",unit="12",status=qa["status"],published=True,node_id=node,title=title,subunit="12.C",topic="Thermodynamics in Biological Systems",slug=slug,url=url,next_pending_node_id=ng[0] if ng else None,next_pending_node_title=ng[2].strip() if ng else None,published_node_count=len(ids),published_node_ids=ids,publication_allowed=True,main_baseline_sha=base,quality_hold=False,next_required_action="Verify GitHub Pages deployment and live chapter; preserve existing curriculum sequence.",curriculum_roadmap=roadmap,last_node_roadmap=submap,previous_last_qa=prevqa,prior_publication_qa=prevqa,last_qa=qa,unit12c_published_node_ids=sids,unit12c_planned_node_count=6)
+          j["qa_history_by_node"][node]=qa
+          u=j["unit_12"]
+          u.update(published_node_ids=uids,published_node_count=len(uids),last_published_node_id=node,updated_at="2026-12-01",status=qa["status"],previous_last_qa=u["last_qa"],last_qa=qa,next_pending_node_id=nu[0] if nu else None,next_pending_node_title=nu[2].strip() if nu else None,complete=len(uids)==48)
+          u["qa_by_node"][node]=qa
+          s=u["subunit_12c"]
+          s.update(published_node_ids=sids,published_node_count=len(sids),planned_node_count=6,last_published_node_id=node,next_pending_node_id=None,next_pending_node_title=None,complete=True,previous_last_qa=s["last_qa"],last_qa=qa,updated_at="2026-12-01",status=qa["status"])
+          note=f"\n## Publication checkpoint — 2026-12-01 — {node}\n\n- [{title}](../{chapter}) — source publication; Pages verification pending.\n- 14,428 teaching words; 13 SVGs; 55 explained questions (25 B, 25 C, 5 other); internal static QA 95/100.\n- Reconciled Academy {len(ids)}/723; Unit 12 {len(uids)}/48; Subunit 12.C 6/6.\n"
+          write(roadmap,one(read(roadmap),f"- {node} — **{title}:**",f"- {node} — **[{title}](../{chapter}):**")+note)
+          write(submap,one(read(submap),f"### {node} — {title}",f"### {node} — [{title}](../{chapter})")+note)
+          write(audit,read(audit)+f"\n## Atomic recovery candidate\nCurrent main base {base}; {len(prior)} prior published nodes preserved, resulting {len(ids)}/723, Unit 12 {len(uids)}/48, 12.C 6/6. Seven files reconciled on current main with non-force Git publication. Actual deployment and live verification separate.\n")
+          write("index.html",ix2)
+          write("sitemap.xml",sm2)
+          write(progress,json.dumps(j,ensure_ascii=False,separators=(",",":"))+"\n")
+          chk=json.loads(read(progress))
+          assert chk["published_node_count"]==len(ids) and set(prior)<=set(chk["published_node_ids"])
+          assert chk["unit_12"]["subunit_12c"]["complete"]
+          print(f"Validated candidate: {len(ids)}/723, Unit 12 {len(uids)}/48, 12.C 6/6; base {base}")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin main
+            export BASE=$(git rev-parse FETCH_HEAD)
+            if git cat-file -e "$BASE:$CHAPTER" 2>/dev/null; then
+              echo "Target already present on main; stop without replacing it."
+              exit 0
+            fi
+            work=$(mktemp -d)
+            git worktree add --detach "$work" "$BASE"
+            (
+              cd "$work"
+              test ! -e "$CHAPTER" && test ! -e "$AUDIT"
+              cp "$RUNNER_TEMP/12c06.html" "$CHAPTER"
+              cp "$RUNNER_TEMP/12c06-audit.md" "$AUDIT"
+              python "$RUNNER_TEMP/reconcile-12c06.py"
+              git add -- "$CHAPTER" "$AUDIT" index.html sitemap.xml curriculum/academy-progress.json curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md curriculum/subunit-12c-thermodynamics-biological-systems-node-map.md
+              test "$(git diff --cached --name-only | wc -l)" -eq 7
+              git commit -m "Publish 12.C.06 Glycolytic Oscillations and Biological Clocks atomically"
+              git rev-parse HEAD > "$RUNNER_TEMP/12c06-candidate-sha"
+            )
+            candidate=$(cat "$RUNNER_TEMP/12c06-candidate-sha")
+            if git -C "$work" push origin HEAD:refs/heads/main; then
+              echo "Production commit $candidate"
+              git worktree remove "$work"
+              exit 0
+            fi
+            git worktree remove "$work"
+            echo "Non-force update rejected; refreshing latest main before retry."
+          done
+          exit 1

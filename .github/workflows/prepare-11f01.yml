@@ -1,0 +1,78 @@
+name: Prepare 11.F.01 atomic publication
+on:
+  push:
+    branches:
+      - recovery/11f01-atomic-20261201
+    paths:
+      - '.github/workflows/prepare-11f01.yml'
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile latest main and exact validated draft
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main develop/11-f-01-chemical-databases
+          export PUBLICATION_BASE="$(git rev-parse origin/main)"
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          base=os.environ["PUBLICATION_BASE"]
+          node="11.F.01"
+          title="Foundations of Computational Drug Discovery and Chemical Databases"
+          chapter="foundations-of-computational-drug-discovery-and-chemical-databases.html"
+          audit="curriculum/qa/11.F.01-publication-audit.md"
+          blob="4e151e1222240ba9d636bf2b2f7d276887f3faee"
+          draft="1a504d02cc5afa44b8878e4af512b41cf498e9c8"
+          paths=["curriculum/academy-progress.json","index.html","sitemap.xml","curriculum/subunit-11f-drug-design-node-map.md","curriculum/unit-11-bioinformatics-computational-biology-subunit-map.md"]
+          def git(*args): return subprocess.check_output(["git",*args])
+          for path in paths:
+              Path(path).write_bytes(git("show",base+":"+path))
+          assert git("rev-parse",draft+":"+chapter).decode().strip()==blob
+          assert subprocess.run(["git","cat-file","-e",base+":"+chapter],capture_output=True).returncode!=0
+          for path in (chapter,audit):
+              Path(path).write_bytes(git("show",draft+":"+path))
+          page=Path(chapter).read_text()
+          assert len(re.findall(r'<svg\b',page))==11
+          prose=re.findall(r'<p\b[^>]*class="teaching-prose"[^>]*>(.*?)</p>',page,re.S)
+          assert len(prose)==163 and len(set(prose))==163
+          pfile=Path(paths[0]); p=json.loads(pfile.read_text())
+          assert not p["quality_hold"] and node not in p["published_node_ids"] and node not in p["qa_history_by_node"]
+          prior=set(p["published_node_ids"]); priorqa=set(p["qa_history_by_node"])
+          q=dict(node_id=node,title=title,chapter_path=chapter,chapter_blob_sha=blob,working_branch="develop/11-f-01-chemical-databases",working_commit_sha=draft,audit_path=audit,publication_base_sha=base,review_date="2026-11-30",quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=14038,teaching_paragraphs=163,teaching_sections=11,microtopics_covered=10,svg_count=11,graph_count=3,table_count=6,worked_numerical_examples_minimum=8,numerical_assertions_passed=35,questions_total=52,part_b_questions=22,part_c_questions=25,other_questions=5,answer_explanations=52,misconceptions=19,active_recall=15,reference_entries=15,status="published_deployment_verification_pending",review_provenance="Exact previously reviewed chapter blob retained; current recovery recounted metrics and inspected scope. Runtime and current MP SET edition unverified.")
+          def add(ids): return sorted(set(ids+[node]))
+          p["published_node_ids"]=add(p["published_node_ids"]);p["published_node_count"]=len(p["published_node_ids"])
+          p["unit11f_published_node_ids"]=add(p.get("unit11f_published_node_ids",p["unit_11"]["subunit_11f"]["published_node_ids"]))
+          for obj in (p["unit_11"],p["unit_11"]["subunit_11f"]):
+              obj["published_node_ids"]=add(obj["published_node_ids"])
+              obj["published_node_count"]=len(obj["published_node_ids"])
+              obj["complete"]=obj["published_node_count"]==obj["planned_node_count"]
+              obj["last_published_node_id"]=node;obj["updated_at"]="2026-12-01";obj["status"]=q["status"]
+              if "last_qa" in obj: obj["previous_last_qa"]=obj["last_qa"]
+              obj["last_qa"]=q
+          p["previous_last_qa"]=p["last_qa"];p["prior_publication_qa"]=p["last_qa"]
+          p["qa_history_by_node"][node]=q;p["last_qa"]=q
+          p.update(updated_at="2026-12-01",unit="11",status=q["status"],published=True,node_id=node,title=title,subunit="11.F",topic="Drug Design",slug=chapter[:-5],url="https://rahulthakurpatan.github.io/lifescienceacademy/"+chapter,main_baseline_sha=base,last_node_roadmap=paths[3],curriculum_roadmap=paths[4],planned_node_count=42,planned_subunit_count=7,next_required_action="Verify GitHub Pages deployment and live chapter")
+          assert set(p["published_node_ids"])==prior|{node} and set(p["qa_history_by_node"])==priorqa|{node}
+          pfile.write_text(json.dumps(p,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+          menu=Path(paths[1]); s=menu.read_text(); old='topic-code">11.F.01</span><span><strong>'+title+'</strong>'; new='topic-code">11.F.01</span><span><strong><a href="'+chapter+'">'+title+'</a></strong>'
+          assert s.count(old)==1 and chapter not in s
+          s2=s.replace(old,new); assert s2.replace(new,old)==s;menu.write_text(s2)
+          sm=Path(paths[2]); s=sm.read_text();url=p["url"]; assert url not in s and s.count("</urlset>")==1
+          sm.write_text(s.replace("</urlset>",'  <url><loc>'+url+'</loc><lastmod>2026-12-01</lastmod></url>\n</urlset>'))
+          for path,old,new in [(paths[3],"### "+node+" — "+title,"### "+node+" — ["+title+"](../"+chapter+")"),(paths[4],"- "+node+" — **"+title+":**","- "+node+" — **["+title+"](../"+chapter+"):**")]:
+              f=Path(path);s=f.read_text();assert s.count(old)==1;f.write_text(s.replace(old,new))
+          a=Path(audit);a.write_text(a.read_text()+"\n## Recovery reconciliation (2026-12-01)\nExact previously audited chapter blob retained. Current static scan independently recounted 14,038 teaching words, 163 unique paragraphs, 11 SVGs and 52 question headings. Official revised syllabus page 12 rechecked. No new QA score assigned. Candidate prepared against "+base+"; all prior published IDs and QA keys retained. Academy "+str(p["published_node_count"])+"/723, Unit 11 "+str(p["unit_11"]["published_node_count"])+"/42, 11.F "+str(p["unit_11"]["subunit_11f"]["published_node_count"])+"/6. Production publication and public HTTP verification are separate.\n")
+          print("BASE",base,"COUNTS",p["published_node_count"],p["unit_11"]["published_node_count"],p["unit_11"]["subunit_11f"]["published_node_count"],"prior IDs",len(prior),"prior QA",len(priorqa))
+          print("PASS: exact audited chapter, narrow menu/sitemap/roadmap changes, checkpoint preservation")
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add curriculum index.html sitemap.xml foundations-of-computational-drug-discovery-and-chemical-databases.html
+          git commit -m "Prepare 11.F.01 against $PUBLICATION_BASE"
+          git push origin HEAD:refs/heads/recovery/11f01-atomic-20261201

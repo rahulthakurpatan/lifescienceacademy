@@ -65,7 +65,7 @@ Explain upstream bioprocess fundamentals through microbial growth, substrate use
 
 **Progression:** Build on 12.D.04. Prepare 12.D.06.
 
-### 12.D.06 — Oxygen Transfer, Aeration, Agitation and Fluid Rheology
+### 12.D.06 — [Oxygen Transfer, Aeration, Agitation and Fluid Rheology](../oxygen-transfer-aeration-agitation-and-fluid-rheology.html)
 
 **Student-facing description:** Dissolved oxygen, oxygen uptake and transfer, volumetric transfer coefficient, oxygen limitation, mixing, power and Newtonian/non-Newtonian broth rheology.
 

@@ -248,3 +248,11 @@ Mathematics → engineering properties, balances and transport → biological th
 - 14,428 teaching words; 13 SVGs; 55 questions (25 B, 25 C, 5 other); 16 misconceptions; 12 recall; internal static QA 95/100.
 - Reconciled candidate source progress: Academy 669/723; Unit 12 26/48; subunit 12.C 6/6.
 - Audit: `curriculum/qa/12.C.06-publication-audit.md`.
+
+
+## Publication checkpoint — 2026-12-01 — 12.D.06
+
+- [Oxygen Transfer, Aeration, Agitation and Fluid Rheology](../oxygen-transfer-aeration-agitation-and-fluid-rheology.html) — staged publication candidate; Pages verification pending.
+- 14495 teaching words; 10 SVGs; 50 explained questions (20 B, 20 C, 10 other); 15 misconceptions; 12 recall prompts; internal QA 95/100.
+- Candidate reconciled source progress: Academy 670/723; Unit 12 27/48; Subunit 12.D 6/8.
+- Audit: `curriculum/qa/12.D.06-publication-audit.md`.

@@ -1,0 +1,119 @@
+name: Prepare audited 11.F.05 atomic publication
+on:
+  push:
+    branches:
+      - recovery/11f05-atomic-publication-20261201
+    paths:
+      - '.github/workflows/prepare-11f05.yml'
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile latest main with exact audited chapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          export PUBLICATION_BASE="$(git rev-parse origin/main)"
+          python3 - <<'PY'
+          import json, os, re, subprocess, html
+          from pathlib import Path
+          base=os.environ["PUBLICATION_BASE"]
+          node="11.F.05"
+          title="Pharmacophore Modelling and Computational Lead Optimisation"
+          chapter="pharmacophore-modelling-and-computational-lead-optimisation.html"
+          audit="curriculum/qa/11.F.05-publication-audit.md"
+          blob="0521c502a76f35bbce899d2b34367a19c752ddc1"
+          draft="30f6d3a3ea459fde1c147e78ca965304d5cd64a4"
+          paths=["curriculum/academy-progress.json","index.html","sitemap.xml","curriculum/subunit-11f-drug-design-node-map.md","curriculum/unit-11-bioinformatics-computational-biology-subunit-map.md"]
+          def git(*args): return subprocess.check_output(["git",*args])
+          assert git("hash-object",chapter).decode().strip()==blob
+          assert subprocess.run(["git","cat-file","-e",base+":"+chapter],capture_output=True).returncode!=0
+          for path in paths: Path(path).write_bytes(git("show",base+":"+path))
+          page=Path(chapter).read_text()
+          assert 'content="index,follow"' in page
+          prose=re.findall(r'<p\b[^>]*class="teaching-prose"[^>]*>(.*?)</p>',page,re.S)
+          assert len(prose)==135 and len(set(prose))==135
+          text=" ".join(html.unescape(re.sub(r'<[^>]*>',' ',v)) for v in prose)
+          words=len(re.findall(r"[^\W_]+(?:[’'-][^\W_]+)*",text,re.UNICODE))
+          assert 13000<=words<=15000
+          assert len(re.findall(r'<svg\b',page))==11
+          assert all(page.count('data-part="'+k+'"')==v for k,v in [('B',25),('C',25),('Other',5)])
+          assert page.count('class="answer-explanation"')==55 and page.count('class="misconception"')==18 and page.count('class="active-recall"')==15
+          ids=re.findall(r'\bid="([^"]+)"',page); assert len(ids)==len(set(ids))
+          assert all(x in ids for x in re.findall(r'href="#([^"]+)"',page))
+          pfile=Path(paths[0]); p=json.loads(pfile.read_text())
+          assert not p["quality_hold"] and node not in p["published_node_ids"]
+          prior=set(p["published_node_ids"]); priorqa=set(p["qa_history_by_node"])
+          menu=Path(paths[1]); s=menu.read_text()
+          linked=dict(re.findall(r'class="topic-code">([^<]+)</span>\s*<span><strong><a href="([^"]+)"',s))
+          assert set(linked)>=prior
+          missing=set(linked)-prior
+          assert missing<= {"10.G.03"},str(missing)
+          for n,path in linked.items():
+              assert subprocess.run(["git","cat-file","-e",base+":"+path],capture_output=True).returncode==0,(n,path)
+          status="published_deployment_verification_pending"
+          q=dict(node_id=node,title=title,chapter_path=chapter,chapter_blob_sha=blob,working_branch="draft/11.F.05-pharmacophore-modelling-20261130",working_commit_sha=draft,audit_path=audit,publication_base_sha=base,review_date="2026-11-30",quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=13998,teaching_paragraphs=135,teaching_sections=16,microtopics_covered=8,svg_count=11,graph_count=2,table_count=3,numerical_assertions_passed=22,questions_total=55,part_b_questions=25,part_c_questions=25,other_questions=5,answer_explanations=55,misconceptions=18,active_recall=15,reference_entries=9,status=status,review_provenance="Exact prior two-pass internal QA at 95/100 retained; independent saved-file recount, official syllabus and structural checks. Runtime and latest MP SET edition unverified.")
+          def add(ids,n): return sorted(set(ids+[n]))
+          def upd(o,n,qa):
+              o["published_node_ids"]=add(o["published_node_ids"],n)
+              o["published_node_count"]=len(o["published_node_ids"])
+              o["complete"]=o["published_node_count"]==o["planned_node_count"]
+              o["last_published_node_id"]=n
+              if "last_qa" in o: o["previous_last_qa"]=o["last_qa"]
+              o.update(last_qa=qa,updated_at="2026-12-01",status=status)
+              if o["complete"]: o.update(next_pending_node_id=None,next_pending_node_title=None)
+          if "10.G.03" in missing:
+              n="10.G.03"; ch=linked[n]; expected="afaa71bd68aa2966550b78d819ad7dbeaf7a862c"
+              assert git("rev-parse",base+":"+ch).decode().strip()==expected
+              assert ch in Path(paths[2]).read_text()
+              a10="curriculum/qa/10.G.03-publication-audit.md"
+              assert "95/100" in git("show",base+":"+a10).decode()
+              q10=dict(node_id=n,title="International Treaty on Plant Genetic Resources for Food and Agriculture",chapter_path=ch,chapter_blob_sha=expected,audit_path=a10,quality_score=95,academic_gate_passed=True,teaching_words=14608,svg_count=14,questions_total=55,part_b_questions=20,part_c_questions=20,other_questions=15,misconceptions=16,active_recall=12,reference_entries=19,status=status,review_provenance="Previously published exact audited candidate; checkpoint reconciliation only; live verification not claimed.")
+              p["published_node_ids"]=add(p["published_node_ids"],n)
+              p["unit10g_published_node_ids"]=add(p["unit10g_published_node_ids"],n)
+              for o in (p["unit_10"],p["unit_10"]["subunit_10g"]): upd(o,n,q10)
+              if "qa_by_node" in p["unit_10"]: p["unit_10"]["qa_by_node"][n]=q10
+              p["qa_history_by_node"][n]=q10
+          p["published_node_ids"]=add(p["published_node_ids"],node)
+          p["published_node_count"]=len(p["published_node_ids"])
+          p["unit11f_published_node_ids"]=add(p["unit11f_published_node_ids"],node)
+          u=p["unit_11"]; f=u["subunit_11f"]
+          upd(u,node,q);upd(f,node,q)
+          u["qa_by_node"][node]=q
+          p["qa_history_by_node"][node]=q
+          p["previous_last_qa"]=p["last_qa"];p["prior_publication_qa"]=p["last_qa"];p["last_qa"]=q
+          old='topic-code">11.F.05</span><span><strong>'+title+'</strong>'
+          new='topic-code">11.F.05</span><span><strong><a href="'+chapter+'">'+title+'</a></strong>'
+          assert s.count(old)==1 and chapter not in s
+          s2=s.replace(old,new); assert s2.replace(new,old)==s
+          menu.write_text(s2)
+          allnodes=dict(re.findall(r'class="topic-code">([^<]+)</span>\s*<span><strong>(?:<a href="[^"]+">)?([^<]+)',s2))
+          pending=[n for n in sorted(allnodes) if n.startswith("11.") and n not in p["published_node_ids"]]
+          u.update(next_pending_node_id=pending[0] if pending else None,next_pending_node_title=allnodes[pending[0]] if pending else None)
+          g=u.get("subunit_11g")
+          if g:
+              gp=[n for n in pending if n.startswith("11.G.")]
+              g.update(next_pending_node_id=gp[0] if gp else None,next_pending_node_title=allnodes[gp[0]] if gp else None)
+          p.update(updated_at="2026-12-01",unit="11",status=status,published=True,node_id=node,title=title,subunit="11.F",topic="Drug Design",slug=chapter[:-5],url="https://rahulthakurpatan.github.io/lifescienceacademy/"+chapter,main_baseline_sha=base,last_node_roadmap=paths[3],curriculum_roadmap=paths[4],planned_node_count=42,planned_subunit_count=7,next_pending_node_id=u["next_pending_node_id"],next_pending_node_title=u["next_pending_node_title"],next_required_action="Verify GitHub Pages deployment and live chapter")
+          assert set(p["published_node_ids"])==prior|missing|{node}
+          assert set(p["qa_history_by_node"])==priorqa|missing|{node}
+          assert set(p["published_node_ids"])==set(linked)|{node}
+          pfile.write_text(json.dumps(p,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+          sm=Path(paths[2]); s=sm.read_text();url=p["url"]; assert url not in s and s.count("</urlset>")==1
+          sm.write_text(s.replace("</urlset>",'  <url><loc>'+url+'</loc><lastmod>2026-12-01</lastmod></url>\n</urlset>'))
+          for path,old,new in [(paths[3],"### "+node+" — "+title,"### "+node+" — ["+title+"](../"+chapter+")"),(paths[4],"- "+node+" — **"+title+":**","- "+node+" — **["+title+"](../"+chapter+"):**")]:
+              file=Path(path);s=file.read_text();assert s.count(old)==1;file.write_text(s.replace(old,new))
+          a=Path(audit);a.write_text(a.read_text()+"\n## Runner checkpoint reconciliation\nPrepared against "+base+"; all prior IDs and QA keys retained. Academy "+str(p["published_node_count"])+"/723, Unit 11 "+str(u["published_node_count"])+"/42, 11.F "+str(f["published_node_count"])+"/6. Prior omitted checkpoint IDs reconciled: "+str(sorted(missing))+". Production publication and public HTTP verification remain separate.\n")
+          print("BASE",base,"COUNTS",p["published_node_count"],u["published_node_count"],f["published_node_count"],"reconciled",sorted(missing),"words",words)
+          print("PASS: exact audited chapter, narrow menu/sitemap/roadmap changes and complete checkpoint reconciliation")
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add curriculum/academy-progress.json curriculum/qa/11.F.05-publication-audit.md index.html sitemap.xml curriculum/subunit-11f-drug-design-node-map.md curriculum/unit-11-bioinformatics-computational-biology-subunit-map.md pharmacophore-modelling-and-computational-lead-optimisation.html
+          git commit -m "Prepare 11.F.05 against $PUBLICATION_BASE"
+          git push origin HEAD:refs/heads/recovery/11f05-atomic-publication-20261201

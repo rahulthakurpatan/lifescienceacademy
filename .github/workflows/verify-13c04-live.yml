@@ -1,0 +1,52 @@
+name: Verify 13.C.04 live HTTP and content
+on:
+  push:
+    branches: [recovery/13-c-04-atomic-20261201]
+    paths: [.github/workflows/verify-13c04-live.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify public GitHub Pages content
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import urllib.request, time, hashlib, re
+          base="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          slug="animal-breeding-and-marker-assisted-selection.html"
+          def get(path):
+              req=urllib.request.Request(base+path,headers={"User-Agent":"LSA-publication-verifier","Cache-Control":"no-cache"})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  assert r.status==200
+                  data=r.read()
+                  print(path or "index.html",r.status,len(data),flush=True)
+                  return data
+          for attempt in range(6):
+              try:
+                  data=get(slug)
+                  blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+                  assert blob=="aef8e0c60e57c3933b3813176602811a0fe0866c",blob
+                  h=data.decode()
+                  assert "Animal Breeding and Marker-Assisted Selection" in h and "13.C.04" in h
+                  assert len(re.findall(r"<svg\b",h))==10
+                  menu=get("").decode()
+                  assert 'href="'+slug+'"' in menu
+                  assert base+slug in get("sitemap.xml").decode()
+                  neighbors=re.findall(r'<span class="topic-code">(13\.C\.0[35])</span>\s*<span><strong>(?:<a href="([^"]+)">)?([^<]+)',menu)
+                  for node,href,title in neighbors:
+                      if href:
+                          get(href)
+                          print("Published neighbor:",node,href,flush=True)
+                      else:
+                          print("Unpublished neighbor:",node,flush=True)
+                  assert len(neighbors)==2
+                  print("Verified exact live chapter Git blob:",blob,flush=True)
+                  break
+              except Exception as exc:
+                  print("Attempt",attempt+1,repr(exc),flush=True)
+                  if attempt==5: raise
+                  time.sleep(4)
+          PY

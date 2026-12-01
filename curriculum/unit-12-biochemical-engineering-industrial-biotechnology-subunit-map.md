@@ -86,7 +86,7 @@ Understand biological product recovery from biomass separation and cellular disr
 
 - 12.F.01 — **[Biomass Removal and Cell Disruption Technologies](../biomass-removal-and-cell-disruption-technologies.html):** Product location, sedimentation, flocculation, filtration, centrifugation, mechanical and non-mechanical disruption, homogenisation and bead milling.
 - 12.F.02 — **[Product Isolation by Precipitation and Extraction](../product-isolation-by-precipitation-and-extraction.html):** Salting-in/out, ammonium sulfate, isoelectric and solvent precipitation, partition coefficients, liquid–liquid, aqueous two-phase and supercritical extraction.
-- 12.F.03 — **Membrane-Based Separation and Purification:** Microfiltration, ultrafiltration, nanofiltration, reverse osmosis, dialysis, diafiltration, molecular-weight cut-off, flux, rejection, concentration polarisation and fouling.
+- 12.F.03 — **[Membrane-Based Separation and Purification](../membrane-based-separation-and-purification.html):** Microfiltration, ultrafiltration, nanofiltration, reverse osmosis, dialysis, diafiltration, molecular-weight cut-off, flux, rejection, concentration polarisation and fouling.
 - 12.F.04 — **Adsorption and Chromatographic Purification:** Adsorption isotherms, ion exchange, affinity, size exclusion, hydrophobic interaction and reverse-phase chromatography, capacity, breakthrough and resolution.
 - 12.F.05 — **Product Concentration, Crystallisation and Drying:** Evaporation, concentration, crystallisation, moisture removal, drying kinetics, spray, freeze and fluidised-bed drying, stability and formulation.
 - 12.F.06 — **Integrated Downstream Process Design and Recovery Analysis:** Select and sequence separation operations using flow sheets, mass balance, percentage recovery, purification fold, specific activity, cumulative yield, purity, quality and economics.
@@ -288,3 +288,8 @@ Mathematics → engineering properties, balances and transport → biological th
 ## V11 recovery publication — 2026-12-01 — 12.F.01
 - [Chapter](../biomass-removal-and-cell-disruption-technologies.html) — exact reviewed blob 5cd8fca0412dfdc342f0a9504e5b5c2b2d941b48.
 - [QA evidence](qa/12.F.01-publication-audit.md) — 95/100 internal gate, deployment verification pending.
+
+
+## V11 recovery publication — 2026-12-01 — 12.F.03
+- [Membrane-Based Separation and Purification](../membrane-based-separation-and-purification.html) — exact reviewed blob da10620dc65ac56984fd2b4301044830ed0f7251.
+- [QA evidence](qa/12.F.03-publication-audit.md) — internal 95/100 gate; Chromium tests passed; deployment verification pending.

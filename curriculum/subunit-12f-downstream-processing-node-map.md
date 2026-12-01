@@ -35,7 +35,7 @@ Understand biological product recovery from biomass separation and cellular disr
 
 **Progression:** Build on 12.F.01. Prepare 12.F.03.
 
-### 12.F.03 — Membrane-Based Separation and Purification
+### 12.F.03 — [Membrane-Based Separation and Purification](../membrane-based-separation-and-purification.html)
 
 **Student-facing description:** Microfiltration, ultrafiltration, nanofiltration, reverse osmosis, dialysis, diafiltration, molecular-weight cut-off, flux, rejection, concentration polarisation and fouling.
 
@@ -103,3 +103,8 @@ Understand biological product recovery from biomass separation and cellular disr
 ## V11 recovery publication — 2026-12-01 — 12.F.01
 - [Chapter](../biomass-removal-and-cell-disruption-technologies.html) — exact reviewed blob 5cd8fca0412dfdc342f0a9504e5b5c2b2d941b48.
 - [QA evidence](qa/12.F.01-publication-audit.md) — 95/100 internal gate, deployment verification pending.
+
+
+## V11 recovery publication — 2026-12-01 — 12.F.03
+- [Membrane-Based Separation and Purification](../membrane-based-separation-and-purification.html) — exact reviewed blob da10620dc65ac56984fd2b4301044830ed0f7251.
+- [QA evidence](qa/12.F.03-publication-audit.md) — internal 95/100 gate; Chromium tests passed; deployment verification pending.

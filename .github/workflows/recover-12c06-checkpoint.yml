@@ -1,53 +1,95 @@
-name: Recover 12.C.06 checkpoint in staging
+name: Reconcile audited 12.C.06 against current main
 on:
   push:
-    branches:
-      - recovery/12-c-06-atomic-20261201
-    paths:
-      - .github/workflows/recover-12c06-checkpoint.yml
+    branches: [recovery/12-c-06-atomic-20261201]
+    paths: [.github/workflows/recover-12c06-checkpoint.yml]
 permissions:
   contents: write
 jobs:
-  checkpoint:
+  stage:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate reconciled checkpoint only on isolated branch
+        with:
+          fetch-depth: 0
+      - name: Build atomic candidate without changing main
         shell: bash
         run: |
           set -euo pipefail
-          test "$GITHUB_REF" = "refs/heads/recovery/12-c-06-atomic-20261201"
-          test "$(git hash-object curriculum/academy-progress.json)" = "2ddafde033c7cd09b1ca4d852b80ad355cac71be"
+          test "$GITHUB_REF" = refs/heads/recovery/12-c-06-atomic-20261201
+          git fetch origin main
+          git checkout --detach origin/main
+          BASE=$(git rev-parse HEAD)
+          export BASE
+          SOURCE=a86b2d5a7a3dcf36dd46cf694fe6187a043abe39
+          export SOURCE
+          CHAPTER=glycolytic-oscillations-and-biological-clocks.html
+          if test -e "$CHAPTER"; then echo "Target already on main; stop without edits"; exit 0; fi
+          git show "$SOURCE:$CHAPTER" > "$CHAPTER"
+          test "$(git hash-object "$CHAPTER")" = a5837c39126bb62895f89edc3bd3384b144c6204
+          git show "$SOURCE:curriculum/qa/12.C.06-publication-audit.md" > curriculum/qa/12.C.06-publication-audit.md
           python - <<'PY'
-          import json
+          import json, os, subprocess, re
           from pathlib import Path
-          p=Path("curriculum/academy-progress.json")
-          j=json.loads(p.read_text())
           node="12.C.06"
           title="Glycolytic Oscillations and Biological Clocks"
           slug="glycolytic-oscillations-and-biological-clocks"
-          base="4a03f48b7521b50beccce42b00b67d3938e7b117"
-          roadmap="curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md"
+          url="https://rahulthakurpatan.github.io/lifescienceacademy/"+slug+".html"
+          base=os.environ["BASE"]
+          source=os.environ["SOURCE"]
+          unitmap="curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md"
           submap="curriculum/subunit-12c-thermodynamics-biological-systems-node-map.md"
-          ids=list(j["published_node_ids"])
-          assert len(ids)==665 and node not in ids and not j["quality_hold"]
+          p=Path("curriculum/academy-progress.json")
+          j=json.loads(p.read_text())
+          prior=json.loads(subprocess.check_output(["git","show",source+":curriculum/academy-progress.json"]))
+          assert not j["quality_hold"] and node not in j["published_node_ids"]
+          old=list(j["published_node_ids"])
+          assert len(old)==len(set(old))==j["published_node_count"]
+          ids=old.copy()
           ids.insert(ids.index("12.C.05")+1,node)
           uids=[x for x in ids if x.startswith("12.")]
           sids=[x for x in ids if x.startswith("12.C.")]
-          assert len(set(ids))==666 and len(uids)==23 and len(sids)==6
-          qa=dict(node_id=node,title=title,chapter_path=slug+".html",chapter_blob_sha="a5837c39126bb62895f89edc3bd3384b144c6204",working_branch="development/12.C.06-glycolytic-clocks-20261130",working_commit_sha="29d8e9f4688e4b200a578c171f10e544c674eb02",audit_path="curriculum/qa/12.C.06-publication-audit.md",publication_base_sha=base,review_date="2026-12-01",quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=14428,teaching_words_lexical=14498,teaching_paragraphs=134,teaching_sections=17,microtopics_covered=8,svg_count=13,graph_count=7,table_count=4,numerical_assertions_passed=44,questions_total=55,part_b_questions=25,part_c_questions=25,other_questions=5,answer_explanations=55,misconceptions=16,active_recall=12,reference_entries=15,status="published_deployment_verification_pending",review_provenance="Two internal reviews; exact saved HTML static audit; runtime tests unavailable.")
-          j.update(updated_at="2026-12-01",unit="12",status=qa["status"],published=True,node_id=node,title=title,subunit="12.C",topic="Thermodynamics in Biological Systems",slug=slug,url="https://rahulthakurpatan.github.io/lifescienceacademy/"+slug+".html",published_node_count=len(ids),published_node_ids=ids,publication_allowed=True,main_baseline_sha=base,quality_hold=False,next_required_action="Verify GitHub Pages deployment and live chapter; preserve existing curriculum sequence.",curriculum_roadmap=roadmap,last_node_roadmap=submap,previous_last_qa=j["last_qa"],prior_publication_qa=j["last_qa"],last_qa=qa,unit12c_published_node_ids=sids,unit12c_planned_node_count=6)
+          assert len(sids)==6 and set(ids)-set(old)=={node}
+          qa=prior["qa_history_by_node"][node].copy()
+          assert qa["quality_score"]>=95 and qa["chapter_blob_sha"]=="a5837c39126bb62895f89edc3bd3384b144c6204"
+          qa["publication_base_sha"]=base
+          j.update(updated_at="2026-12-01",unit="12",status=qa["status"],published=True,node_id=node,title=title,subunit="12.C",topic="Thermodynamics in Biological Systems",slug=slug,url=url,published_node_count=len(ids),published_node_ids=ids,publication_allowed=True,main_baseline_sha=base,next_required_action="Verify GitHub Pages deployment and live chapter; preserve curriculum sequence.",curriculum_roadmap=unitmap,last_node_roadmap=submap,previous_last_qa=j["last_qa"],prior_publication_qa=j["last_qa"],last_qa=qa,unit12c_published_node_ids=sids,unit12c_planned_node_count=6)
           j["qa_history_by_node"][node]=qa
           u=j["unit_12"]
-          u.update(published_node_ids=uids,published_node_count=len(uids),last_published_node_id=node,updated_at="2026-12-01",status=qa["status"],previous_last_qa=u["last_qa"],last_qa=qa,next_pending_node_id="12.D.01",next_pending_node_title="Microbial Growth and Industrial Culture Fundamentals",complete=False)
+          nextid=next((f"12.{letter}.{n:02}" for letter,count in zip("ABCDEFGH",[6,6,6,8,6,3,8,5]) for n in range(1,count+1) if f"12.{letter}.{n:02}" not in ids),None)
+          assert nextid=="12.D.06" or nextid is None or nextid.startswith("12.")
+          # Resolve the next title from the authoritative menu instead of assuming a stale node.
+          menu=Path("index.html").read_text()
+          m=re.search(r'<span class="topic-code">'+re.escape(nextid or "")+r'</span>\s*<span><strong>(.*?)</strong>',menu)
+          nexttitle=re.sub(r"<[^>]+>","",m.group(1)) if m else None
+          if nextid: assert nexttitle
+          u.update(published_node_ids=uids,published_node_count=len(uids),last_published_node_id=node,updated_at="2026-12-01",status=qa["status"],previous_last_qa=u["last_qa"],last_qa=qa,next_pending_node_id=nextid,next_pending_node_title=nexttitle,complete=len(uids)==48)
           u["qa_by_node"][node]=qa
           s=u["subunit_12c"]
           s.update(published_node_ids=sids,published_node_count=len(sids),planned_node_count=6,last_published_node_id=node,next_pending_node_id=None,next_pending_node_title=None,complete=True,previous_last_qa=s["last_qa"],last_qa=qa,updated_at="2026-12-01",status=qa["status"])
           p.write_text(json.dumps(j,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
-          assert json.loads(p.read_text())["published_node_count"]==666
+          def replace(path, before, after):
+              q=Path(path); txt=q.read_text(); assert txt.count(before)==1,(path,before); q.write_text(txt.replace(before,after),encoding="utf-8")
+          replace("index.html",'<span class="topic-code">12.C.06</span><span><strong>'+title+'</strong>','<span class="topic-code">12.C.06</span><span><strong><a href="'+slug+'.html">'+title+'</a></strong>')
+          replace("sitemap.xml","</urlset>",f'  <url><loc>{url}</loc><lastmod>2026-12-01</lastmod></url>\n</urlset>')
+          replace(submap,"### 12.C.06 — "+title,"### 12.C.06 — ["+title+"](../"+slug+".html)")
+          replace(unitmap,"- 12.C.06 — **"+title+":**","- 12.C.06 — **["+title+"](../"+slug+".html):**")
+          for q in (Path(unitmap),Path(submap)):
+              with q.open("a") as f:
+                  f.write(f"\n\n## Publication checkpoint — 2026-12-01 — 12.C.06\n\n- [{title}](../{slug}.html) — production candidate; Pages verification pending.\n- 14,428 teaching words; 13 SVGs; 55 questions (25 B, 25 C, 5 other); 16 misconceptions; 12 recall; internal static QA 95/100.\n- Reconciled candidate source progress: Academy {len(ids)}/723; Unit 12 {len(uids)}/48; subunit 12.C 6/6.\n- Audit: `curriculum/qa/12.C.06-publication-audit.md`.\n")
+          neighbor=Path("microbial-growth-and-industrial-culture-fundamentals.html")
+          if neighbor.exists():
+              txt=neighbor.read_text()
+              oldnav='<span class="disabled-nav">12.C.06 — '+title+'</span>'
+              if oldnav in txt: replace(str(neighbor),oldnav,'<a href="'+slug+'.html">12.C.06 — '+title+'</a>')
+          assert Path("index.html").read_text().count('href="'+slug+'.html"')==1
+          assert Path("sitemap.xml").read_text().count(url)==1
+          print("Reconciled:",base,len(ids),len(uids),len(sids),nextid)
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- curriculum/academy-progress.json
-          git commit -m "Stage reconciled 12.C.06 checkpoint for atomic publication"
-          git push origin HEAD:refs/heads/recovery/12-c-06-atomic-20261201
+          git add -- glycolytic-oscillations-and-biological-clocks.html curriculum/qa/12.C.06-publication-audit.md curriculum/academy-progress.json index.html sitemap.xml curriculum/subunit-12c-thermodynamics-biological-systems-node-map.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md
+          if test -f microbial-growth-and-industrial-culture-fundamentals.html; then git add -- microbial-growth-and-industrial-culture-fundamentals.html; fi
+          git diff --cached --stat
+          git commit -m "Publish audited 12.C.06 glycolytic oscillations and biological clocks"
+          git push origin HEAD:refs/heads/recovery/12-c-06-reconciled-candidate-20261201

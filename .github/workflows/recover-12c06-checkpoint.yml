@@ -1,0 +1,53 @@
+name: Recover 12.C.06 checkpoint in staging
+on:
+  push:
+    branches:
+      - recovery/12-c-06-atomic-20261201
+    paths:
+      - .github/workflows/recover-12c06-checkpoint.yml
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate reconciled checkpoint only on isolated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/recovery/12-c-06-atomic-20261201"
+          test "$(git hash-object curriculum/academy-progress.json)" = "2ddafde033c7cd09b1ca4d852b80ad355cac71be"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("curriculum/academy-progress.json")
+          j=json.loads(p.read_text())
+          node="12.C.06"
+          title="Glycolytic Oscillations and Biological Clocks"
+          slug="glycolytic-oscillations-and-biological-clocks"
+          base="4a03f48b7521b50beccce42b00b67d3938e7b117"
+          roadmap="curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md"
+          submap="curriculum/subunit-12c-thermodynamics-biological-systems-node-map.md"
+          ids=list(j["published_node_ids"])
+          assert len(ids)==665 and node not in ids and not j["quality_hold"]
+          ids.insert(ids.index("12.C.05")+1,node)
+          uids=[x for x in ids if x.startswith("12.")]
+          sids=[x for x in ids if x.startswith("12.C.")]
+          assert len(set(ids))==666 and len(uids)==23 and len(sids)==6
+          qa=dict(node_id=node,title=title,chapter_path=slug+".html",chapter_blob_sha="a5837c39126bb62895f89edc3bd3384b144c6204",working_branch="development/12.C.06-glycolytic-clocks-20261130",working_commit_sha="29d8e9f4688e4b200a578c171f10e544c674eb02",audit_path="curriculum/qa/12.C.06-publication-audit.md",publication_base_sha=base,review_date="2026-12-01",quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=14428,teaching_words_lexical=14498,teaching_paragraphs=134,teaching_sections=17,microtopics_covered=8,svg_count=13,graph_count=7,table_count=4,numerical_assertions_passed=44,questions_total=55,part_b_questions=25,part_c_questions=25,other_questions=5,answer_explanations=55,misconceptions=16,active_recall=12,reference_entries=15,status="published_deployment_verification_pending",review_provenance="Two internal reviews; exact saved HTML static audit; runtime tests unavailable.")
+          j.update(updated_at="2026-12-01",unit="12",status=qa["status"],published=True,node_id=node,title=title,subunit="12.C",topic="Thermodynamics in Biological Systems",slug=slug,url="https://rahulthakurpatan.github.io/lifescienceacademy/"+slug+".html",published_node_count=len(ids),published_node_ids=ids,publication_allowed=True,main_baseline_sha=base,quality_hold=False,next_required_action="Verify GitHub Pages deployment and live chapter; preserve existing curriculum sequence.",curriculum_roadmap=roadmap,last_node_roadmap=submap,previous_last_qa=j["last_qa"],prior_publication_qa=j["last_qa"],last_qa=qa,unit12c_published_node_ids=sids,unit12c_planned_node_count=6)
+          j["qa_history_by_node"][node]=qa
+          u=j["unit_12"]
+          u.update(published_node_ids=uids,published_node_count=len(uids),last_published_node_id=node,updated_at="2026-12-01",status=qa["status"],previous_last_qa=u["last_qa"],last_qa=qa,next_pending_node_id="12.D.01",next_pending_node_title="Microbial Growth and Industrial Culture Fundamentals",complete=False)
+          u["qa_by_node"][node]=qa
+          s=u["subunit_12c"]
+          s.update(published_node_ids=sids,published_node_count=len(sids),planned_node_count=6,last_published_node_id=node,next_pending_node_id=None,next_pending_node_title=None,complete=True,previous_last_qa=s["last_qa"],last_qa=qa,updated_at="2026-12-01",status=qa["status"])
+          p.write_text(json.dumps(j,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+          assert json.loads(p.read_text())["published_node_count"]==666
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- curriculum/academy-progress.json
+          git commit -m "Stage reconciled 12.C.06 checkpoint for atomic publication"
+          git push origin HEAD:refs/heads/recovery/12-c-06-atomic-20261201

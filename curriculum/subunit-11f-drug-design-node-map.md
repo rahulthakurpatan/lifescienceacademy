@@ -55,7 +55,7 @@ Investigate computational drug discovery through chemical information resources,
 
 **Progression:** Build on 11.F.03. Prepare 11.F.05.
 
-### 11.F.05 — Pharmacophore Modelling and Computational Lead Optimisation
+### 11.F.05 — [Pharmacophore Modelling and Computational Lead Optimisation](../pharmacophore-modelling-and-computational-lead-optimisation.html)
 
 **Student-facing description:** Compare pharmacophore features, feature alignment, ligand-based screening, scaffold hopping and general principles of balancing lead properties.
 

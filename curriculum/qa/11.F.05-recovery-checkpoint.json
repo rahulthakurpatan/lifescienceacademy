@@ -1,0 +1,31 @@
+{
+  "base_main": "5943bac649a127827d189c12e211cd59420a129b",
+  "status": "COMMITTED TO WORKING BRANCH; checkpoint write blocked",
+  "target": {
+    "node_id": "11.F.05",
+    "title": "Pharmacophore Modelling and Computational Lead Optimisation",
+    "path": "pharmacophore-modelling-and-computational-lead-optimisation.html",
+    "blob": "0521c502a76f35bbce899d2b34367a19c752ddc1",
+    "audit": "curriculum/qa/11.F.05-publication-audit.md"
+  },
+  "existing_checkpoint_blob_at_last_attempt": "25c40a3f32170915d8a14998072b633929da625c",
+  "reconcile_existing_node": {
+    "id": "10.G.03",
+    "chapter_blob": "afaa71bd68aa2966550b78d819ad7dbeaf7a862c",
+    "audit": "curriculum/qa/10.G.03-publication-audit.md"
+  },
+  "expected_after_atomic_publication_at_last_attempt": {
+    "academy_published": 656,
+    "unit11_published": 41,
+    "subunit11f_published": 6,
+    "unit10_published": 49,
+    "subunit10g_published": 5
+  },
+  "instructions": [
+    "Refresh main and compare with base before applying any patch.",
+    "Derive published node IDs from actual latest menu and existing chapter paths; preserve all existing QA records.",
+    "Add 10.G.03 and 11.F.05 to global published_node_ids and relevant flat and nested unit/subunit arrays; derive counts and completion statuses, add exact audit-derived QA records to qa_history_by_node and unit qa_by_node; correct stale next pending fields; update latest publication metadata without falsely claiming live status.",
+    "Include complete reconciled checkpoint with chapter, menu, sitemap, maps and QA in one non-force conditional main commit; remove this temporary recovery record from the production candidate.",
+    "Verify main and actual Pages deployment separately."
+  ]
+}

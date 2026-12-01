@@ -85,7 +85,7 @@ Investigate computational drug discovery through chemical information resources,
 - 11.F.02 — **[Receptor–Ligand Interactions and Molecular Recognition](../receptor-ligand-interactions-and-molecular-recognition.html):** Relate binding-site complementarity, noncovalent forces, affinity, dissociation constants, binding free energy, agonism, antagonism and competition.
 - 11.F.03 — **Structure-Based Drug Design and Molecular Docking:** Compare target structures, pocket identification, rigid/flexible docking, pose sampling, scoring functions, virtual screening and validation using AutoDock Vina as an example.
 - 11.F.04 — **Ligand-Based Drug Design and Structure–Activity Relationships:** Explain molecular descriptors, chemical similarity, SAR, QSAR, regression, 2D/3D QSAR, model validation and applicability domains.
-- 11.F.05 — **Pharmacophore Modelling and Computational Lead Optimisation:** Compare pharmacophore features, feature alignment, ligand-based screening, scaffold hopping and general principles of balancing lead properties.
+- 11.F.05 — **[Pharmacophore Modelling and Computational Lead Optimisation](../pharmacophore-modelling-and-computational-lead-optimisation.html):** Compare pharmacophore features, feature alignment, ligand-based screening, scaffold hopping and general principles of balancing lead properties.
 - 11.F.06 — **In Silico Drug Activity Prediction and ADMET Profiling:** Assess predicted activity, absorption, distribution, metabolism, excretion and toxicity, Lipinski's rule, solubility, permeability, bioavailability, CYP interactions and experimental validation.
 
 ### 11.G — Systems Biology

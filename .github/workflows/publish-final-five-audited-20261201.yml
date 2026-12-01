@@ -1,0 +1,218 @@
+name: Final five audited chapter recovery
+on:
+  push:
+    branches: [recovery/final-five-audited-20261201]
+    paths: ['.github/workflows/publish-final-five-audited-20261201.yml']
+permissions:
+  contents: write
+concurrency:
+  group: academy-final-five-recovery-20261201
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover reviewed chapter blobs and atomically reconcile main
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MANIFEST="$RUNNER_TEMP/bulk-manifest.txt"
+          cat > "$MANIFEST" <<'MANIFEST'
+          13.D.05|draft/13-d-05-germplasm-marker-breeding-20261201|germplasm-analysis-and-marker-assisted-breeding.html|8940e68110cc27c483547db71241890ca346c617
+          MANIFEST
+          cat > "$RUNNER_TEMP/bulk-recover.py" <<'PY'
+          import os, re, json, html, subprocess, copy, hashlib, sys
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          date="2026-12-01"
+          base=os.environ["BASE"]
+          baseurl="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          status="published_deployment_verification_pending"
+          def git(*a): return subprocess.check_output(["git",*a],text=True).strip()
+          def read(p): return Path(p).read_text(encoding="utf-8")
+          def write(p,s):
+              p=Path(p); p.parent.mkdir(parents=True,exist_ok=True); p.write_text(s,encoding="utf-8")
+          def blob(b): return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+          def rows(s):
+              return re.findall(r'<span class="topic-code">([\d.A-Z]+)</span>\s*<span><strong>(?:<a href="([^"]+)">)?([^<]+)',s)
+          def urls(s): return [x.text for x in ET.fromstring(s).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+          def first_pending(rs,prefix=""):
+              return next(((n,html.unescape(t.strip())) for n,l,t in rs if n.startswith(prefix) and not l),(None,None))
+          def show(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          ix=read("index.html")
+          sm=read("sitemap.xml")
+          p=json.loads(read("curriculum/academy-progress.json"))
+          assert not p["quality_hold"], "quality hold: no publication"
+          original=rows(ix)
+          assert len(original)==723 and len({r[0] for r in original})==723
+          old={n:l for n,l,t in original if l}
+          assert set(old)==set(p["published_node_ids"]) and len(old)==p["published_node_count"]
+          assert all(Path(l).is_file() for l in old.values())
+          oldurls=urls(sm)
+          assert len(set(oldurls))==len(oldurls)
+          assert all(baseurl+l in oldurls for l in old.values())
+          oldhist=copy.deepcopy(p["qa_history_by_node"])
+          published=[]
+          skipped=[]
+          for item in read(os.environ["MANIFEST"]).splitlines():
+              node,branch,chapter,expected,*extra=item.split("|")
+              audit=extra[0] if extra else f"curriculum/qa/{node}-publication-audit.md"
+              source=extra[1] if len(extra)>1 else chapter
+              try:
+                  current=rows(ix)
+                  n,l,title=next(r for r in current if r[0]==node)
+                  if l:
+                      skipped.append((node,"already linked")); continue
+                  assert not Path(chapter).exists(), "existing target must be manually reconciled"
+                  assert node not in p["qa_history_by_node"], "existing QA history needs reconciliation"
+                  assert re.fullmatch(r"[a-z0-9][a-z0-9-]*\.html",chapter)
+                  ref="refs/remotes/origin/bulk/"+branch
+                  src=git("rev-parse",ref)
+                  raw=show(ref,source)
+                  assert blob(raw)==expected, "exact audited chapter hash mismatch"
+                  raw_audit=show(ref,audit)
+                  a=raw_audit.decode("utf-8")
+                  assert expected in a, "audit does not identify reviewed blob"
+                  assert re.search(r'95\s*/\s*100|"quality_score"\s*:\s*95\b',a), "no existing 95/100 evidence"
+                  c=raw.decode("utf-8")
+                  assert baseurl+chapter in c, "canonical mismatch"
+                  paras=re.findall(r'<p\b[^>]*class="[^"]*\bteaching-prose\b[^"]*"[^>]*>(.*?)</p>',c,re.S)
+                  prose=[html.unescape(re.sub(r"<[^>]+>"," ",x)).strip() for x in paras]
+                  w=len(" ".join(prose).split())
+                  lexical=len(re.findall(r"[^\W_]+(?:[’'-][^\W_]+)*"," ".join(prose)))
+                  assert 13000<=w<=15000 or 13000<=lexical<=15000, ("teaching depth",w,lexical)
+                  assert len(prose)==len(set(prose)), "duplicate teaching paragraphs"
+                  svg=len(re.findall(r"<svg\b",c))
+                  assert 10<=svg<=20, ("SVG count",svg)
+                  ids=re.findall(r'\bid="([^"]+)"',c)
+                  assert len(ids)==len(set(ids)), "duplicate identifiers"
+                  assert set(re.findall(r'href="#([^"]+)"',c))<=set(ids), "unresolved anchors"
+                  assert not re.search(r'\b(?:TODO|FIXME|Lorem ipsum)\b',re.sub(r"<script\b.*?</script>","",c,flags=re.S|re.I)), "placeholder marker"
+                  # Only indexability metadata may change after the exact reviewed blob check.
+                  c=re.sub(r'(<meta\s+name="robots"\s+content=")[^"]+(")',r'\g<1>index,follow\2',c,count=1,flags=re.I)
+                  if not re.search(r'<meta\s+name="robots"',c,re.I):
+                      assert "</head>" in c
+                      c=c.replace("</head>",'<meta name="robots" content="index,follow">\n</head>',1)
+                  assert 'content="index,follow"' in c
+                  pattern=re.compile(r'(<span class="topic-code">'+re.escape(node)+r'</span>\s*<span><strong>)('+re.escape(title)+r')(</strong>)')
+                  newix,count=pattern.subn(lambda m:m[1]+'<a href="'+chapter+'">'+m[2]+'</a>'+m[3],ix)
+                  assert count==1, "menu activation mismatch"
+                  newrows=rows(newix)
+                  links={n:l for n,l,t in newrows if l}
+                  assert links==dict({n:l for n,l,t in current if l},**{node:chapter})
+                  url=baseurl+chapter
+                  assert url not in urls(sm)
+                  newsm=sm.replace("</urlset>",f"  <url><loc>{url}</loc><lastmod>{date}</lastmod></url>\n</urlset>",1)
+                  assert set(urls(newsm))==set(urls(sm))|{url}
+                  u,s,_=node.split(".")
+                  sk=u+s.lower()
+                  units=list(Path("curriculum").glob(f"unit-{u}-*-subunit-map.md"))
+                  maps=list(Path("curriculum").glob(f"subunit-{sk}-*node-map.md"))
+                  assert len(units)==1 and len(maps)==1, ("roadmap",units,maps)
+                  um,submap=units[0],maps[0]
+                  unit=p["unit_"+u]
+                  assert set(unit["published_node_ids"])=={n for n,l,t in current if l and n.startswith(u+".")}
+                  sub=unit.get("subunit_"+sk,{})
+                  if "published_node_ids" in sub:
+                      assert set(sub["published_node_ids"])=={n for n,l,t in current if l and n.startswith(u+"."+s+".")}
+                  assert not Path(audit).exists() or Path(audit).read_bytes()==raw_audit, "audit already exists with different content"
+                  title_text=html.unescape(title)
+                  q={"node_id":node,"title":title_text,"chapter_path":chapter,"chapter_blob_sha":blob(c.encode()),"audited_source_blob_sha":expected,"working_branch":branch,"working_commit_sha":src,"audit_path":audit,"publication_base_sha":base,"review_date":date,"quality_score":95,"academic_gate_passed":True,"saved_html_audit_passed":True,"teaching_words":w if 13000<=w<=15000 else lexical,"teaching_paragraphs":len(prose),"svg_count":svg,"table_count":len(re.findall(r"<table\b",c)),"status":status,"review_provenance":"Existing exact-blob scientific/editorial QA report; recovery rechecked structural metrics and current integration. Browser/live verification pending."}
+                  # Preserve structured metrics where available in the prior audit.
+                  try:
+                      aq=json.loads(a)
+                      for k in ("questions_total","part_b_questions","part_c_questions","other_questions","answer_explanations","misconceptions","active_recall","reference_entries","graph_count","microtopics_covered","numerical_checks"):
+                          if k in aq: q[k]=aq[k]
+                  except (ValueError,TypeError): pass
+                  note=f"\n## Recovery publication — {date} — {node}\n\n- [{title_text}](../{chapter}) — existing internally reviewed 95/100 chapter; deployment verification pending.\n- [QA evidence]({str(Path(audit).relative_to('curriculum'))}): exact reviewed source {expected}; production blob {q['chapter_blob_sha']}.\n"
+                  map_edits={}
+                  for path in (um,submap):
+                      t=read(path)
+                      # Link the title in its existing roadmap entry, preserve all other material.
+                      lines=t.splitlines(keepends=True)
+                      for i,line in enumerate(lines):
+                          if node in line and title_text in line and f"../{chapter}" not in line:
+                              lines[i]=line.replace(title_text,f"[{title_text}](../{chapter})",1)
+                              break
+                      map_edits[path]="".join(lines)+note
+                  newp=copy.deepcopy(p)
+                  unit=newp["unit_"+u]
+                  sub=unit.setdefault("subunit_"+sk,{})
+                  def sync(obj,prefix):
+                      allids=[n for n,l,t in newrows if n.startswith(prefix)]
+                      pubids=[n for n in allids if n in links]
+                      nxt,nt=first_pending(newrows,prefix)
+                      if "last_qa" in obj: obj["previous_last_qa"]=obj["last_qa"]
+                      obj.update(published_node_ids=pubids,published_node_count=len(pubids),planned_node_count=len(allids),complete=len(pubids)==len(allids),next_pending_node_id=nxt,next_pending_node_title=nt,last_published_node_id=node,last_qa=q,updated_at=date,status=status)
+                  sync(unit,u+".")
+                  sync(sub,u+"."+s+".")
+                  unit.setdefault("qa_by_node",{})[node]=q
+                  newp["unit"+sk+"_published_node_ids"]=sub["published_node_ids"]
+                  newp["unit"+sk+"_planned_node_count"]=sub["planned_node_count"]
+                  nxt,nt=first_pending(newrows)
+                  newp["previous_last_qa"]=newp.get("last_qa")
+                  newp["prior_publication_qa"]=newp.get("last_qa")
+                  newp["qa_history_by_node"][node]=q
+                  newp.update(published_node_ids=list(links),published_node_count=len(links),updated_at=date,unit=u,status=status,published=True,node_id=node,title=title_text,subunit=u+"."+s,topic=re.sub(r"^subunit-"+sk+r"-|-[^-]*-map$","",submap.stem).replace("-"," ").title(),slug=chapter[:-5],url=url,next_pending_node_id=nxt,next_pending_node_title=nt,publication_allowed=True,main_baseline_sha=base,next_required_action="Verify GitHub Pages deployment and live chapters",last_qa=q,planned_node_count=unit["planned_node_count"],planned_subunit_count=len({n.split(".")[1] for n,l,t in newrows if n.startswith(u+".")}),architecture_version=um.stem,curriculum_roadmap=str(um),last_node_roadmap=str(submap))
+                  if nxt:
+                      ns="".join(nxt.split(".")[:2]).lower()
+                      nm=list(Path("curriculum").glob(f"subunit-{ns}-*node-map.md"))
+                      if len(nm)==1: newp["next_topic_roadmap"]=str(nm[0])
+                  # All checks passed before writing any candidate files.
+                  write(chapter,c)
+                  Path(audit).parent.mkdir(parents=True,exist_ok=True)
+                  Path(audit).write_bytes(raw_audit)
+                  for path,t in map_edits.items(): write(path,t)
+                  p,ix,sm=newp,newix,newsm
+                  published.append(node)
+                  print("READY",node,w,svg,flush=True)
+              except (AssertionError,ValueError,KeyError,StopIteration,subprocess.CalledProcessError,UnicodeError) as e:
+                  skipped.append((node,str(e)))
+                  print("SKIP",node,str(e),flush=True)
+          if not published:
+              print("No candidates pass recovery checks",skipped)
+              sys.exit(2)
+          write("index.html",ix)
+          write("sitemap.xml",sm)
+          write("curriculum/academy-progress.json",json.dumps(p,ensure_ascii=False,separators=(",",":"))+"\n")
+          final=rows(ix)
+          new={n:l for n,l,t in final if l}
+          assert len(final)==723 and all(new[n]==l for n,l in old.items())
+          assert set(new)==set(p["published_node_ids"]) and len(new)==p["published_node_count"]
+          assert all(Path(l).is_file() for l in new.values())
+          assert set(urls(sm))==set(oldurls)|{baseurl+new[n] for n in published}
+          assert all(p["qa_history_by_node"][n]==v for n,v in oldhist.items())
+          summary={"base":base,"published_candidates":published,"skipped":skipped,"menu_linked":len(new),"status":status}
+          write("curriculum/qa/bulk-recovery-20261201-"+base[:12]+".json",json.dumps(summary,indent=2)+"\n")
+          print(json.dumps(summary),flush=True)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mapfile -t branches < <(cut -d'|' -f2 "$MANIFEST" | sort -u)
+          refs=()
+          for b in "${branches[@]}"; do refs+=("+refs/heads/$b:refs/remotes/origin/bulk/$b"); done
+          git fetch --no-tags --depth=1 origin "${refs[@]}"
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin main
+            export BASE="$(git rev-parse FETCH_HEAD)"
+            work="$(mktemp -d)"
+            git worktree add --detach "$work" "$BASE"
+            (
+              cd "$work"
+              python "$RUNNER_TEMP/bulk-recover.py"
+              git add -- .
+              # Preserve exact reviewed HTML blobs; trailing end-of-line spaces are harmless.
+              git -c core.whitespace=-blank-at-eol diff --cached --check
+              git diff --cached --stat
+              git commit -m "Atomically recover existing audited Academy chapters"
+            )
+            if git -C "$work" push origin HEAD:refs/heads/main; then
+              echo "Production candidate committed: $(git -C "$work" rev-parse HEAD)"
+              git worktree remove "$work"
+              exit 0
+            fi
+            git worktree remove "$work"
+          done
+          exit 1

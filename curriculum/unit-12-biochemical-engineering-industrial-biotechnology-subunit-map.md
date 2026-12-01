@@ -66,7 +66,7 @@ Explain upstream bioprocess fundamentals through microbial growth, substrate use
 - 12.D.04 — **[Sterilisation and Aseptic Bioprocess Technology](../sterilisation-and-aseptic-bioprocess-technology.html):** Thermal inactivation concepts, D-, Z- and F-values, batch and continuous sterilisation principles, media and air filtration, contamination control, aseptic design and CIP/SIP.
 - 12.D.05 — **[Material and Energy Balances in Microbial Processes](../material-and-energy-balances-in-microbial-processes.html):** Growth stoichiometry, elemental balances, respiratory quotient, oxygen demand, biomass and product yields, degree of reduction, metabolic heat and cooling requirements.
 - 12.D.06 — **[Oxygen Transfer, Aeration, Agitation and Fluid Rheology](../oxygen-transfer-aeration-agitation-and-fluid-rheology.html):** Dissolved oxygen, oxygen uptake and transfer, volumetric transfer coefficient, oxygen limitation, mixing, power and Newtonian/non-Newtonian broth rheology.
-- 12.D.07 — **Industrial Fermentation and Microbial Product Technology:** Compare industrial production principles and process flow sheets for antibiotics, organic acids, alcohols, vitamins, enzymes, bioplastics and microbial steroid biotransformation.
+- 12.D.07 — **[Industrial Fermentation and Microbial Product Technology](../industrial-fermentation-and-microbial-product-technology.html):** Compare industrial production principles and process flow sheets for antibiotics, organic acids, alcohols, vitamins, enzymes, bioplastics and microbial steroid biotransformation.
 - 12.D.08 — **[Integrated Fermentation Processes and Process Economics](../integrated-fermentation-processes-and-process-economics.html):** Integrate upstream and downstream flow sheets, titre, yield, productivity, raw materials, utilities, capital and operating costs and industrial feasibility.
 
 ### 12.E — Enzymes and Microbial Technology
@@ -278,3 +278,8 @@ Mathematics → engineering properties, balances and transport → biological th
 
 - [Product Isolation by Precipitation and Extraction](../product-isolation-by-precipitation-and-extraction.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/12.F.02-publication-audit.md): exact reviewed source dcc98937cbe67c922b62857f18efe65aefe646b5; production blob dcc98937cbe67c922b62857f18efe65aefe646b5.
+
+## Recovery publication — 2026-12-01 — 12.D.07
+
+- [Industrial Fermentation and Microbial Product Technology](../industrial-fermentation-and-microbial-product-technology.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/12.D.07-publication-audit.md): exact reviewed source f1d204a6692f5d951abcdc1c94a24a8fb232fdef; production blob 8788b638dae33b607410dbed76c2bd5a148da460.

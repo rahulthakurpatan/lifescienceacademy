@@ -75,7 +75,7 @@ Explain upstream bioprocess fundamentals through microbial growth, substrate use
 
 **Progression:** Build on 12.D.05. Prepare 12.D.07.
 
-### 12.D.07 — Industrial Fermentation and Microbial Product Technology
+### 12.D.07 — [Industrial Fermentation and Microbial Product Technology](../industrial-fermentation-and-microbial-product-technology.html)
 
 **Student-facing description:** Compare industrial production principles and process flow sheets for antibiotics, organic acids, alcohols, vitamins, enzymes, bioplastics and microbial steroid biotransformation.
 
@@ -125,3 +125,8 @@ Explain upstream bioprocess fundamentals through microbial growth, substrate use
 
 - [Integrated Fermentation Processes and Process Economics](../integrated-fermentation-processes-and-process-economics.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/12.D.08-publication-audit.md): exact reviewed source 102de5f5232065edc614ac5d193e306cc04644e1; production blob 102de5f5232065edc614ac5d193e306cc04644e1.
+
+## Recovery publication — 2026-12-01 — 12.D.07
+
+- [Industrial Fermentation and Microbial Product Technology](../industrial-fermentation-and-microbial-product-technology.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/12.D.07-publication-audit.md): exact reviewed source f1d204a6692f5d951abcdc1c94a24a8fb232fdef; production blob 8788b638dae33b607410dbed76c2bd5a148da460.

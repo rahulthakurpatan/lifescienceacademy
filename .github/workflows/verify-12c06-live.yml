@@ -1,0 +1,47 @@
+name: Verify 12.C.06 live HTTP and content
+on:
+  push:
+    branches: [recovery/12-c-06-atomic-20261201]
+    paths: [.github/workflows/verify-12c06-live.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify public GitHub Pages content
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import urllib.request, time, hashlib, re
+          base="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          slug="glycolytic-oscillations-and-biological-clocks.html"
+          def get(path):
+              req=urllib.request.Request(base+path,headers={"User-Agent":"LSA-publication-verifier","Cache-Control":"no-cache"})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  assert r.status==200
+                  data=r.read()
+                  print(path or "index.html",r.status,len(data),flush=True)
+                  return data
+          for attempt in range(5):
+              try:
+                  data=get(slug)
+                  blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+                  assert blob=="a5837c39126bb62895f89edc3bd3384b144c6204",blob
+                  h=data.decode()
+                  assert "Glycolytic Oscillations and Biological Clocks" in h and "12.C.06" in h
+                  assert len(re.findall(r"<svg\b",h))==13
+                  menu=get("").decode()
+                  assert 'href="'+slug+'"' in menu
+                  assert base+slug in get("sitemap.xml").decode()
+                  for neighbor in ["thermodynamic-analysis-of-oxidative-phosphorylation.html","microbial-growth-and-industrial-culture-fundamentals.html"]:
+                      get(neighbor)
+                      assert 'href="'+neighbor+'"' in menu
+                  print("Verified exact live chapter Git blob:",blob,flush=True)
+                  break
+              except Exception as exc:
+                  print("Attempt",attempt+1,repr(exc),flush=True)
+                  if attempt==4: raise
+                  time.sleep(4)
+          PY

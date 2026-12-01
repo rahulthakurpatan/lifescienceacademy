@@ -60,7 +60,7 @@ Extend classical thermodynamics to living open systems through irreversibility, 
 
 Explain upstream bioprocess fundamentals through microbial growth, substrate use, reactor configurations, asepsis, balances, oxygen transfer, industrial fermentation and economic evaluation.
 
-- 12.D.01 — **Microbial Growth and Industrial Culture Fundamentals:** Microbial growth phases, biomass estimation, specific growth rate, generation time, nutrients, industrial production organisms, media components, growth factors and growth-associated products.
+- 12.D.01 — **[Microbial Growth and Industrial Culture Fundamentals](../microbial-growth-and-industrial-culture-fundamentals.html):** Microbial growth phases, biomass estimation, specific growth rate, generation time, nutrients, industrial production organisms, media components, growth factors and growth-associated products.
 - 12.D.02 — **Microbial Growth Kinetics and Substrate Utilisation:** Monod kinetics, substrate saturation, inhibition, biomass and product yields, maintenance, Pirt and Luedeking–Piret models and substrate consumption.
 - 12.D.03 — **[Bioreactor Design and Operating Configurations](../bioreactor-design-and-operating-configurations.html):** Stirred-tank, airlift, bubble-column, packed and fluidised beds, batch, fed-batch, continuous, plug-flow and enzyme reactors, chemostats, turbidostats, dilution and washout.
 - 12.D.04 — **Sterilisation and Aseptic Bioprocess Technology:** Thermal inactivation concepts, D-, Z- and F-values, batch and continuous sterilisation principles, media and air filtration, contamination control, aseptic design and CIP/SIP.

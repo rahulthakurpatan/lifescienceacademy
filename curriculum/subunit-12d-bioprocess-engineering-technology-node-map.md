@@ -15,7 +15,7 @@ Explain upstream bioprocess fundamentals through microbial growth, substrate use
 
 ## Node contracts
 
-### 12.D.01 — Microbial Growth and Industrial Culture Fundamentals
+### 12.D.01 — [Microbial Growth and Industrial Culture Fundamentals](../microbial-growth-and-industrial-culture-fundamentals.html)
 
 **Student-facing description:** Microbial growth phases, biomass estimation, specific growth rate, generation time, nutrients, industrial production organisms, media components, growth factors and growth-associated products.
 

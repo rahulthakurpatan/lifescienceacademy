@@ -1,4 +1,4 @@
-name: Reconcile audited 12.C.06 against current main
+name: Publish audited 12.C.06 with non-force concurrency retry
 on:
   push:
     branches: [recovery/12-c-06-atomic-20261201]
@@ -12,11 +12,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Build atomic candidate without changing main
+      - name: Reconcile and publish audited chapter atomically
         shell: bash
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/recovery/12-c-06-atomic-20261201
+          for attempt in 1 2 3 4 5; do
           git fetch origin main
           git checkout --detach origin/main
           BASE=$(git rev-parse HEAD)
@@ -92,4 +93,11 @@ jobs:
           if test -f microbial-growth-and-industrial-culture-fundamentals.html; then git add -- microbial-growth-and-industrial-culture-fundamentals.html; fi
           git diff --cached --stat
           git commit -m "Publish audited 12.C.06 glycolytic oscillations and biological clocks"
-          git push origin HEAD:refs/heads/recovery/12-c-06-reconciled-candidate-20261201
+          git push origin HEAD:refs/heads/recovery/12-c-06-candidate-$GITHUB_RUN_ID-$attempt
+          if git push origin HEAD:refs/heads/main; then
+            echo "Published $(git rev-parse HEAD)"
+            exit 0
+          fi
+          echo 'Concurrent main update; re-read and reconcile before retry'
+          done
+          exit 1

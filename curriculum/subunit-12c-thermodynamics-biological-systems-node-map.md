@@ -65,7 +65,7 @@ Extend classical thermodynamics to living open systems through irreversibility, 
 
 **Progression:** Build on 12.C.04. Prepare 12.C.06.
 
-### 12.C.06 — Glycolytic Oscillations and Biological Clocks
+### 12.C.06 — [Glycolytic Oscillations and Biological Clocks](../glycolytic-oscillations-and-biological-clocks.html)
 
 **Student-facing description:** Nonlinear dynamics, positive and negative feedback, glycolytic oscillations, phosphofructokinase regulation, limit cycles, dissipative structures, circadian oscillations and entrainment.
 
@@ -105,3 +105,9 @@ Extend classical thermodynamics to living open systems through irreversibility, 
 - [Thermodynamic Forces, Fluxes and Entropy Production](../thermodynamic-forces-fluxes-and-entropy-production.html) — source publication candidate; Pages verification pending.
 - 14453 teaching words; 10 SVGs; 55 explained questions (25 B, 25 C, 5 other); 20 misconceptions; 17 recall prompts; prior exact-blob internal QA 95/100.
 - Candidate reconciled source progress: Academy 662/723; Unit 12 19/48; Subunit 12.C 5/6.
+
+## Publication checkpoint — 2026-12-01 — 12.C.06
+
+- [Glycolytic Oscillations and Biological Clocks](../glycolytic-oscillations-and-biological-clocks.html) — source publication; Pages verification pending.
+- 14,428 teaching words; 13 SVGs; 55 explained questions; internal static QA 95/100.
+- Academy 667/723; Unit 12 24/48; Subunit 12.C 6/6.

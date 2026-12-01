@@ -30,8 +30,11 @@ jobs:
           def wait(test,seconds=8):
               end=time.monotonic()+seconds
               while time.monotonic()<end:
-                  result=test()
-                  if result: return result
+                  try:
+                      result=test()
+                      if result: return result
+                  except Exception:
+                      pass
                   time.sleep(.2)
               raise AssertionError("Condition did not become true")
           try:

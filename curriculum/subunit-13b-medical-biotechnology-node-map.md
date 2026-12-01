@@ -128,3 +128,8 @@ Apply immunology, molecular medicine, regenerative biology, neural research and 
 - [13.B.05 — Cell Therapy and Stem Cell Technology](../cell-therapy-and-stem-cell-technology.html) — production publication; deployment/live verification pending.
 - [Publication audit](qa/13.B.05-publication-audit.md): 14,059 teaching words; 12 original SVGs (4 graphs); 6 tables; 50 explained questions (25 B, 25 C); 18 misconceptions; 14 recall prompts; 17 references; internal QA 95/100.
 - Academy 603/723; Unit 13 5/40; Subunit 13.B 3/8. Next unpublished subunit node: 13.B.01 — Applied Immunology and Transplantation Biology. Concurrent publications preserved.
+
+## Reconciled publication candidate — 2026-12-01 — 13.B.03
+- [13.B.03 — Antibody Engineering and Immunotherapy](../antibody-engineering-and-immunotherapy.html) — candidate for atomic production publication; progress checkpoint must be reconciled first.
+- [Publication audit](qa/13.B.03-publication-audit.md): 14,193 teaching words; 10 SVGs; 52 explained questions; 15 misconceptions; 12 recall prompts; 13 references; prior exact-blob internal QA 95/100 retained.
+- Intended reconciled totals: Academy 670/723, Unit 13 12/40, Subunit 13.B 4/8 at baseline 2b399aed62f5b0819dae9ee7c69efbfe9853b51d. Recalculate against latest main before publication.

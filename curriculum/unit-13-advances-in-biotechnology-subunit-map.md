@@ -211,3 +211,8 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 - [13.D.01 — Plant Tissue and Cell Culture Biotechnology](../plant-tissue-and-cell-culture-biotechnology.html) — production publication, deployment verification pending.
 - [QA audit](qa/13.D.01-publication-audit.md): 14,491 prose words, 12 SVGs (2 graphs), 4 tables, 52 explained questions (26 B/26 C), 18 misconceptions, 14 recalls, 17 references, 47 numerical checks; internal QA 95/100.
 - Academy 607/723; Unit 13 9/40; Subunit 13.D 1/7. Next subunit: 13.D.02. Global next unchanged: 9.F.04. Concurrent entries preserved.
+
+## Reconciled publication candidate — 2026-12-01 — 13.B.03
+- [13.B.03 — Antibody Engineering and Immunotherapy](../antibody-engineering-and-immunotherapy.html) — candidate for atomic production publication; progress checkpoint must be reconciled first.
+- [Publication audit](qa/13.B.03-publication-audit.md): 14,193 teaching words; 10 SVGs; 52 explained questions; 15 misconceptions; 12 recall prompts; 13 references; prior exact-blob internal QA 95/100 retained.
+- Intended reconciled totals: Academy 670/723, Unit 13 12/40, Subunit 13.B 4/8 at baseline 2b399aed62f5b0819dae9ee7c69efbfe9853b51d. Recalculate against latest main before publication.

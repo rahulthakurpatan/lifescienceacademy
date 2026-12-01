@@ -1,0 +1,48 @@
+name: Verify public 12.D.03 deployment
+on:
+  push:
+    branches: [recovery/12d03-atomic-20261201]
+    paths: ['.github/workflows/verify-12d03-public.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public chapter exact blob, menu and sitemap
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, hashlib, time, re, xml.etree.ElementTree as ET
+          base="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          path="bioreactor-design-and-operating-configurations.html"
+          expected="ceb3972abaeed5d5624e1cd4dc6443282ebcb47e"
+          def fetch(p):
+              req=urllib.request.Request(base+p+"?verify=12d03-d29cf1b8",headers={"Cache-Control":"no-cache","User-Agent":"LifeScienceAcademy-PublicationQA"})
+              with urllib.request.urlopen(req,timeout=15) as response:
+                  assert response.status==200
+                  return response.read()
+          for attempt in range(12):
+              try:
+                  raw=fetch(path)
+                  sha=hashlib.sha1(("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()
+                  assert sha==expected,sha
+                  page=raw.decode("utf-8")
+                  assert "12.D.03" in page and "Bioreactor Design and Operating Configurations" in page
+                  menu=fetch("index.html").decode("utf-8")
+                  sitemap=fetch("sitemap.xml").decode("utf-8")
+                  ET.fromstring(sitemap)
+                  assert menu.count('href="'+path+'"')==1
+                  assert sitemap.count(base+path)==1
+                  assert re.search(r'topic-code">12\.D\.03</span><span><strong><a href="'+re.escape(path)+'"',menu)
+                  assert 'id="previous-node" disabled' in page and 'id="next-node" disabled' in page
+                  assert not re.search(r'topic-code">12\.D\.0[24]</span><span><strong><a ',menu), "Adjacent node now published, navigation needs reconciliation"
+                  assert '<style>' in page and '<script>' in page and 'href="./"' in page
+                  print("PASS: HTTP 200 chapter, index and sitemap; public exact Git blob "+sha+"; correct node title, unique menu and sitemap entry, inline reader assets and safe disabled unpublished neighbour links")
+                  break
+              except Exception as e:
+                  print("Attempt",attempt+1,str(e),flush=True)
+                  if attempt==11: raise
+                  time.sleep(8)
+          PY

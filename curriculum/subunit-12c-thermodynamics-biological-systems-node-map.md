@@ -35,7 +35,7 @@ Extend classical thermodynamics to living open systems through irreversibility, 
 
 **Progression:** Build on 12.C.01. Prepare 12.C.03.
 
-### 12.C.03 — Thermodynamic Forces, Fluxes and Entropy Production
+### 12.C.03 — [Thermodynamic Forces, Fluxes and Entropy Production](../thermodynamic-forces-fluxes-and-entropy-production.html)
 
 **Student-facing description:** Chemical potential, temperature and concentration gradients, conjugate forces and fluxes, entropy balance, entropy production, constitutive equations and Onsager reciprocity.
 
@@ -99,3 +99,9 @@ Extend classical thermodynamics to living open systems through irreversibility, 
 - [Thermodynamics of Coupled Biochemical Reactions](../thermodynamics-of-coupled-biochemical-reactions.html) — source publication candidate; Pages verification pending.
 - 13932 teaching words; 13 SVGs; 52 explained questions (26 B, 26 C); 15 misconceptions; 12 recall prompts; prior exact-blob internal QA 95/100.
 - Reconciled source progress: Academy 660/723; Unit 12 17/48; Subunit 12.C 4/6.
+
+## Publication checkpoint — 2026-12-01 — 12.C.03
+
+- [Thermodynamic Forces, Fluxes and Entropy Production](../thermodynamic-forces-fluxes-and-entropy-production.html) — source publication candidate; Pages verification pending.
+- 14453 teaching words; 10 SVGs; 55 explained questions (25 B, 25 C, 5 other); 20 misconceptions; 17 recall prompts; prior exact-blob internal QA 95/100.
+- Candidate reconciled source progress: Academy 662/723; Unit 12 19/48; Subunit 12.C 5/6.

@@ -87,7 +87,7 @@ Connect oceanographic conditions and marine biological diversity with resource a
 Apply biological principles to wastewater, pollution control, resource recovery, environmentally friendly products and remediation while evaluating ecological outcomes.
 
 - 13.F.01 — **Wastewater Treatment and Biological Pollution Control:** Wastewater characteristics, BOD/COD, primary, secondary and tertiary treatment, activated sludge, trickling filters, anaerobic treatment concepts, nutrient removal and effluent assessment.
-- 13.F.02 — **Bioremediation and Microbial Pollution Transformation:** Biodegradation, bioaugmentation and biostimulation concepts, in-situ/ex-situ remediation, organic contaminants, metals, biosorption, bioavailability, monitoring and limitations.
+- 13.F.02 — **[Bioremediation and Microbial Pollution Transformation](../bioremediation-and-microbial-pollution-transformation.html):** Biodegradation, bioaugmentation and biostimulation concepts, in-situ/ex-situ remediation, organic contaminants, metals, biosorption, bioavailability, monitoring and limitations.
 - 13.F.03 — **Phytoremediation and Plant-Based Environmental Recovery:** Phytoextraction, phytostabilisation, rhizofiltration, phytodegradation, rhizosphere interactions, contaminant fate and plant-based restoration limitations.
 - 13.F.04 — **Biosurfactants, Biofertilisers and Biopesticides:** Biological surfactants, nutrient-mobilising biofertilisers, nitrogen-fixing associations, biological pest control concepts, ecological benefits, specificity and safety evaluation.
 - 13.F.05 — **Integrated Waste Management, Biogas and Biofuels:** Waste hierarchy, segregation, composting, anaerobic digestion, biogas, biofuel from waste, circular economy, energy recovery and life-cycle assessment boundaries.
@@ -229,3 +229,9 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 - [Medical Devices, Implants and Biosensors](../medical-devices-implants-and-biosensors.html) — source publication; Pages verification pending.
 - [Publication audit](qa/13.B.08-publication-audit.md): 14,650 genuine teaching words; 15 original SVGs (5 graphs); 7 tables; 52 explained questions (25 B, 25 C, 2 other); 18 misconceptions; 14 recall prompts; 19 references; 20 numerical checks; internal static QA 95/100.
 - Reconciled Academy 672/723; Unit 13 14/40; Subunit 13.B 4/8. Concurrent publications preserved.
+
+## Publication checkpoint — 2026-12-01 — 13.F.02
+
+- [Bioremediation and Microbial Pollution Transformation](../bioremediation-and-microbial-pollution-transformation.html) — source publication; Pages verification pending.
+- [Publication audit](qa/13.F.02-publication-audit.md): 14,744 genuine teaching words; 10 original SVGs (3 graphs); 4 tables; 59 explained questions (24 B, 35 C); 15 misconceptions; 14 recall prompts; 12 references; 41 numerical checks; internal static QA 95/100.
+- Reconciled Academy 673/723; Unit 13 15/40; Subunit 13.F 1/6. Concurrent publications preserved.

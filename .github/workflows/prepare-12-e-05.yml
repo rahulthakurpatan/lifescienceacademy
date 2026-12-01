@@ -1,0 +1,45 @@
+name: Prepare audited 12.E.05 atomic publication
+on:
+  push:
+    branches: [recovery/12-e-05-atomic-20261201]
+    paths: ['.github/workflows/prepare-12-e-05.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Reconcile current production state in isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/recovery/12-e-05-atomic-20261201"
+          git fetch origin main
+          base=$(git rev-parse origin/main)
+          chapter=immobilised-enzyme-kinetics-and-reactor-engineering.html
+          audit=curriculum/qa/12.E.05-publication-audit.md
+          script=curriculum/qa/12.E.05-publication-recovery.py
+          git show "6b3f9fd9a27434196f8ada809eee929b7aff6ec8:$chapter" > "$RUNNER_TEMP/chapter.html"
+          git show "6b3f9fd9a27434196f8ada809eee929b7aff6ec8:$audit" > "$RUNNER_TEMP/audit.md"
+          git show "6b3f9fd9a27434196f8ada809eee929b7aff6ec8:$script" > "$RUNNER_TEMP/recovery.py"
+          git checkout --detach "$base"
+          test ! -e "$chapter"
+          test ! -e "$audit"
+          mkdir -p curriculum/qa
+          cp "$RUNNER_TEMP/chapter.html" "$chapter"
+          cp "$RUNNER_TEMP/audit.md" "$audit"
+          cp "$RUNNER_TEMP/recovery.py" "$script"
+          python "$script"
+          rm "$script"
+          git add -- "$chapter" "$audit" index.html sitemap.xml curriculum/academy-progress.json
+          git diff --cached --check
+          git diff --cached --stat
+          test "$(git diff --cached --name-only | wc -l)" -eq 5
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish audited 12.E.05 immobilised enzyme kinetics and reactor engineering'
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$base"
+          git push origin HEAD:refs/heads/publication/12e05-reconciled-20261201

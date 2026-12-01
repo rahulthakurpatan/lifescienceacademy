@@ -1,0 +1,71 @@
+name: Verify 13.D.06 live HTTP and desktop mobile reader
+on:
+  push:
+    branches:
+      - 'development/13.D.06-marker-assisted-introgression'
+    paths:
+      - '.github/workflows/verify-13d06-live.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/development/13.D.06-marker-assisted-introgression'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify live publication against audited blob of production 3ae229fce91e
+        run: |
+          python3 - <<'PY'
+          import urllib.request, hashlib, re, xml.etree.ElementTree as ET
+          base="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          slug="foreground-and-background-selection-introgression-and-pyramiding.html"
+          def fetch(path):
+              req=urllib.request.Request(base+path,headers={"User-Agent":"LSA publication QA","Cache-Control":"no-cache"})
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  assert r.status==200,(path,r.status)
+                  data=r.read()
+                  print("HTTP 200",path,len(data),"bytes")
+                  return data
+          chapter=fetch(slug)
+          assert hashlib.sha1(b"blob "+str(len(chapter)).encode()+b"\0"+chapter).hexdigest()=="145675be9383befdbd91f859970838c25a1dc965"
+          html=chapter.decode()
+          assert "13.D.06" in html and "Foreground and Background Selection, Introgression and Pyramiding" in html
+          assert len(re.findall(r'<svg\b',html))==13
+          assert len(re.findall(r'<p class="teaching-prose">',html))==133
+          menu=fetch("index.html").decode()
+          assert f'<span class="topic-code">13.D.06</span><span><strong><a href="{slug}">' in menu
+          root=ET.fromstring(fetch("sitemap.xml"))
+          assert sum(e.text==base+slug for e in root.iter() if e.tag.endswith("}loc"))==1
+          print("Exact live chapter Git blob verified; node, title, 133 prose paragraphs, 13 SVGs, menu and sitemap PASS")
+          PY
+      - name: Test reader in desktop and mobile Chromium
+        run: |
+          mkdir -p /tmp/lsa-qa && cd /tmp/lsa-qa
+          npm install playwright
+          npx playwright install --with-deps chromium
+          cat > verify.cjs <<'JS'
+          const { chromium }=require("playwright");
+          (async()=>{
+          const browser=await chromium.launch({headless:true});
+          const url="https://rahulthakurpatan.github.io/lifescienceacademy/foreground-and-background-selection-introgression-and-pyramiding.html";
+          for(const viewport of [{width:1366,height:900},{width:390,height:844}]){
+           const page=await browser.newPage({viewport});const errors=[];page.on("pageerror",e=>errors.push(e.message));
+           const response=await page.goto(url,{waitUntil:"networkidle"});if(response.status()!==200)throw Error("HTTP "+response.status());
+           const check=(ok,msg)=>{if(!ok)throw Error(msg);console.log(viewport.width,msg,"PASS")};
+           check((await page.locator("h1").innerText()).includes("Foreground and Background Selection"),"title");
+           check(await page.locator("p.teaching-prose").count()===133,"teaching paragraphs");
+           check(await page.locator("svg").count()===13,"scientific SVG count");
+           check(await page.locator("#previous-node").isDisabled()&&await page.locator("#next-node").isDisabled(),"planned neighbors disabled");
+           await page.locator("#reset").click();await page.locator("#larger").click();check((await page.locator("#font-display").innerText()).includes("20"),"font size");
+           await page.locator("#theme").selectOption("dark");check(await page.locator("body").getAttribute("data-theme")==="dark","dark theme");
+           await page.locator("#spacing").selectOption("2.1");check(await page.evaluate(()=>document.documentElement.style.getPropertyValue("--read-leading"))==="2.1","spacing");
+           await page.locator("#width").selectOption("660px");check(await page.evaluate(()=>document.documentElement.style.getPropertyValue("--read-width"))==="660px","width");
+           await page.locator("#reset").click();
+           await page.locator(".diagram-zoom").first().click();check(await page.locator("#diagram-dialog").evaluate(d=>d.open),"diagram zoom");await page.locator("#zoom-close").click();
+           await page.locator(".toc a[href='#foreground']").click();check(page.url().endsWith("#foreground"),"TOC anchor");
+           await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await page.waitForTimeout(300);check(parseFloat(await page.locator("#progress").evaluate(e=>e.style.width))>80,"reading progress");
+           check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"no document horizontal overflow");
+           check(errors.length===0,"no JS page errors");await page.close();
+          }await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node verify.cjs

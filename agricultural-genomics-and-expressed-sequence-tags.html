@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f6">
+  <meta name="description" content="Plant genome organization, expressed sequence tags, transcript-derived markers and crop trait evidence for CSIR-NET and State SET.">
+  <meta name="robots" content="index,follow"><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/agricultural-genomics-and-expressed-sequence-tags.html">
+  <title>Agricultural Genomics and Expressed Sequence Tags | Life Science Academy</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+.practice-question {margin:1.4rem 0;padding:1rem;border:1px solid var(--border);border-radius:12px;background:var(--panel)} .practice-question h3 {margin-top:0;font-size:1em} .practice-question summary {cursor:pointer;font-weight:700;color:var(--accent-dark)} .practice-question details {margin-top:.6rem} .article-content table {border-collapse:collapse;width:100%;font-size:.86em} .article-content th,.article-content td {border:1px solid var(--border);padding:.6rem;text-align:left;vertical-align:top} .article-content th {background:var(--panel)} .article-content svg {display:block;max-width:100%;height:auto;margin:auto} </style>
+</head>
+<body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="./">Home</a><span>›</span><span>Study Notes</span><span>›</span><span>Unit 13</span><span>›</span><span>Sub-unit 13.D</span><span>›</span><strong>13.D.03</strong>
+    </nav>
+    <div class="overview">
+      <div class="meta-row"><span class="pill">13.D.03</span><span>Agriculture Biotechnology</span></div>
+      <h1>Agricultural Genomics and Expressed Sequence Tags</h1>
+      <p class="subtitle">Plant genomes, transcript sequence tags, functional and comparative genomics, and evidence for crop traits.</p>
+    </div>
+    
+    <div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous chapter">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next chapter">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <div class="toc-list"><a href="#genomes">1. Plant genomes as the foundation of crop variation</a>
+<a href="#resources">2. Sequencing resources and how to interpret them</a>
+<a href="#ests">3. Expressed sequence tags: from RNA to sequence evidence</a>
+<a href="#sampling">4. Sampling logic, abundance and transcript-derived markers</a>
+<a href="#functional">5. Functional genomics: separating expression from causal evidence</a>
+<a href="#comparative">6. Comparative genomics and crop genome evolution</a>
+<a href="#traits">7. Crop trait associations and agricultural decisions</a>
+<a href="#practice-b">Original Part B practice</a>
+<a href="#practice-c">Original Part C practice</a>
+<a href="#misconceptions">Misconceptions</a>
+<a href="#revision">Revision and mastery</a>
+<a href="#references">References</a></div>
+        <p class="toc-hint">Jump directly to a section. Reading progress appears at the top of the screen.</p>
+      </aside>
+      <div class="note-wrap">
+        <article class="reading-paper" aria-label="Agricultural genomics and expressed sequence tags">
+          <div class="article-content" id="article"><section id="genomes"><h2>1. Plant genomes as the foundation of crop variation</h2><p class="teaching-prose">Two rice plants growing in the same field can differ in flowering date, grain characteristics and response to changes in water availability. A plant breeder can measure these differences without knowing the underlying genes, but a genomic investigation asks which inherited differences contribute to the observed characteristics. The investigation must distinguish the information encoded in DNA from the processes that use that information and from the environmental conditions in which the resulting organism develops. Genomics provides a framework for studying this relationship on the scale of many genes or entire genomes rather than selecting one gene in advance. It complements, rather than replaces, physiology, genetics and field experimentation.</p>
+<p class="teaching-prose">A genome is the genetic material of a biological entity. Plant cells contain a nuclear genome and additional genetic material within plastids and mitochondria. The nuclear genome is distributed among chromosomes, each containing a long DNA molecule associated with chromatin proteins. Most inherited nuclear loci follow chromosome segregation during meiosis, whereas organellar inheritance often follows different patterns, including predominantly maternal transmission in many flowering plants. This is a useful distinction when considering sequence records: an abundant chloroplast sequence in a DNA library does not necessarily represent a high-copy nuclear gene. Organelle-derived sequences also occur in nuclear chromosomes, so sequence similarity to an organelle alone cannot always establish the genomic location of a fragment.</p>
+<p class="teaching-prose">A gene is a functional hereditary unit whose product can be a protein or a functional RNA. The sequence of a typical nuclear protein-coding gene includes exons and intervening introns, while promoter and other regulatory regions influence its transcription. The mature transcript may include untranslated regions at both ends of its coding sequence. These regions can influence RNA stability, localization or translation even though they do not specify amino acids. A gene is therefore not equivalent to its open reading frame. An analysis that examines only the protein-coding sequence will miss changes that affect when or where a gene is expressed.</p>
+<p class="teaching-prose">Nuclear chromosomes also contain repeated sequences, including tandem repeats, duplicated genes and transposable element-derived sequences. Transposable elements can increase genome size without producing a proportional increase in the number of distinct host genes. Two plants with a similar number of chromosomes can therefore have very different amounts of nuclear DNA. Conversely, chromosome number does not measure the number of functional genes. The C-value refers to DNA content of an unreplicated haploid chromosome complement; the amount of DNA per basic chromosome set is a separate quantity in polyploids. Exam questions often exploit the distinction between DNA content, chromosome number and gene number.</p>
+<p class="teaching-prose">Plant genomes have experienced extensive gene duplication. A duplication can preserve two copies that initially have related functions. Over evolutionary time one copy may lose function, acquire a new activity, change its expression pattern, or retain partly overlapping roles with the other copy. In a diploid species, alleles are alternative versions of a locus carried on homologous chromosomes. Paralogues are related loci produced by gene duplication. In allopolyploids, such as bread wheat, related loci in different ancestral subgenomes are often termed homoeologues. These categories are not interchangeable. A sequencing read matching several nearly identical wheat sequences may originate from a particular homoeologue, but the match alone need not identify which one.</p>
+<p class="teaching-prose">Whole-genome duplication initially increases the amount of inherited DNA, but subsequent chromosome rearrangement, sequence loss and gene retention can produce more complicated relationships than simple multiplication. Consider a hypothetical diploid with two copies of one locus in a somatic cell and an allotetraploid possessing two corresponding loci, each with two homologous copies. A variant called at one locus should not automatically be interpreted as a change in the other locus. A short sequence that cannot distinguish the loci may appear to show a heterozygous genotype even when both loci are individually homozygous for different bases. Locus specificity is therefore essential to marker development in duplicated genomes.</p>
+<p class="teaching-prose">Genome organization has practical consequences for gene discovery. A genomic sequence includes DNA that may be silent in the tissue of interest, while a transcript collection concentrates on molecules that were expressed and recovered from a particular sample. A gene can be present in every ordinary somatic nucleus of a plant but represented in an RNA sample only when its regulatory program is active. The difference between these two kinds of information explains why sequence-based studies of agriculture need both a genome reference and evidence about its use.</p><figure class="figure-panel"><svg id="fig-genomes" viewBox="0 0 520 195" role="img" aria-labelledby="title-genomes desc-genomes" xmlns="http://www.w3.org/2000/svg"><title id="title-genomes">1. Plant genomes as the foundation of crop variation</title><desc id="desc-genomes">A representative nuclear gene has exons separated by introns; the colored blocks are not necessarily entirely protein-coding.</desc><rect x="20" y="35" width="480" height="40" rx="8" fill="var(--surface)" stroke="currentColor"/><path d="M35 55H485" stroke="currentColor" stroke-width="2"/><g fill="var(--accent)"><rect x="80" y="42" width="55" height="26"/><rect x="205" y="42" width="60" height="26"/><rect x="360" y="42" width="65" height="26"/></g><g fill="currentColor" font-size="15"><text x="80" y="27">Exon 1</text><text x="205" y="27">Exon 2</text><text x="360" y="27">Exon 3</text><text x="148" y="96">Intron</text><text x="287" y="96">Intron</text><text x="20" y="125">Genomic DNA includes intervening sequences.</text></g></svg><figcaption>A representative nuclear gene has exons separated by introns; the colored blocks are not necessarily entirely protein-coding.</figcaption><button type="button" class="tool-btn diagram-zoom" data-figure="fig-genomes">Enlarge diagram</button></figure></section>
+<section id="resources"><h2>2. Sequencing resources and how to interpret them</h2><p class="teaching-prose">A genome assembly is an inferred reconstruction of DNA sequences from sequencing observations. A read is a sequence determined from an individual sequencing observation, a contig is a reconstructed contiguous sequence, and a scaffold orders and orients contigs using additional evidence, sometimes across gaps. A chromosome-scale assembly places sequence into long representations corresponding to chromosomes. None of these terms alone guarantees that all DNA has been correctly reconstructed. Long, highly similar repeated sequences may remain unresolved, and an assembly can contain errors even when its contigs are long.</p>
+<p class="teaching-prose">A useful introduction to assembly begins with three overlapping strings, ATGCC, GCCTA and CCTAG. If they originate from the same unique region and are oriented correctly, their overlaps are compatible with ATGCCTAG. This toy example assumes error-free reads and no competing repeat copies. In a real genome, the same three-base overlap may occur at numerous unrelated positions. A sequence shared by several transposable elements may create ambiguous connections, so the assembler needs additional information to select a defensible path. Longer reads can span a repeated region and reach unique flanking sequence, while long-range physical information can help order reconstructed regions.</p>
+<p class="teaching-prose">Coverage is a measure of sequencing effort relative to the sequence being investigated. In an idealized example with N reads of mean length L and a haploid reference length G, average depth is C = NL/G. All lengths must have the same units. If ten million reads are each 150 bases long and the reference is 500 million bases, the number of sequenced bases is 1.5 billion and the nominal depth is 3. A depth of three is not a statement that each position is observed three times. Even random sampling produces variation in local coverage. Under an ideal Poisson sampling model the expected fraction with zero reads is exp(−C), which at depth three is about 0.0498. Thus nearly five percent of positions remain unobserved on average in this simplified model. Biological and technical biases can increase the actual missing fraction.</p>
+<p class="teaching-prose">Assembly statistics describe different properties. N50 is the length of a contig at the point where contigs sorted in decreasing length cumulatively account for at least half of the total assembled length. For contigs of lengths 80, 45, 30, 25 and 20 kilobases, the total is 200 kilobases and the threshold is 100 kilobases. The first contig contributes 80 and the second brings the cumulative total to 125, so N50 is 45 kilobases. N50 is not an accuracy score and does not include missing sequence in its denominator. An incorrectly joined assembly may achieve a higher N50 than a correct but fragmented reconstruction. Examine continuity, sequence accuracy, completeness and evidence for chromosome placement separately.</p>
+<p class="teaching-prose">Structural annotation identifies candidate genomic features such as genes, exons and transcript boundaries. Functional annotation assigns proposed biological roles to features, often using sequence similarity, conserved domains and existing experimental evidence. A predicted gene model and an experimentally supported biological function are different levels of evidence. A transcript aligning across a predicted exon junction can support part of a structural model without showing that a protein is translated or establishing its physiological activity.</p>
+<p class="teaching-prose">The Arabidopsis Genome Initiative published the first plant genome sequence in 2000; the International Rice Genome Sequencing Project published its map-based rice genome in 2005. These landmarks made it easier to compare genetic maps, predicted genes and transcript evidence on shared genomic coordinates. Model species are valuable because their characterized genes supply hypotheses for crop species. A model plant's phenotype is not, however, a guarantee that a homologous crop gene will have an identical effect under field conditions.</p>
+<p class="teaching-prose">Public databases serve different purposes. A primary sequence archive stores submitted sequence records and their accession identifiers. A reference assembly resource presents assembled genomic coordinates and associated records. A genome browser displays annotations, transcript alignments and variants along a sequence. Comparative resources such as Gramene organize relationships among plant genomes. An accession identifies a record, whereas a gene symbol is a biological label that may be reused or changed. Whenever a genomic coordinate is quoted, identify the species, reference accession or assembly version and coordinate convention. A coordinate on an older assembly can refer to a different location in a newer one.</p>
+<p class="teaching-prose">The reference genome of one individual cannot contain every inherited sequence present across a crop species. A pangenome combines genomic information from multiple individuals to describe shared and variable genomic regions. Presence or absence variation is distinct from a single nucleotide polymorphism: an entire sequence may be missing from one accession rather than differing at one base. A reference-relative absence call requires caution because failed mapping, assembly gaps and poor sequencing can mimic true absence. A pangenome provides a wider representation of variation, but its completeness depends on the diversity of sampled accessions and quality of their assemblies.</p><figure class="figure-panel"><svg id="fig-resources" viewBox="0 0 520 195" role="img" aria-labelledby="title-resources desc-resources" xmlns="http://www.w3.org/2000/svg"><title id="title-resources">2. Sequencing resources and how to interpret them</title><desc id="desc-resources">Overlapping reads can support a contig, but repeated sequences can make the overlap ambiguous.</desc><g stroke="currentColor" stroke-width="3"><path d="M30 45H220"/><path d="M145 78H340"/><path d="M270 111H480"/><path d="M30 145H480" stroke="var(--accent)" stroke-width="8"/></g><g fill="currentColor" font-size="15"><text x="30" y="29">Read 1</text><text x="145" y="64">Read 2</text><text x="270" y="97">Read 3</text><text x="30" y="174">Overlaps support a candidate contig</text></g></svg><figcaption>Overlapping reads can support a contig, but repeated sequences can make the overlap ambiguous.</figcaption><button type="button" class="tool-btn diagram-zoom" data-figure="fig-resources">Enlarge diagram</button></figure></section>
+<section id="ests"><h2>3. Expressed sequence tags: from RNA to sequence evidence</h2><p class="teaching-prose">Before inexpensive whole-genome sequencing became widespread, researchers faced a practical problem: how could they discover many expressed genes without first reading the entire genome? Messenger RNA offers an indirect answer. A mature messenger RNA carries a processed copy of information expressed from a gene. Reverse transcription converts an RNA template into complementary DNA, or cDNA. A collection of cDNA molecules derived from a biological sample represents portions of the transcripts recovered from that sample. Sequencing a short portion of many different cDNA clones gives a catalogue of partial transcript sequences.</p>
+<p class="teaching-prose">An expressed sequence tag, or EST, is classically a partial single-pass DNA sequence determined from a cDNA clone. It may represent the five-prime or three-prime part of a transcript. It is not necessarily a complete gene, an entire coding sequence, or a translated peptide. In 1991 Adams and colleagues demonstrated the utility of partial cDNA sequencing for gene discovery using human brain cDNA clones. The dbEST resource described by Boguski and colleagues in 1993 provided a shared repository for these tags. The approach was subsequently applied to plant transcript discovery, including crops with large or complex genomes.</p>
+<p class="teaching-prose">To understand the molecular relationship, imagine a nuclear gene containing three exons separated by two introns. Transcription initially produces a precursor RNA containing the copied introns and exons. RNA processing joins the relevant exons in a mature molecule. Reverse transcription of this mature RNA creates DNA complementary to the processed sequence. An EST read that crosses the junction between exon one and exon two therefore has no intervening intron sequence, even though the corresponding genomic locations are separated by an intron. A splice-aware alignment accounts for the gap in genomic coordinates. The junction supports an RNA processing event; it does not demonstrate that all transcript molecules follow the same splicing pattern.</p>
+<p class="teaching-prose">A typical conceptual EST workflow starts by defining the tissue, developmental stage, genotype and environmental condition of interest. RNA recovered from that sample is represented by cDNA molecules, which historically were collected in clone libraries. Individual clones are partially sequenced and low-quality or extraneous sequence is identified before comparison with existing records. The resulting tags can be aligned to genomic sequence, searched for related genes or grouped with overlapping tags. The process is a sampling procedure, not a comprehensive census of all genes.</p>
+<p class="teaching-prose">The beginning and end of a mature transcript can contain different information. Five-prime tags may overlap protein-coding regions and provide evidence about transcript structure, but a cDNA molecule that does not extend to the true five-prime end cannot establish the transcription start site. Three-prime tags may include untranslated regions useful for distinguishing related transcripts, although alternative polyadenylation and shared sequence can complicate the interpretation. A tag from a noncoding RNA or an untranslated region is still compatible with transcription; absence of an open reading frame does not invalidate an EST.</p>
+<p class="teaching-prose">Classical EST collections often sample some transcripts repeatedly. This redundancy is expected when abundant molecules are preferentially recovered in random clone sampling. Groups of overlapping tags can be clustered and assembled into longer consensus sequences to reduce redundancy and support gene discovery. The term unigene historically describes a computational grouping intended to approximate a distinct expressed gene, but a cluster is not necessarily one verified locus. Separate clusters can come from different ends or isoforms of the same gene, and a cluster may incorrectly combine closely related genes. Distinguishing these outcomes requires genomic context or additional transcript evidence.</p>
+<p class="teaching-prose">A record generally includes an accession and a nucleotide sequence, along with metadata whose availability varies. Species and tissue information are particularly important for plant EST interpretation. Some records include clone identity and whether a tag came from one end of the insert. Sequence quality is not uniform, and a single disagreement between two ESTs might be a genuine variant, a sequencing error, a difference between related loci or an RNA processing difference. Before treating a mismatch as a heritable polymorphism, seek evidence that it occurs at the same genomic locus in independently assessed samples.</p>
+<p class="teaching-prose">An EST database is primarily evidence about sampled cDNA molecules. If a tag was isolated from roots, one may conclude that a corresponding RNA sequence was recovered from that root sample, subject to sample identity and data quality. One may not conclude that it is expressed only in roots. Expression in leaves might have been missed because leaves were not sampled, because the transcript was rare, or because their RNA collection differed in depth and composition. A negative observation must always be interpreted with sampling effort and assay sensitivity in mind.</p><figure class="figure-panel"><svg id="fig-ests" viewBox="0 0 520 195" role="img" aria-labelledby="title-ests desc-ests" xmlns="http://www.w3.org/2000/svg"><title id="title-ests">3. Expressed sequence tags: from RNA to sequence evidence</title><desc id="desc-ests">RNA processing removes introns; a partial cDNA sequence can cross a splice junction.</desc><g fill="var(--accent)"><rect x="35" y="30" width="92" height="25"/><rect x="204" y="30" width="92" height="25"/><rect x="380" y="30" width="92" height="25"/><rect x="100" y="99" width="92" height="25"/><rect x="192" y="99" width="92" height="25"/><rect x="284" y="99" width="92" height="25"/></g><g stroke="currentColor" stroke-width="2" fill="none"><path d="M127 42H204M296 42H380M260 58V90l-6-8m6 8 6-8"/><path d="M168 157H260" stroke-width="8"/></g><g fill="currentColor" font-size="15"><text x="35" y="20">Precursor RNA</text><text x="100" y="91">Processed RNA</text><text x="275" y="162">Partial cDNA tag</text><text x="100" y="145">Exon junctions retained</text></g></svg><figcaption>RNA processing removes introns; a partial cDNA sequence can cross a splice junction.</figcaption><button type="button" class="tool-btn diagram-zoom" data-figure="fig-ests">Enlarge diagram</button></figure></section>
+<section id="sampling"><h2>4. Sampling logic, abundance and transcript-derived markers</h2><p class="teaching-prose">A classical unnormalized cDNA library may provide approximate information about relative transcript abundance. Suppose an RNA species contributes fraction p of all independently and equally sampled library molecules. The probability of missing it in N independent selections is (1−p) raised to the power N. The chance of detecting it at least once is therefore 1−(1−p) raised to the power N. This is a binomial sampling model with replacement or a sufficiently large effective library. If molecules are not equally recoverable, p refers to the effective library fraction, not necessarily the abundance in the original tissue.</p>
+<p class="teaching-prose">For an illustrative transcript with library frequency 0.001, a sample of 1000 clones gives a detection probability of about 0.632. Sampling 3000 clones increases the probability to approximately 0.950. The gene has not become more active just because more clones were sampled. The larger sample provides more opportunities to observe an uncommon molecule. Conversely, the absence of that tag after a modest sequencing effort is weak evidence for biological absence.</p>
+<p class="teaching-prose">Consider two illustrative libraries containing 2000 and 8000 tags. A gene represented by 20 tags in the first and 40 in the second has a larger raw count in the second library. Its tag fraction is nevertheless 1 percent in the first and 0.5 percent in the second. The observed proportional abundance is twice as large in the first library. Even that corrected ratio is not enough to conclude that individual cells contain twice as much RNA. The libraries may differ in tissue composition, preparation bias or overall expression of other transcripts. Biological replicates and an appropriate expression model are necessary before a strong quantitative conclusion.</p>
+<p class="teaching-prose">Normalized cDNA libraries deliberately reduce the overrepresentation of abundant transcripts to increase the opportunity to discover rare ones. This is helpful for building a broader catalogue, but changes the relationship between read count and original RNA abundance. A normalized library is therefore not interchangeable with an unnormalized library in abundance comparisons. Subtractive collections are likewise enriched for molecules that distinguish samples by their construction. Such collections can generate interesting hypotheses, but their read proportions do not directly represent unbiased expression frequencies.</p>
+<p class="teaching-prose">A molecular marker is a detectable sequence variant or genomic feature used to distinguish loci, alleles or individuals. EST collections can reveal candidate single nucleotide polymorphisms and simple sequence repeats. A simple sequence repeat consists of a short repeated motif, such as the dinucleotide AG. If two alleles contain five and eight copies of that motif, and their combined flanking region is 90 bases long, their lengths are 100 and 106 bases respectively. This six-base difference can serve as a candidate length polymorphism if the marker assay identifies the intended locus.</p>
+<p class="teaching-prose">An EST-derived SSR is obtained from transcript-associated sequence evidence. It may lie within a coding sequence or an untranslated region. Changes in the number of three-base repeats within a coding sequence preserve the reading frame, whereas changes involving repeats with lengths not divisible by three can disrupt it. Preservation of the reading frame does not mean that the added or removed amino acids are functionally harmless. Selection can affect which repeat lengths persist in coding regions, and variability in untranslated regions may be influenced by different constraints.</p>
+<p class="teaching-prose">EST-derived markers may transfer between related species when surrounding transcript sequences are conserved. Transferability and polymorphism are distinct properties. A marker can be measurable in both species and yet distinguish no individuals within either species. Conserved flanking sequence improves the opportunity for shared detection, whereas conservation of the polymorphic region can reduce its usefulness as a diversity marker. The appropriate marker is determined by the biological question rather than by assuming that a gene-associated marker is always superior to a marker in intergenic DNA.</p>
+<p class="teaching-prose">An EST-derived SNP is a candidate base difference identified in transcript-associated sequences. If several reads carry A and others carry G, the contrast could indicate alleles, but it could also reflect two paralogues that were incorrectly grouped, an error in sequencing or an RNA-level phenomenon. A robust marker requires a reliable genomic location and reproducible genotype calls. For a gene expressed only during seed development, genomic DNA from a young leaf may still contain both alleles. A marker based on genomic DNA can consequently be used outside the expression window, provided the assay targets the correct locus.</p><figure class="figure-panel"><svg id="fig-sampling" viewBox="0 0 520 220" role="img" aria-labelledby="title-sampling desc-sampling" xmlns="http://www.w3.org/2000/svg"><title id="title-sampling">4. Sampling logic, abundance and transcript-derived markers</title><desc id="desc-sampling">Illustrative detection probability under independent sampling; the curve approaches one as clone count increases.</desc><g stroke="currentColor" fill="none"><path d="M55 20V165H480"/><path d="M55 165 L125 108 L195 74 L265 53 L335 40 L405 32 L475 27" stroke="var(--accent)" stroke-width="4"/></g><g fill="currentColor" font-size="14"><text x="12" y="25">1.0</text><text x="12" y="168">0</text><text x="55" y="184">0</text><text x="395" y="184">3000</text><text x="130" y="210">Independent clone selections</text><text x="90" y="15">Detection probability (p = 0.001)</text></g></svg><figcaption>Illustrative detection probability under independent sampling; the curve approaches one as clone count increases.</figcaption><button type="button" class="tool-btn diagram-zoom" data-figure="fig-sampling">Enlarge diagram</button></figure></section>
+<section id="functional"><h2>5. Functional genomics: separating expression from causal evidence</h2><p class="teaching-prose">Functional genomics investigates how genomic components contribute to biological processes. Sequence information permits the investigation to start with many candidate genes rather than one previously characterized gene. Expression profiling identifies RNA molecules whose abundance changes under selected biological conditions. Proteomics and metabolite measurements provide information at other levels of organization. Perturbation studies examine consequences when the activity of a candidate gene changes. These approaches address related but distinct questions.</p>
+<p class="teaching-prose">A common plant study compares developing seeds from two cultivars with different starch properties. If a transcript encoding a putative carbohydrate enzyme is more abundant in one cultivar, several explanations remain possible. The gene may contribute directly to the starch phenotype; its expression may be responding to altered carbohydrate availability; the two samples may have been collected at slightly different developmental stages; or an inherited regulatory difference may affect expression without altering the measured starch property. An expression association can prioritize a candidate but cannot discriminate among these alternatives by itself.</p>
+<p class="teaching-prose">Controls are selected to challenge specific alternative explanations. When comparing tissues, use biologically comparable developmental stages and defined conditions. Biological replicates capture variation among independent plants or other appropriate experimental units; multiple measurements of the same RNA extract are technical replicates and do not substitute for independent plants. A balanced design prevents all plants of one genotype from being measured in a different experimental batch than the other genotype. Otherwise genotype and batch are confounded, making their effects impossible to distinguish from those observations alone.</p>
+<p class="teaching-prose">RNA abundance is determined by both RNA production and RNA removal. In a simple model, the change in molecule number per unit time is s−km, where s is the synthesis rate, m is RNA abundance and k is a first-order degradation constant. At steady state, m=s/k. In an illustrative case, a synthesis rate of 60 molecules per hour and k=0.5 per hour give 120 molecules at steady state. Halving k with synthesis unchanged doubles the steady-state abundance to 240. The example shows why an increased transcript signal does not necessarily imply enhanced transcription: RNA stability can also change. Real cells can depart from the assumptions of constant synthesis and first-order degradation.</p>
+<p class="teaching-prose">A modern RNA-sequencing experiment samples a large number of sequences from RNA-derived libraries. Depending on the design, these reads can provide evidence about transcript abundance, splice junctions and alternative isoforms. RNA sequencing has largely replaced classical single-pass EST production for many expression studies, but legacy EST records remain useful for supporting transcript models and identifying candidate markers. The different data types should not be compared simply by raw read counts, because sequencing depth, library construction, read length and quantification methods differ.</p>
+<p class="teaching-prose">A loss-of-function phenotype can support a gene's contribution to a process, but interpretation depends on controls and genetic context. If a plant lacking a candidate enzyme has changed seed composition, the observation supports a contribution from that gene in the tested background. Independent perturbations that produce similar phenotypes reduce the plausibility of an unrelated mutation being responsible. Restoration of the normal phenotype when appropriate gene function is restored strengthens the causal interpretation. Absence of a phenotype may reflect redundancy, residual activity, insensitive measurements or environmental conditions under which the gene's role is not apparent.</p>
+<p class="teaching-prose">An altered gene can produce multiple effects. This is pleiotropy, and it matters when a crop characteristic is evaluated. A change that increases a particular grain component might also influence seed development or growth. A physiological assessment should therefore distinguish the intended molecular endpoint from the broader performance of the plant. Expression, protein abundance, biochemical activity, organismal phenotype and agronomic performance are connected evidence layers, not synonymous measures.</p><figure class="figure-panel"><svg id="fig-functional" viewBox="0 0 520 195" role="img" aria-labelledby="title-functional desc-functional" xmlns="http://www.w3.org/2000/svg"><title id="title-functional">5. Functional genomics: separating expression from causal evidence</title><desc id="desc-functional">Evidence at one level does not establish every downstream causal relationship.</desc><g fill="var(--surface)" stroke="currentColor"><rect x="10" y="25" width="115" height="54" rx="7"/><rect x="137" y="25" width="115" height="54" rx="7"/><rect x="264" y="25" width="115" height="54" rx="7"/><rect x="391" y="25" width="115" height="54" rx="7"/></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="67" y="47">DNA</text><text x="67" y="65">variant</text><text x="195" y="47">RNA</text><text x="195" y="65">abundance</text><text x="321" y="47">Protein</text><text x="321" y="65">activity</text><text x="449" y="47">Plant</text><text x="449" y="65">trait</text></g><g stroke="currentColor" fill="none"><path d="M125 52h12l-5-4m5 4-5 4M252 52h12l-5-4m5 4-5 4M379 52h12l-5-4m5 4-5 4"/></g><text x="20" y="110" font-size="15" fill="currentColor">Each arrow represents a relationship requiring evidence.</text></svg><figcaption>Evidence at one level does not establish every downstream causal relationship.</figcaption><button type="button" class="tool-btn diagram-zoom" data-figure="fig-functional">Enlarge diagram</button></figure></section>
+<section id="comparative"><h2>6. Comparative genomics and crop genome evolution</h2><p class="teaching-prose">Comparative genomics examines relationships among genomes. The central evolutionary concept is homology, meaning common ancestry. Orthologues are related genes whose divergence follows a speciation event; paralogues are related genes whose divergence follows a duplication event. A gene family can contain both relationships. Sequence identity is a numerical measure of identical aligned positions and should not be confused with the evolutionary relationship itself. Two genes may be homologous even when they have accumulated substantial sequence differences.</p>
+<p class="teaching-prose">Suppose an ancestral gene duplicates into X and Y before two plant lineages diverge. Each descendant species inherits an X and a Y gene. The two X genes are orthologues, as are the two Y genes. Within either species, X and Y are paralogues. A comparison that selects only the most similar sequence may be misleading if different lineages evolve at different rates or lose one copy. Gene trees and conservation of genomic neighborhoods provide complementary evidence about the history of related genes.</p>
+<p class="teaching-prose">Synteny refers to genes or markers occurring together in corresponding chromosomal regions; in comparative genomics it often concerns conserved genomic blocks. Collinearity refers more specifically to conservation of order. If three genes A, B and C occur in this order in one cereal and a second cereal contains related genes A′, B′ and C′ in that order, the neighborhood provides evidence for a conserved block. Inversions, translocations, insertions and gene losses can interrupt the correspondence. A large genome may retain related genes at a much greater physical separation because additional sequence has accumulated between them.</p>
+<p class="teaching-prose">Comparing the genomes of rice, maize and other grasses can guide the search for candidate crop genes using shared ancestry and genomic organization. A gene associated with a characterized trait in one species may provide a candidate in another. However, duplicated loci, differences in regulatory sequences and altered developmental context can modify the phenotype. Comparative genomics therefore generates and refines hypotheses rather than substituting for validation in the target crop.</p>
+<p class="teaching-prose">A hypothetical alignment contains 100 aligned positions, 82 of which are identical and five of which contain a gap in one sequence. If identity is calculated with all 100 alignment columns in the denominator, the result is 82 percent. If gap-containing columns are excluded and all 82 matches remain, identity is 82/95, approximately 86.3 percent. Both calculations can be meaningful provided the denominator is specified. A short region with high identity is not equivalent to high identity across the full gene. Query coverage, alignment quality and conserved domain context matter alongside percentage identity.</p>
+<p class="teaching-prose">Comparative annotation can use a related protein or transcript to identify missing features in an assembly. A conserved protein domain in a predicted gene supports a possible molecular function, but several family members may share the domain while differing in biological role. An apparent gene loss may instead arise from assembly fragmentation, an incorrect gene model or extreme sequence divergence. Before interpreting a missing annotation as evolutionary loss, examine the corresponding genomic region and independent evidence for its presence or absence.</p><figure class="figure-panel"><svg id="fig-comparative" viewBox="0 0 520 195" role="img" aria-labelledby="title-comparative desc-comparative" xmlns="http://www.w3.org/2000/svg"><title id="title-comparative">6. Comparative genomics and crop genome evolution</title><desc id="desc-comparative">The X genes are orthologues across species; the X and Y lineages are paralogous.</desc><g stroke="currentColor" stroke-width="2" fill="none"><path d="M260 22V48H145V70M260 48H375V70M145 70V95H85V130M145 95H205V130M375 70V95H315V130M375 95H435V130"/></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="260" y="17">Ancestral gene</text><text x="145" y="65">X</text><text x="375" y="65">Y</text><text x="85" y="148">Species 1 X</text><text x="205" y="148">Species 2 X</text><text x="315" y="148">Species 1 Y</text><text x="435" y="148">Species 2 Y</text><text x="260" y="180">Duplication precedes speciation.</text></g></svg><figcaption>The X genes are orthologues across species; the X and Y lineages are paralogous.</figcaption><button type="button" class="tool-btn diagram-zoom" data-figure="fig-comparative">Enlarge diagram</button></figure></section>
+<section id="traits"><h2>7. Crop trait associations and agricultural decisions</h2><p class="teaching-prose">A trait is an observed characteristic, such as flowering time, grain mass or plant height. Quantitative traits vary continuously and may be influenced by multiple loci and environmental factors. A useful first approximation is to regard the measured phenotype as a product of genotype, environment and their interaction, with additional measurement and biological variation. Genotype-by-environment interaction means that the relative or absolute effect of inherited variation can change with environmental conditions. A genomic association detected in one environment must not automatically be generalized to every growing condition.</p>
+<p class="teaching-prose">A quantitative trait locus is a genomic region whose inherited variation is statistically associated with variation in a quantitative characteristic in a studied population. Linkage mapping typically uses inheritance and recombination within a defined cross. Genome-wide association studies use genetic variation and phenotypes across a panel of individuals, often exploiting historical recombination. These designs have different strengths and limitations. A significant marker may be near a causal variant rather than being causal itself, because nearby variants can be inherited together.</p>
+<p class="teaching-prose">Population structure is a systematic source of allele frequency differences among groups of individuals. Imagine an illustrative crop panel in which most accessions from region A carry marker allele M and flower early, whereas most from region B carry allele m and flower late. The marker may be unrelated to the biological mechanism controlling flowering. If region of origin also influences many other inherited characteristics or is confounded with the measurement environment, the unadjusted association may reflect group membership. Comparing within relevant groups, using appropriate statistical adjustment, and testing independent material help address this possibility.</p>
+<p class="teaching-prose">The effect of a candidate locus can also depend on genetic background. An allele affecting an enzyme may have little effect when a required substrate is scarce and a larger effect when substrate is available. A regulatory allele can change expression in one tissue but not another. Genomic information can guide the selection of material for testing, but practical crop improvement requires assessment of the relevant phenotypic endpoint, inheritance and performance.</p>
+<p class="teaching-prose">Consider a simplified illustrative dataset in which eight independently measured plants with genotype AA have a mean grain mass of 24 grams and eight with genotype aa have a mean of 20 grams. The observed difference is 4 grams, or 20 percent relative to the aa group. The calculation describes these observations; it does not establish statistical significance. Variance, experimental design and potential confounding are missing. A large sample mean difference can be uncertain when variability is high, and a statistically detectable difference can be too small to matter agronomically.</p>
+<p class="teaching-prose">A good genomic investigation integrates evidence from several stages. A transcript tag may suggest a candidate gene expressed in developing seeds. Its alignment may support a gene model in the reference. A sequence variant in the candidate region may show an association with seed composition. Independent genetic and biochemical evidence may then support a causal role. Each step narrows the scientific explanation, but none of the early steps should be reported as conclusive functional proof.</p>
+<p class="teaching-prose">The same principle explains the connection to the next chapters. A reliable marker identifies an inherited state, while marker-assisted breeding uses markers to support selection decisions. An EST-associated marker is valuable when its genotype can be measured reliably and its relationship to a desired trait has been established in relevant breeding material. A marker does not become a desirable allele merely because it was discovered in an expressed region. Its usefulness depends on the question, the population, the strength and stability of its association, and the evidence connecting the sequence to the phenotype.</p><figure class="figure-panel"><svg id="fig-traits" viewBox="0 0 520 195" role="img" aria-labelledby="title-traits desc-traits" xmlns="http://www.w3.org/2000/svg"><title id="title-traits">7. Crop trait associations and agricultural decisions</title><desc id="desc-traits">Population origin can be associated with both marker allele frequency and phenotype.</desc><g fill="var(--surface)" stroke="currentColor"><rect x="40" y="20" width="160" height="40" rx="6"/><rect x="20" y="115" width="155" height="40" rx="6"/><rect x="335" y="115" width="155" height="40" rx="6"/></g><g fill="currentColor" font-size="16" text-anchor="middle"><text x="120" y="45">Population origin</text><text x="97" y="140">Marker allele</text><text x="412" y="140">Flowering time</text></g><g fill="none" stroke="currentColor" stroke-width="2"><path d="M95 60L97 115l-5-9m5 9 5-9M160 60L412 115l-10-7m10 7-12 1"/><path d="M175 135H335" stroke-dasharray="7 6"/></g><text x="180" y="167" fill="currentColor" font-size="13">Association may be indirect.</text></svg><figcaption>Population origin can be associated with both marker allele frequency and phenotype.</figcaption><button type="button" class="tool-btn diagram-zoom" data-figure="fig-traits">Enlarge diagram</button></figure></section><section id="practice-b"><h2>Original Part B practice</h2><div class="question"><h3>1. What does a classical EST directly represent?</h3><ol type="A"><li>A partial sequence of a cDNA molecule</li><li>An entire chromosome</li><li>A complete protein sequence</li><li>A complete promoter</li></ol><p class="answer"><strong>Answer: A.</strong> A classical EST samples a cDNA molecule and may include coding or noncoding sequence; it does not directly represent a complete chromosome, protein or promoter.</p></div><div class="question"><h3>2. Which plant genome category may complicate nuclear read mapping?</h3><ol type="A"><li>Organelle-derived sequences within nuclear chromosomes</li><li>Only introns</li><li>Only promoters</li><li>Only unique exons</li></ol><p class="answer"><strong>Answer: A.</strong> Similar organellar and nuclear sequences may produce ambiguous alignments. Introns, promoters and unique exons are not inherently equivalent to this ambiguity.</p></div><div class="question"><h3>3. Which resource was created specifically for EST records?</h3><ol type="A"><li>dbEST</li><li>A protein structure archive</li><li>A genetic linkage map</li><li>A metabolite library</li></ol><p class="answer"><strong>Answer: A.</strong> dbEST is the historical GenBank division for EST records. The alternatives represent other data classes.</p></div><div class="question"><h3>4. Which event defines paralogy?</h3><ol type="A"><li>Gene duplication</li><li>Speciation alone</li><li>Translation</li><li>RNA degradation</li></ol><p class="answer"><strong>Answer: A.</strong> Paralogues descend from a duplication. Orthology reflects speciation; translation and degradation do not define gene ancestry.</p></div><div class="question"><h3>5. What does a normalized cDNA library primarily improve?</h3><ol type="A"><li>Discovery of less abundant transcripts</li><li>Exact estimation of original RNA proportions</li><li>Genomic promoter sequencing</li><li>Counting all chromosomes</li></ol><p class="answer"><strong>Answer: A.</strong> Normalization reduces dominance of abundant cDNAs, improving discovery but altering observed proportions.</p></div><div class="question"><h3>6. Which process produces cDNA from RNA?</h3><ol type="A"><li>Reverse transcription</li><li>Translation</li><li>Splicing alone</li><li>DNA ligation alone</li></ol><p class="answer"><strong>Answer: A.</strong> Reverse transcriptase copies RNA into DNA; splicing processes RNA, translation produces protein and ligation joins nucleic acids.</p></div><div class="question"><h3>7. Which statement about a reference assembly is correct?</h3><ol type="A"><li>It represents a particular reconstructed genome</li><li>It contains every allele in a species</li><li>It directly measures enzyme activity</li><li>It is an expression profile</li></ol><p class="answer"><strong>Answer: A.</strong> A reference assembly provides a genomic coordinate system, not a comprehensive catalogue of all species variation or expression.</p></div><div class="question"><h3>8. A three-base repeat expansion in a coding sequence preserves what?</h3><ol type="A"><li>Reading frame</li><li>Guaranteed protein function</li><li>Guaranteed transcript abundance</li><li>Guaranteed agronomic performance</li></ol><p class="answer"><strong>Answer: A.</strong> Adding a multiple of three bases preserves frame, but may change protein activity or downstream traits.</p></div></section><section id="practice-c"><h2>Original Part C practice</h2><div class="question"><h3>1. A 500 Mb reference is sequenced using 20 million reads of 150 bases. Calculate nominal depth.</h3><ol type="A"><li>6×</li><li>3×</li><li>0.6×</li><li>60×</li></ol><p class="answer"><strong>Answer: A.</strong> 20 million × 150 = 3 billion bases; dividing by 500 million gives 6. Nominal depth does not guarantee uniform coverage.</p></div><div class="question"><h3>2. A transcript occurs in 12 of 1000 tags and 24 of 4000 tags. Which is the correct comparison?</h3><ol type="A"><li>The first library has twice the observed tag fraction</li><li>The second has twice the observed tag fraction</li><li>The fractions are equal</li><li>The transcript is absent in the first</li></ol><p class="answer"><strong>Answer: A.</strong> 12/1000 = 0.012 and 24/4000 = 0.006. The first fraction is twice the second, although biological expression differences require additional evidence.</p></div><div class="question"><h3>3. A splice-aware alignment places an EST in two exons separated by a 300 bp intron. What is supported?</h3><ol type="A"><li>A processed RNA containing the joined exon sequences</li><li>A 300 bp deletion in genomic DNA</li><li>Proof of protein activity</li><li>Proof that no alternative transcripts exist</li></ol><p class="answer"><strong>Answer: A.</strong> The genomic gap is compatible with RNA splicing, not necessarily a genomic deletion. Protein activity and absence of other isoforms require further evidence.</p></div><div class="question"><h3>4. An assembly contains contigs of lengths 100, 70, 20 and 10 kb. What is its N50?</h3><ol type="A"><li>100 kb</li><li>70 kb</li><li>50 kb</li><li>200 kb</li></ol><p class="answer"><strong>Answer: A.</strong> Total length is 200 kb and the first 100 kb contig already reaches half of the assembly; the N50 is 100 kb.</p></div><div class="question"><h3>5. A coding SSR has a three-base motif. Alleles have 4 and 9 repeats, with 84 bases of flanks. What lengths are expected?</h3><ol type="A"><li>96 and 111 bp</li><li>88 and 93 bp</li><li>12 and 27 bp</li><li>100 and 105 bp</li></ol><p class="answer"><strong>Answer: A.</strong> Add 3×4 and 3×9 to 84, giving 96 and 111 bp. The difference is 15 bp.</p></div><div class="question"><h3>6. RNA steady-state abundance doubles while synthesis is unchanged in a first-order model. What change explains it?</h3><ol type="A"><li>The degradation constant halves</li><li>The degradation constant doubles</li><li>Both rates are unchanged</li><li>RNA must stop being degraded</li></ol><p class="answer"><strong>Answer: A.</strong> At steady state m=s/k; halving k doubles m, assuming the same synthesis rate.</p></div><div class="question"><h3>7. Two highly similar wheat homoeologues differ at one position, and their reads map to a single reference locus. What is a plausible artifact?</h3><ol type="A"><li>Apparent heterozygosity at that locus</li><li>Certain proof of a new mutation</li><li>Proof that both loci are deleted</li><li>Proof of identical transcripts</li></ol><p class="answer"><strong>Answer: A.</strong> A mixture of reads from separate loci can mimic a heterozygous base call. Locus-specific evidence is required.</p></div><div class="question"><h3>8. A flowering-time marker is associated with early flowering in a mixed panel but not within either geographic group. What is the best explanation to investigate?</h3><ol type="A"><li>Confounding by population structure</li><li>Universal marker causality</li><li>Failure of meiosis</li><li>Absence of genetic variation</li></ol><p class="answer"><strong>Answer: A.</strong> Group-level allele frequency and phenotype differences can generate a pooled association. The pattern weakens a simple direct causal claim.</p></div></section><section id="misconceptions"><h2>Misconceptions and examination traps</h2><p class="misconception"><strong>An EST is a complete gene.</strong> It is a partial cDNA sequence and may include untranslated sequence.</p><p class="misconception"><strong>No EST means no genomic gene.</strong> The transcript may have been missed or absent from the sampled tissue.</p><p class="misconception"><strong>EST counts are exact expression levels.</strong> Sampling and library biases affect counts; normalization changes their meaning.</p><p class="misconception"><strong>Every EST cluster is one locus.</strong> A locus can produce multiple clusters, or related loci can be merged.</p><p class="misconception"><strong>N50 measures correctness.</strong> It describes length distribution, not accuracy.</p><p class="misconception"><strong>A reference genome contains all crop diversity.</strong> Multiple accessions may contain variants absent from the reference.</p><p class="misconception"><strong>Every EST mismatch is an SNP.</strong> Errors and paralogous alignments can mimic variants.</p><p class="misconception"><strong>Orthologues always have identical roles.</strong> Common ancestry supports hypotheses, not guaranteed functional identity.</p><p class="misconception"><strong>A marker in an expressed gene is causal.</strong> Association may reflect linkage to a different variant.</p><p class="misconception"><strong>More mRNA always means more transcription.</strong> RNA stability can change abundance.</p><p class="misconception"><strong>More RNA always means more active protein.</strong> Translation, turnover and biochemical conditions intervene.</p><p class="misconception"><strong>A genomic gap in EST alignment is necessarily a deletion.</strong> Splicing can account for the gap.</p><p class="misconception"><strong>Marker transferability guarantees diversity.</strong> A transferable marker can be monomorphic.</p><p class="misconception"><strong>A strong pooled association proves causation.</strong> Population structure and environmental effects can confound it.</p><p class="misconception"><strong>Polyploid homoeologues are merely alleles.</strong> They are corresponding related loci on different ancestral subgenomes.</p></section><section id="revision"><h2>Revision and mastery</h2><p>Connect genome organization with RNA processing, partial cDNA sequencing, marker discovery, comparative analysis and causal evidence. Distinguish the data that identify a sequence from evidence demonstrating its role in a crop.</p><h3>Active recall</h3><ol><li>Contrast a genomic library with a cDNA library.</li><li>Explain why an EST can span a splice junction.</li><li>Distinguish a gene model from a verified function.</li><li>Calculate nominal sequencing coverage.</li><li>Explain why N50 is not an accuracy score.</li><li>Derive the probability of detecting a rare transcript at least once.</li><li>Distinguish normalization of a library from correction for sequencing depth.</li><li>Explain a false SNP caused by collapsed paralogues.</li><li>Distinguish orthologues and paralogues.</li><li>Explain how population structure can confound trait association.</li></ol><h3>Mastery checklist</h3><ul><li>Interpret genome and transcript records in their sampling context.</li><li>Calculate depth, tag proportions and repeat allele sizes.</li><li>Distinguish expression association from causal gene function.</li><li>Explain the logic of comparative annotation and crop trait association.</li></ul></section><section id="references"><h2>References</h2><ol><li><a href="https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf">CSIR-HRDG, revised Life Sciences and Biotechnology syllabus, January 2026</a></li><li><a href="https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260129163159108LS_Sylbs_29Jan2026.pdf">CSIR-HRDG, separate Life Sciences syllabus</a></li><li><a href="https://cdn-images.prepp.in/public/image/mp-set-paper-2-life-scinces-1760795800.pdf">MP SET 2024 Life Sciences syllabus, archived copy</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/2047873/">Adams et al. (1991), Complementary DNA sequencing: expressed sequence tags and human genome project</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/8401577/">Boguski et al. (1993), dbEST—database for expressed sequence tags</a></li><li><a href="https://www.ncbi.nlm.nih.gov/genbank/dbest/">NCBI GenBank, What is dbEST?</a></li><li><a href="https://www.nature.com/articles/nature03895">International Rice Genome Sequencing Project (2005), The map-based sequence of the rice genome</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2852516/">Genomics and Bioinformatics Resources for Crop Improvement (2010)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1255980/">Comparative Plant Genomics Resources at PlantGDB (2005)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1347516/">Gramene: a bird's eye view of cereal genomes (2006)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7616794/">Plant pangenomes for crop improvement, biodiversity and evolution</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC158044/">The construction of Arabidopsis expressed sequence tag assemblies</a></li></ol></section></div>
+        </article><nav class="node-navigation" id="chapter-navigation" aria-label="Chapter navigation"></nav>
+        
+      </div>
+    </div>
+    <footer class="site-footer">Life Science Academy · Advances in Biotechnology</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog");
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");const nav=byId("chapter-navigation");for(const [code,id,label] of [["13.D.02","previous-node","← "],["13.D.04","next-node",""]]){const entry=Array.from(menu.querySelectorAll(".topic-code")).find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.addEventListener("click",()=>location.href=href);const a=document.createElement("a");a.href=href;a.textContent=label+code+" "+link.textContent+(id==="next-node"?" →":"");nav.append(a)}}).catch(()=>{});
+      document.querySelectorAll(".diagram-zoom").forEach(btn=>btn.addEventListener("click",()=>{
+        if(typeof dialog.showModal!=="function"){inform("Diagram enlargement is unavailable in this browser.");return;}
+        const figure=byId(btn.dataset.figure),copy=figure.cloneNode(true);
+        copy.removeAttribute("id");
+        const labels=copy.getAttribute("aria-labelledby").split(" ");
+        copy.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);
+        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" "));
+        byId("diagram-dialog-title").textContent=figure.querySelector("title").textContent;
+        byId("zoom-art").replaceChildren(copy);dialog.showModal();
+      }));
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

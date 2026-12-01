@@ -1,0 +1,66 @@
+name: Verify 13.B.08 live HTTP and content
+on:
+  push:
+    branches: [recovery/13-b-08-atomic-20261201]
+    paths: [.github/workflows/verify-13b08-live.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify public GitHub Pages content, curriculum and navigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import urllib.request, time, hashlib, re
+          from xml.etree import ElementTree as ET
+          base="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          slug="medical-devices-implants-and-biosensors.html"
+          node="13.B.08"
+          title="Medical Devices, Implants and Biosensors"
+          expected="3ac77ee9d4035b8fcb63ead08134a7610d8db7d5"
+          def get(path):
+              req=urllib.request.Request(base+path,headers={"User-Agent":"LSA-publication-verifier","Cache-Control":"no-cache"})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  assert r.status==200
+                  assert r.geturl().startswith(base)
+                  data=r.read()
+                  print(path or "index.html",r.status,len(data),flush=True)
+                  return data
+          for attempt in range(6):
+              try:
+                  data=get(slug)
+                  blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+                  assert blob==expected,blob
+                  h=data.decode()
+                  assert title in h and node in h
+                  assert f'href="{base+slug}"' in h
+                  assert 'content="index,follow"' in h
+                  assert len(re.findall(r"<svg\b",h))==15
+                  assert len(re.findall(r'class="answer-explanation"',h))==52
+                  assert '13.B.07' in h and '13.C.01' in h
+                  menu=get("").decode()
+                  records=re.findall(r'<span class="topic-code">([\d.A-Z]+)</span>\s*<span><strong>(?:<a href="([^"]+)">)?([^<]+)',menu)
+                  assert len(records)==723
+                  assert [(a,b) for a,b,_ in records if a==node]==[(node,slug)]
+                  sitemap=get("sitemap.xml")
+                  ET.fromstring(sitemap)
+                  assert sitemap.decode().count(base+slug)==1
+                  for adjacent,control in [("13.B.07","next-node"),("13.C.01","previous-node")]:
+                      row=next(x for x in records if x[0]==adjacent)
+                      if row[1]:
+                          page=get(row[1]).decode()
+                          assert node in page or slug in page
+                          print("Published reciprocal neighbor:",adjacent,row[1],flush=True)
+                      else:
+                          print("Unpublished neighbor; navigation remains inactive:",adjacent,flush=True)
+                  print("Verified exact live chapter Git blob:",blob,flush=True)
+                  print("Verified live menu and sitemap; title, node, 15 SVGs and 52 explanations",flush=True)
+                  break
+              except Exception as exc:
+                  print("Attempt",attempt+1,repr(exc),flush=True)
+                  if attempt==5: raise
+                  time.sleep(4)
+          PY

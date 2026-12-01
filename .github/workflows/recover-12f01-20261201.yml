@@ -1,0 +1,102 @@
+name: 12.F.01 exact reviewed chapter recovery
+on:
+  push:
+    branches: [work/12f01-v11-integration-20261201-2052]
+    paths: ['.github/workflows/recover-12f01-20261201.yml']
+permissions:
+  contents: write
+concurrency:
+  group: academy-12f01-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile exact audited candidate against fresh main
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_commit=128ecb5b4d1ff89b7c3506b3da32859f19713e94
+          candidate=biomass-removal-and-cell-disruption-technologies.html
+          audit=curriculum/qa/12.F.01-publication-audit.md
+          helper=curriculum/drafts/12.F.01-atomic-integration.py
+          git fetch --no-tags --depth=1 origin "$source_commit"
+          git show "$source_commit:$candidate" > "$RUNNER_TEMP/chapter.html"
+          git show "$source_commit:$audit" > "$RUNNER_TEMP/audit.md"
+          # Helper is on the later preserved recovery checkpoint, not necessarily on the chapter commit.
+          git fetch --no-tags --depth=1 origin 019a52803d81df14559b33d4b9cc32d8667acbf6
+          git show "019a52803d81df14559b33d4b9cc32d8667acbf6:$helper" > "$RUNNER_TEMP/integrate.py"
+          test "$(git hash-object "$RUNNER_TEMP/chapter.html")" = 5cd8fca0412dfdc342f0a9504e5b5c2b2d941b48
+          test "$(git hash-object "$RUNNER_TEMP/audit.md")" = 51aa0f19fbc8d6924cd27c0f9c89ebe7e40bad61
+          test "$(git hash-object "$RUNNER_TEMP/integrate.py")" = f65986f78d693bd7d105eddd3835c0ac8739f6e8
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --no-tags --depth=1 origin refs/heads/main:refs/remotes/origin/main
+            base="$(git rev-parse origin/main)"
+            work="$(mktemp -d)"
+            git worktree add --detach "$work" "$base"
+            (
+              cd "$work"
+              test ! -e "$candidate"
+              test ! -e "$audit"
+              cp "$RUNNER_TEMP/chapter.html" "$candidate"
+              mkdir -p "$(dirname "$audit")"
+              cp "$RUNNER_TEMP/audit.md" "$audit"
+              python "$RUNNER_TEMP/integrate.py"
+              python - <<'PY'
+          import json,re,subprocess, pathlib
+          import xml.etree.ElementTree as ET
+          from html import unescape
+          from pathlib import Path
+          n="12.F.01"
+          f="biomass-removal-and-cell-disruption-technologies.html"
+          baseurl="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          old=lambda p:subprocess.check_output(["git","show","HEAD:"+p],text=True)
+          new=lambda p:Path(p).read_text()
+          rows=lambda s:dict(re.findall(r'<span class="topic-code">([\d.A-Z]+)</span>\s*<span><strong><a href="([^"]+)"',s))
+          before,after=rows(old("index.html")),rows(new("index.html"))
+          assert n not in before and after==dict(before,**{n:f})
+          assert all(Path(x).is_file() for x in after.values())
+          p0=json.loads(old("curriculum/academy-progress.json"))
+          p1=json.loads(new("curriculum/academy-progress.json"))
+          assert set(before)==set(p0["published_node_ids"])
+          assert set(after)==set(p1["published_node_ids"])
+          assert p1["published_node_count"]==len(after)==len(before)+1
+          assert all(p1["qa_history_by_node"][k]==v for k,v in p0["qa_history_by_node"].items())
+          for u,v in p0.items():
+              if re.fullmatch(r"unit_\d\d",u) and u!="unit_12": assert p1[u]==v
+          assert set(p1["unit_12"]["published_node_ids"])=={x for x in after if x.startswith("12.")}
+          assert set(p1["unit_12"]["subunit_12f"]["published_node_ids"])=={x for x in after if x.startswith("12.F.")}
+          urls=lambda s:[x.text for x in ET.fromstring(s).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+          a,b=urls(old("sitemap.xml")),urls(new("sitemap.xml"))
+          assert len(b)==len(set(b))==len(a)+1 and set(b)==set(a)|{baseurl+f}
+          c=new(f)
+          paragraphs=[unescape(re.sub(r"<[^>]+>"," ",x)).strip() for x in re.findall(r'<p\b[^>]*class="[^"]*\bteaching-prose\b[^"]*"[^>]*>(.*?)</p>',c,re.S)]
+          assert 13000<=len(" ".join(paragraphs).split())<=15000 and len(paragraphs)==len(set(paragraphs))
+          assert 10<=len(re.findall(r"<svg\b",c))<=20
+          assert len(re.findall(r'class="question"',c))==50
+          assert len(re.findall(r'class="question" data-part="B"',c))==25
+          assert len(re.findall(r'class="question" data-part="C"',c))==25
+          assert len(re.findall(r'class="misconception"',c))>=15
+          assert len(re.findall(r'class="active-recall"',c))>=10
+          ids=re.findall(r'\bid="([^"]+)"',c)
+          assert len(ids)==len(set(ids)) and set(re.findall(r'href="#([^"]+)"',c))<=set(ids)
+          assert 'content="index,follow"' in c and baseurl+f in c
+          print("Target-only reconciliation and exact saved HTML checks passed",len(before),len(after))
+          PY
+              git add -- "$candidate" "$audit" index.html sitemap.xml curriculum/academy-progress.json curriculum/subunit-12f-downstream-processing-node-map.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md
+              test "$(git diff --cached --name-only | wc -l)" -eq 7
+              git -c core.whitespace=-blank-at-eol diff --cached --check
+              git commit -m "Atomically recover audited chapter 12.F.01"
+            )
+            if git -C "$work" push origin HEAD:refs/heads/main; then
+              echo "Published commit $(git -C "$work" rev-parse HEAD)"
+              git worktree remove "$work"
+              exit 0
+            fi
+            git worktree remove "$work"
+          done
+          exit 1

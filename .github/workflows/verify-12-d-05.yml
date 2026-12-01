@@ -1,0 +1,55 @@
+name: Verify public 12.D.05 deployment
+on:
+  push:
+    branches: [draft/12.D.05-material-energy-balances-20261201]
+    paths: ['.github/workflows/verify-12-d-05.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify actual public HTTP content, menu, sitemap and exact audited blob
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, hashlib, time, re, xml.etree.ElementTree as ET
+          base = "https://rahulthakurpatan.github.io/lifescienceacademy/"
+          path = "material-and-energy-balances-in-microbial-processes.html"
+          expected = "60cc939c413a4f476a73c39f1b283455c097b8ca"
+          def fetch(p):
+              req = urllib.request.Request(base + p + "?verify=12d05-01ad7803", headers={"Cache-Control":"no-cache","User-Agent":"LifeScienceAcademy-PublicationQA"})
+              with urllib.request.urlopen(req, timeout=15) as response:
+                  assert response.status == 200, response.status
+                  raw = response.read()
+                  print("HTTP", response.status, p, len(raw), "bytes", flush=True)
+                  return raw
+          for attempt in range(12):
+              try:
+                  raw = fetch(path)
+                  sha = hashlib.sha1(("blob " + str(len(raw)) + "\0").encode() + raw).hexdigest()
+                  assert sha == expected, sha
+                  page = raw.decode("utf-8")
+                  assert "12.D.05" in page and "Material and Energy Balances in Microbial Processes" in page
+                  assert len(re.findall(r'<p class="teaching-prose">', page)) == 117
+                  assert len(re.findall(r'<svg\b', page)) == 10
+                  assert len(re.findall(r'class="exam-question" data-part=', page)) == 60
+                  assert 'id="previous-node" disabled' in page and 'id="next-node" disabled' in page
+                  assert '<style>' in page and '<script>' in page
+                  assert 'href="bioreactor-design-and-operating-configurations.html"' in page
+                  menu = fetch("index.html").decode("utf-8")
+                  sitemap = fetch("sitemap.xml").decode("utf-8")
+                  ET.fromstring(sitemap)
+                  assert menu.count('href="' + path + '"') == 1
+                  assert sitemap.count(base + path) == 1
+                  assert re.search(r'topic-code">12\.D\.05</span><span><strong><a href="' + re.escape(path) + '"', menu)
+                  related = fetch("bioreactor-design-and-operating-configurations.html").decode("utf-8")
+                  assert "12.D.03" in related
+                  print("PASS: public exact Git blob " + sha + "; title, node, 117 teaching paragraphs, 10 SVGs, 60 practice items, menu, sitemap, inline reader assets, disabled immediate planned neighbors, published related chapter.", flush=True)
+                  break
+              except Exception as e:
+                  print("Attempt", attempt + 1, str(e), flush=True)
+                  if attempt == 11: raise
+                  time.sleep(8)
+          PY

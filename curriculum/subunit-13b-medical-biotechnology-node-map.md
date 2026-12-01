@@ -87,7 +87,7 @@ Apply immunology, molecular medicine, regenerative biology, neural research and 
 
 **Progression:** Build on 13.B.06. Prepare 13.B.08.
 
-### 13.B.08 — Medical Devices, Implants and Biosensors
+### 13.B.08 — [Medical Devices, Implants and Biosensors](../medical-devices-implants-and-biosensors.html)
 
 **Student-facing description:** Biocompatibility, implant interfaces, medical devices, biosensor biorecognition and transduction, electrochemical and optical sensors, calibration, sensitivity, selectivity and clinical validation.
 
@@ -128,3 +128,9 @@ Apply immunology, molecular medicine, regenerative biology, neural research and 
 - [13.B.05 — Cell Therapy and Stem Cell Technology](../cell-therapy-and-stem-cell-technology.html) — production publication; deployment/live verification pending.
 - [Publication audit](qa/13.B.05-publication-audit.md): 14,059 teaching words; 12 original SVGs (4 graphs); 6 tables; 50 explained questions (25 B, 25 C); 18 misconceptions; 14 recall prompts; 17 references; internal QA 95/100.
 - Academy 603/723; Unit 13 5/40; Subunit 13.B 3/8. Next unpublished subunit node: 13.B.01 — Applied Immunology and Transplantation Biology. Concurrent publications preserved.
+
+## Publication checkpoint — 2026-12-01 — 13.B.08
+
+- [Medical Devices, Implants and Biosensors](../medical-devices-implants-and-biosensors.html) — source publication; Pages verification pending.
+- [Publication audit](qa/13.B.08-publication-audit.md): 14,650 genuine teaching words; 15 original SVGs (5 graphs); 7 tables; 52 explained questions (25 B, 25 C, 2 other); 18 misconceptions; 14 recall prompts; 19 references; 20 numerical checks; internal static QA 95/100.
+- Reconciled Academy 672/723; Unit 13 14/40; Subunit 13.B 4/8. Concurrent publications preserved.

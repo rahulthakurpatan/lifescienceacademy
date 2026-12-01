@@ -46,7 +46,7 @@ Apply immunology, molecular medicine, regenerative biology, neural research and 
 - 13.B.05 — **Cell Therapy and Stem Cell Technology:** Cell-based therapies, adult and pluripotent stem cells, induced pluripotent stem cells, guided/directed differentiation, lineage identity, potency, quality and regenerative applications.
 - 13.B.06 — **Tissue Engineering, Organoids and Disease Models:** Cells, scaffolds, extracellular matrix, biomaterials, self-organising stem-cell-derived 3D organoids, developmental and disease models, drug screening and model limitations.
 - 13.B.07 — **Neurobiotechnology and Behavioural Assessment:** Brain electrophysiology, neural activity recording, behavioural tests, neurological disease models, experimental design and links between neural and behavioural evidence.
-- 13.B.08 — **Medical Devices, Implants and Biosensors:** Biocompatibility, implant interfaces, medical devices, biosensor biorecognition and transduction, electrochemical and optical sensors, calibration, sensitivity, selectivity and clinical validation.
+- 13.B.08 — **[Medical Devices, Implants and Biosensors](../medical-devices-implants-and-biosensors.html):** Biocompatibility, implant interfaces, medical devices, biosensor biorecognition and transduction, electrochemical and optical sensors, calibration, sensitivity, selectivity and clinical validation.
 
 ### 13.C — Animal Biotechnology
 
@@ -223,3 +223,9 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 - [Animal Breeding and Marker-Assisted Selection](../animal-breeding-and-marker-assisted-selection.html) — source publication; Pages verification pending.
 - 13,583 teaching words; 10 SVGs; 54 explained questions (26 B, 28 C); internal scientific/editorial and static QA 95/100.
 - Reconciled Academy 671/723; Unit 13 13/40; Subunit 13.C 5/6.
+
+## Publication checkpoint — 2026-12-01 — 13.B.08
+
+- [Medical Devices, Implants and Biosensors](../medical-devices-implants-and-biosensors.html) — source publication; Pages verification pending.
+- [Publication audit](qa/13.B.08-publication-audit.md): 14,650 genuine teaching words; 15 original SVGs (5 graphs); 7 tables; 52 explained questions (25 B, 25 C, 2 other); 18 misconceptions; 14 recall prompts; 19 references; 20 numerical checks; internal static QA 95/100.
+- Reconciled Academy 672/723; Unit 13 14/40; Subunit 13.B 4/8. Concurrent publications preserved.

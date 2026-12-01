@@ -1,0 +1,46 @@
+name: Verify public 11.F.01 deployment
+on:
+  push:
+    branches:
+      - recovery/11f01-atomic-20261201
+    paths:
+      - '.github/workflows/verify-11f01-public.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public HTML, menu and sitemap
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, hashlib, time, re
+          base="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          path="foundations-of-computational-drug-discovery-and-chemical-databases.html"
+          def fetch(path):
+              req=urllib.request.Request(base+path+"?verify=11f01-5943bac6",headers={"Cache-Control":"no-cache","User-Agent":"LifeScienceAcademy-PublicationQA"})
+              with urllib.request.urlopen(req, timeout=15) as response:
+                  assert response.status == 200
+                  return response.read()
+          for attempt in range(12):
+              try:
+                  raw=fetch(path)
+                  sha=hashlib.sha1(("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()
+                  assert sha=="4e151e1222240ba9d636bf2b2f7d276887f3faee",sha
+                  page=raw.decode("utf-8")
+                  menu=fetch("index.html").decode("utf-8")
+                  sitemap=fetch("sitemap.xml").decode("utf-8")
+                  assert menu.count('href="'+path+'"')==1
+                  assert sitemap.count(base+path)==1
+                  assert '11.E.06' in page and '11.F.02' in page
+                  assert re.search(r'topic-code">11\.E\.06</span><span><strong><a href="artificial-intelligence-based-protein-structure-prediction.html"',menu)
+                  assert re.search(r'topic-code">11\.F\.02</span><span><strong><a href="receptor-ligand-interactions-and-molecular-recognition.html"',menu)
+                  print("PASS: public HTTP 200, exact chapter blob "+sha+", single menu and sitemap links, adjacent navigation targets")
+                  break
+              except Exception as exc:
+                  print("Attempt",attempt+1,str(exc),flush=True)
+                  if attempt==11: raise
+                  time.sleep(8)
+          PY

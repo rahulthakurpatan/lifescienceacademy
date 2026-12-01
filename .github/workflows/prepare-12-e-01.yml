@@ -1,0 +1,57 @@
+name: Prepare audited 12.E.01 atomic publication
+on:
+  push:
+    branches:
+      - recovery/12e01-atomic-runner-20261201
+    paths:
+      - '.github/workflows/prepare-12-e-01.yml'
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Prepare isolated production candidate against current main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git fetch origin refs/heads/draft/12-e-01-industrial-enzymes-20261130
+          base=$(git rev-parse origin/main)
+          git show "$GITHUB_SHA:curriculum/qa/12.E.01-integration-recovery.py" > "$RUNNER_TEMP/recovery.py"
+          git checkout --detach "$base"
+          python "$RUNNER_TEMP/recovery.py"
+          python - <<'PY'
+          from pathlib import Path
+          import json, re
+          n='12.E.01'
+          title='Industrial Enzymes and Fundamentals of Biocatalysis'
+          page='industrial-enzymes-and-fundamentals-of-biocatalysis.html'
+          sub=Path('curriculum/subunit-12e-enzymes-microbial-technology-node-map.md')
+          unit=Path('curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md')
+          for p,old,new in [(sub,f'### {n} — {title}',f'### {n} — [{title}](../{page})'),(unit,f'- {n} — **{title}:**',f'- {n} — **[{title}](../{page}):**')]:
+              s=p.read_text()
+              assert s.count(old)==1, (str(p),old)
+              p.write_text(s.replace(old,new))
+          j=json.loads(Path('curriculum/academy-progress.json').read_text())
+          index=Path('index.html').read_text()
+          sitemap=Path('sitemap.xml').read_text()
+          ids=re.findall(r'<span class="topic-code">([^<]+)</span><span><strong><a href="([^"]+)"',index)
+          assert len(ids)==len(set(i[0] for i in ids))==j['published_node_count']
+          assert set(i[0] for i in ids)==set(j['published_node_ids'])
+          locs=re.findall(r'<loc>([^<]+)</loc>',sitemap)
+          assert len(locs)==len(set(locs))==len(ids)+1
+          assert sum(i[0]==n and i[1]==page for i in ids)==1
+          print('Reconciled global, unit, subunit counts:',j['published_node_count'],j['unit_12']['published_node_count'],j['unit_12']['subunit_12e']['published_node_count'])
+          PY
+          git add -- industrial-enzymes-and-fundamentals-of-biocatalysis.html curriculum/qa/12.E.01-publication-audit.md index.html sitemap.xml curriculum/academy-progress.json curriculum/subunit-12e-enzymes-microbial-technology-node-map.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md
+          test "$(git diff --cached --name-only | wc -l)" -eq 7
+          git diff --cached --stat
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish audited 12.E.01 industrial enzymes and fundamentals of biocatalysis'
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$base"
+          git push origin HEAD:refs/heads/publication/12e01-reconciled-20261201

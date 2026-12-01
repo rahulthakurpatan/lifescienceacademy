@@ -39,7 +39,10 @@ jobs:
           def git(*a): return subprocess.check_output(["git",*a])
           assert not Path(chapter).exists()
           assert git("rev-parse",draft+":"+chapter).decode().strip()==blob
-          for f in (chapter,audit): Path(f).write_bytes(git("show",draft+":"+f))
+          Path(chapter).write_bytes(git("show",draft+":"+chapter))
+          auditref="95ff893f35445a3c250ec0cca3a862533cac592e"
+          assert git("rev-parse",auditref+":"+audit).decode().strip()=="c65a66d5b403a741a258992be16fef9efdabcfbd"
+          Path(audit).write_bytes(git("show",auditref+":"+audit))
           c=read(chapter)
           paras=re.findall(r'<p\b[^>]*class="teaching-prose"[^>]*>(.*?)</p>',c,re.S)
           prose=[html.unescape(re.sub(r'<[^>]+>',' ',x)).strip() for x in paras]

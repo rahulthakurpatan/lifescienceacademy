@@ -25,7 +25,7 @@ Explain upstream bioprocess fundamentals through microbial growth, substrate use
 
 **Progression:** Build on relevant preceding engineering and biological foundations. Prepare 12.D.02.
 
-### 12.D.02 — Microbial Growth Kinetics and Substrate Utilisation
+### 12.D.02 — [Microbial Growth Kinetics and Substrate Utilisation](../microbial-growth-kinetics-and-substrate-utilisation.html)
 
 **Student-facing description:** Monod kinetics, substrate saturation, inhibition, biomass and product yields, maintenance, Pirt and Luedeking–Piret models and substrate consumption.
 

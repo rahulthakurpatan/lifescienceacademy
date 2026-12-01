@@ -1,0 +1,50 @@
+name: Verify public 11.F.05 deployment
+on:
+  push:
+    branches:
+      - recovery/11f05-atomic-publication-20261201
+    paths:
+      - '.github/workflows/verify-11f05-public.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public HTML, menu, sitemap and adjacent links
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, hashlib, time, re
+          base="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          path="pharmacophore-modelling-and-computational-lead-optimisation.html"
+          prev="ligand-based-drug-design-and-structure-activity-relationships.html"
+          nex="in-silico-drug-activity-prediction-and-admet-profiling.html"
+          def fetch(p):
+              req=urllib.request.Request(base+p+"?verify=11f05-048dc90d",headers={"Cache-Control":"no-cache","User-Agent":"LifeScienceAcademy-PublicationQA"})
+              with urllib.request.urlopen(req, timeout=15) as response:
+                  assert response.status==200,(p,response.status)
+                  return response.read()
+          for attempt in range(12):
+              try:
+                  raw=fetch(path)
+                  sha=hashlib.sha1(("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()
+                  assert sha=="0521c502a76f35bbce899d2b34367a19c752ddc1",sha
+                  page=raw.decode("utf-8")
+                  menu=fetch("index.html").decode("utf-8")
+                  sitemap=fetch("sitemap.xml").decode("utf-8")
+                  assert "<h1>Pharmacophore Modelling and Computational Lead Optimisation</h1>" in page and "11.F.05" in page
+                  assert len(re.findall(r'<svg\b',page))==11
+                  assert menu.count('href="'+path+'"')==1 and sitemap.count(base+path)==1
+                  assert re.search(r'topic-code">11\.F\.04</span><span><strong><a href="'+prev+'"',menu)
+                  assert re.search(r'topic-code">11\.F\.06</span><span><strong><a href="'+nex+'"',menu)
+                  assert "11.F.04" in page and "11.F.06" in page
+                  assert "11.F.05" in fetch(prev).decode("utf-8") and "11.F.05" in fetch(nex).decode("utf-8")
+                  print("PASS: public HTTP 200, exact chapter blob "+sha+", correct title and node, single menu and sitemap links, adjacent pages HTTP 200 and reciprocal navigation targets")
+                  break
+              except Exception as exc:
+                  print("Attempt",attempt+1,str(exc),flush=True)
+                  if attempt==11: raise
+                  time.sleep(8)
+          PY

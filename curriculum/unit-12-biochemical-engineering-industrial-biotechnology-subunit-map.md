@@ -84,7 +84,7 @@ Explore industrial biocatalysis through enzyme properties, alternative reaction 
 
 Understand biological product recovery from biomass separation and cellular disruption through isolation, purification, concentration, drying and integrated recovery evaluation.
 
-- 12.F.01 — **Biomass Removal and Cell Disruption Technologies:** Product location, sedimentation, flocculation, filtration, centrifugation, mechanical and non-mechanical disruption, homogenisation and bead milling.
+- 12.F.01 — **[Biomass Removal and Cell Disruption Technologies](../biomass-removal-and-cell-disruption-technologies.html):** Product location, sedimentation, flocculation, filtration, centrifugation, mechanical and non-mechanical disruption, homogenisation and bead milling.
 - 12.F.02 — **[Product Isolation by Precipitation and Extraction](../product-isolation-by-precipitation-and-extraction.html):** Salting-in/out, ammonium sulfate, isoelectric and solvent precipitation, partition coefficients, liquid–liquid, aqueous two-phase and supercritical extraction.
 - 12.F.03 — **Membrane-Based Separation and Purification:** Microfiltration, ultrafiltration, nanofiltration, reverse osmosis, dialysis, diafiltration, molecular-weight cut-off, flux, rejection, concentration polarisation and fouling.
 - 12.F.04 — **Adsorption and Chromatographic Purification:** Adsorption isotherms, ion exchange, affinity, size exclusion, hydrophobic interaction and reverse-phase chromatography, capacity, breakthrough and resolution.
@@ -283,3 +283,8 @@ Mathematics → engineering properties, balances and transport → biological th
 
 - [Industrial Fermentation and Microbial Product Technology](../industrial-fermentation-and-microbial-product-technology.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/12.D.07-publication-audit.md): exact reviewed source f1d204a6692f5d951abcdc1c94a24a8fb232fdef; production blob 8788b638dae33b607410dbed76c2bd5a148da460.
+
+
+## V11 recovery publication — 2026-12-01 — 12.F.01
+- [Chapter](../biomass-removal-and-cell-disruption-technologies.html) — exact reviewed blob 5cd8fca0412dfdc342f0a9504e5b5c2b2d941b48.
+- [QA evidence](qa/12.F.01-publication-audit.md) — 95/100 internal gate, deployment verification pending.

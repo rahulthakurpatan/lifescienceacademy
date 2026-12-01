@@ -15,7 +15,7 @@ Understand biological product recovery from biomass separation and cellular disr
 
 ## Node contracts
 
-### 12.F.01 — Biomass Removal and Cell Disruption Technologies
+### 12.F.01 — [Biomass Removal and Cell Disruption Technologies](../biomass-removal-and-cell-disruption-technologies.html)
 
 **Student-facing description:** Product location, sedimentation, flocculation, filtration, centrifugation, mechanical and non-mechanical disruption, homogenisation and bead milling.
 
@@ -98,3 +98,8 @@ Understand biological product recovery from biomass separation and cellular disr
 
 - [Product Isolation by Precipitation and Extraction](../product-isolation-by-precipitation-and-extraction.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/12.F.02-publication-audit.md): exact reviewed source dcc98937cbe67c922b62857f18efe65aefe646b5; production blob dcc98937cbe67c922b62857f18efe65aefe646b5.
+
+
+## V11 recovery publication — 2026-12-01 — 12.F.01
+- [Chapter](../biomass-removal-and-cell-disruption-technologies.html) — exact reviewed blob 5cd8fca0412dfdc342f0a9504e5b5c2b2d941b48.
+- [QA evidence](qa/12.F.01-publication-audit.md) — 95/100 internal gate, deployment verification pending.

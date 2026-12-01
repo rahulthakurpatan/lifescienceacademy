@@ -47,7 +47,7 @@ Connect animal cell systems and genetic technologies with breeding, germplasm pr
 
 **Progression:** Build on 13.C.02. Prepare 13.C.04.
 
-### 13.C.04 — Animal Breeding and Marker-Assisted Selection
+### 13.C.04 — [Animal Breeding and Marker-Assisted Selection](../animal-breeding-and-marker-assisted-selection.html)
 
 **Student-facing description:** Selection, mating systems, crossbreeding, estimated breeding values, heritability, genomic selection, marker-assisted breeding and livestock trait trade-offs.
 
@@ -101,3 +101,9 @@ Connect animal cell systems and genetic technologies with breeding, germplasm pr
 - [Animal Germplasm Conservation and Genetic Health Monitoring](../animal-germplasm-conservation-and-genetic-health-monitoring.html) — source publication; Pages verification pending.
 - 14,150 teaching words; 10 SVGs; 52 explained questions (26 B, 26 C); recovered internal static QA 95/100.
 - Reconciled Academy 670/723; Unit 13 12/40; Subunit 13.C 4/6.
+
+## Publication checkpoint — 2026-12-01 — 13.C.04
+
+- [Animal Breeding and Marker-Assisted Selection](../animal-breeding-and-marker-assisted-selection.html) — source publication; Pages verification pending.
+- 13,583 teaching words; 10 SVGs; 54 explained questions (26 B, 28 C); internal scientific/editorial and static QA 95/100.
+- Reconciled Academy 671/723; Unit 13 13/40; Subunit 13.C 5/6.

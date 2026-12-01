@@ -1,0 +1,130 @@
+name: Prepare audited 12.D.02 atomic publication
+on:
+  push:
+    branches: [recovery/12d02-atomic-20261201]
+    paths: ['.github/workflows/prepare-12d02.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile current main and exact audited chapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          export BASE="$(git rev-parse FETCH_HEAD)"
+          git fetch --no-tags origin development/12-d-02-growth-kinetics
+          git worktree add --detach "$RUNNER_TEMP/12d02" "$BASE"
+          cd "$RUNNER_TEMP/12d02"
+          python3 - <<'PY'
+          import json, os, re, html, subprocess, xml.etree.ElementTree as ET
+          from pathlib import Path
+          base=os.environ["BASE"]
+          node="12.D.02"
+          title="Microbial Growth Kinetics and Substrate Utilisation"
+          chapter="microbial-growth-kinetics-and-substrate-utilisation.html"
+          audit="curriculum/qa/12.D.02-publication-audit.md"
+          draft="44e116060809c64989044723451d69a4b1aac32d"
+          blob="0ac79c893d4adc054b551d9ab2b5e4a148fec7c4"
+          date="2026-12-01"
+          url="https://rahulthakurpatan.github.io/lifescienceacademy/"+chapter
+          um="curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md"
+          sm="curriculum/subunit-12d-bioprocess-engineering-technology-node-map.md"
+          def read(p): return Path(p).read_text(encoding="utf-8")
+          def write(p,s): Path(p).write_text(s,encoding="utf-8")
+          def git(*a): return subprocess.check_output(["git",*a])
+          assert not Path(chapter).exists()
+          assert git("rev-parse",draft+":"+chapter).decode().strip()==blob
+          for f in (chapter,audit): Path(f).write_bytes(git("show",draft+":"+f))
+          c=read(chapter)
+          paras=re.findall(r'<p\b[^>]*class="teaching-prose"[^>]*>(.*?)</p>',c,re.S)
+          prose=[html.unescape(re.sub(r'<[^>]+>',' ',x)).strip() for x in paras]
+          words=sum(len(x.split()) for x in prose)
+          assert len(prose)==152 and len(set(prose))==152 and 13000<=words<=15000
+          assert len(re.findall(r'<svg\b',c))==12 and len(re.findall(r'<table\b',c))==4
+          qs=re.findall(r'<div class="exam-question" data-part="([^"]+)"[^>]*>(.*?)</details></div>',c,re.S)
+          assert len(qs)==55 and sum(x[0]=="part-b" for x in qs)==25 and sum(x[0]=="part-c" for x in qs)==25
+          for part,body in qs:
+              opts=re.findall(r'<li>(.*?)</li>',body,re.S)
+              key=re.search(r'<strong>Answer: ([A-D])\.</strong>\s*([^<]+)',body,re.S)
+              assert len(opts)==4 and key and len(key[2].split())>=5
+          ids=re.findall(r'\bid="([^"]+)"',c)
+          assert len(ids)==len(set(ids)) and set(re.findall(r'href="#([^"]+)"',c))<=set(ids)
+          assert url in c and node in c
+          assert '95/100' in read(audit) and blob in read(audit)
+          menu=read("index.html")
+          def linked(s): return dict(re.findall(r'class="topic-code">([^<]+)</span><span><strong><a href="([^"]+)"',s))
+          before=linked(menu)
+          assert node not in before and chapter not in menu
+          assert "12.D.01" not in before, "Previous chapter has been published concurrently; reconcile separately"
+          nxt=before["12.D.03"]
+          assert nxt=="bioreactor-design-and-operating-configurations.html"
+          old='<span class="disabled-nav">12.D.03 — Bioreactor Design and Operating Configurations</span>'
+          assert c.count(old)==1
+          c2=c.replace(old,'<a href="'+nxt+'">12.D.03 — Bioreactor Design and Operating Configurations →</a>',1)
+          assert re.findall(r'<p\b[^>]*class="teaching-prose"[^>]*>(.*?)</p>',c2,re.S)==paras
+          write(chapter,c2)
+          finalblob=git("hash-object",chapter).decode().strip()
+          nav='<nav class="node-navigation" aria-label="Curriculum navigation"><a href="./">← Academy curriculum</a></nav>'
+          nc=read(nxt)
+          assert nc.count(nav)==1
+          nc2=nc.replace(nav,'<nav class="node-navigation" aria-label="Curriculum navigation"><a href="'+chapter+'">← 12.D.02 — '+title+'</a><a href="./">Academy curriculum</a></nav>',1)
+          assert re.findall(r'<p\b[^>]*class="teaching-prose"[^>]*>(.*?)</p>',nc2,re.S)==re.findall(r'<p\b[^>]*class="teaching-prose"[^>]*>(.*?)</p>',nc,re.S)
+          write(nxt,nc2)
+          plain='class="topic-code">'+node+'</span><span><strong>'+title+'</strong>'
+          linkedline='class="topic-code">'+node+'</span><span><strong><a href="'+chapter+'">'+title+'</a></strong>'
+          assert menu.count(plain)==1
+          menu2=menu.replace(plain,linkedline,1)
+          after=linked(menu2)
+          assert after==dict(before,**{node:chapter})
+          assert all(Path(v).is_file() for v in after.values())
+          write("index.html",menu2)
+          s=read("sitemap.xml")
+          assert url not in s and s.count("</urlset>")==1
+          s2=s.replace("</urlset>",'  <url><loc>'+url+'</loc><lastmod>'+date+'</lastmod></url>\n</urlset>')
+          ET.fromstring(s2)
+          assert s2.count(url)==1
+          write("sitemap.xml",s2)
+          for f,a,b in [(um,"- "+node+" — **"+title+":**","- "+node+" — **["+title+"](../"+chapter+"):**"),(sm,"### "+node+" — "+title,"### "+node+" — ["+title+"](../"+chapter+")")]:
+              t=read(f); assert t.count(a)==1; write(f,t.replace(a,b,1))
+          pfile="curriculum/academy-progress.json"
+          p=json.loads(read(pfile)); u=p["unit_12"]
+          assert not p["quality_hold"] and node not in p["published_node_ids"] and node not in p["qa_history_by_node"]
+          prior=set(p["published_node_ids"]); priorqa=set(p["qa_history_by_node"])
+          assert prior==set(before), ("checkpoint/menu mismatch",prior-set(before),set(before)-prior)
+          status="published_deployment_verification_pending"
+          q=dict(node_id=node,title=title,chapter_path=chapter,chapter_blob_sha=finalblob,academic_source_blob_sha=blob,working_branch="development/12-d-02-growth-kinetics",working_commit_sha=draft,audit_path=audit,publication_base_sha=base,review_date="2026-11-30",quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=13431,teaching_words_whitespace=words,teaching_paragraphs=152,teaching_sections=11,microtopics_covered=9,svg_count=12,graph_count=10,table_count=4,questions_total=55,part_b_questions=25,part_c_questions=25,other_questions=5,answer_explanations=55,misconceptions=17,active_recall=14,reference_entries=5,worked_examples=21,status=status,review_provenance="Prior exact-blob two-pass internal review retained; recovery recount and navigation-only update; syllabus page 13 and four landmark source identities rechecked. No new QA score; browser and MP SET official URL verification pending.")
+          pending=re.findall(r'class="topic-code">([^<]+)</span><span><strong>(?!<a)([^<]+)</strong>',menu2)
+          def nextpair(prefix=""): return next((x for x in pending if x[0].startswith(prefix)),(None,None))
+          def nextfields(obj,prefix=""):
+              n,t=nextpair(prefix);obj["next_pending_node_id"]=n;obj["next_pending_node_title"]=html.unescape(t) if t else None
+          p["published_node_ids"]=sorted(after)
+          p["published_node_count"]=len(after)
+          u["published_node_ids"]=sorted(n for n in after if n.startswith("12."))
+          u["published_node_count"]=len(u["published_node_ids"])
+          u["complete"]=u["published_node_count"]==u["planned_node_count"]
+          u["previous_last_qa"]=u["last_qa"]
+          u["last_qa"]=q;u["qa_by_node"][node]=q;u["last_published_node_id"]=node;u["updated_at"]=date;u["status"]=status
+          d=u.setdefault("subunit_12d",{})
+          d.update(published_node_ids=sorted(n for n in after if n.startswith("12.D.")),planned_node_count=8,last_published_node_id=node,updated_at=date,status=status,last_qa=q)
+          d["published_node_count"]=len(d["published_node_ids"]);d["complete"]=d["published_node_count"]==8
+          p["unit12d_published_node_ids"]=d["published_node_ids"];p["unit12d_planned_node_count"]=8
+          nextfields(d,"12.D.");nextfields(u,"12.");nextfields(p)
+          p["previous_last_qa"]=p["last_qa"];p["prior_publication_qa"]=p["last_qa"];p["last_qa"]=q;p["qa_history_by_node"][node]=q
+          p.update(updated_at=date,unit="12",status=status,published=True,node_id=node,title=title,subunit="12.D",topic="Bioprocess Engineering and Technology",slug=chapter[:-5],url=url,main_baseline_sha=base,last_node_roadmap=sm,curriculum_roadmap=um,architecture_version="unit-12-biochemical-engineering-industrial-biotechnology-subunit-map",planned_node_count=48,planned_subunit_count=8,next_required_action="Verify GitHub Pages deployment and live chapter")
+          assert set(p["published_node_ids"])==prior|{node} and set(p["qa_history_by_node"])==priorqa|{node}
+          write(pfile,json.dumps(p,ensure_ascii=False,separators=(",",":"))+"\n")
+          write(audit,read(audit)+"\n## Recovery reconciliation (2026-12-01)\nExact audited academic content retained with navigation-only change to link published 12.D.03; reciprocal link added to 12.D.03 without changing its academic content. Final chapter blob "+finalblob+". Saved HTML recount: "+str(words)+" whitespace teaching words, 152 unique teaching paragraphs, 12 SVGs, 55 keyed explanations (25 B, 25 C, 5 other), zero duplicate IDs or unresolved fragments. Revised CSIR syllabus page 13 and four landmark reference identities rechecked; current official-host MP SET syllabus not established. Prior internal 95/100 retained, not reassigned. Prepared against "+base+"; no prior published IDs or QA keys removed. Academy "+str(p["published_node_count"])+"/723; Unit 12 "+str(u["published_node_count"])+"/48; 12.D "+str(d["published_node_count"])+"/8. Production and live verification separate.\n")
+          print("BASE",base,"COUNTS",len(before),len(after),u["published_node_count"],d["published_node_count"],"NEXT",p["next_pending_node_id"],"WORDS",words)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add microbial-growth-kinetics-and-substrate-utilisation.html bioreactor-design-and-operating-configurations.html index.html sitemap.xml curriculum/academy-progress.json curriculum/qa/12.D.02-publication-audit.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md curriculum/subunit-12d-bioprocess-engineering-technology-node-map.md
+          git diff --cached --stat
+          git commit -m "Publish audited 12.D.02 microbial growth kinetics and substrate utilisation"
+          git push origin HEAD:refs/heads/recovery/12d02-prepared-20261201
+          echo "CANDIDATE $(git rev-parse HEAD)"

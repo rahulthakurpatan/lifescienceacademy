@@ -1,0 +1,49 @@
+name: Verify public 12.D.01 deployment
+on:
+  push:
+    branches: [recovery/12-d-01-nav-checkpoint-01ad7803]
+    paths: ['.github/workflows/verify-12-d-01.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact live chapter and integration
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request,hashlib,time,re,xml.etree.ElementTree as ET
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          path='microbial-growth-and-industrial-culture-fundamentals.html'
+          nextpage='microbial-growth-kinetics-and-substrate-utilisation.html'
+          def get(p):
+              req=urllib.request.Request(base+p+'?verify=b2255352',headers={'Cache-Control':'no-cache','User-Agent':'LifeScienceAcademy-PublicationQA'})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  assert r.status==200
+                  raw=r.read()
+                  print('HTTP',r.status,p,len(raw),'bytes',flush=True)
+                  return raw
+          for attempt in range(12):
+              try:
+                  raw=get(path)
+                  sha=hashlib.sha1(('blob '+str(len(raw))+'\0').encode()+raw).hexdigest()
+                  assert sha=='f6dbf575f0face617e69fb0e23721c02357e4dec',sha
+                  page=raw.decode()
+                  assert '12.D.01' in page and 'Microbial Growth and Industrial Culture Fundamentals' in page
+                  assert page.count('<p class="teaching-prose">')==134 and page.count('<svg ')==12 and page.count('class="practice-question"')==55
+                  assert '<style>' in page and '<script>' in page and 'href="'+nextpage+'"' in page
+                  menu=get('index.html').decode()
+                  sitemap=get('sitemap.xml').decode()
+                  ET.fromstring(sitemap)
+                  assert menu.count('href="'+path+'"')==1 and sitemap.count(base+path)==1
+                  neighbor=get(nextpage).decode()
+                  assert 'href="'+path+'"' in neighbor
+                  print('PASS: exact public audited blob',sha,'chapter, menu, sitemap and reciprocal navigation',flush=True)
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,str(e),flush=True)
+                  if attempt==11: raise
+                  time.sleep(8)
+          PY

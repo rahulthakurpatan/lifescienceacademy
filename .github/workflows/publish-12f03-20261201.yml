@@ -1,0 +1,127 @@
+name: 12.F.03 exact audited recovery publication
+on:
+  push:
+    branches: [work/12f03-v11-recovery-20261201]
+    paths: ['.github/workflows/publish-12f03-20261201.yml']
+permissions:
+  contents: write
+concurrency:
+  group: academy-12f03-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile exact audited chapter against fresh main
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate=membrane-based-separation-and-purification.html
+          audit=curriculum/qa/12.F.03-publication-audit.md
+          source=6944b713c2aad10d098f642b6f88587faf414b69
+          git fetch --no-tags --depth=1 origin "$source"
+          git show "$source:$candidate" > "$RUNNER_TEMP/chapter.html"
+          git show "$source:$audit" > "$RUNNER_TEMP/audit.md"
+          test "$(git hash-object "$RUNNER_TEMP/chapter.html")" = da10620dc65ac56984fd2b4301044830ed0f7251
+          test "$(git hash-object "$RUNNER_TEMP/audit.md")" = 305911399a6fa994442aa02cf4f12d986956955c
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cat > "$RUNNER_TEMP/integrate.py" <<'PY'
+          import json,re,subprocess,copy,os
+          from pathlib import Path
+          from html import unescape
+          import xml.etree.ElementTree as ET
+          n="12.F.03"; f="membrane-based-separation-and-purification.html"; title="Membrane-Based Separation and Purification"
+          blob="da10620dc65ac56984fd2b4301044830ed0f7251"
+          audit="curriculum/qa/12.F.03-publication-audit.md"
+          sub="curriculum/subunit-12f-downstream-processing-node-map.md"
+          unit="curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md"
+          progress="curriculum/academy-progress.json"; baseurl="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          date="2026-12-01"; status="published_deployment_verification_pending"
+          read=lambda p:Path(p).read_text(encoding="utf-8")
+          write=lambda p,s:Path(p).write_text(s,encoding="utf-8")
+          def once(s,a,b):
+              assert s.count(a)==1,("unexpected content",a)
+              return s.replace(a,b,1)
+          def rows(s): return re.findall(r'<span class="topic-code">([\d.A-Z]+)</span>\s*<span><strong>(?:<a href="([^"]+)">)?([^<]+)',s)
+          def urls(s):return [x.text for x in ET.fromstring(s).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+          ix=read("index.html"); sm=read("sitemap.xml"); p=json.loads(read(progress))
+          old=rows(ix); oldlinks={a:b for a,b,t in old if b}
+          assert len(old)==723 and len({a for a,b,t in old})==723
+          assert p["publication_allowed"] and not p["quality_hold"]
+          assert set(oldlinks)==set(p["published_node_ids"]) and len(oldlinks)==p["published_node_count"]
+          assert n not in oldlinks and n not in p["qa_history_by_node"]
+          assert p["next_pending_node_id"]==n
+          assert all(Path(v).is_file() for v in oldlinks.values())
+          oldurls=urls(sm);assert len(oldurls)==len(set(oldurls)) and all(baseurl+v in oldurls for v in oldlinks.values())
+          c=read(f);a=read(audit)
+          assert blob in a and "95/100" in a
+          assert subprocess.check_output(["git","hash-object",f],text=True).strip()==blob
+          paras=[unescape(re.sub(r"<[^>]+>"," ",x)).strip() for x in re.findall(r'<p class="teaching-prose">(.*?)</p>',c,re.S)]
+          assert len(" ".join(paras).split())==13756 and len(paras)==len(set(paras))==133
+          assert len(re.findall(r'<svg\b',c))==10 and len(re.findall(r'data-question="B"',c))==25 and len(re.findall(r'data-question="C"',c))==25
+          assert 'content="index,follow"' in c and baseurl+f in c
+          ix2=once(ix,f'<span class="topic-code">{n}</span><span><strong>{title}</strong>',f'<span class="topic-code">{n}</span><span><strong><a href="{f}">{title}</a></strong>')
+          new=rows(ix2); newlinks={a:b for a,b,t in new if b}
+          assert newlinks==dict(oldlinks,**{n:f}) and len(new)==len(old)
+          sm2=once(sm,"</urlset>",f"  <url><loc>{baseurl+f}</loc><lastmod>{date}</lastmod></url>\n</urlset>")
+          assert set(urls(sm2))==set(oldurls)|{baseurl+f} and len(urls(sm2))==len(oldurls)+1
+          note=f"\n\n## V11 recovery publication — {date} — {n}\n- [{title}](../{f}) — exact reviewed blob {blob}.\n- [QA evidence](qa/12.F.03-publication-audit.md) — internal 95/100 gate; Chromium tests passed; deployment verification pending.\n"
+          sub2=once(read(sub),f"### {n} — {title}",f"### {n} — [{title}](../{f})")+note
+          unit2=once(read(unit),f"- {n} — **{title}:**",f"- {n} — **[{title}](../{f}):**")+note
+          original=copy.deepcopy(p)
+          q=dict(node_id=n,title=title,chapter_path=f,chapter_blob_sha=blob,audited_source_blob_sha=blob,original_recovered_blob_sha="53d03921883054ffabb8ca06ce7cd9630f40df68",working_branch="work/12f03-v11-recovery-20261201",working_commit_sha="494bb091598d6faa6a1e3922e72abc13f7e6962a",audit_path=audit,publication_base_sha=os.environ["BASE"],review_date=date,quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=13756,teaching_paragraphs=133,svg_count=10,table_count=2,question_count=50,part_b_count=25,part_c_count=25,misconception_count=15,active_recall_count=10,reference_count=8,numerical_checks=42,status=status,review_provenance="Internal exact-blob scientific/editorial review; two Chromium viewport tests and 42 arithmetic assertions passed; public verification pending.")
+          def pending(prefix):
+              return next(((a,unescape(t.strip())) for a,b,t in new if a.startswith(prefix) and not b),(None,None))
+          def sync(obj,prefix):
+              allids=[a for a,b,t in new if a.startswith(prefix)]
+              pub=[a for a in allids if a in newlinks]
+              nxt,nt=pending(prefix)
+              if "last_qa" in obj:obj["previous_last_qa"]=obj["last_qa"]
+              obj.update(published_node_ids=pub,published_node_count=len(pub),planned_node_count=len(allids),last_published_node_id=n,last_qa=q,updated_at=date,status=status,next_pending_node_id=nxt,next_pending_node_title=nt,complete=len(pub)==len(allids))
+          u=p["unit_12"]; s=u["subunit_12f"]
+          assert set(u["published_node_ids"])=={a for a in oldlinks if a.startswith("12.")}
+          assert set(s["published_node_ids"])=={a for a in oldlinks if a.startswith("12.F.")}
+          sync(u,"12.");sync(s,"12.F.")
+          p["unit12f_published_node_ids"]=s["published_node_ids"]
+          u["qa_by_node"][n]=q;p["qa_history_by_node"][n]=q
+          p["previous_last_qa"]=p["last_qa"];p["prior_publication_qa"]=p["last_qa"]
+          nxt,nt=pending("")
+          p.update(updated_at=date,unit="12",status=status,published=True,node_id=n,title=title,subunit="12.F",topic="Downstream Processing",slug=f[:-5],url=baseurl+f,next_pending_node_id=nxt,next_pending_node_title=nt,main_baseline_sha=os.environ["BASE"],next_required_action="Verify GitHub Pages deployment and public content",last_qa=q,last_node_roadmap=sub,next_topic_roadmap=sub,published_node_ids=list(newlinks),published_node_count=len(newlinks))
+          assert set(p["published_node_ids"])==set(oldlinks)|{n}
+          assert all(p["qa_history_by_node"][k]==v for k,v in original["qa_history_by_node"].items())
+          for k,v in original.items():
+              if re.fullmatch(r"unit_\d\d",k) and k!="unit_12":assert p[k]==v
+          assert all(Path(v).is_file() for v in newlinks.values())
+          write("index.html",ix2);write("sitemap.xml",sm2);write(sub,sub2);write(unit,unit2)
+          write(progress,json.dumps(p,ensure_ascii=False,separators=(",",":"))+"\n")
+          print("PASS atomic target-only reconciliation",len(oldlinks),len(newlinks),u["published_node_count"],s["published_node_count"],nxt)
+          PY
+          for attempt in 1 2 3; do
+            git fetch --no-tags --depth=1 origin refs/heads/main:refs/remotes/origin/main
+            export BASE="$(git rev-parse origin/main)"
+            work="$(mktemp -d)"
+            git worktree add --detach "$work" "$BASE"
+            (
+              cd "$work"
+              test ! -e "$candidate"
+              test ! -e "$audit"
+              cp "$RUNNER_TEMP/chapter.html" "$candidate"
+              mkdir -p "$(dirname "$audit")"
+              cp "$RUNNER_TEMP/audit.md" "$audit"
+              python "$RUNNER_TEMP/integrate.py"
+              git add -- "$candidate" "$audit" index.html sitemap.xml curriculum/academy-progress.json curriculum/subunit-12f-downstream-processing-node-map.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md
+              test "$(git diff --cached --name-only | wc -l)" -eq 7
+              git -c core.whitespace=-blank-at-eol diff --cached --check
+              git commit -m "Atomically publish reviewed membrane separation chapter 12.F.03"
+            )
+            if git -C "$work" push origin HEAD:refs/heads/main; then
+              echo "Published commit $(git -C "$work" rev-parse HEAD)"
+              git worktree remove "$work"
+              exit 0
+            fi
+            git worktree remove "$work"
+          done
+          exit 1

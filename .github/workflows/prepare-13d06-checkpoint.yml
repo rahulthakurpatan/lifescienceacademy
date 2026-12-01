@@ -1,0 +1,53 @@
+name: Prepare 13.D.06 checkpoint on isolated branch
+on:
+  push:
+    branches:
+      - 'development/13.D.06-marker-assisted-introgression'
+    paths:
+      - '.github/workflows/prepare-13d06-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    if: github.ref == 'refs/heads/development/13.D.06-marker-assisted-introgression'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile progress checkpoint without transferring 4 MB through connector
+        run: |
+          python3 - <<'PY'
+          import json,re,subprocess
+          from pathlib import Path
+          p=Path("curriculum/academy-progress.json")
+          assert subprocess.check_output(["git","hash-object",str(p)],text=True).strip()=="e6bde996d81d678645f0dcac45c117b47d74cb3e"
+          j=json.loads(p.read_text())
+          qa=json.loads("{\"node_id\":\"13.D.06\",\"title\":\"Foreground and Background Selection, Introgression and Pyramiding\",\"chapter_path\":\"foreground-and-background-selection-introgression-and-pyramiding.html\",\"chapter_blob_sha\":\"145675be9383befdbd91f859970838c25a1dc965\",\"working_branch\":\"development/13.D.06-marker-assisted-introgression\",\"working_commit_sha\":\"783275622209eab33148a5eea0985c52393503b2\",\"audit_path\":\"curriculum/qa/13.D.06-publication-audit.md\",\"initial_main_head\":\"1ae00d71323afb539c3aaa32eb0d30b0cca50365\",\"publication_base_sha\":\"1ae00d71323afb539c3aaa32eb0d30b0cca50365\",\"review_date\":\"2026-12-01\",\"quality_score\":95,\"quality_rubric\":{\"scientific_accuracy\":19,\"syllabus_coverage\":15,\"teaching_depth\":15,\"pedagogy\":10,\"scientific_illustrations\":9,\"exam_practice\":9,\"experimental_and_analytical_reasoning\":5,\"revision_and_mastery\":5,\"reader_accessibility\":4,\"technical_integrity_and_seo\":4},\"academic_gate_passed\":true,\"saved_html_audit_passed\":true,\"teaching_words\":14304,\"teaching_words_whitespace\":14304,\"teaching_paragraphs\":133,\"teaching_sections\":22,\"microtopics_covered\":7,\"svg_count\":13,\"graph_count\":4,\"table_count\":5,\"numerical_checks\":47,\"questions_total\":52,\"part_b_questions\":26,\"part_c_questions\":26,\"other_questions\":0,\"answer_explanations\":52,\"misconceptions\":15,\"active_recall\":12,\"reference_entries\":13,\"status\":\"published_deployment_verification_pending\",\"review_provenance\":\"Two distinct internal scientific/editorial reviews and static saved-HTML audit; no independent external review, current official-host MP SET syllabus, comprehensive reference HTTP audit, or browser runtime test.\"}")
+          node=qa["node_id"]
+          assert node not in j["published_node_ids"] and not j["quality_hold"]
+          active=re.findall(r'<span class="topic-code">([^<]+)</span><span><strong><a href="[^"]+">',Path("index.html").read_text())
+          assert len(active)==674 and set(active)==set(j["published_node_ids"])|{node}
+          u13=[n for n in active if n.startswith("13.")]
+          d13=[n for n in active if n.startswith("13.D.")]
+          assert len(u13)==16 and len(d13)==3
+          assert j["next_pending_node_id"]=="11.G.06"
+          j["previous_last_qa"]=j["last_qa"]
+          j["prior_publication_qa"]=j["last_qa"]
+          j.update(updated_at="2026-12-01",unit="13",status=qa["status"],published=True,node_id=node,title=qa["title"],subunit="13.D",topic=qa["title"],slug=qa["chapter_path"][:-5],published_node_count=len(active),main_baseline_sha=qa["publication_base_sha"],publication_allowed=True,next_required_action="Verify GitHub Pages deployment and live chapter; preserve existing curriculum sequence.",url="https://rahulthakurpatan.github.io/lifescienceacademy/"+qa["chapter_path"],last_qa=qa,last_node_roadmap="curriculum/subunit-13d-agriculture-biotechnology-node-map.md",curriculum_roadmap="curriculum/unit-13-advances-in-biotechnology-subunit-map.md",published_node_ids=active)
+          j["qa_history_by_node"][node]=qa
+          u=j["unit_13"]
+          assert u["next_pending_node_id"]=="13.A.02"
+          u["previous_last_qa"]=u["last_qa"]
+          u.update(published_node_ids=u13,published_node_count=len(u13),last_published_node_id=node,updated_at="2026-12-01",status=qa["status"],last_qa=qa,complete=False)
+          u["qa_by_node"][node]=qa
+          d=u["subunit_13d"]
+          assert d["next_pending_node_id"]=="13.D.03"
+          d.update(published_node_ids=d13,published_node_count=len(d13),last_published_node_id=node,updated_at="2026-12-01",status=qa["status"],last_qa=qa,complete=False)
+          j["unit13d_published_node_ids"]=d13
+          p.write_text(json.dumps(j,ensure_ascii=False,separators=(",",":"))+"\n")
+          print("Verified checkpoint counts: 674/723, 16/40, 3/7")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add curriculum/academy-progress.json
+          git commit -m "Reconcile validated 13.D.06 progress checkpoint on isolated branch"
+          git push origin HEAD:refs/heads/development/13.D.06-marker-assisted-introgression

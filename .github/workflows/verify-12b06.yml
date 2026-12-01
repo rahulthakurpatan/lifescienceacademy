@@ -1,0 +1,48 @@
+name: Verify public 12.B.06 deployment
+on:
+  push:
+    branches: [recovery/12b06-atomic-20261201]
+    paths: ['.github/workflows/verify-12b06.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify public HTTP, exact content and curriculum links
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, hashlib, time, re, xml.etree.ElementTree as ET
+          base="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          path="mass-transfer-and-separation-equipment.html"
+          def fetch(p):
+              req=urllib.request.Request(base+p+"?verify=12b06-b709b742",headers={"Cache-Control":"no-cache","User-Agent":"LifeScienceAcademy-PublicationQA"})
+              with urllib.request.urlopen(req,timeout=15) as resp:
+                  assert resp.status==200
+                  return resp.read()
+          for attempt in range(10):
+              try:
+                  raw=fetch(path)
+                  sha=hashlib.sha1(("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()
+                  assert sha=="e06090b2d3766c684c2832794b28b0f62b60f88a",sha
+                  c=raw.decode()
+                  assert "Mass Transfer and Separation Equipment" in c and "12.B.06" in c
+                  menu=fetch("index.html").decode()
+                  sitemap=fetch("sitemap.xml").decode()
+                  assert menu.count('href="'+path+'"')==1
+                  assert sitemap.count(base+path)==1
+                  ET.fromstring(sitemap)
+                  for code,p in (("12.B.05","heat-transfer-and-thermal-engineering.html"),("12.C.01","classical-thermodynamics-and-biological-energy-principles.html")):
+                      assert code in c and 'href="'+p+'"' in menu
+                      assert "12.B.06" in fetch(p).decode()
+                  assert menu.count('href="foundations-of-computational-drug-discovery-and-chemical-databases.html"')==1
+                  print("PASS: exact live Git blob",sha,"HTTP 200, menu and sitemap links, reciprocal adjacent chapter navigation, concurrent 11.F.01 link retained.")
+                  print("Chapter uses inline reader CSS/JS; browser runtime not tested.")
+                  break
+              except Exception as exc:
+                  print("Attempt",attempt+1,repr(exc),flush=True)
+                  if attempt==9: raise
+                  time.sleep(6)
+          PY

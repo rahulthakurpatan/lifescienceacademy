@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f6">
+  <meta name="description" content="Understand marine physical and chemical gradients, circulation and biological productivity through quantitative ocean profiles.">
+  <meta name="robots" content="index,follow"><link rel="canonical" href="https://rahulthakurpatan.github.io/lifescienceacademy/oceanography-and-marine-environmental-foundations.html">
+  <title>Oceanography and Marine Environmental Foundations | CSIR-NET Life Sciences | Life Science Academy</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif; color-scheme: light; --bg:#f5f9f6; --surface:#fff; --panel:#eef6f0; --ink:#172a24; --muted:#516b5d; --accent:#116746; --accent-dark:#0a5035; --border:#d6e5da; --shadow:0 14px 40px rgba(17,62,41,.07); --read-size:18px; --read-leading:1.85; --read-width:760px }
+    *,*::before,*::after { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:125px }
+    body { margin:0; padding-bottom:calc(var(--reader-toolbar-occupancy, 72px) + 30px + env(safe-area-inset-bottom, 0px)); color:var(--ink); background:var(--bg); min-height:100vh; transition:background .2s,color .2s }
+    body[data-theme="dark"] { color-scheme:dark; --bg:#0b1815; --surface:#152823; --panel:#20372f; --ink:#f0f8f2; --muted:#b3cebc; --accent:#a4e7ba; --accent-dark:#cfefda; --border:#385549; --shadow:0 16px 40px rgba(0,0,0,.2) }
+    body[data-theme="sepia"] { color-scheme:light; --bg:#f6efde; --surface:#fff8e8; --panel:#f4e7ce; --ink:#403525; --muted:#695741; --accent:#72572b; --accent-dark:#4a381a; --border:#e4d3b2; --shadow:0 14px 38px rgba(78,59,32,.07) }
+    button,select { font:inherit }
+    button { cursor:pointer }
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    a { color:var(--accent-dark) }
+    .progress-track { position:fixed; top:0; left:0; height:4px; background:transparent; width:100%; z-index:30 }
+    .progress-fill { height:100%; width:0; background:var(--accent); transition:width .09s linear }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
+    .header-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1260px; padding:21px 24px; margin:auto }
+    .brand { display:flex; gap:12px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.02rem; font-weight:800; letter-spacing:-.025em }
+    .brand-icon { display:grid; place-items:center; background:#17694c; color:#fff; border-radius:13px; height:39px; width:39px; font-size:1.3rem }
+    .header-back { text-decoration:none; display:inline-flex; gap:7px; align-items:center; font-size:.87rem; font-weight:700 }
+    .container { max-width:1240px; padding:0 24px; margin:auto }
+    .breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; padding:26px 0 14px; color:var(--muted); font-size:.79rem; line-height:1.5 }
+    .breadcrumbs a { color:var(--muted); text-decoration:none }
+    .breadcrumbs strong { color:var(--ink) }
+    .overview { padding:10px 0 24px }
+    .meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.77rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.06em }
+    .pill { display:inline-flex; align-items:center; padding:7px 11px; border:1px solid var(--border); border-radius:30px; background:var(--panel) }
+    h1 { margin:0; font-size:clamp(2.1rem,4.8vw,3.35rem); line-height:1.12; letter-spacing:-.05em; max-width:900px }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:800px }
+    .sample-banner { display:flex; gap:9px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:14px 16px; border-radius:13px; font-size:.87rem; line-height:1.6; margin:10px 0 24px }
+    .sample-banner strong { color:var(--ink) }
+    .toolbar { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(1180px,calc(100vw - 24px)); z-index:25; display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; align-items:center; gap:9px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.19); margin:0 }
+
+    .reader-node-nav { display:flex; flex:0 0 auto; align-items:center; gap:7px; padding-right:11px; border-right:1px solid var(--border) }
+    .nav-btn { border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--ink); min-height:38px; padding:8px 12px; font-weight:800; font-size:.82rem; white-space:nowrap }
+    .nav-btn.nav-next:not(:disabled) { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    .nav-btn:disabled { opacity:.56; cursor:not-allowed; }
+    .nav-btn:not(:disabled):hover { border-color:var(--accent) }
+    .reader-tools-scroll { display:flex; flex:1 1 auto; align-items:center; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin; }
+    .tool-group { display:flex; flex:0 0 auto; align-items:center; gap:5px; flex-wrap:nowrap; padding-right:10px; border-right:1px solid var(--border) }
+    .tool-group:last-child { border-right:0; padding-right:0 }
+    .tool-label { font-size:.73rem; font-weight:700; color:var(--muted); margin-right:4px }
+    .tool-btn,.tool-select { min-height:35px; border:1px solid var(--border); border-radius:9px; background:var(--panel); color:var(--ink); padding:6px 10px; font-size:.82rem; font-weight:700 }
+    .tool-btn:hover,.tool-select:hover { border-color:var(--accent) }
+    .tool-btn[aria-pressed="true"] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+    body[data-theme="dark"] .tool-btn[aria-pressed="true"] { color:#072218 }
+    .font-value { min-width:40px; text-align:center; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+    .reading-layout { display:grid; grid-template-columns:minmax(180px,235px) minmax(0,1fr); gap:26px; align-items:start }
+    .toc { position:sticky; top:92px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow) }
+    .toc h2 { font-size:.88rem; margin:0 0 15px }
+    .toc a { display:block; padding:10px 7px; border-left:2px solid var(--border); color:var(--muted); text-decoration:none; font-size:.82rem; line-height:1.45 }
+    .toc a:hover,.toc a.active { color:var(--accent-dark); border-left-color:var(--accent); background:var(--panel); border-radius:0 8px 8px 0 }
+    .toc-hint { font-size:.72rem; color:var(--muted); line-height:1.6; margin-top:17px }
+    .note-wrap { min-width:0 }
+    .reading-paper { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(22px,4vw,56px); box-shadow:var(--shadow) }
+    .article-content { max-width:var(--read-width); margin:auto; font-family:Georgia,"Times New Roman",serif; font-size:var(--read-size); line-height:var(--read-leading); overflow-wrap:anywhere }
+    .article-content h2,.article-content h3,.article-content h4 { font-family:Inter,"Segoe UI",Arial,system-ui,sans-serif; color:var(--ink); letter-spacing:-.025em; line-height:1.32; }
+    .article-content h2 { font-size:1.5em; margin:1.5em 0 .65em }
+    .article-content h2:first-child { margin-top:0 }
+    .article-content h3 { font-size:1.12em; margin:1.25em 0 .5em }
+    .article-content p { margin:.8em 0 1.05em }
+    .article-content ul { padding-left:1.3em }
+    .article-content li { margin:.3em 0 }
+    .article-content strong { color:var(--ink) }
+    .keybox { margin:1.4em 0; padding:16px 19px; background:var(--panel); border-left:4px solid var(--accent); border-radius:0 13px 13px 0 }
+    .keybox h3 { font-size:1em; margin:0 0 8px }
+    .keybox p { margin:.3em 0 }
+    .figure-panel { margin:1.6em 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:17px; text-align:center }
+    .figure-panel svg { max-width:100%; width:460px; height:auto }
+    .figure-panel figcaption { color:var(--muted); font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.76em; line-height:1.65; margin-top:8px }
+    .figure-panel button { display:block; margin:10px auto 0; }
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.3em 0 }
+    .compare-table { width:100%; border-collapse:collapse; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:.78em; text-align:left; min-width:360px }
+    .compare-table th,.compare-table td { border:1px solid var(--border); padding:11px 12px; vertical-align:top }
+    .compare-table th { background:var(--panel) }
+    .exam-tip { padding:17px 20px; border:1px dashed var(--accent); border-radius:12px; margin-top:25px }
+    .exam-tip h3 { margin:0 0 7px; font-size:1em }
+    .exam-tip p { margin:0 }
+    .node-navigation { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin:22px 0 34px }
+    .disabled-nav { border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--muted); background:var(--panel); font-size:.88rem }
+    .site-footer { padding:28px 0 38px; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; line-height:1.6 }
+    dialog { border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--ink); width:min(94vw,920px); max-height:90vh; padding:14px; box-shadow:0 30px 90px rgba(0,0,0,.38) }
+    dialog::backdrop { background:rgba(0,0,0,.75) }
+    .zoom-top { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:16px }
+    .zoom-top h2 { font-size:1rem; margin:0 }
+    .zoom-art { padding:20px; background:var(--panel); border-radius:12px; text-align:center; overflow:auto }
+    .zoom-art svg { width:min(100%,800px); height:auto }
+    #notice { position:fixed; bottom:calc(var(--reader-toolbar-occupancy, 72px) + 26px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:9px 14px; border-radius:8px; font-size:.8rem; z-index:45; opacity:0; pointer-events:none; transition:opacity .15s; text-align:center }
+    #notice.show { opacity:1 }
+    .focus-mode .site-header,.focus-mode .breadcrumbs,.focus-mode .overview,.focus-mode .sample-banner,.focus-mode .toc,.focus-mode .node-navigation,.focus-mode .site-footer { display:none }
+    .focus-mode .reading-layout { display:block }
+    .focus-mode .container { max-width:1100px }
+    .focus-mode .toolbar { margin:0 }
+    .focus-mode .reading-paper { border:0; box-shadow:none; }
+    @media (max-width:940px) { .reading-layout { grid-template-columns:1fr; gap:15px } .toc { position:static; padding:13px 17px } .toc h2 { margin:0 0 7px } .toc-list { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px } .toc a { flex-shrink:0; border-left:0; border-bottom:2px solid var(--border); border-radius:5px 5px 0 0; padding:9px 10px } .toc-hint { display:none } }
+    @media (max-width:640px) { .toolbar { flex-direction:column; align-items:stretch; overflow:visible; gap:8px } .reader-node-nav { width:100%; border-right:0; padding:0; display:grid; grid-template-columns:1fr 1fr; } .nav-btn { width:100%; min-height:39px; padding:8px 6px } .reader-tools-scroll { width:100%; flex:0 0 auto; padding-bottom:2px } }
+    @media (max-width:640px) { .container { padding:0 13px } .header-inner { padding:14px } .brand { font-size:.86rem } .brand-icon { width:32px; height:32px; font-size:1rem } .header-back { font-size:.75rem } .overview { padding-top:3px } h1 { font-size:2.05rem } .toolbar { gap:7px; padding:10px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; transform:none; border-radius:13px } .tool-group { border-right:0; padding-right:0 } .tool-label { font-size:.7rem } .tool-btn,.tool-select { font-size:.79rem } .reading-paper { padding:23px 18px; border-radius:13px } .article-content { font-family:Georgia,"Times New Roman",serif } .focus-mode .reading-paper { padding:20px 8px } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } body { transition:none } }
+  
+    /* Reader responsive layout: constrain grid and scroll regions independently. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { min-width:0; }
+    .container,.header-inner,.overview,.reading-layout,.toc,.toc-list,.note-wrap,.reading-paper,.article-content,.article-content section { min-width:0; max-inline-size:100%; }
+    .container { width:100%; max-inline-size:1240px; }
+    .header-inner { width:100%; max-inline-size:1260px; }
+    .brand { min-width:0; }
+    .brand-icon { flex:none; }
+    .header-back { flex:none; }
+    .overview h1,.subtitle,.breadcrumbs,.article-content h2,.article-content h3,.article-content summary { overflow-wrap:anywhere; }
+    .toc { max-height:calc(100vh - 130px); overflow-y:auto; overscroll-behavior:contain; }
+    .toc-list { min-width:0; }
+    .reading-paper { width:100%; }
+    .article-content { width:100%; max-inline-size:min(100%,var(--read-width)); }
+    .article-content details,.keybox,.figure-panel,.table-scroll { min-width:0; max-inline-size:100%; }
+    .article-content img,.article-content svg { max-inline-size:100%; height:auto; }
+    .figure-panel svg { display:block; margin-inline:auto; }
+    .table-scroll { display:block; width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+    .compare-table { max-width:none; }
+    .compare-table td,.compare-table th { overflow-wrap:normal; }
+    .reader-tools-scroll { min-width:0; max-width:100%; }
+    .nav-btn { white-space:normal; }
+    .zoom-art { min-width:0; max-width:100%; }
+    #notice { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); width:100%; }
+      .toc { width:100%; max-height:none; overflow:visible; }
+      .toc-list { width:100%; display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; }
+      .toc a { flex:0 0 auto; max-width:min(250px,75vw); white-space:normal; overflow-wrap:anywhere; scroll-snap-align:start; }
+      .note-wrap { width:100%; }
+    }
+    @media (max-width:640px) {
+      .container { padding-inline:12px; }
+      .header-inner { gap:8px; padding:12px; flex-wrap:wrap; }
+      .brand { flex:1 1 180px; }
+      .brand span:last-child { overflow-wrap:anywhere; }
+      .overview h1 { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+      .reading-paper { padding:clamp(12px,4vw,20px); }
+      .article-content { font-size:var(--read-size); line-height:var(--read-leading); }
+      .article-content h2 { font-size:1.3em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .compare-table th,.compare-table td { padding:8px; }
+      .toolbar { min-width:0; max-width:calc(100% - 16px); }
+      .reader-node-nav { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+      .nav-btn,.tool-btn,.tool-select { min-height:40px; }
+      .reader-tools-scroll { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+      .focus-mode .container { padding-inline:8px; }
+      .focus-mode .reading-paper { padding:12px 6px; }
+      dialog { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:auto; }
+      .zoom-art { padding:8px; }
+    }
+
+
+    /* Reader typography and alignment: shared chapter styling. */
+    .header-inner,.container { max-width:1200px; margin-inline:auto; }
+    .header-inner { align-items:center; }
+    .breadcrumbs { align-items:baseline; padding-block:24px 12px; }
+    .overview { padding-block:8px 30px; }
+    .overview h1 { line-height:1.17; letter-spacing:-.035em; text-wrap:balance; }
+    .subtitle { max-width:65ch; font-size:1.04rem; line-height:1.65; margin-top:14px; }
+    .reading-layout { grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:24px; }
+    .toc { padding:18px 14px; }
+    .toc h2 { margin:0 8px 12px; font-size:.92rem; }
+    .toc a { padding:10px 9px; line-height:1.5; font-size:.85rem; border-radius:0 6px 6px 0; }
+    .toc a + a { margin-top:2px; }
+    .reading-paper { padding:clamp(24px,4vw,50px); }
+    .article-content { text-align:start; font-kerning:normal; letter-spacing:.005em; }
+    .article-content section + section { margin-top:2.2em; padding-top:1.45em; border-top:1px solid var(--border); }
+    .article-content section > h2 { margin:0 0 .8em; font-size:1.48em; line-height:1.28; font-weight:750; letter-spacing:-.025em; text-wrap:pretty; }
+    .article-content h3 { font-size:1.12em; line-height:1.4; margin:1.55em 0 .55em; }
+    .article-content p { margin:0 0 1.05em; text-align:start; }
+    .article-content p:last-child { margin-bottom:0; }
+    .article-content ul,.article-content ol { padding-inline-start:1.4em; margin:.7em 0 1.15em; }
+    .article-content li { padding-inline-start:.15em; margin:.5em 0; }
+    .article-content a { text-decoration-thickness:1px; text-underline-offset:3px; }
+    .keybox { padding:18px 20px; margin:1.5em 0; }
+    .keybox h3,.exam-tip h3 { margin:0 0 .45em; font-size:.98em; }
+    .keybox p,.exam-tip p { margin:0; }
+    .figure-panel { margin:1.55em 0; padding:18px; }
+    .figure-panel figcaption { max-width:58ch; margin:12px auto 0; font-size:.82em; line-height:1.6; text-align:start; }
+    .compare-table { font-size:.82em; line-height:1.5; }
+    .compare-table caption { color:var(--muted); font-size:.95em; font-weight:650; padding:0 0 10px; text-align:start; }
+    .compare-table th,.compare-table td { text-align:start; vertical-align:top; }
+    .compare-table tbody tr:nth-child(even) { background:var(--panel); }
+    .article-content details { margin:12px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; }
+    .article-content summary { cursor:pointer; font-weight:650; line-height:1.55; }
+    .article-content details[open] { background:var(--panel); }
+    .article-content details[open] > summary { margin-bottom:.8em; }
+    .article-content details > p { margin:0; }
+    .node-navigation { align-items:center; }
+    .toolbar { box-shadow:0 8px 30px rgba(0,0,0,.15); }
+    .tool-btn,.tool-select,.nav-btn { font-variant-numeric:tabular-nums; }
+    @media (max-width:940px) {
+      .reading-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .toc { padding:13px 14px; }
+      .toc h2 { margin:0 0 7px; }
+      .toc a { flex-basis:auto; max-width:min(230px,75vw); margin-top:0; padding:9px 12px; border-radius:7px; background:var(--panel); }
+      .toc a + a { margin-top:0; }
+    }
+    @media (max-width:640px) {
+      .header-inner,.container { padding-inline:12px; }
+      .breadcrumbs { gap:5px; padding-block:16px 8px; font-size:.74rem; }
+      .overview { padding-block:4px 18px; }
+      .meta-row { gap:6px; margin-bottom:12px; font-size:.68rem; }
+      .overview h1 { font-size:clamp(1.7rem,7vw,2.05rem); line-height:1.2; }
+      .subtitle { font-size:.95rem; margin-top:10px; }
+      .reading-paper { padding:18px 14px; border-radius:12px; }
+      .article-content { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+      .article-content section + section { margin-top:1.8em; padding-top:1.25em; }
+      .article-content section > h2 { font-size:1.29em; line-height:1.35; }
+      .article-content p { margin-bottom:1em; }
+      .keybox,.figure-panel,.article-content details { padding:12px; }
+      .figure-panel figcaption { font-size:.78em; line-height:1.55; }
+      .compare-table { font-size:.79em; }
+      .compare-table th,.compare-table td { padding:9px; }
+      .focus-mode .reading-paper { padding:14px 8px; }
+      .toc a { font-size:.8rem; }
+    }
+
+.source-note{font-size:.78em;color:var(--muted)} .figure-panel svg{width:100%;max-width:700px} .article-content details ol{margin:0.65em 0 0.8em;padding-inline-start:1.6em} .article-content details summary{cursor:pointer} .practice-question{margin:1.5em 0;padding-bottom:1em;border-bottom:1px solid var(--border)}.practice-question h3{font-size:1.03em;margin:0 0 .5em}.practice-question ol{padding-inline-start:1.8em}.practice-question details{margin:.7em 0} .question-block{padding:16px 0;border-bottom:1px solid var(--border)}.question-block h3{font-size:1rem}.question-block details,.article-content details{margin:.7rem 0;padding:.6rem .8rem;background:var(--panel);border:1px solid var(--border);border-radius:8px}.article-content summary{cursor:pointer;font-weight:700}.section-sources{color:var(--muted);font-size:.85em}.table-scroll{overflow-x:auto}.table-scroll table{width:100%;border-collapse:collapse}.table-scroll th,.table-scroll td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}.table-scroll th{background:var(--panel)}.figure-panel,.zoom-art{--reg-green:#116746;--reg-orange:#a45316;--reg-blue:#315f9b}body[data-theme="dark"] .figure-panel,body[data-theme="dark"] .zoom-art{--reg-green:#8be5bb;--reg-orange:#ffc388;--reg-blue:#aec7ff}.figure-panel svg,.zoom-art svg{color:var(--ink)}
+.article-content .question{padding:1em 1.1em;margin:1.2em 0;border:1px solid var(--border);border-radius:12px;background:var(--panel)} .article-content .question h3{margin:0 0 .5em}.article-content .question details{margin-top:.8em}.article-content figure{margin:1.5em 0;padding:1em;border:1px solid var(--border);border-radius:14px;background:var(--panel)}.article-content figure svg{display:block;margin:auto;width:100%;height:auto}.article-content figcaption{font-size:.88em;color:var(--muted);margin-top:.7em}.table-scroll{max-width:100%;overflow-x:auto}.table-scroll table{width:100%;border-collapse:collapse}.table-scroll td,.table-scroll th{padding:.55em;border:1px solid var(--border);text-align:left}.table-scroll caption{font-weight:700;text-align:left;margin:.5em 0}.diagram-zoom{display:block;margin:.5em auto} </style>
+</head>
+<body data-theme="light">
+  <div class="progress-track" aria-hidden="true"><div id="progress" class="progress-fill"></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Life Science Academy</span></a>
+      <a href="./" class="header-back">← Back to Academy</a>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>›</span><span>Study Notes</span><span>›</span><span>Unit 13</span><span>›</span><span>Sub-unit 13.E</span><span>›</span><strong>Node 13.E.01</strong></nav>
+    <div class="overview"><div class="meta-row"><span class="pill">Node 13.E.01</span><span>Unit 13 · CSIR-NET &amp; SET Life Sciences</span></div><h1>Oceanography and Marine Environmental Foundations</h1><p class="subtitle">Understand marine physical and chemical gradients, circulation and biological productivity through quantitative ocean profiles.</p></div>
+    <div class="toolbar" id="reader-tools" role="group" aria-label="Reading preferences. On smaller screens, swipe horizontally to see more controls.">
+      <div class="reader-node-nav" aria-label="Node navigation">
+        <button class="nav-btn" type="button" id="previous-node" disabled aria-label="Previous curriculum node">← Previous Node</button>
+        <button class="nav-btn nav-next" type="button" id="next-node" disabled aria-label="Next curriculum node">Next Node →</button>
+      </div>
+      <div class="reader-tools-scroll" aria-label="Reading settings; swipe horizontally on small screens">
+        <div class="tool-group">
+        <span class="tool-label">Text</span>
+        <button type="button" class="tool-btn" id="smaller" aria-label="Decrease text size">A−</button>
+        <span class="font-value" id="font-display">18px</span>
+        <button type="button" class="tool-btn" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" class="tool-btn" id="reset" aria-label="Reset reading preferences">Reset</button>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="theme">Theme</label>
+        <select class="tool-select" id="theme" aria-label="Reading color theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="sepia">▧ Sepia</option></select>
+      </div>
+      <div class="tool-group">
+        <label class="tool-label" for="spacing">Spacing</label>
+        <select class="tool-select" id="spacing" aria-label="Line spacing"><option value="1.6">Compact</option><option value="1.85">Comfort</option><option value="2.1">Relaxed</option></select>
+        <label class="tool-label" for="width">Width</label>
+        <select class="tool-select" id="width" aria-label="Reading column width"><option value="660px">Narrow</option><option value="760px">Regular</option><option value="900px">Wide</option></select>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="focus" aria-pressed="false">⛶ Focus / Full screen</button>
+      </div>
+      </div>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <div class="toc-list"><a href="#oceanography">The ocean as a coupled physical, chemical and biological system</a><a href="#salinity">Salinity and seawater composition</a><a href="#temperature">Temperature and heat exchange</a><a href="#pressure">Hydrostatic pressure and depth</a><a href="#stratification">Density, buoyancy and stratification</a><a href="#currents">Currents and the moving ocean</a><a href="#tides">Tides, tidal currents and coastal habitats</a><a href="#upwelling">Upwelling, downwelling and nutrient supply</a><a href="#oxygen">Dissolved oxygen and chemical gradients</a><a href="#zones">Marine ecological zones and light</a><a href="#profiles">Interpreting ocean observations and productivity</a><a href="#references">References</a></div><p class="toc-hint">Jump directly to a section.</p></aside><div class="note-wrap"><article class="reading-paper" aria-label="Oceanography and Marine Environmental Foundations study notes"><div class="article-content" id="article"><section id="oceanography"><h2>The ocean as a coupled physical, chemical and biological system</h2><p class="teaching-prose">Imagine two water samples from the same ocean basin, one collected just below the sea surface and the other several hundred metres beneath it. Both may look clear, but their capacity to sustain a photosynthetic organism, their dissolved oxygen content and the concentration of nutrients may differ substantially. The differences are not explained by the identity of the solvent alone. They arise from the history of each water parcel: where it was heated, whether rain diluted it, whether it came into contact with the atmosphere and how much organic matter was decomposed within it. Oceanography seeks to reconstruct these histories and explain their consequences.</p>
+<p class="teaching-prose">Physical oceanography examines the distribution and movement of seawater, including density, heat, momentum, waves, tides and circulation. Chemical oceanography examines the composition of seawater and the processes that transfer or transform dissolved substances. Biological oceanography asks how organisms interact with their surroundings, how production and consumption are distributed and how material passes through marine food webs. These are complementary perspectives rather than separate oceans. A wind-driven current, for example, can move nitrate-rich water towards sunlight; organisms assimilate the nitrate, their biomass becomes food or sinks, and respiration changes the oxygen distribution. A physical process initiates a chemical and biological response that in turn modifies the environment.</p>
+<p class="teaching-prose">A useful distinction is between a state variable and a rate. Temperature and oxygen concentration describe the present condition of water. A rate of oxygen consumption describes a process changing that condition. One cannot establish that respiration is rapid simply by finding little dissolved oxygen. The water might have been isolated from atmospheric exchange for a long interval even if its instantaneous respiration rate is modest. For the same reason, a chlorophyll concentration cannot by itself measure primary production. Production is the formation of organic material per unit time, whereas chlorophyll is a pigment inventory whose amount per cell changes with acclimation.</p>
+<p class="teaching-prose">Scientists combine observations at several scales. A ship-based survey provides detailed samples along a transect; an autonomous float provides repeated vertical observations as it drifts; a satellite can reveal broad surface patterns but cannot directly map most deep-water properties. The nineteenth-century Challenger expedition helped establish systematic ocean sampling. Modern oceanography extends this approach with calibrated sensors, autonomous platforms and numerical models. Observational correlations remain distinct from causal tests. A model of water motion should predict observations not used to fit it, and a biological mechanism should be tested against plausible alternatives.</p></section>
+<section id="salinity"><h2>Salinity and seawater composition</h2><p class="teaching-prose">Pure water is an idealisation rarely encountered in nature. Seawater contains dissolved ions, gases, organic molecules and nutrients. Chloride and sodium dominate its major dissolved ions by mass, while sulfate, magnesium, calcium and potassium also make important contributions. Although the major-ion proportions of typical open-ocean water are comparatively stable, some minor constituents vary greatly because organisms take them up, chemical reactions transform them or particles remove them from solution. Consequently, the total salt content is not a reliable measure of how much nitrate or dissolved iron a phytoplankton cell can obtain.</p>
+<p class="teaching-prose">Salinity describes the salt content of water, but the precise definition depends on the measurement system. Practical Salinity is a dimensionless quantity inferred from electrical conductivity relative to a standard, with corrections for temperature and pressure. Absolute Salinity in the TEOS-10 thermodynamic framework is expressed in grams per kilogram of seawater. The two quantities are numerically similar for ordinary seawater but are not interchangeable definitions. For basic calculations involving mass, use a mass fraction explicitly rather than treating a conductivity-derived number as an exact mass fraction.</p>
+<p class="teaching-prose">Evaporation removes water while leaving most dissolved salts behind. Rain, river discharge and melting sea ice add relatively fresh water and dilute the receiving water. During sea-ice formation, much of the salt is excluded from the growing ice crystals, increasing the salinity of the surrounding water. However, brine drainage and mixing complicate the local response. The direction of a salinity change can therefore often be predicted from the freshwater budget before considering the detailed circulation. A strong horizontal salinity gradient is common near river mouths because the river plume mixes gradually with seawater.</p>
+<p class="teaching-prose">Consider a simplified closed vessel containing 100 kg of seawater with Absolute Salinity 35 g/kg. It contains 3.5 kg of dissolved salts. If 10 kg of pure water evaporates without any loss of salt, the final mass is 90 kg, and the new mass fraction is 3.5/90 = 0.03889, equivalent to 38.89 g/kg. This calculation uses mass conservation, not volume conservation. In an estuary, the analogous mixing calculation must account for the mass of both water sources and their salt loads. A deviation from a simple mixing line may indicate another source or sink, although uncertainty and the choice of endmembers must be considered.</p>
+<p class="teaching-prose">Marine cells face an osmotic challenge because water moves across selectively permeable membranes in response to differences in water chemical potential. Some marine animals maintain body-fluid concentrations close to their surroundings, whereas others regulate internal ionic and osmotic conditions. Neither strategy eliminates the need to regulate particular ions. The energetic costs of maintaining gradients can change with environmental salinity, and tolerance differs across species and developmental stages. Salinity is therefore both a physical determinant of seawater density and an ecological constraint.</p></section>
+<section id="temperature"><h2>Temperature and heat exchange</h2><p class="teaching-prose">Solar radiation supplies much of the heat reaching the ocean surface. The ocean exchanges energy with the atmosphere through radiation, evaporation and sensible heat transfer. The sign of the net heat exchange can change between day and night or between seasons. Water has a high specific heat capacity, so warming a large mass requires substantial energy. As an approximation, warming 1000 kg of seawater by 2 kelvin with a specific heat of 4000 J kg⁻¹ K⁻¹ requires 8 million joules, if heat losses and changes in physical properties are ignored. This thermal storage helps explain why seasonal ocean temperatures do not necessarily peak at the instant of maximum incoming sunlight.</p>
+<p class="teaching-prose">The surface mixed layer often has a relatively uniform temperature because wind and turbulence redistribute heat. Beneath it, temperature may decrease rapidly through a thermocline. The deeper water may then show a much weaker temperature gradient. This pattern is not universal: high-latitude winter mixing, upwelling and shallow coastal basins can produce markedly different profiles. A temperature profile alone does not establish how stable a water column is because salt content can compensate for, or reinforce, the thermal contribution to density.</p>
+<p class="teaching-prose">Temperature affects biochemical reaction rates, membrane properties and the energy costs of living organisms. Many reaction rates rise with temperature over a limited interval, but the relationship cannot be extrapolated indefinitely because membranes, proteins and physiological systems eventually fail to function normally. A species living near its thermal tolerance limit may respond very differently to warming than a species living well within its suitable range. Temperature also alters gas solubility and influences stratification, so an observed biological response to warming may combine direct physiological effects with indirect changes in food or oxygen availability.</p><figure class="figure-panel"><svg id="fig-temp" viewBox="0 0 480 270" role="img" aria-labelledby="fig-temp-title fig-temp-desc"><title id="fig-temp-title">Temperature profile</title><desc id="fig-temp-desc">A warm surface mixed layer overlies a thermocline and cooler deep water.</desc><g fill="none" stroke="currentColor" stroke-width="2"><path d="M72 40V230H450"/><polyline points="408,42 408,75 370,90 280,115 180,150 140,190 138,228" stroke="var(--accent)" stroke-width="4"/></g><g fill="currentColor" font-size="13" font-family="system-ui"><text x="75" y="24">Temperature increases →</text><text x="5" y="48">0 m</text><text x="6" y="228">Deeper</text><text x="330" y="67">Mixed layer</text><text x="220" y="100">Thermocline</text><text x="156" y="210">Deep water</text></g></svg><button class="tool-btn diagram-zoom" data-figure="fig-temp" type="button">Enlarge diagram</button><figcaption>A warm surface mixed layer overlies a thermocline and cooler deep water. Schematic, not measured data.</figcaption></figure></section>
+<section id="pressure"><h2>Hydrostatic pressure and depth</h2><p class="teaching-prose">A water parcel at depth supports the weight of the water above it. Consider a vertical column with cross-sectional area A, height z and constant density ρ. Its mass is ρAz and its weight is ρAzg. Dividing this force by A gives the pressure contribution ρgz. Absolute pressure includes the atmospheric pressure acting at the surface: P = P₀ + ρgz. The approximation assumes a constant density and gravitational acceleration; a more accurate calculation integrates density with depth because seawater is slightly compressible.</p>
+<p class="teaching-prose">For a density of 1025 kg/m³, gravitational acceleration of 9.81 m/s² and depth of 100 m, gauge pressure is 1,005,525 Pa, or approximately 1.006 MPa. Adding surface atmospheric pressure of about 0.101 MPa gives an absolute pressure of approximately 1.107 MPa. Thus the common rule of approximately one additional atmosphere per ten metres is a useful approximation, not a definition of depth. Oceanographic pressure measurements often use decibars; one decibar equals 10,000 Pa.</p>
+<p class="teaching-prose">Pressure can affect the volume of gas-filled spaces and the energetics of molecular conformational changes. A gas bladder is much more compressible than a water-filled tissue. Deep-sea organisms may have physiological adaptations involving membrane composition, protein stability and the chemistry of intracellular solutes. These are distinct adaptations from resistance to osmotic stress. Hydrostatic pressure does not imply that all deep organisms are crushed, because pressure also acts within fluids and tissues. A change in pressure during transport to the surface may nevertheless disrupt an organism adapted to its original environment.</p></section>
+<section id="stratification"><h2>Density, buoyancy and stratification</h2><p class="teaching-prose">Density is mass per unit volume. At a specified pressure, most ordinary seawater becomes denser when its salinity rises and less dense when its temperature rises. Comparing two parcels requires considering both effects at a common reference pressure, especially over large vertical distances. In-situ density increases with compression even if parcel composition is unchanged; therefore an in-situ density gradient alone is not the appropriate test of vertical stability over large depth intervals. Potential density provides a useful comparison of parcels referenced to a common pressure.</p>
+<p class="teaching-prose">A stably stratified ocean has relatively buoyant water above denser water. If a parcel is displaced slightly downward without exchanging heat or salt, it tends to return upward when it is less dense than its new surroundings. Conversely, if a surface parcel becomes denser than water beneath it, convection can occur. Cooling and evaporation can promote sinking, while warming and freshwater addition can strengthen surface buoyancy. Wind-driven turbulent mixing must do work against stable stratification to move dense water upward and light water downward.</p>
+<p class="teaching-prose">Thermocline refers to a region of large temperature gradient, halocline to a large salinity gradient and pycnocline to a large density gradient. They may occur at similar depths, but they are not synonyms. For example, a layer of rain-diluted water can form a strong halocline and pycnocline above nearly isothermal water. In monsoon-influenced basins, freshwater input is especially important. Comparing profiles of temperature and salinity together prevents a misleading inference based on temperature alone.</p>
+<p class="teaching-prose">A stronger density gradient can reduce vertical nutrient exchange into the illuminated surface layer. However, it can also retain photosynthetic organisms in sufficient light and prevent them from being mixed far below the depth of effective photosynthesis. The net effect on primary production depends on whether light, nutrients, grazing or another process is limiting. A change in mixed-layer depth is therefore not equivalent to a fixed proportional change in production.</p><figure class="figure-panel"><svg id="fig-density" viewBox="0 0 480 270" role="img" aria-labelledby="fig-density-title fig-density-desc"><title id="fig-density-title">Density profile</title><desc id="fig-density-desc">Density at a common reference pressure increases across a stable pycnocline.</desc><g fill="none" stroke="currentColor" stroke-width="2"><path d="M72 40V230H450"/><polyline points="115,42 115,75 140,88 220,118 340,150 380,190 382,228" stroke="var(--accent)" stroke-width="4"/></g><g fill="currentColor" font-size="13" font-family="system-ui"><text x="75" y="24">Potential density increases →</text><text x="5" y="48">0 m</text><text x="6" y="228">Deeper</text><text x="130" y="67">Mixed layer</text><text x="230" y="105">Pycnocline</text></g></svg><button class="tool-btn diagram-zoom" data-figure="fig-density" type="button">Enlarge diagram</button><figcaption>Density at a common reference pressure increases across a stable pycnocline. Schematic, not measured data.</figcaption></figure></section>
+<section id="currents"><h2>Currents and the moving ocean</h2><p class="teaching-prose">A current is the organised movement of water relative to a reference location. Wind stress transfers momentum from the atmosphere into surface seawater. Earth's rotation deflects moving water through the Coriolis effect, to the right of its direction of movement in the Northern Hemisphere and to the left in the Southern Hemisphere. The effect does not initiate motion in a stationary parcel. Pressure gradients, friction and boundaries interact with it to produce the observed circulation. Large-scale gyres arise from the combined effects of winds, rotation and basin geometry.</p>
+<p class="teaching-prose">Under idealised steady conditions away from the equator, the vertically integrated wind-driven Ekman transport lies at right angles to the wind stress, to the right in the Northern Hemisphere. The velocity of an individual surface layer need not lie at the same angle as this integrated transport. This distinction matters for coastal upwelling, because the relevant question concerns the net removal of water from a coastal region, not the motion of a single floating object. The idealisation assumes a relatively uniform water column and a balance that may not be achieved close to shore or during rapidly changing winds.</p>
+<p class="teaching-prose">Deep circulation also involves density differences created by air–sea exchange, freshwater fluxes, mixing and the redistribution of heat and salts. The popular conveyor-belt analogy captures the idea of connection between remote ocean basins, but the real circulation has multiple pathways, recirculations and variable transport. Water does not move around a single closed pipe at a fixed speed. Winds and mixing are essential to the return of deep water towards the surface. The transport of oxygen, dissolved carbon and nutrients reflects these water pathways as well as local chemical and biological processes.</p></section>
+<section id="tides"><h2>Tides, tidal currents and coastal habitats</h2><p class="teaching-prose">Tides are periodic changes in sea level driven principally by the differential gravitational effects of the Moon and Sun on Earth. The relevant force is the difference in gravitational acceleration across Earth rather than the total attraction acting equally on every part. The resulting tidal response is modified by coastline geometry, water depth, Earth's rotation and the natural oscillation periods of ocean basins. A simple equilibrium tide model is useful for understanding the astronomical pattern, but it cannot predict the exact height and timing at a particular harbour.</p>
+<p class="teaching-prose">When the Sun, Earth and Moon are approximately aligned at new moon or full moon, their tide-generating effects reinforce one another and often produce a larger tidal range: spring tides. Near the first and third quarter moon phases, the effects partly oppose one another and the range tends to be smaller: neap tides. The terms do not refer to seasons. Tidal range is the difference between high and low water levels, not the speed of a tidal current.</p>
+<p class="teaching-prose">The intertidal zone alternates between immersion and exposure. During exposure, organisms may face desiccation, changes in body temperature and limited opportunities for aquatic feeding. During immersion, waves and currents transport oxygen, food particles and larvae but may also exert substantial mechanical stress. The timing of high and low water is therefore an ecological variable. Comparing rocky-shore communities sampled at different tide stages without accounting for sampling exposure can produce biased estimates of abundance.</p></section>
+<section id="upwelling"><h2>Upwelling, downwelling and nutrient supply</h2><p class="teaching-prose">Upwelling is upward movement of seawater from deeper layers into shallower layers. Along a coast, winds that drive offshore net surface transport create a deficit of water which must be balanced by the movement of other water into the region. Consider a simplified north–south coastline on the eastern boundary of a Northern Hemisphere ocean basin, with land to the east. An equatorward wind directed southward has net Ekman transport to the west, away from the coast. In this example, subsurface water can rise near the coast. Reverse the hemisphere or the wind direction and the predicted transport must be reconsidered.</p>
+<p class="teaching-prose">Deeper water frequently contains more nitrate and phosphate than nutrient-depleted surface water, because sinking organic material is decomposed and nutrients are regenerated at depth. When upwelling brings that water into the illuminated layer, phytoplankton may grow more rapidly if nutrients were limiting. A cold surface anomaly is useful supporting evidence, but it is not uniquely diagnostic of upwelling: atmospheric cooling and the horizontal import of cold water are alternatives.</p>
+<p class="teaching-prose">An increase in nutrient supply does not guarantee an immediate bloom. Cells must receive adequate light and other essential resources; grazing and export can offset growth. The biological response may occur downstream or after a lag. Moreover, water brought upward can contain relatively little oxygen and elevated dissolved inorganic carbon. Productive upwelling systems may thus combine a rich food supply with oxygen stress at depth or during particular circulation events. Downwelling, in contrast, carries surface water downward and may ventilate subsurface water if the source water is oxygen rich.</p></section>
+<section id="oxygen"><h2>Dissolved oxygen and chemical gradients</h2><p class="teaching-prose">Dissolved oxygen enters the ocean by exchange with the atmosphere and by oxygenic photosynthesis. It is consumed by aerobic respiration and other oxidation processes. The equilibrium oxygen concentration depends on temperature, salinity and gas partial pressure. At similar atmospheric conditions, colder and fresher water generally holds more dissolved oxygen at equilibrium. Actual concentration may lie above or below equilibrium because biological reactions and transport operate continuously. Concentration and percentage saturation should therefore be distinguished.</p>
+<p class="teaching-prose">A simple local budget is useful: oxygen change equals sources minus sinks plus net physical transport. For example, suppose a hypothetical isolated parcel begins at 180 µmol/L and loses oxygen through net consumption at 2 µmol/L/day. After 30 days, if the rate remains constant and there is no exchange or production, its concentration is 120 µmol/L. This is not a prediction for a real basin without evidence that the assumptions hold; it illustrates why prolonged isolation can deplete oxygen even at a modest daily rate.</p>
+<p class="teaching-prose">An oxygen minimum zone often develops below the productive surface layer where sinking organic particles provide respiratory substrates but ventilation is limited. Deeper waters can sometimes contain more oxygen than intermediate waters despite the absence of sunlight, because they were ventilated in a different region and transported into the basin. Oxygen profiles therefore do not have to decline monotonically with depth. In oxygen-poor environments, alternative electron acceptors become ecologically important, and the distribution of oxygen-sensitive animals changes. Hypoxia thresholds depend on species and context; a single numerical boundary should not be treated as a universal physiological switch.</p>
+<p class="teaching-prose">The seawater carbonate system includes dissolved carbon dioxide, bicarbonate and carbonate. Uptake of carbon dioxide from the atmosphere can change the balance among these species and lower pH. Oxygen loss and acidification are distinct processes even when respiration links them locally. An observed decrease in pH does not mean the seawater has necessarily become acidic in the sense of crossing pH 7. Chemical measurements should be interpreted with consistent units, temperature and an appropriate pH scale.</p><figure class="figure-panel"><svg id="fig-oxygen" viewBox="0 0 480 270" role="img" aria-labelledby="fig-oxygen-title fig-oxygen-desc"><title id="fig-oxygen-title">Oxygen minimum profile</title><desc id="fig-oxygen-desc">A midwater oxygen minimum can occur between ventilated surface and deeper water.</desc><g fill="none" stroke="currentColor" stroke-width="2"><path d="M72 40V230H450"/><polyline points="410,42 350,70 225,100 125,135 125,150 205,185 300,228" stroke="var(--accent)" stroke-width="4"/></g><g fill="currentColor" font-size="13" font-family="system-ui"><text x="75" y="24">Oxygen concentration increases →</text><text x="5" y="48">0 m</text><text x="6" y="228">Deeper</text><text x="135" y="142">Minimum</text><text x="300" y="211">Deep water</text></g></svg><button class="tool-btn diagram-zoom" data-figure="fig-oxygen" type="button">Enlarge diagram</button><figcaption>A midwater oxygen minimum can occur between ventilated surface and deeper water. Schematic, not measured data.</figcaption></figure></section>
+<section id="zones"><h2>Marine ecological zones and light</h2><p class="teaching-prose">Marine habitats can be classified using several independent axes. Pelagic refers to the water column and benthic to the sea floor or its associated habitats. Neritic waters overlie the continental shelf, whereas oceanic waters lie beyond the shelf. The intertidal zone is defined by periodic exposure and immersion, not by a particular temperature or salinity. A benthic habitat may be illuminated in shallow water or permanently dark in deep water. These terms describe location or environmental conditions and should not be confused with the taxonomic identity of organisms.</p>
+<p class="teaching-prose">Light decreases with depth as water and suspended or dissolved materials absorb and scatter photons. For a simplified homogeneous column, irradiance I(z) = I₀ exp(−Kz), where K is an attenuation coefficient in m⁻¹ and z is depth in metres. If the euphotic depth is conventionally defined at one percent of surface irradiance, z = ln(100)/K. At K = 0.08 m⁻¹ this is about 57.6 m. The one-percent criterion is an operational convention, not a universal physiological compensation depth. The spectral composition of light changes with depth, and organisms differ in photosynthetic efficiency.</p>
+<p class="teaching-prose">Conventional pelagic depth bands include epipelagic (approximately 0–200 m), mesopelagic (200–1000 m), bathypelagic (1000–4000 m), abyssopelagic (4000–6000 m) and hadopelagic below about 6000 m in trenches. These depth ranges are descriptive; the actual sunlit layer varies with turbidity and season. Most deep-water food webs rely on organic matter produced elsewhere, but chemosynthetic primary production supports communities at particular reduced-chemical sources such as vents and seeps. A dark ecosystem is therefore not necessarily without primary producers.</p><figure class="figure-panel"><svg id="fig-light" viewBox="0 0 480 270" role="img" aria-labelledby="fig-light-title fig-light-desc"><title id="fig-light-title">Light attenuation</title><desc id="fig-light-desc">Irradiance falls nonlinearly with increasing depth in a homogeneous water column.</desc><g fill="none" stroke="currentColor" stroke-width="2"><path d="M72 40V230H450"/><polyline points="440,42 300,65 205,90 145,115 105,145 82,185 74,228" stroke="var(--accent)" stroke-width="4"/></g><g fill="currentColor" font-size="13" font-family="system-ui"><text x="75" y="24">Relative irradiance increases →</text><text x="5" y="48">0 m</text><text x="6" y="228">Deeper</text><text x="250" y="87">Rapid attenuation</text></g></svg><button class="tool-btn diagram-zoom" data-figure="fig-light" type="button">Enlarge diagram</button><figcaption>Irradiance falls nonlinearly with increasing depth in a homogeneous water column. Schematic, not measured data.</figcaption></figure></section>
+<section id="profiles"><h2>Interpreting ocean observations and productivity</h2><p class="teaching-prose">A conductivity-temperature-depth instrument records conductivity, temperature and pressure through the water column. Salinity can be calculated using these measurements. Additional sensors measure properties such as fluorescence or oxygen, with discrete water samples providing independent calibration and chemical analyses. A profiling float offers repeated measurements while drifting, extending observations across the ocean. The Argo observing system includes core floats and additional biogeochemical sensors on some platforms. A satellite measures radiation emerging from the surface region and can estimate chlorophyll using an algorithm, but the estimate depends on optical assumptions and does not directly describe deep production.</p>
+<p class="teaching-prose">Suppose a hypothetical coastal transect shows that nearshore surface water is colder and nitrate-rich compared with offshore water. A week later, nearshore chlorophyll concentration is elevated. This pattern is consistent with upwelling followed by phytoplankton growth, but it does not exclude the horizontal transport of a pre-existing bloom or runoff. Supporting observations would include wind direction, water-column density, nutrient composition, current velocity and repeated measurements before and after the event. A conservative tracer can help distinguish water sources while a biological response variable helps establish the timing of growth.</p>
+<p class="teaching-prose">The Arabian Sea and Bay of Bengal provide an important comparison for Indian marine studies. Seasonal monsoon forcing changes wind-driven circulation and mixing. The Bay of Bengal often receives substantial freshwater input from precipitation and rivers, which can maintain a strongly buoyant surface layer. Parts of the Arabian Sea experience seasonal coastal upwelling or convective mixing that supply nutrients to shallower water. Neither basin is uniform, and annual or regional averages can obscure important local events. Observations should be compared over similar seasons and at equivalent depths, with uncertainty in instrument measurements and sampling explicitly considered.</p>
+<p class="teaching-prose">The central lesson is that marine organisms occupy a moving and changing environment. An organism's position in the water column affects access to light, food, oxygen and suitable pressure, while currents connect distant habitats. A quantitative profile is most informative when interpreted as a record of transport, transformation and biological use rather than as an isolated list of numbers. The next chapter builds on this environmental framework to examine marine organisms and their life strategies.</p></section><section id="references"><h2>References and further reading</h2><ol><li><a href="https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf">Official revised CSIR–UGC–DBT NET Life Sciences and Biotechnology syllabus, January 2026, Unit 13.E</a></li><li><a href="https://www.teos-10.org/">TEOS-10 thermodynamic equation of seawater</a></li><li><a href="https://oceanservice.noaa.gov/facts/current.html">NOAA National Ocean Service: currents</a></li><li><a href="https://oceanservice.noaa.gov/facts/upwelling.html">NOAA National Ocean Service: upwelling</a></li><li><a href="https://oceanservice.noaa.gov/facts/tidescurrents.html">NOAA: tides and currents</a></li><li><a href="https://oceanexplorer.noaa.gov/ocean-fact/light-distributed/">NOAA Ocean Exploration: ocean light</a></li><li><a href="https://oceanexplorer.noaa.gov/ocean-fact/omz/">NOAA Ocean Exploration: oxygen minimum zones</a></li><li><a href="https://argo.ucsd.edu/how-do-floats-work/">Argo: how floats work</a></li><li><a href="https://incois.gov.in/essdp/ViewMetadata?fileid=27cc4c59-cfab-4d2c-9e76-d382948eb723">INCOIS: seasonal forcing of eastern Arabian Sea biogeochemistry</a></li></ol></section></div></article>
+        <nav class="node-navigation" aria-label="Curriculum navigation" id="chapter-navigation"><a href="./">← Unit 13 curriculum</a></nav>
+      </div>
+    </div>
+    <footer class="site-footer">Life Science Academy · Unit 13 · Advances in Biotechnology</footer>
+  </div>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="zoom-top"><h2 id="diagram-dialog-title">Enlarged diagram</h2><button class="tool-btn" type="button" id="zoom-close">✕ Close</button></div>
+    <div id="zoom-art" class="zoom-art"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.documentElement, body = document.body;
+      const byId = id => document.getElementById(id);
+      const theme = byId("theme"), spacing = byId("spacing"), width = byId("width");
+      const fontDisplay = byId("font-display"), focusBtn = byId("focus"), notice = byId("notice");
+      const storageKey = "lsa-reading-prefs-v1";
+      const defaults = {size:18,theme:"light",leading:"1.85",width:"760px"};
+      let current = {...defaults}, noticeHandle;
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if(saved && typeof saved === "object") current = {...current,...saved};
+      } catch (_) { /* Browsers may block local storage */ }
+      const saneTheme = x => ["light","dark","sepia"].includes(x) ? x : "light";
+      const saneLeading = x => ["1.6","1.85","2.1"].includes(String(x)) ? String(x) : "1.85";
+      const saneWidth = x => ["660px","760px","900px"].includes(x) ? x : "760px";
+      function save() { try { localStorage.setItem(storageKey,JSON.stringify(current)); } catch (_) {} }
+      function applyPrefs() {
+        current.size = Math.max(14,Math.min(28,Number(current.size)||18));
+        current.theme = saneTheme(current.theme);
+        current.leading = saneLeading(current.leading);
+        current.width = saneWidth(current.width);
+        root.style.setProperty("--read-size",current.size+"px");
+        root.style.setProperty("--read-leading",current.leading);
+        root.style.setProperty("--read-width",current.width);
+        body.dataset.theme=current.theme;
+        theme.value=current.theme; spacing.value=current.leading; width.value=current.width;
+        fontDisplay.textContent=current.size+"px";
+        save();
+      }
+      byId("larger").addEventListener("click",()=>{current.size+=2;applyPrefs();});
+      byId("smaller").addEventListener("click",()=>{current.size-=2;applyPrefs();});
+      byId("reset").addEventListener("click",()=>{current={...defaults};applyPrefs();});
+      theme.addEventListener("change",()=>{current.theme=theme.value;applyPrefs();});
+      spacing.addEventListener("change",()=>{current.leading=spacing.value;applyPrefs();});
+      width.addEventListener("change",()=>{current.width=width.value;applyPrefs();});
+      applyPrefs();
+      // A fixed bottom toolbar must never obscure the end of the reading content.
+      const readerToolbar = byId("reader-tools");
+      const syncToolbarSpacing = () => {
+        const toolbarHeight = Math.ceil(readerToolbar.getBoundingClientRect().height);
+        root.style.setProperty("--reader-toolbar-occupancy", toolbarHeight + "px");
+      };
+      syncToolbarSpacing();
+      if ("ResizeObserver" in window) new ResizeObserver(syncToolbarSpacing).observe(readerToolbar);
+      window.addEventListener("resize",syncToolbarSpacing,{passive:true});
+      const inform = message => { notice.textContent=message; notice.classList.add("show"); clearTimeout(noticeHandle); noticeHandle=setTimeout(()=>notice.classList.remove("show"),2400); };
+      const setFocus=on=>{
+        body.classList.toggle("focus-mode",on);
+        focusBtn.setAttribute("aria-pressed",String(on));
+        focusBtn.textContent=on?"⤢ Exit focus":"⛶ Focus / Full screen";
+      };
+      focusBtn.addEventListener("click",async ()=>{
+        if(body.classList.contains("focus-mode")){
+          setFocus(false);
+          if(document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} }
+          return;
+        }
+        setFocus(true);
+        if(document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); }
+          catch (_) { inform("Focus mode enabled. Browser full screen is unavailable."); }
+        } else inform("Focus mode enabled. Browser full screen is unavailable.");
+      });
+      document.addEventListener("fullscreenchange",()=>{
+        if(!document.fullscreenElement && body.classList.contains("focus-mode")) setFocus(false);
+      });
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && body.classList.contains("focus-mode") && !document.fullscreenElement) setFocus(false);
+      });
+      const dialog=byId("diagram-dialog");
+      // Resolve adjacent chapters only from published curriculum links.
+      fetch("./index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Menu unavailable");return r.text()}).then(markup=>{const menu=new DOMParser().parseFromString(markup,"text/html");const nav=byId("chapter-navigation");for(const [code,id,label] of [["13.D.06","previous-node","← "],["13.E.02","next-node",""]]){const entry=Array.from(menu.querySelectorAll(".topic-code")).find(x=>x.textContent.trim()===code);const link=entry?.parentElement.querySelector("strong a[href]");if(!link)continue;const href=link.getAttribute("href");if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(href))continue;const b=byId(id);b.disabled=false;b.setAttribute("aria-label",link.textContent);b.addEventListener("click",()=>location.href=href);const a=document.createElement("a");a.href=href;a.textContent=label+code+" "+link.textContent+(id==="next-node"?" →":"");nav.append(a)}}).catch(()=>{});
+
+
+      document.querySelectorAll(".diagram-zoom").forEach(btn=>btn.addEventListener("click",()=>{
+        if(typeof dialog.showModal!=="function"){inform("Diagram enlargement is unavailable in this browser.");return;}
+        const figure=byId(btn.dataset.figure),copy=figure.cloneNode(true);
+        copy.removeAttribute("id");
+        const labels=copy.getAttribute("aria-labelledby").split(" ");
+        copy.querySelectorAll("[id]").forEach(el=>el.id="zoom-"+el.id);
+        copy.setAttribute("aria-labelledby",labels.map(id=>"zoom-"+id).join(" "));
+        copy.querySelectorAll("*").forEach(el=>Array.from(el.attributes).forEach(a=>{if(a.value.includes("url(#"))el.setAttribute(a.name,a.value.replace(/url\(#([^)]*)\)/g,"url(#zoom-$1)"));}));
+        byId("diagram-dialog-title").textContent=figure.querySelector("title").textContent;
+        byId("zoom-art").replaceChildren(copy);dialog.showModal();
+      }));
+      byId("zoom-close").addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      let ticking=false;
+      function updateProgress(){
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent=scrollable>0?Math.max(0,Math.min(100,window.scrollY/scrollable*100)):100;
+        byId("progress").style.width=percent+"%";
+        ticking=false;
+      }
+      window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}}, {passive:true});
+      window.addEventListener("resize",updateProgress);
+      updateProgress();
+      const anchors=Array.from(document.querySelectorAll(".toc a"));
+      if("IntersectionObserver" in window){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(visible[0]){
+            anchors.forEach(a=>{const active=a.getAttribute("href")==="#"+visible[0].target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+          }
+        },{rootMargin:"-15% 0px -65% 0px"});
+        document.querySelectorAll(".article-content section[id]").forEach(s=>observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

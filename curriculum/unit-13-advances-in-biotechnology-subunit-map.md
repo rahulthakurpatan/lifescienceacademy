@@ -235,3 +235,9 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 - [Bioremediation and Microbial Pollution Transformation](../bioremediation-and-microbial-pollution-transformation.html) — source publication; Pages verification pending.
 - [Publication audit](qa/13.F.02-publication-audit.md): 14,744 genuine teaching words; 10 original SVGs (3 graphs); 4 tables; 59 explained questions (24 B, 35 C); 15 misconceptions; 14 recall prompts; 12 references; 41 numerical checks; internal static QA 95/100.
 - Reconciled Academy 673/723; Unit 13 15/40; Subunit 13.F 1/6. Concurrent publications preserved.
+
+## Publication checkpoint — 2026-12-01 — 13.D.06
+
+- [Foreground and Background Selection, Introgression and Pyramiding](../foreground-and-background-selection-introgression-and-pyramiding.html) — source publication; Pages verification pending.
+- [Publication audit](qa/13.D.06-publication-audit.md): 14,304 genuine teaching words; 13 original SVGs (4 graphs); 5 tables; 52 explained questions (26 B, 26 C); 15 misconceptions; 12 recall prompts; 13 references; 47 numerical checks; internal static QA 95/100.
+- Reconciled Academy 674/723; Unit 13 16/40; Subunit 13.D 3/7. First pending subunit node 13.D.03 remains unchanged. Prior publications preserved.

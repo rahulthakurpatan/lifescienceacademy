@@ -112,3 +112,9 @@ Link plant culture, transformation, agricultural genomics, molecular diagnostics
 - [13.D.01 — Plant Tissue and Cell Culture Biotechnology](../plant-tissue-and-cell-culture-biotechnology.html) — production publication, deployment verification pending.
 - [QA audit](qa/13.D.01-publication-audit.md): 14,491 prose words, 12 SVGs (2 graphs), 4 tables, 52 explained questions (26 B/26 C), 18 misconceptions, 14 recalls, 17 references, 47 numerical checks; internal QA 95/100.
 - Academy 607/723; Unit 13 9/40; Subunit 13.D 1/7. Next subunit: 13.D.02. Global next unchanged: 9.F.04. Concurrent entries preserved.
+
+## Publication checkpoint — 2026-12-01 — 13.D.06
+
+- [Foreground and Background Selection, Introgression and Pyramiding](../foreground-and-background-selection-introgression-and-pyramiding.html) — source publication; Pages verification pending.
+- [Publication audit](qa/13.D.06-publication-audit.md): 14,304 genuine teaching words; 13 original SVGs (4 graphs); 5 tables; 52 explained questions (26 B, 26 C); 15 misconceptions; 12 recall prompts; 13 references; 47 numerical checks; internal static QA 95/100.
+- Reconciled Academy 674/723; Unit 13 16/40; Subunit 13.D 3/7. First pending subunit node 13.D.03 remains unchanged. Prior publications preserved.

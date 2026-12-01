@@ -227,7 +227,8 @@ jobs:
               cd "$work"
               python "$RUNNER_TEMP/bulk-recover.py"
               git add -- .
-              git diff --cached --check
+              # Preserve exact reviewed HTML blobs; trailing end-of-line spaces are harmless.
+              git -c core.whitespace=-blank-at-eol diff --cached --check
               git diff --cached --stat
               git commit -m "Atomically recover existing audited Academy chapters"
             )

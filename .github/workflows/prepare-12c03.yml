@@ -1,0 +1,121 @@
+name: Prepare audited 12.C.03 atomic publication
+on:
+  push:
+    branches: [recovery/12c03-atomic-runner-20261201]
+    paths: ['.github/workflows/prepare-12c03.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile latest main without publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          export BASE="$(git rev-parse FETCH_HEAD)"
+          export STAGED="$(git rev-parse HEAD)"
+          git worktree add --detach "$RUNNER_TEMP/12c03" "$BASE"
+          cd "$RUNNER_TEMP/12c03"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 - <<'PY'
+          import json, os, re, html, subprocess, xml.etree.ElementTree as ET
+          from pathlib import Path
+          node="12.C.03"
+          title="Thermodynamic Forces, Fluxes and Entropy Production"
+          chapter="thermodynamic-forces-fluxes-and-entropy-production.html"
+          blob="7ee13a3e7031ec49ebac122bb391610729b730d2"
+          audit="curriculum/qa/12.C.03-publication-audit.md"
+          sm="curriculum/subunit-12c-thermodynamics-biological-systems-node-map.md"
+          um="curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md"
+          baseurl="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          date="2026-12-01"
+          def git(*a): return subprocess.check_output(["git",*a])
+          def read(p): return Path(p).read_text(encoding="utf-8")
+          def write(p,s): Path(p).write_text(s,encoding="utf-8")
+          assert not Path(chapter).exists(), "Target already on main: stop and inspect"
+          for p in (chapter,audit):
+              assert not Path(p).exists()
+              Path(p).parent.mkdir(parents=True,exist_ok=True)
+              Path(p).write_bytes(git("show",os.environ["STAGED"]+":"+p))
+          assert git("hash-object",chapter).decode().strip()==blob
+          c=read(chapter)
+          paras=re.findall(r'<p\b[^>]*class="teaching-prose"[^>]*>(.*?)</p>',c,re.S)
+          prose=[html.unescape(re.sub(r'<[^>]+>',' ',x)).strip() for x in paras]
+          words=sum(len(re.findall(r"[^\W_]+(?:[’'\-][^\W_]+)*",x)) for x in prose)
+          assert 13000<=words<=15000 and len(paras)==len(set(paras))==140
+          assert len(re.findall(r'<svg\b',c))==10
+          assert c.count('<details class="answer">')==55
+          assert c.count('class="misconception"')==20
+          ids=re.findall(r'\bid="([^"]+)"',c)
+          assert len(ids)==len(set(ids)) and set(re.findall(r'href="#([^"]+)"',c))<=set(ids)
+          assert baseurl+chapter in c
+          index=read("index.html")
+          def linked(s): return dict(re.findall(r'class="topic-code">([^<]+)</span><span><strong><a href="([^"]+)"',s))
+          old=linked(index)
+          before=f'<span class="topic-code">{node}</span><span><strong>{title}</strong>'
+          after=f'<span class="topic-code">{node}</span><span><strong><a href="{chapter}">{title}</a></strong>'
+          assert index.count(before)==1 and node not in old
+          index=index.replace(before,after,1)
+          new=linked(index)
+          assert new==dict(old,**{node:chapter}) and all(Path(v).is_file() for v in new.values())
+          write("index.html",index)
+          sitemap=read("sitemap.xml")
+          def urls(s): return [x.text for x in ET.fromstring(s).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+          oldurls=urls(sitemap)
+          assert baseurl+chapter not in oldurls
+          sitemap=sitemap.replace("</urlset>",f"  <url><loc>{baseurl+chapter}</loc><lastmod>{date}</lastmod></url>\n</urlset>")
+          assert len(urls(sitemap))==len(oldurls)+1 and set(urls(sitemap))==set(oldurls)|{baseurl+chapter}
+          write("sitemap.xml",sitemap)
+          pending=re.findall(r'class="topic-code">([^<]+)</span><span><strong>(?!<a)([^<]+)</strong>',index)
+          def next_for(prefix):
+              return next(((n,html.unescape(t)) for n,t in pending if n.startswith(prefix)),(None,None))
+          global_next=next_for("")
+          path="curriculum/academy-progress.json"
+          p=json.loads(read(path))
+          assert not p["quality_hold"] and node not in p["published_node_ids"]
+          assert set(p["published_node_ids"])==set(old)
+          hist=set(p["qa_history_by_node"])
+          status="published_deployment_verification_pending"
+          q=dict(node_id=node,title=title,chapter_path=chapter,chapter_blob_sha=blob,working_branch="recovery/12-c-03-reconciled-94751074",working_commit_sha="bac5be1aa8ad5a29da9e48e132d6b8676ae771a3",audit_path=audit,publication_base_sha=os.environ["BASE"],quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=words,teaching_paragraphs=140,microtopics_covered=8,svg_count=10,graph_count=4,table_count=4,numerical_assertions_passed=29,questions_total=55,part_b_questions=25,part_c_questions=25,other_questions=5,answer_explanations=55,misconceptions=20,active_recall=17,reference_entries=9,status=status,review_provenance="Exact-blob prior internal two-pass QA retained; runner rechecks structural counts and integration. Browser and external peer review not performed.")
+          u=p["unit_12"]; sub=u["subunit_12c"]
+          for obj,prefix in ((u,"12."),(sub,"12.C.")):
+              assert set(obj["published_node_ids"])=={n for n in old if n.startswith(prefix)}
+              obj["published_node_ids"]=sorted(n for n in new if n.startswith(prefix))
+              obj["published_node_count"]=len(obj["published_node_ids"])
+              obj["complete"]=obj["published_node_count"]==obj["planned_node_count"]
+              obj["last_published_node_id"]=node
+              obj["updated_at"]=date
+              obj["status"]=status
+              if "last_qa" in obj: obj["previous_last_qa"]=obj["last_qa"]
+              obj["last_qa"]=q
+              if "qa_by_node" in obj: obj["qa_by_node"][node]=q
+              obj["next_pending_node_id"],obj["next_pending_node_title"]=next_for(prefix)
+          p["published_node_ids"]=sorted(new)
+          p["published_node_count"]=len(new)
+          p["unit12c_published_node_ids"]=sub["published_node_ids"]
+          p["previous_last_qa"]=p["last_qa"]
+          p["prior_publication_qa"]=p["last_qa"]
+          p["qa_history_by_node"][node]=q
+          p["last_qa"]=q
+          p.update(updated_at=date,unit="12",status=status,published=True,node_id=node,title=title,subunit="12.C",topic="Thermodynamics in Biological Systems",slug=chapter[:-5],url=baseurl+chapter,main_baseline_sha=os.environ["BASE"],last_node_roadmap=sm,curriculum_roadmap=um,architecture_version="unit-12-biochemical-engineering-industrial-biotechnology-subunit-map",planned_node_count=48,planned_subunit_count=8,next_required_action="Verify GitHub Pages deployment and live chapter",next_pending_node_id=global_next[0],next_pending_node_title=global_next[1])
+          assert hist<=set(p["qa_history_by_node"]) and len(p["published_node_ids"])==len(set(p["published_node_ids"]))
+          write(path,json.dumps(p,ensure_ascii=False,separators=(",",":")))
+          road=read(sm)
+          before=f"### {node} — {title}"
+          assert road.count(before)==1
+          road=road.replace(before,f"### {node} — [{title}](../{chapter})",1)
+          road+=f"\n## Publication checkpoint — {date} — {node}\n\n- [{title}](../{chapter}) — source publication candidate; Pages verification pending.\n- {words} teaching words; 10 SVGs; 55 explained questions (25 B, 25 C, 5 other); 20 misconceptions; 17 recall prompts; prior exact-blob internal QA 95/100.\n- Candidate reconciled source progress: Academy {len(new)}/723; Unit 12 {u['published_node_count']}/48; Subunit 12.C {sub['published_node_count']}/6.\n"
+          write(sm,road)
+          write(audit,read(audit)+f"\n\n## Atomic runner reconciliation — {date}\nExact candidate blob preserved; current base {os.environ['BASE']}; independently counted {words} teaching words, 10 SVGs, 55 explained questions, unique IDs and valid fragments. Preserved all linked nodes and QA history. Academy {len(new)}/723. Checkpoint generated locally in runner. Production and live verification are separate.\n")
+          print("BASE",os.environ["BASE"],"menu",len(old),"->",len(new),"unit12",u["published_node_count"],"subunit12c",sub["published_node_count"],"next",global_next,"words",words)
+          PY
+          git add thermodynamic-forces-fluxes-and-entropy-production.html index.html sitemap.xml curriculum/academy-progress.json curriculum/qa/12.C.03-publication-audit.md curriculum/subunit-12c-thermodynamics-biological-systems-node-map.md
+          git diff --cached --stat
+          git commit -m "Publish audited 12.C.03 thermodynamic forces, fluxes and entropy production"
+          git push origin HEAD:refs/heads/recovery/12c03-fresh-candidate-20261201
+          echo "CANDIDATE $(git rev-parse HEAD)"

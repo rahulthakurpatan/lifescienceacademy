@@ -55,7 +55,7 @@ Extend classical thermodynamics to living open systems through irreversibility, 
 
 **Progression:** Build on 12.C.03. Prepare 12.C.05.
 
-### 12.C.05 — Thermodynamic Analysis of Oxidative Phosphorylation
+### 12.C.05 — [Thermodynamic Analysis of Oxidative Phosphorylation](../thermodynamic-analysis-of-oxidative-phosphorylation.html)
 
 **Student-facing description:** Redox potentials, electrochemical gradients, proton motive force, membrane potential, chemiosmotic coupling, ATP synthesis, proton leakage and energy-conversion efficiency.
 

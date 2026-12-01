@@ -1,0 +1,130 @@
+name: Atomic 13.C.04 publication recovery
+on:
+  push:
+    branches:
+      - recovery/13-c-04-atomic-20261201
+    paths:
+      - .github/workflows/publish-13c04-atomic.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile verified chapter against newest main
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/recovery/13-c-04-atomic-20261201"
+          export CHAPTER="animal-breeding-and-marker-assisted-selection.html"
+          export AUDIT="curriculum/qa/13.C.04-publication-audit.md"
+          git fetch --no-tags origin development/13.C.04-animal-breeding
+          src=$(git rev-parse FETCH_HEAD)
+          test "$src" = "1980ec49787fc935c5329fbe77cca7770a36fbca"
+          git show "$src:$CHAPTER" > "$RUNNER_TEMP/13c04.html"
+          test "$(git hash-object "$RUNNER_TEMP/13c04.html")" = "c02dc6bc20b7683201c898dd0068c8962c977b4a"
+          git show "$src:$AUDIT" > "$RUNNER_TEMP/13c04-audit.md"
+          cat > "$RUNNER_TEMP/reconcile-13c04.py" <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          node="13.C.04"
+          title="Animal Breeding and Marker-Assisted Selection"
+          slug="animal-breeding-and-marker-assisted-selection"
+          chapter=slug+".html"
+          audit="curriculum/qa/13.C.04-publication-audit.md"
+          base=os.environ["BASE"]
+          url="https://rahulthakurpatan.github.io/lifescienceacademy/"+chapter
+          roadmap="curriculum/unit-13-advances-in-biotechnology-subunit-map.md"
+          submap="curriculum/subunit-13c-animal-biotechnology-node-map.md"
+          progress="curriculum/academy-progress.json"
+          def read(n): return Path(n).read_text(encoding="utf-8")
+          def write(n,s): Path(n).write_text(s,encoding="utf-8")
+          def one(s,a,b):
+              assert s.count(a)==1, a
+              return s.replace(a,b,1)
+          def records(s):
+              return re.findall(r'<span class="topic-code">([\d.A-Z]+)</span>\s*<span><strong>(?:<a href="([^"]+)">)?([^<]+)',s)
+          j=json.loads(read(progress))
+          ix=read("index.html")
+          before=records(ix)
+          assert len(before)==723 and len({x[0] for x in before})==723
+          prior=[x[0] for x in before if x[1]]
+          oldids=j["published_node_ids"]
+          assert not j["quality_hold"] and node not in oldids
+          assert len(prior)==len(oldids)==j["published_node_count"] and set(prior)==set(oldids)
+          assert all(Path(x[1]).is_file() for x in before if x[1])
+          assert sum(x[0]==node and not x[1] for x in before)==1
+          ix2=one(ix,f'<span class="topic-code">{node}</span><span><strong>{title}</strong>',f'<span class="topic-code">{node}</span><span><strong><a href="{chapter}">{title}</a></strong>')
+          after=records(ix2)
+          assert len(after)==723 and all(x==y for x,y in zip(before,after) if x[0]!=node)
+          ids=[x[0] for x in after if x[1]]
+          assert len(ids)==len(prior)+1 and set(ids)==set(prior)|{node}
+          uids=[x for x in ids if x.startswith("13.")]
+          sids=[x for x in ids if x.startswith("13.C.")]
+          assert set(j["unit_13"]["published_node_ids"])==set(x for x in prior if x.startswith("13."))
+          assert set(j["unit_13"]["subunit_13c"]["published_node_ids"])==set(x for x in prior if x.startswith("13.C."))
+          ng=next((x for x in after if not x[1]),None)
+          nu=next((x for x in after if x[0].startswith("13.") and not x[1]),None)
+          ns=next((x for x in after if x[0].startswith("13.C.") and not x[1]),None)
+          sm=read("sitemap.xml")
+          assert url not in sm
+          sm2=one(sm,"</urlset>",f'  <url><loc>{url}</loc><lastmod>2026-12-01</lastmod></url>\n</urlset>')
+          assert re.findall(r'<loc>(.*?)</loc>',sm2)[:-1]==re.findall(r'<loc>(.*?)</loc>',sm)
+          html=one(read(chapter),'<meta name="robots" content="noindex,nofollow">','<meta name="robots" content="index,follow">')
+          write(chapter,html)
+          blob=subprocess.check_output(["git","hash-object",chapter],text=True).strip()
+          assert blob=="aef8e0c60e57c3933b3813176602811a0fe0866c",blob
+          qa=dict(node_id=node,title=title,chapter_path=chapter,chapter_blob_sha=blob,working_branch="development/13.C.04-animal-breeding",working_commit_sha="1980ec49787fc935c5329fbe77cca7770a36fbca",audit_path=audit,publication_base_sha=base,review_date="2026-12-01",quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=13583,teaching_paragraphs=133,teaching_sections=8,microtopics_covered=8,svg_count=10,graph_count=5,table_count=5,worked_examples=28,numerical_checks=64,questions_total=54,part_b_questions=26,part_c_questions=28,other_questions=0,answer_explanations=54,misconceptions=16,active_recall=12,reference_entries=8,status="published_deployment_verification_pending",review_provenance="Two internal scientific and editorial reviews; saved HTML static audit; browser/runtime and external peer review not performed.")
+          prevqa=j["last_qa"]
+          j.update(updated_at="2026-12-01",unit="13",status=qa["status"],published=True,node_id=node,title=title,subunit="13.C",topic="Animal Biotechnology",slug=slug,url=url,next_pending_node_id=ng[0] if ng else None,next_pending_node_title=ng[2].strip() if ng else None,published_node_count=len(ids),published_node_ids=ids,publication_allowed=True,main_baseline_sha=base,quality_hold=False,next_required_action="Verify GitHub Pages deployment and live chapter; preserve existing curriculum sequence.",planned_node_count=40,planned_subunit_count=6,architecture_version="unit-13-advances-in-biotechnology-subunit-map",curriculum_roadmap=roadmap,last_node_roadmap=submap,previous_last_qa=prevqa,prior_publication_qa=prevqa,last_qa=qa,unit13c_published_node_ids=sids,unit13c_planned_node_count=6)
+          j["qa_history_by_node"][node]=qa
+          u=j["unit_13"]
+          u.update(published_node_ids=uids,published_node_count=len(uids),last_published_node_id=node,updated_at="2026-12-01",status=qa["status"],previous_last_qa=u["last_qa"],last_qa=qa,next_pending_node_id=nu[0] if nu else None,next_pending_node_title=nu[2].strip() if nu else None,complete=len(uids)==40)
+          u["qa_by_node"][node]=qa
+          s=u["subunit_13c"]
+          s.update(published_node_ids=sids,published_node_count=len(sids),planned_node_count=6,last_published_node_id=node,next_pending_node_id=ns[0] if ns else None,next_pending_node_title=ns[2].strip() if ns else None,complete=len(sids)==6,previous_last_qa=s["last_qa"],last_qa=qa,updated_at="2026-12-01",status=qa["status"])
+          note=f"\n## Publication checkpoint — 2026-12-01 — {node}\n\n- [{title}](../{chapter}) — source publication; Pages verification pending.\n- 13,583 teaching words; 10 SVGs; 54 explained questions (26 B, 28 C); internal scientific/editorial and static QA 95/100.\n- Reconciled Academy {len(ids)}/723; Unit 13 {len(uids)}/40; Subunit 13.C {len(sids)}/6.\n"
+          write(roadmap,one(read(roadmap),f"- {node} — **{title}:**",f"- {node} — **[{title}](../{chapter}):**")+note)
+          write(submap,one(read(submap),f"### {node} — {title}",f"### {node} — [{title}](../{chapter})")+note)
+          write(audit,read(audit)+f"\n## Production reconciliation — 2026-12-01\n\nOnly robots metadata changed; production blob {blob}. Reconciled main parent {base}; all {len(prior)} previously published nodes preserved, resulting Academy {len(ids)}/723, Unit 13 {len(uids)}/40, 13.C {len(sids)}/6. Seven-file non-force atomic publication candidate. Deployment and actual live tests remain separate.\n")
+          write("index.html",ix2)
+          write("sitemap.xml",sm2)
+          write(progress,json.dumps(j,ensure_ascii=False,separators=(",",":"))+"\n")
+          chk=json.loads(read(progress))
+          assert chk["published_node_count"]==len(ids) and set(prior)<=set(chk["published_node_ids"])
+          assert chk["unit_13"]["subunit_13c"]["published_node_count"]==len(sids)
+          print(f"Validated candidate: {len(ids)}/723, Unit 13 {len(uids)}/40, 13.C {len(sids)}/6; base {base}")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin main
+            export BASE=$(git rev-parse FETCH_HEAD)
+            if git cat-file -e "$BASE:$CHAPTER" 2>/dev/null; then
+              echo "Target already present on main; stop without replacing it."
+              exit 0
+            fi
+            work=$(mktemp -d)
+            git worktree add --detach "$work" "$BASE"
+            (
+              cd "$work"
+              test ! -e "$CHAPTER" && test ! -e "$AUDIT"
+              cp "$RUNNER_TEMP/13c04.html" "$CHAPTER"
+              cp "$RUNNER_TEMP/13c04-audit.md" "$AUDIT"
+              python "$RUNNER_TEMP/reconcile-13c04.py"
+              git add -- "$CHAPTER" "$AUDIT" index.html sitemap.xml curriculum/academy-progress.json curriculum/unit-13-advances-in-biotechnology-subunit-map.md curriculum/subunit-13c-animal-biotechnology-node-map.md
+              test "$(git diff --cached --name-only | wc -l)" -eq 7
+              git commit -m "Publish 13.C.04 Animal Breeding and Marker-Assisted Selection atomically"
+              git rev-parse HEAD > "$RUNNER_TEMP/13c04-candidate-sha"
+            )
+            candidate=$(cat "$RUNNER_TEMP/13c04-candidate-sha")
+            if git -C "$work" push origin HEAD:refs/heads/main; then
+              echo "Production commit $candidate"
+              git worktree remove "$work"
+              exit 0
+            fi
+            git worktree remove "$work"
+            echo "Non-force update rejected; refreshing latest main before retry."
+          done
+          exit 1

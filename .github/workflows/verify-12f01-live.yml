@@ -1,0 +1,47 @@
+name: Verify public 12.F.01 deployment
+on:
+  push:
+    branches: [work/12f01-v11-integration-20261201-2052]
+    paths: ['.github/workflows/verify-12f01-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify deployed chapter bytes and navigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://rahulthakurpatan.github.io/lifescienceacademy
+          name=biomass-removal-and-cell-disruption-technologies.html
+          expected=5cd8fca0412dfdc342f0a9504e5b5c2b2d941b48
+          for attempt in $(seq 1 15); do
+            code=$(curl --location --silent --show-error --max-time 15 -H 'Cache-Control: no-cache' -o chapter.html -w '%{http_code}' "$base/$name?verify=5529bfdaaf3b47f08e6ed416bafc9e35dfb9af49" || true)
+            if [ "$code" = 200 ] && [ "$(git hash-object chapter.html)" = "$expected" ]; then
+              echo "PUBLIC chapter HTTP $code, exact Git blob $expected"
+              break
+            fi
+            echo "Attempt $attempt: HTTP $code; exact content not yet verified"
+            if [ "$attempt" = 15 ]; then exit 1; fi
+            sleep 5
+          done
+          curl --fail --silent --show-error --location --max-time 20 -o menu.html "$base/?verify=5529bfdaaf3b47f08e6ed416bafc9e35dfb9af49"
+          curl --fail --silent --show-error --location --max-time 20 -o sitemap.xml "$base/sitemap.xml?verify=5529bfdaaf3b47f08e6ed416bafc9e35dfb9af49"
+          curl --fail --silent --show-error --location --max-time 20 -o neighbor.html "$base/product-isolation-by-precipitation-and-extraction.html"
+          python - <<'PY'
+          from pathlib import Path
+          import re,xml.etree.ElementTree as ET
+          c=Path("chapter.html").read_text()
+          m=Path("menu.html").read_text()
+          n=Path("neighbor.html").read_text()
+          assert "Biomass Removal and Cell Disruption Technologies" in c and "12.F.01" in c
+          assert len(re.findall(r'class="question"',c))==50
+          assert len(re.findall(r'<svg\b',c))==12
+          assert re.search(r'<span class="topic-code">12\.F\.01</span>\s*<span><strong><a href="biomass-removal-and-cell-disruption-technologies.html"',m)
+          urls=[x.text for x in ET.parse("sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+          assert urls.count("https://rahulthakurpatan.github.io/lifescienceacademy/biomass-removal-and-cell-disruption-technologies.html")==1
+          assert 'product-isolation-by-precipitation-and-extraction.html' in c and "12.F.02" in n
+          print("PUBLIC verified: exact chapter bytes, node/title, 50 questions, 12 SVGs, menu link, sitemap entry and next chapter HTTP success.")
+          PY

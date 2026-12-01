@@ -52,7 +52,7 @@ Extend classical thermodynamics to living open systems through irreversibility, 
 - 12.C.01 — **Classical Thermodynamics and Biological Energy Principles:** First and second laws, internal energy, enthalpy, entropy, Gibbs and Helmholtz free energies, chemical potential, equilibrium and reversibility.
 - 12.C.02 — **[Living Systems as Open Non-Equilibrium Systems](../living-systems-as-open-non-equilibrium-systems.html):** Open, closed and isolated systems, exchange of matter and energy, equilibrium versus steady state, dissipative systems, irreversibility and limits of equilibrium descriptions.
 - 12.C.03 — **Thermodynamic Forces, Fluxes and Entropy Production:** Chemical potential, temperature and concentration gradients, conjugate forces and fluxes, entropy balance, entropy production, constitutive equations and Onsager reciprocity.
-- 12.C.04 — **Thermodynamics of Coupled Biochemical Reactions:** Exergonic and endergonic reactions, reaction affinity, ATP coupling, phosphorylation potential, chemical and transport coupling, coupling coefficients and efficiency.
+- 12.C.04 — **[Thermodynamics of Coupled Biochemical Reactions](../thermodynamics-of-coupled-biochemical-reactions.html):** Exergonic and endergonic reactions, reaction affinity, ATP coupling, phosphorylation potential, chemical and transport coupling, coupling coefficients and efficiency.
 - 12.C.05 — **Thermodynamic Analysis of Oxidative Phosphorylation:** Redox potentials, electrochemical gradients, proton motive force, membrane potential, chemiosmotic coupling, ATP synthesis, proton leakage and energy-conversion efficiency.
 - 12.C.06 — **Glycolytic Oscillations and Biological Clocks:** Nonlinear dynamics, positive and negative feedback, glycolytic oscillations, phosphofructokinase regulation, limit cycles, dissipative structures, circadian oscillations and entrainment.
 
@@ -234,3 +234,9 @@ Mathematics → engineering properties, balances and transport → biological th
 - 14124 teaching words; 11 SVGs; 58 explained questions (25 B, 33 C); 16 misconceptions; 12 recall prompts; prior exact-blob internal QA 95/100.
 - Reconciled source progress: Academy 656/723; Unit 12 14/48; Subunit 12.B 6/6. Next global pending: 11.F.05 — Pharmacophore Modelling and Computational Lead Optimisation.
 - Audit: curriculum/qa/12.B.06-publication-audit.md.
+
+## Publication checkpoint — 2026-12-01 — 12.C.04
+
+- [Thermodynamics of Coupled Biochemical Reactions](../thermodynamics-of-coupled-biochemical-reactions.html) — source publication candidate; Pages verification pending.
+- 13932 teaching words; 13 SVGs; 52 explained questions (26 B, 26 C); 15 misconceptions; 12 recall prompts; prior exact-blob internal QA 95/100.
+- Reconciled source progress: Academy 658/723; Unit 12 15/48; Subunit 12.C 3/6.

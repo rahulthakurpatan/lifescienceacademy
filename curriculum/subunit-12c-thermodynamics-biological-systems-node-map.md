@@ -45,7 +45,7 @@ Extend classical thermodynamics to living open systems through irreversibility, 
 
 **Progression:** Build on 12.C.02. Prepare 12.C.04.
 
-### 12.C.04 — Thermodynamics of Coupled Biochemical Reactions
+### 12.C.04 — [Thermodynamics of Coupled Biochemical Reactions](../thermodynamics-of-coupled-biochemical-reactions.html)
 
 **Student-facing description:** Exergonic and endergonic reactions, reaction affinity, ATP coupling, phosphorylation potential, chemical and transport coupling, coupling coefficients and efficiency.
 
@@ -93,3 +93,9 @@ Extend classical thermodynamics to living open systems through irreversibility, 
 - Keep approved 48 nodes and 5–8 distribution; preserve all explicit syllabus topics. Chapter workload is conceptual, not identical word count.
 - Unit 1 owns core biochemistry, enzymes and bioenergetics; Unit 2 microbial physiology; Unit 3 gene expression; Units 6–7 physiological mechanisms; Unit 11 computational modelling; Unit 13 biotechnology applications; Unit 14 analytical methods, statistics and ethics. Unit 12 owns engineering balances, transport, process interpretation and industrial biotechnology.
 - Educational descriptions and benign illustrative datasets only. Do not include actionable pathogen cultivation, operational bioreactor optimisation for organisms or harmful products, genetic engineering protocols, or hazardous process recipes. Distinguish conceptual classroom models from qualified plant design, validated procedures and current regulations.
+
+## Publication checkpoint — 2026-12-01 — 12.C.04
+
+- [Thermodynamics of Coupled Biochemical Reactions](../thermodynamics-of-coupled-biochemical-reactions.html) — source publication candidate; Pages verification pending.
+- 13932 teaching words; 13 SVGs; 52 explained questions (26 B, 26 C); 15 misconceptions; 12 recall prompts; prior exact-blob internal QA 95/100.
+- Reconciled source progress: Academy 658/723; Unit 12 15/48; Subunit 12.C 3/6.

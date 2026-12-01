@@ -1,0 +1,57 @@
+name: Verify public 12.D.04 deployment
+on:
+  push:
+    branches: [recovery/12-d-04-checkpoint-runner-01ad780]
+    paths: ['.github/workflows/verify-12-d-04.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact public chapter, navigation, menu and sitemap
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, hashlib, time, re, xml.etree.ElementTree as ET
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          path='sterilisation-and-aseptic-bioprocess-technology.html'
+          expected='afddbf8f176f5605f5bb8a614f5c2162fa381416'
+          prev='bioreactor-design-and-operating-configurations.html'
+          nxt='material-and-energy-balances-in-microbial-processes.html'
+          def fetch(p):
+              req=urllib.request.Request(base+p+'?verify=12d04-4efe3713',headers={'Cache-Control':'no-cache','User-Agent':'LifeScienceAcademy-PublicationQA'})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  assert r.status==200
+                  raw=r.read()
+                  print('HTTP',r.status,p,len(raw),'bytes',flush=True)
+                  return raw
+          for attempt in range(12):
+              try:
+                  raw=fetch(path)
+                  sha=hashlib.sha1(('blob '+str(len(raw))+'\0').encode()+raw).hexdigest()
+                  assert sha==expected,sha
+                  s=raw.decode()
+                  assert '12.D.04' in s and 'Sterilisation and Aseptic Bioprocess Technology' in s
+                  assert len(re.findall(r'<p class="teaching-prose">',s))==155
+                  assert len(re.findall(r'<svg\b',s))==12
+                  assert len(re.findall(r'class="exam-question" data-part=',s))==55
+                  assert '<style>' in s and '<script>' in s
+                  assert '12.D.03' in s and '12.D.05' in s and 'previous-node' in s and 'next-node' in s
+                  menu=fetch('index.html').decode()
+                  sitemap=fetch('sitemap.xml').decode()
+                  ET.fromstring(sitemap)
+                  assert menu.count('href="'+path+'"')==1 and sitemap.count(base+path)==1
+                  for code,p in [('12.D.03',prev),('12.D.04',path),('12.D.05',nxt)]:
+                      assert re.search(r'topic-code">'+re.escape(code)+r'</span><span><strong><a href="'+re.escape(p)+'"',menu)
+                  for p,code in [(prev,'12.D.03'),(nxt,'12.D.05')]:
+                      neighbor=fetch(p).decode()
+                      assert code in neighbor and '12.D.04' in neighbor
+                  print('PASS: exact public audited Git blob',sha,'title, node, 155 teaching paragraphs, 12 SVGs, 55 questions, menu, sitemap, inline reader assets and reciprocal neighbor markup.',flush=True)
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,str(e),flush=True)
+                  if attempt==11: raise
+                  time.sleep(8)
+          PY

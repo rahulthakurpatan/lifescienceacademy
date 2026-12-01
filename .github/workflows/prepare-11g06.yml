@@ -17,6 +17,7 @@ jobs:
           set -euo pipefail
           git fetch --no-tags origin main
           export BASE="$(git rev-parse FETCH_HEAD)"
+          git fetch --no-tags --depth=2 origin recovery/11g06-integration-20261201
           git worktree add --detach "$RUNNER_TEMP/11g06" "$BASE"
           cd "$RUNNER_TEMP/11g06"
           git config user.name "github-actions[bot]"

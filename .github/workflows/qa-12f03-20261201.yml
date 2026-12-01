@@ -1,0 +1,120 @@
+name: 12.F.03 saved HTML and browser QA
+on:
+  push:
+    branches: [work/12f03-v11-recovery-20261201]
+    paths: ['.github/workflows/qa-12f03-20261201.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact candidate, parser, academic counts and calculations
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=membrane-based-separation-and-purification.html
+          test "$(git hash-object "$file")" = da10620dc65ac56984fd2b4301044830ed0f7251
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from collections import Counter
+          from math import exp,isclose
+          import re
+          c=Path("membrane-based-separation-and-purification.html").read_text()
+          from html import unescape
+          p=[unescape(re.sub(r"<[^>]+>"," ",x)).strip() for x in re.findall(r'<p class="teaching-prose">(.*?)</p>',c,re.S)]
+          w=len(" ".join(p).split())
+          assert 13000<=w<=15000 and len(p)==len(set(p))
+          q=re.findall(r'<div class="keybox" data-question="([BC])">(.*?)</div>',c,re.S)
+          assert len(q)==50 and Counter(x[0] for x in q)=={"B":25,"C":25}
+          for i,(part,item) in enumerate(q,1):
+              assert re.search(r'<strong>'+str(i)+r'\.',item)
+              assert len(re.findall(r"<li>",item))==4 and re.search(r'Answer: [ABCD]\.</strong>\s*[^<]+',item)
+          assert len(re.findall(r"<svg\b",c))==10
+          assert len(re.findall(r"<table\b",c))==2
+          for tag in ("section","article","div","p","ol","ul","li","table","tr","td","th","svg","figure","h1","h2","h3"):
+              assert len(re.findall(r"<"+tag+r"\b",c))==len(re.findall(r"</"+tag+r">",c)),tag
+          class Parser(HTMLParser):
+              def __init__(self): super().__init__(); self.ids=[]; self.refs=[]; self.fragments=[]; self.svg=[]; self.heads=[]
+              def handle_starttag(self,t,attrs):
+                  a=dict(attrs)
+                  if "id" in a: self.ids.append(a["id"])
+                  if "aria-labelledby" in a: self.refs+=a["aria-labelledby"].split()
+                  if a.get("href","").startswith("#"): self.fragments.append(a["href"][1:])
+                  if t=="svg": self.svg.append(a)
+                  if t in ("h1","h2","h3"): self.heads.append(int(t[1]))
+          a=Parser(); a.feed(c); a.close()
+          assert len(a.ids)==len(set(a.ids)) and set(a.refs+a.fragments)<=set(a.ids)
+          assert all(x.get("role")=="img" and x.get("viewbox") and x.get("aria-labelledby") for x in a.svg)
+          assert all(y<=x+1 for x,y in zip(a.heads,a.heads[1:]))
+          assert len(re.findall(r"<h1\b",c))==1 and 'content="index,follow"' in c
+          assert not re.search(r'\b(?:TODO|FIXME|Lorem ipsum)\b',c)
+          assert c.strip().endswith("</html>")
+          checks=[
+           (12/(.5*.5)/1.5,32),(18/(1*.5),36),(((2.4+1.6)/2-.5-.3)*20,24),(((2.4+1.6)/2-.5-.7)*20,16),
+           (1-.4/8,.95),(1-20*.4/(50*8),.98),(exp(-.5*3),.22313),(exp(-.5*4),.13534),(exp(-.02*4),.92312),
+           (30/(30+10),.75),(30/2,15),((30*6+20*.5)/(50*4),.95),(80/64-1,.25),(80/40-1,1),
+           (exp(-.6*5),.049787),(exp(-.02*5),.904837),(exp(-.2*5),.367879),(exp(-.01*5),.951229),
+           ((3/2)/(2*1.5),.5),(80*2/8,20),(80*(2/8)**2,5),(.2**.1*exp(-.04),.818),
+           ((20*.2**.1)/(20*.2**.1+2),.895),(1-2/10,.8),(1-2/20,.9),(exp(-.8*3),.090718),
+           (exp(-.03*3),.913931),((30+210)-200,40),(exp(.5),1.648721),(60/45-1,1/3),
+           (90/110,.8181818),(80/85,.941176),(8.314*298*10/1000,24.77572),(.2/.5,.4),(.6/.9,2/3),(.95*.9,.855),(.05/.01,5),(.8/.03,26.6667),
+           (1e-3/3600,2.777778e-7),(4**(-.05)*exp(-.05),.8875),(0.5**.05*exp(-.04),.928),(exp(-.02*2.878),.944)]
+          for i,(x,y) in enumerate(checks): assert isclose(x,y,rel_tol=.003,abs_tol=1e-10),(i,x,y)
+          print(f"PASS exact saved HTML: {w} teaching words, {len(p)} paragraphs, {len(q)} questions, 10 SVGs, 2 tables, {len(checks)} arithmetic checks.")
+          PY
+      - name: Install headless browser test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lsa-qa" playwright
+          "$RUNNER_TEMP/lsa-qa/node_modules/.bin/playwright" install chromium
+      - name: Exercise reader at desktop and mobile viewport
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 --no-tags origin main
+          git show FETCH_HEAD:index.html > "$RUNNER_TEMP/index.html"
+          git show FETCH_HEAD:product-isolation-by-precipitation-and-extraction.html > "$RUNNER_TEMP/product-isolation-by-precipitation-and-extraction.html"
+          cp membrane-based-separation-and-purification.html "$RUNNER_TEMP/"
+          python -m http.server 8765 --directory "$RUNNER_TEMP" > /tmp/lsa-server.log 2>&1 &
+          cat > "$RUNNER_TEMP/lsa-qa/test.cjs" <<'JS'
+          const {chromium}=require("playwright");
+          const assert=require("node:assert/strict");
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            for(const [width,height] of [[1280,800],[390,844]]){
+              const page=await browser.newPage({viewport:{width,height}});
+              const errors=[];page.on("pageerror",e=>errors.push(e.message));
+              const response=await page.goto("http://127.0.0.1:8765/membrane-based-separation-and-purification.html");
+              assert.equal(response.status(),200);
+              assert.match(await page.title(),/Membrane-Based Separation and Purification/);
+              await page.waitForFunction(()=>!document.querySelector("#previous-node").disabled);
+              assert.equal(await page.locator("#next-node").isDisabled(),true);
+              await page.locator("#larger").click();
+              assert.equal(await page.locator("#font-display").textContent(),"20px");
+              await page.locator("#theme").selectOption("dark");
+              assert.equal(await page.locator("body").getAttribute("data-theme"),"dark");
+              await page.locator("#spacing").selectOption("2.1");
+              assert.equal(await page.evaluate(()=>document.documentElement.style.getPropertyValue("--read-leading")),"2.1");
+              await page.locator("#reset").click();
+              assert.equal(await page.locator("body").getAttribute("data-theme"),"light");
+              assert.equal(await page.locator(".figure-panel svg").count(),10);
+              const button=page.getByRole("button",{name:"Enlarge diagram"}).first();
+              await button.click();assert.equal(await page.locator("#diagram-dialog").evaluate(el=>el.open),true);
+              await page.locator("#zoom-close").click();assert.equal(await page.locator("#diagram-dialog").evaluate(el=>el.open),false);
+              const bounds=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,view:innerWidth,svg:[...document.querySelectorAll(".figure-panel svg")].map(s=>({w:s.getBoundingClientRect().width,h:s.getBoundingClientRect().height}))}));
+              assert.ok(bounds.scroll<=bounds.view+2,JSON.stringify(bounds));
+              assert.ok(bounds.svg.every(x=>x.w>0&&x.h>0));
+              await page.locator("#revision").scrollIntoViewIfNeeded();
+              await page.waitForFunction(()=>parseFloat(document.querySelector("#progress").style.width)>0);
+              await page.screenshot({path:"/tmp/lsa-"+width+".png"});
+              assert.deepEqual(errors,[]);
+              console.log("PASS Chromium",width,height,"theme, font, spacing, previous/next state, SVG zoom, scroll progress, viewport overflow, zero JS errors");
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node "$RUNNER_TEMP/lsa-qa/test.cjs"

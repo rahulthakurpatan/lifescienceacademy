@@ -57,7 +57,7 @@ Link plant culture, transformation, agricultural genomics, molecular diagnostics
 
 **Progression:** Build on 13.D.03. Prepare 13.D.05.
 
-### 13.D.05 — Germplasm Analysis and Marker-Assisted Breeding
+### 13.D.05 — [Germplasm Analysis and Marker-Assisted Breeding](../germplasm-analysis-and-marker-assisted-breeding.html)
 
 **Student-facing description:** Genetic diversity, germplasm characterisation, linkage and QTL prerequisites, marker-assisted selection, marker–trait association, trait improvement and comparison with genomic selection.
 
@@ -128,3 +128,8 @@ Link plant culture, transformation, agricultural genomics, molecular diagnostics
 
 - [GE Crops, Biodiversity and Responsible Agricultural Innovation](../ge-crops-biodiversity-and-responsible-agricultural-innovation.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/13.D.07-publication-audit.md): exact reviewed source fd67f4524c86e7392451a2bd18752507cd32a4ec; production blob fd67f4524c86e7392451a2bd18752507cd32a4ec.
+
+## Recovery publication — 2026-12-01 — 13.D.05
+
+- [Germplasm Analysis and Marker-Assisted Breeding](../germplasm-analysis-and-marker-assisted-breeding.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.D.05-publication-audit.md): exact reviewed source 8940e68110cc27c483547db71241890ca346c617; production blob 8940e68110cc27c483547db71241890ca346c617.

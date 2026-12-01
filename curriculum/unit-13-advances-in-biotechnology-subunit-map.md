@@ -67,7 +67,7 @@ Link plant culture, transformation, agricultural genomics, molecular diagnostics
 - 13.D.02 — **Transgenic Plants and Plant Molecular Farming:** Genetic transformation and transgenic plant concepts, Agrobacterium-mediated and physical delivery categories, trait validation, representative GE crop traits, plantibodies and molecular farming.
 - 13.D.03 — **Agricultural Genomics and Expressed Sequence Tags:** Plant genome organisation, sequencing resources, EST development concepts, transcript-derived markers, functional genomics, comparative genomics and crop trait associations.
 - 13.D.04 — **[Molecular Diagnosis, Strain Identification and Plant Genotyping](../molecular-diagnosis-strain-identification-and-plant-genotyping.html):** Molecular approaches to crop disease diagnosis and strain identification, RFLP, RAPD, AFLP, SSR and SNP markers, non-gel techniques including SNP arrays, KASP and sequencing-based genotyping.
-- 13.D.05 — **Germplasm Analysis and Marker-Assisted Breeding:** Genetic diversity, germplasm characterisation, linkage and QTL prerequisites, marker-assisted selection, marker–trait association, trait improvement and comparison with genomic selection.
+- 13.D.05 — **[Germplasm Analysis and Marker-Assisted Breeding](../germplasm-analysis-and-marker-assisted-breeding.html):** Genetic diversity, germplasm characterisation, linkage and QTL prerequisites, marker-assisted selection, marker–trait association, trait improvement and comparison with genomic selection.
 - 13.D.06 — **Foreground and Background Selection, Introgression and Pyramiding:** Marker-assisted backcrossing concepts, foreground and background selection, recombinant selection, linkage drag, introgression, gene pyramiding and multiple-trait selection.
 - 13.D.07 — **[GE Crops, Biodiversity and Responsible Agricultural Innovation](../ge-crops-biodiversity-and-responsible-agricultural-innovation.html):** Environmental assessment of genetically engineered crops, gene flow concepts, non-target effects, biodiversity, agricultural sustainability, comparative risk assessment and regulatory context.
 
@@ -316,3 +316,8 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 
 - [Microbially Enhanced Oil Recovery and Sustainable Technology Assessment](../microbially-enhanced-oil-recovery-and-sustainable-technology-assessment.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/13.F.06-publication-audit.md): exact reviewed source d87ded0a51da74a7d3685696b79ff21c59d74b5b; production blob d87ded0a51da74a7d3685696b79ff21c59d74b5b.
+
+## Recovery publication — 2026-12-01 — 13.D.05
+
+- [Germplasm Analysis and Marker-Assisted Breeding](../germplasm-analysis-and-marker-assisted-breeding.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.D.05-publication-audit.md): exact reviewed source 8940e68110cc27c483547db71241890ca346c617; production blob 8940e68110cc27c483547db71241890ca346c617.

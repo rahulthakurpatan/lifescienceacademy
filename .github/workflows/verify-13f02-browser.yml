@@ -1,0 +1,85 @@
+name: Verify 13.F.02 desktop and mobile reader
+on:
+  push:
+    branches: [recovery/13-f-02-atomic-20261201]
+    paths: [.github/workflows/verify-13f02-browser.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Headless Chrome reader interaction and layout tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v chromedriver
+          google-chrome --version
+          chromedriver --version
+          python - <<'PY'
+          import json, subprocess, time, urllib.request
+          base="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          page=base+"bioremediation-and-microbial-pollution-transformation.html"
+          server="http://127.0.0.1:9515"
+          driver=subprocess.Popen(["chromedriver","--port=9515"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+          def request(method,path,data=None):
+              raw=json.dumps(data).encode() if data is not None else None
+              req=urllib.request.Request(server+path,data=raw,method=method,headers={"Content-Type":"application/json"})
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  return json.load(r)
+          def wait(test,seconds=8):
+              end=time.monotonic()+seconds
+              while time.monotonic()<end:
+                  try:
+                      result=test()
+                      if result: return result
+                  except Exception:
+                      pass
+                  time.sleep(.2)
+              raise AssertionError("Condition did not become true")
+          try:
+              wait(lambda: request("GET","/status").get("value",{}).get("ready"))
+              for mobile in [False,True]:
+                  opts={"args":["--headless=new","--no-sandbox","--disable-dev-shm-usage","--window-size=1280,900"]}
+                  if mobile:
+                      opts["mobileEmulation"]={"deviceMetrics":{"width":390,"height":844,"pixelRatio":2.0,"mobile":True,"touch":True},"userAgent":"Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"}
+                  session=request("POST","/session",{"capabilities":{"alwaysMatch":{"browserName":"chrome","goog:chromeOptions":opts,"goog:loggingPrefs":{"browser":"ALL"}}}})["value"]["sessionId"]
+                  prefix="/session/"+session
+                  def js(script): return request("POST",prefix+"/execute/sync",{"script":script,"args":[]})["value"]
+                  try:
+                      request("POST",prefix+"/url",{"url":page})
+                      wait(lambda:js('return document.readyState==="complete" && !!document.querySelector(".figure-panel button")'))
+                      assert "Bioremediation and Microbial Pollution Transformation" in js("return document.title")
+                      dims=js('return {width:innerWidth,scroll:document.documentElement.scrollWidth,article:document.getElementById("article").getBoundingClientRect().width,svg:document.querySelectorAll("svg[role=img]").length}')
+                      print("Mobile" if mobile else "Desktop",dims,flush=True)
+                      assert dims["scroll"]<=dims["width"]+2 and dims["article"]>0 and dims["svg"]==10
+                      js('document.getElementById("reset").click();document.getElementById("larger").click()')
+                      assert js('return document.getElementById("font-display").textContent')=="20px"
+                      js('let t=document.getElementById("theme");t.value="dark";t.dispatchEvent(new Event("change",{bubbles:true}));let s=document.getElementById("spacing");s.value="2.1";s.dispatchEvent(new Event("change",{bubbles:true}))')
+                      assert js('return document.body.dataset.theme')=="dark"
+                      assert js('return document.documentElement.style.getPropertyValue("--read-leading")')=="2.1"
+                      js('document.getElementById("focus").click()')
+                      assert js('return document.body.classList.contains("focus-mode")')
+                      js('document.getElementById("focus").click();document.getElementById("reset").click()')
+                      assert js('return document.body.dataset.theme')=="light"
+                      js('document.querySelector(".figure-panel button").click()')
+                      assert js('return document.getElementById("diagram-dialog").open && !!document.querySelector("#zoom-art svg")')
+                      js('document.getElementById("zoom-close").click()')
+                      assert not js('return document.getElementById("diagram-dialog").open')
+                      js('document.querySelector(".question details summary").click()')
+                      assert js('return document.querySelector(".question details").open')
+                      js('document.querySelector(".question details summary").click()')
+                      js('window.scrollTo({top:document.documentElement.scrollHeight,behavior:"instant"})')
+                      wait(lambda:js('return parseFloat(document.getElementById("progress").style.width)>90'))
+                      clipped=js('return Array.from(document.querySelectorAll("svg[role=img]")).flatMap(s=>{const v=s.viewBox.baseVal;return Array.from(s.querySelectorAll("text")).filter(t=>{const b=t.getBBox();return b.x<v.x-2||b.y<v.y-2||b.x+b.width>v.x+v.width+2||b.y+b.height>v.y+v.height+2}).map(t=>({svg:s.id,label:t.textContent}))})')
+                      print("SVG text bounds violations:",clipped,flush=True)
+                      assert not clipped
+                      expected=js('return fetch("index.html",{cache:"no-cache"}).then(r=>r.text()).then(markup=>{let m=new DOMParser().parseFromString(markup,"text/html");return ["13.F.01","13.F.03"].map(code=>{let e=Array.from(m.querySelectorAll(".topic-code")).find(x=>x.textContent.trim()===code);return e?.parentElement.querySelector("strong a[href]")?.getAttribute("href")||null})})')
+                      for index,control in enumerate(["previous-node","next-node"]):
+                          wait(lambda:js('return document.getElementById("'+control+'").disabled')==(expected[index] is None))
+                      print("Passed responsive reader, controls, zoom, answers, progress, SVG bounds and conditional navigation:", "mobile" if mobile else "desktop",flush=True)
+                  finally:
+                      request("DELETE",prefix)
+          finally:
+              driver.terminate()
+          PY

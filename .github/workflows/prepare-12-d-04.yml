@@ -1,0 +1,90 @@
+name: Prepare audited 12.D.04 atomic publication
+on:
+  push:
+    branches:
+      - recovery/12-d-04-checkpoint-runner-01ad780
+    paths:
+      - '.github/workflows/prepare-12-d-04.yml'
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Reconcile checkpoint and create isolated atomic candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          base=$(git rev-parse origin/main)
+          test "$base" = 01ad78030cd45d3ff5916f2cb295723a20803387
+          recovery=f0b0b6cce5ee10122f5561be27f1e3e8a30be486
+          chapter=sterilisation-and-aseptic-bioprocess-technology.html
+          audit=curriculum/qa/12.D.04-publication-audit.md
+          git checkout --detach "$base"
+          test ! -e "$chapter"
+          git restore --source="$recovery" -- "$chapter" "$audit" index.html sitemap.xml curriculum/subunit-12d-bioprocess-engineering-technology-node-map.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md bioreactor-design-and-operating-configurations.html material-and-energy-balances-in-microbial-processes.html
+          test "$(git hash-object "$chapter")" = afddbf8f176f5605f5bb8a614f5c2162fa381416
+          python - <<'PY'
+          import json, pathlib, re, subprocess, html
+          n='12.D.04'
+          title='Sterilisation and Aseptic Bioprocess Technology'
+          chapter='sterilisation-and-aseptic-bioprocess-technology.html'
+          audit='curriculum/qa/12.D.04-publication-audit.md'
+          base='01ad78030cd45d3ff5916f2cb295723a20803387'
+          url='https://rahulthakurpatan.github.io/lifescienceacademy/'+chapter
+          def read(p): return pathlib.Path(p).read_text()
+          def old(p): return subprocess.check_output(['git','show',base+':'+p],text=True)
+          s=read(chapter)
+          paragraphs=[html.unescape(re.sub(r'<[^>]+>',' ',x)) for x in re.findall(r'<p\b[^>]*class=["\'][^"\']*teaching-prose[^"\']*["\'][^>]*>(.*?)</p>',s,re.S|re.I)]
+          words=len(re.findall(r"\b[\w]+(?:[’'-][\w]+)*\b",' '.join(paragraphs)))
+          assert 13000 <= words <= 15000 and len(paragraphs)==155 and len(set(paragraphs))==155
+          assert len(re.findall(r'<svg\b',s))==12
+          assert 'href="'+url+'"' in s
+          pattern=r'<span class="topic-code">([^<]+)</span>\s*<span>\s*<strong>\s*<a href="([^"]+)"'
+          before=re.findall(pattern,old('index.html'))
+          after=re.findall(pattern,read('index.html'))
+          assert len(before)==663 and len(after)==664 and set(after)-set(before)=={(n,chapter)} and set(before)<=set(after)
+          loc=lambda x:re.findall(r'<loc>([^<]+)</loc>',x)
+          a,b=loc(old('sitemap.xml')),loc(read('sitemap.xml'))
+          assert len(a)==len(set(a)) and len(b)==len(set(b)) and set(b)-set(a)=={url} and set(a)<=set(b)
+          pp=pathlib.Path('curriculum/academy-progress.json')
+          p=json.loads(pp.read_text())
+          assert not p['quality_hold'] and set(p['published_node_ids'])=={x[0] for x in before} and n not in p['published_node_ids']
+          qa=dict(node_id=n,title=title,chapter_path=chapter,chapter_blob_sha='afddbf8f176f5605f5bb8a614f5c2162fa381416',working_branch='recovery/12-d-04-reconciled-01ad780',working_commit_sha='f0b0b6cce5ee10122f5561be27f1e3e8a30be486',audit_path=audit,publication_base_sha=base,review_date='2026-12-01',quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=14245,teaching_words_whitespace=14234,teaching_paragraphs=155,microtopics_covered=10,svg_count=12,graph_count=6,table_count=7,worked_examples=7,questions_total=55,part_b_questions=20,part_c_questions=30,other_questions=5,answer_explanations=55,misconceptions=18,active_recall=14,reference_entries=9,status='published_deployment_verification_pending',review_provenance='Prior exact-blob internal two-pass audit retained; recovery rechecked prose, SVGs and integration. Browser and exhaustive external reference verification pending.')
+          def add(a):
+              assert n not in a
+              return sorted(a+[n],key=lambda v:tuple(int(x) if x.isdigit() else x for x in v.split('.')))
+          p['published_node_ids']=add(p['published_node_ids'])
+          p['published_node_count']=len(p['published_node_ids'])
+          p['unit12d_published_node_ids']=add(p['unit12d_published_node_ids'])
+          u=p['unit_12']
+          d=u['subunit_12d']
+          for o in (u,d):
+              o['published_node_ids']=add(o['published_node_ids'])
+              o['published_node_count']=len(o['published_node_ids'])
+              o['previous_last_qa']=o['last_qa']
+              o.update(last_qa=qa,last_published_node_id=n,updated_at='2026-12-01',status=qa['status'],complete=False)
+          u['qa_by_node'][n]=qa
+          p['previous_last_qa']=p['last_qa']
+          p['last_qa']=qa
+          p['qa_history_by_node'][n]=qa
+          p.update(node_id=n,title=title,unit='12',subunit='12.D',topic='Bioprocess Engineering and Technology',slug=chapter[:-5],url=url,status=qa['status'],published=True,publication_allowed=True,main_baseline_sha=base,updated_at='2026-12-01',last_node_roadmap='curriculum/subunit-12d-bioprocess-engineering-technology-node-map.md',next_required_action='Verify GitHub Pages deployment and live chapter; preserve existing curriculum sequence.')
+          assert set(p['published_node_ids'])=={x[0] for x in after}
+          assert (p['published_node_count'],u['published_node_count'],d['published_node_count'])==(664,21,4)
+          pp.write_text(json.dumps(p,ensure_ascii=False,separators=(',',':'))+'\n')
+          assert json.loads(pp.read_text())==p
+          with pathlib.Path(audit).open('a') as f:
+              f.write('\n## Atomic candidate recovery (2026-12-01)\nReused exact reconciled chapter and integration files from recovery commit f0b0b6cce5ee10122f5561be27f1e3e8a30be486. GitHub Actions reconstructed the complete checkpoint locally; menu and checkpoint both contain 664 unique node IDs, Unit 12 21/48, 12.D 4/8. All prior menu links and sitemap entries preserved. Candidate is based on 01ad78030cd45d3ff5916f2cb295723a20803387. Production and live verification still require independent confirmation.\n')
+          PY
+          git add -- "$chapter" "$audit" index.html sitemap.xml curriculum/academy-progress.json curriculum/subunit-12d-bioprocess-engineering-technology-node-map.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md bioreactor-design-and-operating-configurations.html material-and-energy-balances-in-microbial-processes.html
+          test "$(git diff --cached --name-only | wc -l)" -eq 9
+          git diff --cached --stat
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish audited 12.D.04 sterilisation and aseptic bioprocess technology'
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$base"
+          git push origin HEAD:refs/heads/publication/12-d-04-atomic-01ad780

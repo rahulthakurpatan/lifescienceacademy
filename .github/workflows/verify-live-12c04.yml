@@ -1,0 +1,40 @@
+name: Verify live 12.C.04
+on:
+  push:
+    branches:
+      - recovery/12c04-reconcile-final-20261201
+    paths:
+      - .github/workflows/verify-live-12c04.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check deployed chapter, homepage and sitemap
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=https://rahulthakurpatan.github.io/lifescienceacademy
+          chapter=thermodynamics-of-coupled-biochemical-reactions.html
+          for endpoint in "$chapter" index.html sitemap.xml; do
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 --max-time 20 --output "$endpoint" --write-out "%{http_code} %{url_effective}\n" "$BASE/$endpoint"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,re
+          file=Path("thermodynamics-of-coupled-biochemical-reactions.html")
+          b=file.read_bytes()
+          h=hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+          print("Live chapter blob",h)
+          assert h=="5596f0375b5f316ce3f4f7e6368a5ef4c382576c"
+          s=b.decode()
+          assert "Thermodynamics of Coupled Biochemical Reactions" in s and "12.C.04" in s
+          assert len(re.findall(r"<svg\b",s))==13
+          assert len(re.findall(r'class="question" data-part="[BC]"',s))==52
+          i=Path("index.html").read_text()
+          assert re.search(r'12\.C\.04</span><span><strong><a href="thermodynamics-of-coupled-biochemical-reactions.html">',i)
+          sm=Path("sitemap.xml").read_text()
+          assert "https://rahulthakurpatan.github.io/lifescienceacademy/thermodynamics-of-coupled-biochemical-reactions.html" in sm
+          print("Verified exact live chapter, target menu and sitemap")
+          PY

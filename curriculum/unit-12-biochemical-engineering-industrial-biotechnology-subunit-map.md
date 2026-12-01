@@ -78,7 +78,7 @@ Explore industrial biocatalysis through enzyme properties, alternative reaction 
 - 12.E.03 — **Enzyme Engineering and Protein Engineering Strategies:** Structure–function relationships, random mutagenesis, directed evolution, rational and semi-rational design, screening and computational approaches to activity, specificity and stability.
 - 12.E.04 — **Immobilisation of Enzymes and Whole Cells:** Adsorption, covalent attachment, entrapment, encapsulation, cross-linking, carrier materials, whole-cell immobilisation, recovery, reuse and stability.
 - 12.E.05 — **Immobilised Enzyme Kinetics and Reactor Engineering:** Free versus immobilised kinetics, apparent Michaelis–Menten parameters, batch and continuous reactors, packed/fluidised beds, residence time, conversion and deactivation.
-- 12.E.06 — **Diffusional Resistance, Thiele Modulus and Effectiveness Factor:** External and internal mass-transfer resistance, diffusion in porous matrices, reaction–diffusion equations, Thiele modulus, effectiveness factor and concentration profiles.
+- 12.E.06 — **[Diffusional Resistance, Thiele Modulus and Effectiveness Factor](../diffusional-resistance-thiele-modulus-and-effectiveness-factor.html):** External and internal mass-transfer resistance, diffusion in porous matrices, reaction–diffusion equations, Thiele modulus, effectiveness factor and concentration profiles.
 
 ### 12.F — Downstream Processing in Biotechnology
 

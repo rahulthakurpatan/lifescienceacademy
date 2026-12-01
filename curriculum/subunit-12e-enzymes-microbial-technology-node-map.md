@@ -65,7 +65,7 @@ Explore industrial biocatalysis through enzyme properties, alternative reaction 
 
 **Progression:** Build on 12.E.04. Prepare 12.E.06.
 
-### 12.E.06 — Diffusional Resistance, Thiele Modulus and Effectiveness Factor
+### 12.E.06 — [Diffusional Resistance, Thiele Modulus and Effectiveness Factor](../diffusional-resistance-thiele-modulus-and-effectiveness-factor.html)
 
 **Student-facing description:** External and internal mass-transfer resistance, diffusion in porous matrices, reaction–diffusion equations, Thiele modulus, effectiveness factor and concentration profiles.
 

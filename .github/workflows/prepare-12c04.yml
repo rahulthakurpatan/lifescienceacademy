@@ -1,0 +1,140 @@
+name: Prepare audited 12.C.04 atomic publication
+on:
+  push:
+    branches: [recovery/12-c-04-staged-b709b74251]
+    paths: ['.github/workflows/prepare-12c04.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build isolated candidate on latest main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          export BASE="$(git rev-parse FETCH_HEAD)"
+          git fetch --no-tags origin draft/12.C.04-coupled-biochemical-reactions
+          git worktree add --detach "$RUNNER_TEMP/12c04" "$BASE"
+          cd "$RUNNER_TEMP/12c04"
+          test ! -e thermodynamics-of-coupled-biochemical-reactions.html
+          git show 5596f0375b5f316ce3f4f7e6368a5ef4c382576c > thermodynamics-of-coupled-biochemical-reactions.html
+          git show 9ad887b17e3f00952aeb8bd6c76808930df74aa8 > curriculum/qa/12.C.04-publication-audit.md
+          python3 - <<'PY'
+          import json, os, re, html, subprocess, xml.etree.ElementTree as ET
+          from pathlib import Path
+          node="12.C.04"
+          title="Thermodynamics of Coupled Biochemical Reactions"
+          chapter="thermodynamics-of-coupled-biochemical-reactions.html"
+          baseurl="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          audit="curriculum/qa/12.C.04-publication-audit.md"
+          um="curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md"
+          sm="curriculum/subunit-12c-thermodynamics-biological-systems-node-map.md"
+          date="2026-12-01"
+          def read(p): return Path(p).read_text(encoding="utf-8")
+          def write(p,s): Path(p).write_text(s,encoding="utf-8")
+          def git(*a): return subprocess.check_output(["git",*a],text=True).strip()
+          assert git("hash-object",chapter)=="5596f0375b5f316ce3f4f7e6368a5ef4c382576c"
+          c=read(chapter)
+          paras=re.findall(r'<p\b[^>]*class="teaching-prose"[^>]*>(.*?)</p>',c,re.S)
+          prose=[html.unescape(re.sub(r'<[^>]+>',' ',x)).strip() for x in paras]
+          words=sum(len(re.findall(r"[^\W_]+(?:[’'\-][^\W_]+)*",x)) for x in prose)
+          assert 13000<=words<=15000 and len(paras)==len(set(paras))==142
+          assert len(re.findall(r'<svg\b',c))==13
+          assert len(re.findall(r'class="question" data-part="B"',c))==26
+          assert len(re.findall(r'class="question" data-part="C"',c))==26
+          assert len(re.findall(r'<summary>Answer and explanation</summary>',c))==52
+          ids=re.findall(r'\bid="([^"]+)"',c)
+          assert len(ids)==len(set(ids)) and set(re.findall(r'href="#([^"]+)"',c))<=set(ids)
+          assert baseurl+chapter in c
+          index=read("index.html")
+          def linked(s): return dict(re.findall(r'class="topic-code">([^<]+)</span><span><strong><a href="([^"]+)"',s))
+          old=linked(index)
+          assert node not in old and chapter not in index
+          before='class="topic-code">'+node+'</span><span><strong>'+title+'</strong>'
+          after='class="topic-code">'+node+'</span><span><strong><a href="'+chapter+'">'+title+'</a></strong>'
+          assert index.count(before)==1
+          index=index.replace(before,after,1)
+          new=linked(index)
+          assert new==dict(old,**{node:chapter})
+          assert all(Path(v).is_file() for v in new.values())
+          write("index.html",index)
+          sitemap=read("sitemap.xml")
+          assert baseurl+chapter not in sitemap and sitemap.count("</urlset>")==1
+          updated=sitemap.replace("</urlset>",'  <url><loc>'+baseurl+chapter+'</loc><lastmod>'+date+'</lastmod></url>\n</urlset>')
+          ET.fromstring(updated)
+          assert updated.count(baseurl+chapter)==1
+          write("sitemap.xml",updated)
+          pending=re.findall(r'class="topic-code">([^<]+)</span><span><strong>(?!<a)([^<]+)</strong>',index)
+          global_next=pending[0]
+          unit_next=next(x for x in pending if x[0].startswith("12."))
+          sub_next=next(x for x in pending if x[0].startswith("12.C."))
+          path="curriculum/academy-progress.json"
+          p=json.loads(read(path))
+          assert not p["quality_hold"] and node not in p["published_node_ids"]
+          assert set(p["published_node_ids"])<=set(old)
+          missing=set(old)-set(p["published_node_ids"])
+          assert missing<={"10.G.03"},missing
+          hist=set(p["qa_history_by_node"])
+          status="published_deployment_verification_pending"
+          def add(ids,n): return sorted(set(ids+[n]))
+          def sync(obj,n,q):
+              obj["published_node_ids"]=add(obj["published_node_ids"],n)
+              obj["published_node_count"]=len(obj["published_node_ids"])
+              obj["complete"]=obj["published_node_count"]==obj["planned_node_count"]
+              obj["last_published_node_id"]=n
+              obj["updated_at"]=date
+              obj["status"]=status
+              if "last_qa" in obj: obj["previous_last_qa"]=obj["last_qa"]
+              obj["last_qa"]=q
+              if "qa_by_node" in obj: obj["qa_by_node"][n]=q
+          if "10.G.03" in missing:
+              n="10.G.03"
+              f=old[n]
+              assert git("hash-object",f)=="afaa71bd68aa2966550b78d819ad7dbeaf7a862c"
+              a10="curriculum/qa/10.G.03-publication-audit.md"
+              assert "95/100" in read(a10) and "afaa71bd68aa2966550b78d819ad7dbeaf7a862c" in read(a10)
+              q10=dict(node_id=n,title="International Treaty on Plant Genetic Resources for Food and Agriculture",chapter_path=f,chapter_blob_sha="afaa71bd68aa2966550b78d819ad7dbeaf7a862c",audit_path=a10,quality_score=95,teaching_words=14608,svg_count=14,questions_total=55,part_b_questions=20,part_c_questions=20,other_questions=15,misconceptions=16,active_recall=12,reference_entries=19,status=status,review_provenance="Reconciled existing main chapter and exact-blob prior QA.")
+              p["qa_history_by_node"][n]=q10
+              p["unit10g_published_node_ids"]=add(p["unit10g_published_node_ids"],n)
+              for obj in (p["unit_10"],p["unit_10"]["subunit_10g"]):
+                  sync(obj,n,q10)
+                  nxt=next((x for x in pending if x[0].startswith("10.G." if obj is p["unit_10"]["subunit_10g"] else "10.")),None)
+                  obj["next_pending_node_id"]=nxt[0] if nxt else None
+                  obj["next_pending_node_title"]=html.unescape(nxt[1]) if nxt else None
+          q=dict(node_id=node,title=title,chapter_path=chapter,chapter_blob_sha="5596f0375b5f316ce3f4f7e6368a5ef4c382576c",working_branch="draft/12.C.04-coupled-biochemical-reactions",working_commit_sha="ccc62c49180a880b01e16d3d7fe42ce63dd17092",audit_path=audit,publication_base_sha=os.environ["BASE"],quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=words,teaching_paragraphs=142,microtopics_covered=8,svg_count=13,graph_count=5,table_count=4,numerical_assertions_passed=35,questions_total=52,part_b_questions=26,part_c_questions=26,other_questions=0,answer_explanations=52,misconceptions=15,active_recall=12,reference_entries=12,status=status,review_provenance="Existing exact-blob internal two-pass QA retained; recovery recounted saved prose, options, answers, IDs, anchors and syllabus. No external peer review or browser test.")
+          p["published_node_ids"]=sorted(new)
+          p["published_node_count"]=len(new)
+          p["unit12c_published_node_ids"]=add(p["unit12c_published_node_ids"],node)
+          u=p["unit_12"]; sub=u["subunit_12c"]
+          for obj in (u,sub): sync(obj,node,q)
+          assert set(u["published_node_ids"])=={n for n in new if n.startswith("12.")}
+          assert set(sub["published_node_ids"])=={n for n in new if n.startswith("12.C.")}
+          sub["next_pending_node_id"],sub["next_pending_node_title"]=sub_next[0],html.unescape(sub_next[1])
+          u["next_pending_node_id"],u["next_pending_node_title"]=unit_next[0],html.unescape(unit_next[1])
+          p["previous_last_qa"]=p["last_qa"]
+          p["prior_publication_qa"]=p["last_qa"]
+          p["qa_history_by_node"][node]=q
+          p["last_qa"]=q
+          p.update(updated_at=date,unit="12",status=status,published=True,node_id=node,title=title,subunit="12.C",topic="Thermodynamics in Biological Systems",slug=chapter[:-5],url=baseurl+chapter,main_baseline_sha=os.environ["BASE"],last_node_roadmap=sm,curriculum_roadmap=um,architecture_version="unit-12-biochemical-engineering-industrial-biotechnology-subunit-map",planned_node_count=48,planned_subunit_count=8,next_required_action="Verify GitHub Pages deployment and live chapter",next_pending_node_id=global_next[0],next_pending_node_title=html.unescape(global_next[1]))
+          if global_next[0].startswith("11.F."): p["next_topic_roadmap"]="curriculum/subunit-11f-drug-design-node-map.md"
+          assert hist<=set(p["qa_history_by_node"])
+          assert len(p["published_node_ids"])==len(set(p["published_node_ids"]))
+          write(path,json.dumps(p,ensure_ascii=False,separators=(",",":")))
+          for mp,plain,link in [(sm,"### "+node+" — "+title,"### "+node+" — ["+title+"](../"+chapter+")"),(um,"- "+node+" — **"+title+":**","- "+node+" — **["+title+"](../"+chapter+"):**")]:
+              t=read(mp)
+              assert t.count(plain)==1
+              write(mp,t.replace(plain,link,1)+"\n## Publication checkpoint — "+date+" — "+node+"\n\n- ["+title+"](../"+chapter+") — source publication candidate; Pages verification pending.\n- "+str(words)+" teaching words; 13 SVGs; 52 explained questions (26 B, 26 C); 15 misconceptions; 12 recall prompts; prior exact-blob internal QA 95/100.\n- Reconciled source progress: Academy "+str(len(new))+"/723; Unit 12 "+str(u["published_node_count"])+"/48; Subunit 12.C "+str(sub["published_node_count"])+"/6.\n")
+          write(audit,read(audit)+"\n\n## Recovery recheck — "+date+"\nExact audited chapter blob preserved. Runner independently recounted "+str(words)+" teaching words, 142 distinct paragraphs, 13 SVGs, 26 B and 26 C explained questions, unique IDs and fragment links. Latest baseline "+os.environ["BASE"]+"; linked nodes "+str(len(old))+" to "+str(len(new))+"; all existing menu links and QA history retained. Complete checkpoint written in runner; publication and live verification remain separate.\n")
+          print("BASE",os.environ["BASE"],"menu",len(old),"->",len(new),"unit12",u["published_node_count"],"subunit12c",sub["published_node_count"],"next",global_next,"words",words)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add thermodynamics-of-coupled-biochemical-reactions.html index.html sitemap.xml curriculum/academy-progress.json curriculum/qa/12.C.04-publication-audit.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md curriculum/subunit-12c-thermodynamics-biological-systems-node-map.md
+          git diff --cached --stat
+          git commit -m "Publish audited 12.C.04 thermodynamics of coupled biochemical reactions"
+          git push origin HEAD:refs/heads/recovery/12c04-prepared-20261201
+          echo "CANDIDATE $(git rev-parse HEAD)"

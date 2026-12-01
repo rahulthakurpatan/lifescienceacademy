@@ -15,7 +15,7 @@ Explore industrial biocatalysis through enzyme properties, alternative reaction 
 
 ## Node contracts
 
-### 12.E.01 — Industrial Enzymes and Fundamentals of Biocatalysis
+### 12.E.01 — [Industrial Enzymes and Fundamentals of Biocatalysis](../industrial-enzymes-and-fundamentals-of-biocatalysis.html)
 
 **Student-facing description:** Microbial enzymes, industrial biocatalysts, activity, specificity, stability, catalytic efficiency, cofactors, enzyme selection and industrial applications.
 

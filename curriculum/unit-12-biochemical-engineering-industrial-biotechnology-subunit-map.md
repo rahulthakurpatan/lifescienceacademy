@@ -73,7 +73,7 @@ Explain upstream bioprocess fundamentals through microbial growth, substrate use
 
 Explore industrial biocatalysis through enzyme properties, alternative reaction media, protein engineering, immobilisation, reactor kinetics and diffusion limitations.
 
-- 12.E.01 — **Industrial Enzymes and Fundamentals of Biocatalysis:** Microbial enzymes, industrial biocatalysts, activity, specificity, stability, catalytic efficiency, cofactors, enzyme selection and industrial applications.
+- 12.E.01 — **[Industrial Enzymes and Fundamentals of Biocatalysis](../industrial-enzymes-and-fundamentals-of-biocatalysis.html):** Microbial enzymes, industrial biocatalysts, activity, specificity, stability, catalytic efficiency, cofactors, enzyme selection and industrial applications.
 - 12.E.02 — **Enzymes in Organic Solvents and Ionic Liquids:** Non-aqueous enzymology, water activity, solvent polarity, organic solvent effects, ionic liquids, biphasic reactions, selectivity and limitations.
 - 12.E.03 — **Enzyme Engineering and Protein Engineering Strategies:** Structure–function relationships, random mutagenesis, directed evolution, rational and semi-rational design, screening and computational approaches to activity, specificity and stability.
 - 12.E.04 — **Immobilisation of Enzymes and Whole Cells:** Adsorption, covalent attachment, entrapment, encapsulation, cross-linking, carrier materials, whole-cell immobilisation, recovery, reuse and stability.

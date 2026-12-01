@@ -1,0 +1,152 @@
+name: Prepare audited 12.B.06 atomic publication
+on:
+  push:
+    branches: [recovery/12b06-atomic-20261201]
+    paths: ['.github/workflows/prepare-12b06.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare a production candidate without modifying main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          export BASE="$(git rev-parse FETCH_HEAD)"
+          git fetch --no-tags origin draft/node-12b06-mass-transfer
+          git worktree add --detach "$RUNNER_TEMP/12b06" "$BASE"
+          cd "$RUNNER_TEMP/12b06"
+          git show e06090b2d3766c684c2832794b28b0f62b60f88a > mass-transfer-and-separation-equipment.html
+          git show e319a5e4f448ca8ad6d9f2ab92233338c44e375c > curriculum/qa/12.B.06-publication-audit.md
+          python3 - <<'PY'
+          import json, os, re, html, subprocess, pathlib, xml.etree.ElementTree as ET
+          from pathlib import Path
+          node="12.B.06"
+          title="Mass Transfer and Separation Equipment"
+          chapter="mass-transfer-and-separation-equipment.html"
+          baseurl="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          audit="curriculum/qa/12.B.06-publication-audit.md"
+          date="2026-12-01"
+          def read(path): return Path(path).read_text(encoding="utf-8")
+          def write(path,s): Path(path).write_text(s,encoding="utf-8")
+          def git(*a): return subprocess.check_output(["git",*a],text=True).strip()
+          assert git("hash-object",chapter)=="e06090b2d3766c684c2832794b28b0f62b60f88a"
+          assert git("hash-object",audit)=="e319a5e4f448ca8ad6d9f2ab92233338c44e375c"
+          c=read(chapter)
+          paras=re.findall(r'<p\b[^>]*class="teaching-prose"[^>]*>(.*?)</p>',c,re.S)
+          prose=[html.unescape(re.sub(r'<[^>]+>',' ',x)).strip() for x in paras]
+          words=sum(len(x.split()) for x in prose)
+          assert 13000<=words<=15000 and len(paras)==129
+          assert len(re.findall(r'<svg\b',c))==11
+          assert len(re.findall(r'class="exam-question"',c))==58
+          assert len(re.findall(r'Question \d+ · Part B</h',c))==25
+          assert len(re.findall(r'Question \d+ · Part C</h',c))==33
+          ids=re.findall(r'\bid="([^"]+)"',c)
+          assert len(ids)==len(set(ids))
+          assert set(re.findall(r'href="#([^"]+)"',c))<=set(ids)
+          assert 'name="robots" content="index,follow"' in c and baseurl+chapter in c
+          index=read("index.html")
+          assert chapter not in index
+          def linked(s): return dict(re.findall(r'class="topic-code">([^<]+)</span><span><strong><a href="([^"]+)"',s))
+          old=linked(index)
+          assert node not in old
+          assert old["12.B.05"]=="heat-transfer-and-thermal-engineering.html"
+          assert old["12.C.01"]=="classical-thermodynamics-and-biological-energy-principles.html"
+          assert node in read(old["12.B.05"]) and node in read(old["12.C.01"])
+          before='class="topic-code">'+node+'</span><span><strong>'+title+'</strong>'
+          after='class="topic-code">'+node+'</span><span><strong><a href="'+chapter+'">'+title+'</a></strong>'
+          assert index.count(before)==1
+          index=index.replace(before,after,1)
+          new=linked(index)
+          assert new==dict(old,**{node:chapter})
+          assert all(Path(v).is_file() for v in new.values())
+          write("index.html",index)
+          sitemap=read("sitemap.xml")
+          assert baseurl+chapter not in sitemap and sitemap.count("</urlset>")==1
+          updated=sitemap.replace("</urlset>",'  <url><loc>'+baseurl+chapter+'</loc><lastmod>'+date+'</lastmod></url>\n</urlset>')
+          ET.fromstring(updated)
+          assert updated.count(baseurl+chapter)==1
+          write("sitemap.xml",updated)
+          pending=re.findall(r'class="topic-code">([^<]+)</span><span><strong>(?!<a)([^<]+)</strong>',index)
+          global_next=pending[0]
+          unit_next=next(x for x in pending if x[0].startswith("12."))
+          path="curriculum/academy-progress.json"
+          p=json.loads(read(path))
+          assert not p["quality_hold"] and node not in p["published_node_ids"]
+          assert set(p["published_node_ids"])<=set(old)
+          missing=set(old)-set(p["published_node_ids"])
+          assert missing<= {"10.G.03"},missing
+          status="published_deployment_verification_pending"
+          def add(ids,n): return sorted(set(ids+[n]))
+          def sync(obj,n,q):
+              obj["published_node_ids"]=add(obj["published_node_ids"],n)
+              obj["published_node_count"]=len(obj["published_node_ids"])
+              obj["complete"]=obj["published_node_count"]==obj["planned_node_count"]
+              obj["last_published_node_id"]=n
+              obj["updated_at"]=date
+              obj["status"]=status
+              if "last_qa" in obj: obj["previous_last_qa"]=obj["last_qa"]
+              obj["last_qa"]=q
+              if "qa_by_node" in obj: obj["qa_by_node"][n]=q
+          if "10.G.03" in missing:
+              n="10.G.03"
+              f=old[n]
+              assert git("hash-object",f)=="afaa71bd68aa2966550b78d819ad7dbeaf7a862c"
+              a10="curriculum/qa/10.G.03-publication-audit.md"
+              assert "95/100" in read(a10) and "afaa71bd68aa2966550b78d819ad7dbeaf7a862c" in read(a10)
+              q10=dict(node_id=n,title="International Treaty on Plant Genetic Resources for Food and Agriculture",chapter_path=f,chapter_blob_sha="afaa71bd68aa2966550b78d819ad7dbeaf7a862c",audit_path=a10,quality_score=95,teaching_words=14608,svg_count=14,questions_total=55,part_b_questions=20,part_c_questions=20,other_questions=15,misconceptions=16,active_recall=12,reference_entries=19,status=status,review_provenance="Reconciled existing main chapter and exact-blob prior QA; no new academic score.")
+              p["qa_history_by_node"][n]=q10
+              p["unit10g_published_node_ids"]=add(p["unit10g_published_node_ids"],n)
+              for obj in (p["unit_10"],p["unit_10"]["subunit_10g"]):
+                  sync(obj,n,q10)
+                  if obj.get("next_pending_node_id")==n:
+                      nxt=next((x for x in pending if x[0].startswith("10.")),None)
+                      obj["next_pending_node_id"]=nxt[0] if nxt else None
+                      obj["next_pending_node_title"]=html.unescape(nxt[1]) if nxt else None
+          q=dict(node_id=node,title=title,chapter_path=chapter,chapter_blob_sha="e06090b2d3766c684c2832794b28b0f62b60f88a",working_branch="draft/node-12b06-mass-transfer",working_commit_sha="7f7810586749ca5185f10f0f13f885a1a546a8e9",audit_path=audit,publication_base_sha=os.environ["BASE"],quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=14124,teaching_words_letter_bearing=13831,teaching_paragraphs=129,teaching_sections=18,microtopics_covered=10,svg_count=11,graph_count=7,table_count=4,worked_numerical_examples_minimum=6,numerical_assertions_passed=33,questions_total=58,part_b_questions=25,part_c_questions=33,other_questions=0,answer_explanations=58,misconceptions=16,active_recall=12,reference_entries=8,status=status,review_provenance="Existing exact-blob internal two-pass QA retained; recovery rechecked word range, counts, anchors, syllabus page, and navigation. No new external review or browser test.")
+          p["published_node_ids"]=sorted(new)
+          p["published_node_count"]=len(new)
+          p["unit12b_published_node_ids"]=add(p["unit12b_published_node_ids"],node)
+          u=p["unit_12"]; s=u["subunit_12b"]
+          for obj in (u,s): sync(obj,node,q)
+          assert s["complete"] and s["published_node_count"]==6
+          assert set(u["published_node_ids"])=={n for n in new if n.startswith("12.")}
+          s["next_pending_node_id"]=None
+          s["next_pending_node_title"]=None
+          u["next_pending_node_id"],u["next_pending_node_title"]=unit_next[0],html.unescape(unit_next[1])
+          p["previous_last_qa"]=p["last_qa"]
+          p["prior_publication_qa"]=p["last_qa"]
+          p["qa_history_by_node"][node]=q
+          p["last_qa"]=q
+          um="curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md"
+          sm="curriculum/subunit-12b-engineering-principles-node-map.md"
+          p.update(updated_at=date,unit="12",status=status,published=True,node_id=node,title=title,subunit="12.B",topic="Engineering Principles",slug=chapter[:-5],url=baseurl+chapter,main_baseline_sha=os.environ["BASE"],last_node_roadmap=sm,curriculum_roadmap=um,planned_node_count=48,planned_subunit_count=8,next_required_action="Verify GitHub Pages deployment and live chapter",next_pending_node_id=global_next[0],next_pending_node_title=html.unescape(global_next[1]))
+          if global_next[0]=="11.F.01": p["next_topic_roadmap"]="curriculum/subunit-11f-computational-drug-discovery-node-map.md"
+          assert len(p["published_node_ids"])==len(set(p["published_node_ids"]))
+          write(path,json.dumps(p,ensure_ascii=False,separators=(",",":")))
+          marker="**"+title+"**"
+          link="**["+title+"](../"+chapter+")**"
+          for mp in (um,sm):
+              t=read(mp)
+              if mp==sm:
+                  plain="### "+node+" — "+title
+                  assert t.count(plain)==1
+                  t=t.replace(plain,"### "+node+" — ["+title+"](../"+chapter+")]",1).replace(chapter+")]",chapter+")",1)
+              else:
+                  assert t.count(marker)==1
+                  t=t.replace(marker,link,1)
+              t+="\n## Publication checkpoint — "+date+" — "+node+"\n\n- ["+title+"]("+baseurl+chapter+") — source publication candidate; Pages verification pending.\n- 14124 teaching words; 11 SVGs; 58 explained questions (25 B, 33 C); 16 misconceptions; 12 recall prompts; prior exact-blob internal QA 95/100.\n- Reconciled source progress: Academy "+str(len(new))+"/723; Unit 12 "+str(u["published_node_count"])+"/48; Subunit 12.B 6/6. Next global pending: "+global_next[0]+" — "+html.unescape(global_next[1])+".\n- Audit: "+audit+".\n"
+              write(mp,t)
+          print("BASE",os.environ["BASE"],"menu",len(old),"->",len(new),"unit12",u["published_node_count"],"subunit12b",s["published_node_count"],"reconciled",missing,"next",global_next,"words",words)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mass-transfer-and-separation-equipment.html index.html sitemap.xml curriculum/academy-progress.json curriculum/qa/12.B.06-publication-audit.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md curriculum/subunit-12b-engineering-principles-node-map.md
+          git diff --cached --stat
+          git commit -m "Publish audited 12.B.06 mass transfer and separation equipment"
+          git push origin HEAD:refs/heads/recovery/12b06-prepared-20261201
+          echo "CANDIDATE $(git rev-parse HEAD)"

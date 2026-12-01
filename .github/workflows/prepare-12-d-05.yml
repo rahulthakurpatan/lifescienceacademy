@@ -1,0 +1,118 @@
+name: Prepare audited 12.D.05 atomic publication
+on:
+  push:
+    branches:
+      - draft/12.D.05-material-energy-balances-20261201
+    paths:
+      - '.github/workflows/prepare-12-d-05.yml'
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Build reconciled production candidate on isolated branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          base=$(git rev-parse origin/main)
+          test "$base" = 186702b689d7a1e305b6b64c9fc3a813887e721b
+          chapter=material-and-energy-balances-in-microbial-processes.html
+          audit=curriculum/qa/12.D.05-publication-audit.md
+          git show "$GITHUB_SHA:$chapter" > "$RUNNER_TEMP/12-d-05.html"
+          git show "$GITHUB_SHA:$audit" > "$RUNNER_TEMP/12-d-05-audit.md"
+          test "$(git hash-object "$RUNNER_TEMP/12-d-05.html")" = 60cc939c413a4f476a73c39f1b283455c097b8ca
+          git checkout --detach "$base"
+          test ! -e "$chapter"
+          cp "$RUNNER_TEMP/12-d-05.html" "$chapter"
+          mkdir -p curriculum/qa
+          cp "$RUNNER_TEMP/12-d-05-audit.md" "$audit"
+          python - <<'PY'
+          import json, re, pathlib
+          n = '12.D.05'
+          title = 'Material and Energy Balances in Microbial Processes'
+          chapter = 'material-and-energy-balances-in-microbial-processes.html'
+          url = 'https://rahulthakurpatan.github.io/lifescienceacademy/' + chapter
+          base = '186702b689d7a1e305b6b64c9fc3a813887e721b'
+          subpath = pathlib.Path('curriculum/subunit-12d-bioprocess-engineering-technology-node-map.md')
+          unitpath = pathlib.Path('curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md')
+          ip = pathlib.Path('index.html')
+          sp = pathlib.Path('sitemap.xml')
+          pp = pathlib.Path('curriculum/academy-progress.json')
+          p = json.loads(pp.read_text())
+          assert not p['quality_hold'] and n not in p['published_node_ids']
+          oldids = set(p['published_node_ids'])
+          ix = ip.read_text()
+          sm = sp.read_text()
+          pattern = r'<li><span class="topic-code">([^<]+)</span><span><strong><a href="([^"]+)"'
+          before = re.findall(pattern, ix)
+          locs = re.findall(r'<loc>([^<]+)</loc>', sm)
+          assert len(before) == len(oldids) == p['published_node_count'] == 662
+          assert len(locs) == len(set(locs)) == len(before) + 1
+          assert url not in locs and not any(x[0] == n for x in before)
+          assert not pathlib.Path('sterilisation-and-aseptic-bioprocess-technology.html').exists()
+          assert not pathlib.Path('oxygen-transfer-aeration-agitation-and-fluid-rheology.html').exists()
+          def replace_once(text, old, new):
+              assert text.count(old) == 1, old
+              return text.replace(old, new)
+          old = f'<span class="topic-code">{n}</span><span><strong>{title}</strong>'
+          ix = replace_once(ix, old, f'<span class="topic-code">{n}</span><span><strong><a href="{chapter}">{title}</a></strong>')
+          sm = replace_once(sm, '</urlset>', f'  <url><loc>{url}</loc><lastmod>2026-12-01</lastmod></url>\n</urlset>')
+          sub = replace_once(subpath.read_text(), f'### {n} — {title}', f'### {n} — [{title}](../{chapter})')
+          unit = replace_once(unitpath.read_text(), f'- {n} — **{title}:**', f'- {n} — **[{title}](../{chapter}):**')
+          assert set(before).issubset(set(re.findall(pattern, ix)))
+          assert len(re.findall(pattern, ix)) == len(before) + 1
+          assert set(locs).issubset(set(re.findall(r'<loc>([^<]+)</loc>', sm)))
+          assert len(re.findall(r'<loc>([^<]+)</loc>', sm)) == len(locs) + 1
+          qa = dict(node_id=n,title=title,chapter_path=chapter,chapter_blob_sha='60cc939c413a4f476a73c39f1b283455c097b8ca',working_branch='draft/12.D.05-material-energy-balances-20261201',working_commit_sha='9ae96a0fce3b98f327c87b8521a370fe2563fac1',audit_path='curriculum/qa/12.D.05-publication-audit.md',publication_base_sha=base,review_date='2026-12-01',quality_score=95,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=14209,teaching_paragraphs=117,microtopics_covered=7,svg_count=10,graph_count=4,table_count=3,numerical_assertions_passed=54,questions_total=60,part_b_questions=25,part_c_questions=30,other_questions=5,answer_explanations=60,misconceptions=17,active_recall=10,reference_entries=6,status='published_deployment_verification_pending',review_provenance='Two internal review passes; exact-blob saved HTML audit. Browser rendering, direct MP SET 2025 PDF and external peer review not performed.')
+          def append(a):
+              assert n not in a
+              return sorted(a+[n], key=lambda v: tuple(int(x) if x.isdigit() else x for x in v.split('.')))
+          p['published_node_ids'] = append(p['published_node_ids'])
+          p['published_node_count'] = len(p['published_node_ids'])
+          p['unit12d_published_node_ids'] = append(p['unit12d_published_node_ids'])
+          u = p['unit_12']
+          u['published_node_ids'] = append(u['published_node_ids'])
+          u['published_node_count'] = len(u['published_node_ids'])
+          u['previous_last_qa'] = u['last_qa']
+          u['last_qa'] = qa
+          u['last_published_node_id'] = n
+          u['updated_at'] = '2026-12-01'
+          u['status'] = qa['status']
+          u['qa_by_node'][n] = qa
+          s = u['subunit_12d']
+          s['published_node_ids'] = append(s['published_node_ids'])
+          s['published_node_count'] = len(s['published_node_ids'])
+          s['previous_last_qa'] = s['last_qa']
+          s['last_qa'] = qa
+          s['last_published_node_id'] = n
+          s['updated_at'] = '2026-12-01'
+          s['status'] = qa['status']
+          s['complete'] = s['published_node_count'] == s['planned_node_count']
+          p['previous_last_qa'] = p['last_qa']
+          p['last_qa'] = qa
+          p['qa_history_by_node'][n] = qa
+          p.update(node_id=n,title=title,unit='12',subunit='12.D',topic='Bioprocess Engineering and Technology',slug=chapter[:-5],url=url,status=qa['status'],published=True,publication_allowed=True,main_baseline_sha=base,updated_at='2026-12-01',last_node_roadmap=str(subpath),next_required_action='Verify GitHub Pages deployment and live chapter; preserve existing curriculum sequence.')
+          assert oldids.issubset(set(p['published_node_ids']))
+          assert p['published_node_count'] == 663
+          assert u['published_node_count'] == 20
+          assert s['published_node_count'] == 3
+          ip.write_text(ix)
+          sp.write_text(sm)
+          subpath.write_text(sub)
+          unitpath.write_text(unit)
+          pp.write_text(json.dumps(p,ensure_ascii=False,separators=(',',':'))+'\n')
+          assert json.loads(pp.read_text())['published_node_count'] == 663
+          PY
+          git add -- "$chapter" "$audit" index.html sitemap.xml curriculum/academy-progress.json curriculum/subunit-12d-bioprocess-engineering-technology-node-map.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md
+          test "$(git diff --cached --name-only | wc -l)" -eq 7
+          git diff --cached --stat
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish audited 12.D.05 material and energy balances in microbial processes'
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$base"
+          git push origin HEAD:refs/heads/publication/12-d-05-reconciled-186702b6

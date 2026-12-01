@@ -30,7 +30,7 @@ Connect molecular cloning, recombinant expression, functional genetic perturbati
 - 13.A.01 — **Foundations of Recombinant DNA and Molecular Cloning:** Restriction enzymes, DNA ligases, cloning concepts, plasmid and other vector features, insert–vector relationships, bacterial and eukaryotic cloning and isolation of specific nucleic acid sequences.
 - 13.A.02 — **Genomic and cDNA Libraries and Gene Retrieval:** Genomic versus cDNA libraries, plasmid, phage, cosmid, BAC and YAC vector classes, representation, library screening principles, nucleic acid hybridisation and sequence-specific retrieval.
 - 13.A.03 — **[Recombinant Protein Expression and Product Characterisation](../recombinant-protein-expression-and-product-characterisation.html):** Bacterial, animal and plant expression systems, regulatory elements, fusion tags, folding, post-translational modifications, product identity and expression versus biological activity.
-- 13.A.04 — **In Vitro Mutagenesis, Deletion and Functional Gene Knockout:** Random and targeted mutation concepts, deletion analysis, bacterial and eukaryotic knockout, knockdown, conditional loss of function, complementation and rescue as evidence of gene function.
+- 13.A.04 — **[In Vitro Mutagenesis, Deletion and Functional Gene Knockout](../in-vitro-mutagenesis-deletion-and-functional-gene-knockout.html):** Random and targeted mutation concepts, deletion analysis, bacterial and eukaryotic knockout, knockdown, conditional loss of function, complementation and rescue as evidence of gene function.
 - 13.A.05 — **Genome Editing and Functional Genome Modification:** Conceptual comparison of ZFN, TALEN, CRISPR-associated editing, repair outcomes, base and prime editing, off-target uncertainty, mosaicism, verification and ethical constraints.
 - 13.A.06 — **DNA and Protein Sequencing Technologies:** Sanger, historical chemical cleavage sequencing, next-generation and long-read sequencing, Edman degradation, mass-spectrometric peptide sequencing and post-translational modification detection.
 - 13.A.07 — **Genome Sequencing Strategies and Gene Expression Analysis:** Whole-genome shotgun and hierarchical sequencing, coverage, assembly and annotation concepts, PCR/RT-qPCR, Southern and Northern blotting, microarrays, RNA-seq and protein-level expression analysis.
@@ -326,3 +326,8 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 
 - [Wastewater Treatment and Biological Pollution Control](../wastewater-treatment-and-biological-pollution-control.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/13.F.01-publication-audit.md): exact reviewed source 7384b233441b76ff3d93b04688736f7f521f9708; production blob 7384b233441b76ff3d93b04688736f7f521f9708.
+
+## Recovery publication — 2026-12-01 — 13.A.04
+
+- [In Vitro Mutagenesis, Deletion and Functional Gene Knockout](../in-vitro-mutagenesis-deletion-and-functional-gene-knockout.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.A.04-publication-audit.md): exact reviewed source 1998be829eba6f596748120f8c9878d1dc36c2b9; production blob acc5ce5b71f678a813797b2a76bf73e5b48ad65a.

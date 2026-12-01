@@ -47,7 +47,7 @@ Connect molecular cloning, recombinant expression, functional genetic perturbati
 
 **Progression:** Build on 13.A.02. Prepare 13.A.04.
 
-### 13.A.04 — In Vitro Mutagenesis, Deletion and Functional Gene Knockout
+### 13.A.04 — [In Vitro Mutagenesis, Deletion and Functional Gene Knockout](../in-vitro-mutagenesis-deletion-and-functional-gene-knockout.html)
 
 **Student-facing description:** Random and targeted mutation concepts, deletion analysis, bacterial and eukaryotic knockout, knockdown, conditional loss of function, complementation and rescue as evidence of gene function.
 
@@ -116,3 +116,8 @@ Connect molecular cloning, recombinant expression, functional genetic perturbati
 
 - [Recombinant Protein Expression and Product Characterisation](../recombinant-protein-expression-and-product-characterisation.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/13.A.03-working-branch-audit.md): exact reviewed source 0e8fc82579312935e4312aa6774e969888690e16; production blob 0e8fc82579312935e4312aa6774e969888690e16.
+
+## Recovery publication — 2026-12-01 — 13.A.04
+
+- [In Vitro Mutagenesis, Deletion and Functional Gene Knockout](../in-vitro-mutagenesis-deletion-and-functional-gene-knockout.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
+- [QA evidence](qa/13.A.04-publication-audit.md): exact reviewed source 1998be829eba6f596748120f8c9878d1dc36c2b9; production blob acc5ce5b71f678a813797b2a76bf73e5b48ad65a.

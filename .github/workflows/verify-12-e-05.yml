@@ -1,0 +1,54 @@
+name: Verify public 12.E.05 deployment
+on:
+  push:
+    branches: [recovery/12-e-05-atomic-20261201]
+    paths: ['.github/workflows/verify-12-e-05.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact public audited chapter and integration
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request,hashlib,time,re,xml.etree.ElementTree as ET
+          base='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          path='immobilised-enzyme-kinetics-and-reactor-engineering.html'
+          def get(p):
+              req=urllib.request.Request(base+p+'?verify=2ffa6728',headers={'Cache-Control':'no-cache','User-Agent':'LifeScienceAcademy-PublicationQA'})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  assert r.status==200
+                  raw=r.read()
+                  print('HTTP',r.status,p,len(raw),'bytes',flush=True)
+                  return raw
+          for attempt in range(12):
+              try:
+                  raw=get(path)
+                  sha=hashlib.sha1(('blob '+str(len(raw))+'\0').encode()+raw).hexdigest()
+                  assert sha=='44e679b17d4b7bd6f131afdbebcced19da5ddf2d',sha
+                  page=raw.decode()
+                  assert '12.E.05' in page and 'Immobilised Enzyme Kinetics and Reactor Engineering' in page
+                  assert len(re.findall(r'<p\s+class="teaching-prose"',page))==132 and len(re.findall(r'<svg\b',page))==12
+                  assert '<style>' in page and '<script>' in page and '12.E.04' in page and '12.E.06' in page
+                  menu=get('index.html').decode()
+                  sitemap=get('sitemap.xml').decode()
+                  ET.fromstring(sitemap)
+                  assert menu.count('href="'+path+'"')==1 and sitemap.count(base+path)==1
+                  for code in ['12.E.04','12.E.06']:
+                      match=re.search(r'<li><span class="topic-code">'+re.escape(code)+r'</span><span><strong><a href="([^"]+)">',menu)
+                      if match:
+                          neighbor=get(match.group(1)).decode()
+                          assert '12.E.05' in neighbor or path in neighbor
+                          print('Published adjacent chapter verified:',code,match.group(1),flush=True)
+                      else:
+                          print('Adjacent chapter not published:',code,flush=True)
+                  print('PASS: exact public audited blob',sha,'chapter, menu, sitemap and adjacent navigation source',flush=True)
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,str(e),flush=True)
+                  if attempt==11: raise
+                  time.sleep(8)
+          PY

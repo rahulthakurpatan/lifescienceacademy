@@ -55,7 +55,7 @@ Explain upstream bioprocess fundamentals through microbial growth, substrate use
 
 **Progression:** Build on 12.D.03. Prepare 12.D.05.
 
-### 12.D.05 — Material and Energy Balances in Microbial Processes
+### 12.D.05 — [Material and Energy Balances in Microbial Processes](../material-and-energy-balances-in-microbial-processes.html)
 
 **Student-facing description:** Growth stoichiometry, elemental balances, respiratory quotient, oxygen demand, biomass and product yields, degree of reduction, metabolic heat and cooling requirements.
 

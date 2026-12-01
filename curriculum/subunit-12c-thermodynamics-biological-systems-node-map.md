@@ -35,7 +35,7 @@ Extend classical thermodynamics to living open systems through irreversibility, 
 
 **Progression:** Build on 12.C.01. Prepare 12.C.03.
 
-### 12.C.03 — Thermodynamic Forces, Fluxes and Entropy Production
+### 12.C.03 — [Thermodynamic Forces, Fluxes and Entropy Production](../thermodynamic-forces-fluxes-and-entropy-production.html)
 
 **Student-facing description:** Chemical potential, temperature and concentration gradients, conjugate forces and fluxes, entropy balance, entropy production, constitutive equations and Onsager reciprocity.
 

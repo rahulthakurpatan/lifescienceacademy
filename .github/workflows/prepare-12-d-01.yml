@@ -1,0 +1,31 @@
+name: Prepare audited 12.D.01 atomic publication
+on:
+  push:
+    branches: [recovery/12-d-01-nav-checkpoint-01ad7803]
+    paths: ['.github/workflows/prepare-12-d-01.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Reconcile latest main in isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          base=$(git rev-parse origin/main)
+          git show "$GITHUB_SHA:curriculum/qa/12.D.01-atomic-recovery.py" > "$RUNNER_TEMP/recovery.py"
+          git checkout --detach "$base"
+          python "$RUNNER_TEMP/recovery.py"
+          git add -- microbial-growth-and-industrial-culture-fundamentals.html microbial-growth-kinetics-and-substrate-utilisation.html curriculum/qa/12.D.01-publication-audit.md curriculum/academy-progress.json index.html sitemap.xml curriculum/subunit-12d-bioprocess-engineering-technology-node-map.md curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md
+          if test -f glycolytic-oscillations-and-biological-clocks.html; then git add -- glycolytic-oscillations-and-biological-clocks.html; fi
+          git diff --cached --stat
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish audited 12.D.01 microbial growth and industrial culture fundamentals'
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$base"
+          git push origin HEAD:refs/heads/publication/12d01-reconciled-20261201

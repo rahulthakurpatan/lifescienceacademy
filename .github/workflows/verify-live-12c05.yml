@@ -1,0 +1,40 @@
+name: Verify live 12.C.05
+on:
+  push:
+    branches:
+      - recovery/12c05-atomic-integration-20261201
+    paths:
+      - .github/workflows/verify-live-12c05.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check deployed chapter, homepage and sitemap
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=https://rahulthakurpatan.github.io/lifescienceacademy
+          chapter=thermodynamic-analysis-of-oxidative-phosphorylation.html
+          for endpoint in "$chapter" index.html sitemap.xml; do
+            curl --fail --silent --show-error --location --retry 2 --max-time 20 --output "$endpoint" --write-out "%{http_code} %{url_effective}\n" "$BASE/$endpoint"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,re
+          file=Path("thermodynamic-analysis-of-oxidative-phosphorylation.html")
+          b=file.read_bytes()
+          h=hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+          print("Live chapter blob",h)
+          assert h=="cf16c6262fee488d1b0691a9ed95676b0a242015"
+          s=b.decode()
+          assert "Thermodynamic Analysis of Oxidative Phosphorylation" in s and "12.C.05" in s
+          assert len(re.findall(r"<svg\b",s))==10
+          assert len(re.findall(r'<section class="question[^"]*">',s))==54
+          i=Path("index.html").read_text()
+          assert re.search(r'12\.C\.05</span><span><strong><a href="thermodynamic-analysis-of-oxidative-phosphorylation.html">',i)
+          sm=Path("sitemap.xml").read_text()
+          assert "https://rahulthakurpatan.github.io/lifescienceacademy/thermodynamic-analysis-of-oxidative-phosphorylation.html" in sm
+          print("Verified exact live chapter, target menu and sitemap")
+          PY

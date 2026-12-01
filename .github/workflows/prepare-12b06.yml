@@ -125,11 +125,11 @@ jobs:
           um="curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md"
           sm="curriculum/subunit-12b-engineering-principles-node-map.md"
           p.update(updated_at=date,unit="12",status=status,published=True,node_id=node,title=title,subunit="12.B",topic="Engineering Principles",slug=chapter[:-5],url=baseurl+chapter,main_baseline_sha=os.environ["BASE"],last_node_roadmap=sm,curriculum_roadmap=um,planned_node_count=48,planned_subunit_count=8,next_required_action="Verify GitHub Pages deployment and live chapter",next_pending_node_id=global_next[0],next_pending_node_title=html.unescape(global_next[1]))
-          if global_next[0]=="11.F.01": p["next_topic_roadmap"]="curriculum/subunit-11f-computational-drug-discovery-node-map.md"
+          if global_next[0].startswith("11.F.") : p["next_topic_roadmap"]="curriculum/subunit-11f-drug-design-node-map.md"
           assert len(p["published_node_ids"])==len(set(p["published_node_ids"]))
           write(path,json.dumps(p,ensure_ascii=False,separators=(",",":")))
-          marker="**"+title+"**"
-          link="**["+title+"](../"+chapter+")**"
+          marker="**"+title+":**"
+          link="**["+title+"](../"+chapter+"):**"
           for mp in (um,sm):
               t=read(mp)
               if mp==sm:

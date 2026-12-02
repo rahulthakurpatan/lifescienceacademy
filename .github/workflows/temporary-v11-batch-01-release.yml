@@ -1,0 +1,89 @@
+name: Isolated V11 batch 01 release assembly
+on:
+  pull_request:
+    branches: [main]
+    types: [synchronize]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.event.pull_request.head.ref == 'qa/v11-batch-01-20261202' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Assemble release on isolated branch from exact production base
+        run: |
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "77e5f5349045599b6fa067dc0caaab18d72a450c"
+          git switch -c release/v11-batch-01-20261202 origin/main
+          python - <<'PY'
+          import json, re, subprocess
+          from pathlib import Path
+          base='77e5f5349045599b6fa067dc0caaab18d72a450c'
+          candidate='404e409b3e552bd7bee21070665e7ee16c386ba8'
+          day='2026-12-02'
+          site='https://rahulthakurpatan.github.io/lifescienceacademy/'
+          repo='rahulthakurpatan/lifescienceacademy'
+          nodes=[
+            dict(id='13.D.03',title='Agricultural Genomics and Expressed Sequence Tags',path='agricultural-genomics-and-expressed-sequence-tags.html',sub='13.D',words=13882,paragraphs=130,b=20,c=20,other=10,recall=10,refs=18,src='066820b8589c97f7f0cbf4acac6f3655a9c8030d',orig='8f08358155422bafc8914afd180d94cb99e228a3',map='curriculum/subunit-13d-agriculture-biotechnology-node-map.md'),
+            dict(id='13.A.02',title='Genomic and cDNA Libraries and Gene Retrieval',path='genomic-and-cdna-libraries-and-gene-retrieval.html',sub='13.A',words=13510,paragraphs=121,b=25,c=25,other=0,recall=12,refs=7,src='ec4be369705d734697815d40e40915e44942c7fc',orig='50b2bdc46968e36069af09fe2915b577d7204c68',map='curriculum/subunit-13a-recombinant-dna-technology-node-map.md')]
+          rubric=dict(scientific_accuracy=19,syllabus_coverage=15,teaching_depth=15,pedagogy=9,scientific_illustrations=9,exam_practice=9,experimental_analytical_reasoning=5,revision_mastery=5,reader_accessibility=5,technical_integrity_seo=4)
+          assert sum(rubric.values())==95
+          ip=Path('index.html'); sp=Path('sitemap.xml'); up=Path('curriculum/unit-13-advances-in-biotechnology-subunit-map.md'); pp=Path('curriculum/academy-progress.json')
+          index=ip.read_text(); sitemap=sp.read_text(); unitmap=up.read_text(); p=json.loads(pp.read_text())
+          assert p['published_node_count']==705 and not p['quality_hold']
+          def add_id(a,id):
+              assert id not in a
+              return sorted(a+[id],key=lambda s:(int(s.split('.')[0]),s.split('.')[1],int(s.split('.')[2])))
+          for x in nodes:
+              id=x['id']; title=x['title']; path=x['path']; sub=x['sub']
+              assert not Path(path).exists()
+              assert subprocess.check_output(['git','rev-parse',candidate+':'+path],text=True).strip()==x['src']
+              source=subprocess.check_output(['git','show',candidate+':'+path])
+              html=source.replace(b'content="noindex,nofollow"',b'content="index,follow"')
+              Path(path).write_bytes(html)
+              sha=subprocess.check_output(['git','hash-object',path],text=True).strip()
+              assert sha==('066820b8589c97f7f0cbf4acac6f3655a9c8030d' if id=='13.D.03' else '23be147c336364da57d6bfdb370aa7724b3b06c8')
+              old=f'<span class="topic-code">{id}</span><span><strong>{title}</strong>'
+              new=f'<span class="topic-code">{id}</span><span><strong><a href="{path}">{title}</a></strong>'
+              assert index.count(old)==1 and site+path not in sitemap
+              index=index.replace(old,new)
+              sitemap=sitemap.replace('</urlset>',f'  <url><loc>{site}{path}</loc><lastmod>{day}</lastmod></url>\n</urlset>')
+              oldmap=f'- {id} — **{title}:**'
+              assert unitmap.count(oldmap)==1
+              unitmap=unitmap.replace(oldmap,f'- {id} — **[{title}](../{path}):**')
+              qa_path=f'curriculum/qa/{id}-publication-audit.md'
+              review=('Plant genome organisation, sequencing resources, ESTs, transcript-derived markers, functional and comparative genomics, crop trait associations. Expanded ploidy, assembly limitations, RNA processing, EST sampling, markers, causal evidence, orthology/synteny and genotype-by-environment reasoning. Reviewed all 50 answer keys; coverage, N50, SSR sizes, coordinates, probability, allele frequency, heterozygosity and reading-frame examples. Rice Genome Annotation Project update checked against PMC11701632; other cited historical records retained.' if id=='13.D.03' else 'Genomic and cDNA libraries, plasmid/phage/cosmid/BAC/YAC concepts, representation, screening/hybridisation and sequence-specific retrieval. Expanded source identity, RNA processing, vector maintenance, point and interval probability derivations, independent sampling, screening statistics and evidence interpretation. Reviewed all 50 answer keys, log inequality, coverage, containment, fractions, sensitivity and specificity. Brown NBK21129, Alberts NBK26837 and NLM clone-library guidance checked.')
+              lines=[f'# {id} — {title} — internal V11 publication audit',f'Date: {day}. Base {base}. Original draft {x["orig"]}. Browser-tested candidate {x["src"]} at {candidate}; production blob {sha}.', 'Production source is identical to browser-tested source.' if html==source else 'Only robots metadata changes from noindex,nofollow to index,follow; article, reader, CSS and JavaScript are unchanged.', '## Scientific and editorial reviews', review, 'Separate internal editorial review covered sequence of explanations, question wording, figure captions, revision and reader structure. No exact duplicate teaching paragraphs, duplicate IDs, broken internal anchors or student-facing draft placeholders detected. Concise distractor explanations and some thematic overlap remain. Examples are benign educational or hypothetical models. Revised NET scope follows Academy roadmap and previously inspected January 2026 syllabus; archived MP SET 2024 alignment, current authoritative MP SET edition not independently established.',f'Internal quality rubric {json.dumps(rubric)} = 95/100. No external peer review, full citation-link audit, assistive technology testing or psychometric validation claimed.','## Saved HTML and browser QA',f'Words {x["words"]} (Unicode lexical p.teaching-prose count); {x["paragraphs"]} teaching paragraphs; 10 SVGs; 1 table; 50 questions ({x["b"]} B, {x["c"]} C, {x["other"]} integrated), 50 explanations; 15 misconceptions; {x["recall"]} recall prompts; {x["refs"]} references.',f'Independent Python count {13881 if id=="13.D.03" else 13510}; minor tokenization difference. Successful workflow https://github.com/{repo}/actions/runs/46810858170, job 143220398287: saved HTML parser tests, Chromium 390x844 and 1440x900, local HTTP 200, visible article/heading, nonzero SVG dimensions, light/dark theme switching, no horizontal overflow or uncaught page errors. Public Pages verification remains separate.','## Publication','Two nodes reconciled atomically with current main menu, sitemap, maps and progress. Temporary QA workflows excluded from release.']
+              Path(qa_path).write_text('\n\n'.join(lines)+'\n')
+              mapfile=Path(x['map']); appendix=f'\n\n## V11 batch 01 publication — {day} — {id}\n\n- [{title}](../{path}) — internally reviewed 95/100; saved HTML and browser QA passed; Pages verification pending.\n- [QA evidence](qa/{id}-publication-audit.md): production blob {sha}; tested source {x["src"]}.\n'
+              mapfile.write_text(mapfile.read_text().rstrip()+appendix)
+              unitmap=unitmap.rstrip()+appendix
+              q=dict(node_id=id,title=title,chapter_path=path,chapter_blob_sha=sha,audited_source_blob_sha=x['src'],original_recovered_blob_sha=x['orig'],working_branch='qa/v11-batch-01-20261202',working_commit_sha=candidate,audit_path=qa_path,publication_base_sha=base,review_date=day,quality_score=95,quality_rubric=rubric,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=x['words'],teaching_paragraphs=x['paragraphs'],svg_count=10,table_count=1,question_count=50,part_b_count=x['b'],part_c_count=x['c'],other_questions=x['other'],misconception_count=15,active_recall_count=x['recall'],reference_count=x['refs'],status='published_deployment_verification_pending',review_provenance='Internal scientific/editorial and answer-key review; saved HTML parser and two Chromium viewport tests passed; public Pages verification pending.',workflow_run_id=46810858170)
+              p['published_node_ids']=add_id(p['published_node_ids'],id)
+              p['qa_history_by_node'][id]=q
+              u=p['unit_13']; u['published_node_ids']=add_id(u['published_node_ids'],id); u['qa_by_node'][id]=q
+              key='unit13'+sub[-1].lower()+'_published_node_ids'; p[key]=add_id(p[key],id)
+              su=u['subunit_13'+sub[-1].lower()]; su['published_node_ids']=add_id(su['published_node_ids'],id); su['published_node_count']=len(su['published_node_ids']); su['complete']=su['published_node_count']==su['planned_node_count']; su['previous_last_qa']=su['last_qa']; su['last_qa']=q; su.setdefault('qa_by_node',{})[id]=q; su.update(last_published_node_id=id,updated_at=day,status='published_deployment_verification_pending',next_pending_node_id=None if su['complete'] else '13.A.05',next_pending_node_title=None if su['complete'] else 'Genome Editing and Functional Genome Modification')
+              p['previous_last_qa']=p['last_qa']; p['prior_publication_qa']=p['last_qa']; p['last_qa']=q; u['previous_last_qa']=u['last_qa']; u['last_qa']=q
+              print(id,sha,qa_path)
+          p['published_node_count']=len(p['published_node_ids']); u=p['unit_13']; u.update(published_node_count=len(u['published_node_ids']),last_published_node_id='13.A.02',updated_at=day,status='published_deployment_verification_pending',next_pending_node_id='13.A.05',next_pending_node_title='Genome Editing and Functional Genome Modification',complete=False)
+          p.update(updated_at=day,unit='13',status='published_deployment_verification_pending',published=True,node_id='13.A.02',title=nodes[1]['title'],subunit='13.A',topic='Recombinant DNA Technology',slug=nodes[1]['path'][:-5],url=site+nodes[1]['path'],main_baseline_sha=base,next_pending_node_id='12.F.04',next_pending_node_title='Adsorption and Chromatographic Purification',next_required_action='Verify GitHub Pages deployment and public content',last_node_roadmap=nodes[1]['map'],publication_allowed=True,quality_hold=False)
+          assert p['published_node_count']==707 and u['published_node_count']==37
+          ip.write_text(index); sp.write_text(sitemap); up.write_text(unitmap); pp.write_text(json.dumps(p,ensure_ascii=False,separators=(',',':')))
+          for x in nodes:
+              assert index.count('href="'+x['path']+'"')>=1 and sitemap.count(site+x['path'])==1
+          print('Reconciled',p['published_node_count'],'academy nodes and',u['published_node_count'],'Unit 13 nodes')
+          PY
+          git config user.name 'Life Science Academy'
+          git config user.email 'actions@users.noreply.github.com'
+          git add index.html sitemap.xml curriculum/academy-progress.json curriculum/unit-13-advances-in-biotechnology-subunit-map.md curriculum/subunit-13a-recombinant-dna-technology-node-map.md curriculum/subunit-13d-agriculture-biotechnology-node-map.md curriculum/qa/13.A.02-publication-audit.md curriculum/qa/13.D.03-publication-audit.md agricultural-genomics-and-expressed-sequence-tags.html genomic-and-cdna-libraries-and-gene-retrieval.html
+          git diff --cached --name-only
+          test "$(git diff --cached --name-only | wc -l)" -eq 10
+          git commit -m 'Atomically publish V11 batch 01: reviewed chapters 13.D.03 and 13.A.02'
+          git push origin HEAD:refs/heads/release/v11-batch-01-20261202
+          git rev-parse HEAD

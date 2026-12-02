@@ -1,0 +1,39 @@
+name: V11 batch 02 public Pages verification
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  public-pages:
+    if: github.head_ref == 'verify/v11-batch-02-pages-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check public chapter bytes and menu
+        run: |
+          python - <<'PY'
+          import urllib.request, hashlib, time
+          root="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          expected={
+              "genome-editing-and-functional-genome-modification.html":"1212d9a1405e6d5bf55f6fd4ac40744bf9e2c9d2",
+              "synthetic-biology-biological-parts-and-genetic-circuit-design.html":"5bef3bdce84c4e0c526045f8d39a4d16a7daf7f0"
+          }
+          for attempt in range(3):
+              try:
+                  for path, sha in expected.items():
+                      with urllib.request.urlopen(root+path,timeout=10) as r:
+                          body=r.read()
+                          blob=hashlib.sha1(b"blob "+str(len(body)).encode()+b"\x00"+body).hexdigest()
+                          print(path,r.status,len(body),blob)
+                          assert r.status==200 and blob==sha
+                  with urllib.request.urlopen(root,timeout=10) as r:
+                      menu=r.read().decode()
+                      assert r.status==200 and all(path in menu for path in expected)
+                  print("LIVE VERIFIED: both exact published blobs and public menu")
+                  break
+              except Exception as e:
+                  print("Attempt",attempt+1,repr(e),flush=True)
+                  if attempt==2: raise
+                  time.sleep(8)
+          PY

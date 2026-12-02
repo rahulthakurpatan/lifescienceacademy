@@ -126,3 +126,9 @@ Connect molecular cloning, recombinant expression, functional genetic perturbati
 
 - [Genomic and cDNA Libraries and Gene Retrieval](../genomic-and-cdna-libraries-and-gene-retrieval.html) — internally reviewed 95/100; saved HTML and browser QA passed; Pages verification pending.
 - [QA evidence](qa/13.A.02-publication-audit.md): production blob 23be147c336364da57d6bfdb370aa7724b3b06c8; tested source ec4be369705d734697815d40e40915e44942c7fc.
+
+
+## Recovery publication — 2026-12-02 — 13.A.05
+
+- [Genome Editing and Functional Genome Modification](../genome-editing-and-functional-genome-modification.html) — internal V11 QA 95/100; Pages verification pending.
+- [Publication audit](qa/13.A.05-publication-audit.md): 13132 teaching words, 10 SVGs, 50 explained questions, exact release blob 1212d9a1405e6d5bf55f6fd4ac40744bf9e2c9d2.

@@ -79,3 +79,9 @@ Understand cellular metabolism and designed biological systems through pathway r
 - Keep approved 48 nodes and 5–8 distribution; preserve all explicit syllabus topics. Chapter workload is conceptual, not identical word count.
 - Unit 1 owns core biochemistry, enzymes and bioenergetics; Unit 2 microbial physiology; Unit 3 gene expression; Units 6–7 physiological mechanisms; Unit 11 computational modelling; Unit 13 biotechnology applications; Unit 14 analytical methods, statistics and ethics. Unit 12 owns engineering balances, transport, process interpretation and industrial biotechnology.
 - Educational descriptions and benign illustrative datasets only. Do not include actionable pathogen cultivation, operational bioreactor optimisation for organisms or harmful products, genetic engineering protocols, or hazardous process recipes. Distinguish conceptual classroom models from qualified plant design, validated procedures and current regulations.
+
+
+## Recovery publication — 2026-12-02 — 12.H.04
+
+- [Synthetic Biology, Biological Parts and Genetic Circuit Design](../synthetic-biology-biological-parts-and-genetic-circuit-design.html) — internal V11 QA 95/100; Pages verification pending.
+- [Publication audit](qa/12.H.04-publication-audit.md): 13319 teaching words, 10 SVGs, 50 explained questions, exact release blob 5bef3bdce84c4e0c526045f8d39a4d16a7daf7f0.

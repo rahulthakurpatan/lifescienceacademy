@@ -31,7 +31,7 @@ Connect molecular cloning, recombinant expression, functional genetic perturbati
 - 13.A.02 — **[Genomic and cDNA Libraries and Gene Retrieval](../genomic-and-cdna-libraries-and-gene-retrieval.html):** Genomic versus cDNA libraries, plasmid, phage, cosmid, BAC and YAC vector classes, representation, library screening principles, nucleic acid hybridisation and sequence-specific retrieval.
 - 13.A.03 — **[Recombinant Protein Expression and Product Characterisation](../recombinant-protein-expression-and-product-characterisation.html):** Bacterial, animal and plant expression systems, regulatory elements, fusion tags, folding, post-translational modifications, product identity and expression versus biological activity.
 - 13.A.04 — **[In Vitro Mutagenesis, Deletion and Functional Gene Knockout](../in-vitro-mutagenesis-deletion-and-functional-gene-knockout.html):** Random and targeted mutation concepts, deletion analysis, bacterial and eukaryotic knockout, knockdown, conditional loss of function, complementation and rescue as evidence of gene function.
-- 13.A.05 — **Genome Editing and Functional Genome Modification:** Conceptual comparison of ZFN, TALEN, CRISPR-associated editing, repair outcomes, base and prime editing, off-target uncertainty, mosaicism, verification and ethical constraints.
+- 13.A.05 — **[Genome Editing and Functional Genome Modification](../genome-editing-and-functional-genome-modification.html):** Conceptual comparison of ZFN, TALEN, CRISPR-associated editing, repair outcomes, base and prime editing, off-target uncertainty, mosaicism, verification and ethical constraints.
 - 13.A.06 — **DNA and Protein Sequencing Technologies:** Sanger, historical chemical cleavage sequencing, next-generation and long-read sequencing, Edman degradation, mass-spectrometric peptide sequencing and post-translational modification detection.
 - 13.A.07 — **Genome Sequencing Strategies and Gene Expression Analysis:** Whole-genome shotgun and hierarchical sequencing, coverage, assembly and annotation concepts, PCR/RT-qPCR, Southern and Northern blotting, microarrays, RNA-seq and protein-level expression analysis.
 
@@ -346,3 +346,9 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 
 - [Genomic and cDNA Libraries and Gene Retrieval](../genomic-and-cdna-libraries-and-gene-retrieval.html) — internally reviewed 95/100; saved HTML and browser QA passed; Pages verification pending.
 - [QA evidence](qa/13.A.02-publication-audit.md): production blob 23be147c336364da57d6bfdb370aa7724b3b06c8; tested source ec4be369705d734697815d40e40915e44942c7fc.
+
+
+## Recovery publication — 2026-12-02 — 13.A.05
+
+- [Genome Editing and Functional Genome Modification](../genome-editing-and-functional-genome-modification.html) — internal V11 QA 95/100; Pages verification pending.
+- [Publication audit](qa/13.A.05-publication-audit.md): 13132 teaching words, 10 SVGs, 50 explained questions, exact release blob 1212d9a1405e6d5bf55f6fd4ac40744bf9e2c9d2.

@@ -108,7 +108,7 @@ Understand cellular metabolism and designed biological systems through pathway r
 - 12.H.01 — **Foundations of Metabolic Engineering and Pathway Regulation:** Metabolic networks, pathway regulation, feedback inhibition, precursor availability, bottlenecks, pathway competition, resource allocation and engineering objectives.
 - 12.H.02 — **Metabolic Flux Analysis and Pathway Optimisation:** Stoichiometric networks, isotope-based flux analysis, flux balance analysis, metabolic control analysis, constraints, theoretical yields and production trade-offs.
 - 12.H.03 — **Metabolic Pathway Engineering and Industrial Cell Factories:** Pathway modification principles, metabolic redirection, expression regulation, cofactor balance, heterologous pathways, systems-level approaches and benign products such as organic acids, amino acids and bioplastics.
-- 12.H.04 — **Synthetic Biology, Biological Parts and Genetic Circuit Design:** Biological parts, devices and systems, modularity, standardisation, orthogonality, promoters, regulatory elements, toggle switches, oscillatory circuits, biosensors and design–build–test–learn concepts.
+- 12.H.04 — **[Synthetic Biology, Biological Parts and Genetic Circuit Design](../synthetic-biology-biological-parts-and-genetic-circuit-design.html):** Biological parts, devices and systems, modularity, standardisation, orthogonality, promoters, regulatory elements, toggle switches, oscillatory circuits, biosensors and design–build–test–learn concepts.
 - 12.H.05 — **Integrated Synthetic Biology Applications and Responsible Biomanufacturing:** Synthetic metabolic pathways, cell-free systems, biological materials, sustainable manufacturing, validation, metabolic burden, genetic stability, containment, bioethics and biosafety.
 
 ## Official syllabus traceability
@@ -293,3 +293,9 @@ Mathematics → engineering properties, balances and transport → biological th
 ## V11 recovery publication — 2026-12-01 — 12.F.03
 - [Membrane-Based Separation and Purification](../membrane-based-separation-and-purification.html) — exact reviewed blob da10620dc65ac56984fd2b4301044830ed0f7251.
 - [QA evidence](qa/12.F.03-publication-audit.md) — internal 95/100 gate; Chromium tests passed; deployment verification pending.
+
+
+## Recovery publication — 2026-12-02 — 12.H.04
+
+- [Synthetic Biology, Biological Parts and Genetic Circuit Design](../synthetic-biology-biological-parts-and-genetic-circuit-design.html) — internal V11 QA 95/100; Pages verification pending.
+- [Publication audit](qa/12.H.04-publication-audit.md): 13319 teaching words, 10 SVGs, 50 explained questions, exact release blob 5bef3bdce84c4e0c526045f8d39a4d16a7daf7f0.

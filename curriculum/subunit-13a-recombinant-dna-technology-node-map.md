@@ -121,3 +121,8 @@ Connect molecular cloning, recombinant expression, functional genetic perturbati
 
 - [In Vitro Mutagenesis, Deletion and Functional Gene Knockout](../in-vitro-mutagenesis-deletion-and-functional-gene-knockout.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/13.A.04-publication-audit.md): exact reviewed source 1998be829eba6f596748120f8c9878d1dc36c2b9; production blob acc5ce5b71f678a813797b2a76bf73e5b48ad65a.
+
+## V11 batch 01 publication — 2026-12-02 — 13.A.02
+
+- [Genomic and cDNA Libraries and Gene Retrieval](../genomic-and-cdna-libraries-and-gene-retrieval.html) — internally reviewed 95/100; saved HTML and browser QA passed; Pages verification pending.
+- [QA evidence](qa/13.A.02-publication-audit.md): production blob 23be147c336364da57d6bfdb370aa7724b3b06c8; tested source ec4be369705d734697815d40e40915e44942c7fc.

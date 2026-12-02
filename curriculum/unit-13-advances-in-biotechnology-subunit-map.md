@@ -28,7 +28,7 @@
 Connect molecular cloning, recombinant expression, functional genetic perturbation, sequencing and gene-expression analysis with the evidence used to evaluate biotechnology applications.
 
 - 13.A.01 — **Foundations of Recombinant DNA and Molecular Cloning:** Restriction enzymes, DNA ligases, cloning concepts, plasmid and other vector features, insert–vector relationships, bacterial and eukaryotic cloning and isolation of specific nucleic acid sequences.
-- 13.A.02 — **Genomic and cDNA Libraries and Gene Retrieval:** Genomic versus cDNA libraries, plasmid, phage, cosmid, BAC and YAC vector classes, representation, library screening principles, nucleic acid hybridisation and sequence-specific retrieval.
+- 13.A.02 — **[Genomic and cDNA Libraries and Gene Retrieval](../genomic-and-cdna-libraries-and-gene-retrieval.html):** Genomic versus cDNA libraries, plasmid, phage, cosmid, BAC and YAC vector classes, representation, library screening principles, nucleic acid hybridisation and sequence-specific retrieval.
 - 13.A.03 — **[Recombinant Protein Expression and Product Characterisation](../recombinant-protein-expression-and-product-characterisation.html):** Bacterial, animal and plant expression systems, regulatory elements, fusion tags, folding, post-translational modifications, product identity and expression versus biological activity.
 - 13.A.04 — **[In Vitro Mutagenesis, Deletion and Functional Gene Knockout](../in-vitro-mutagenesis-deletion-and-functional-gene-knockout.html):** Random and targeted mutation concepts, deletion analysis, bacterial and eukaryotic knockout, knockdown, conditional loss of function, complementation and rescue as evidence of gene function.
 - 13.A.05 — **Genome Editing and Functional Genome Modification:** Conceptual comparison of ZFN, TALEN, CRISPR-associated editing, repair outcomes, base and prime editing, off-target uncertainty, mosaicism, verification and ethical constraints.
@@ -65,7 +65,7 @@ Link plant culture, transformation, agricultural genomics, molecular diagnostics
 
 - 13.D.01 — **Plant Tissue and Cell Culture Biotechnology:** Totipotency, explants, callus, organogenesis, somatic embryogenesis, micropropagation, meristem culture, haploids and doubled haploids, protoplast and somatic hybridisation concepts.
 - 13.D.02 — **Transgenic Plants and Plant Molecular Farming:** Genetic transformation and transgenic plant concepts, Agrobacterium-mediated and physical delivery categories, trait validation, representative GE crop traits, plantibodies and molecular farming.
-- 13.D.03 — **Agricultural Genomics and Expressed Sequence Tags:** Plant genome organisation, sequencing resources, EST development concepts, transcript-derived markers, functional genomics, comparative genomics and crop trait associations.
+- 13.D.03 — **[Agricultural Genomics and Expressed Sequence Tags](../agricultural-genomics-and-expressed-sequence-tags.html):** Plant genome organisation, sequencing resources, EST development concepts, transcript-derived markers, functional genomics, comparative genomics and crop trait associations.
 - 13.D.04 — **[Molecular Diagnosis, Strain Identification and Plant Genotyping](../molecular-diagnosis-strain-identification-and-plant-genotyping.html):** Molecular approaches to crop disease diagnosis and strain identification, RFLP, RAPD, AFLP, SSR and SNP markers, non-gel techniques including SNP arrays, KASP and sequencing-based genotyping.
 - 13.D.05 — **[Germplasm Analysis and Marker-Assisted Breeding](../germplasm-analysis-and-marker-assisted-breeding.html):** Genetic diversity, germplasm characterisation, linkage and QTL prerequisites, marker-assisted selection, marker–trait association, trait improvement and comparison with genomic selection.
 - 13.D.06 — **Foreground and Background Selection, Introgression and Pyramiding:** Marker-assisted backcrossing concepts, foreground and background selection, recombinant selection, linkage drag, introgression, gene pyramiding and multiple-trait selection.
@@ -336,3 +336,13 @@ Molecular tools and evidence → medical applications → animal cell and breedi
 
 - [Integrated Waste Management, Biogas and Biofuels](../integrated-waste-management-biogas-and-biofuels.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/13.F.05-publication-audit.md): exact reviewed source 88d26a82691b987698ce776d0f1ac6872b4d06b9; production blob f10c517e6cad91d997d6f07ee73d3ef8f19e19ea.
+
+## V11 batch 01 publication — 2026-12-02 — 13.D.03
+
+- [Agricultural Genomics and Expressed Sequence Tags](../agricultural-genomics-and-expressed-sequence-tags.html) — internally reviewed 95/100; saved HTML and browser QA passed; Pages verification pending.
+- [QA evidence](qa/13.D.03-publication-audit.md): production blob 066820b8589c97f7f0cbf4acac6f3655a9c8030d; tested source 066820b8589c97f7f0cbf4acac6f3655a9c8030d.
+
+## V11 batch 01 publication — 2026-12-02 — 13.A.02
+
+- [Genomic and cDNA Libraries and Gene Retrieval](../genomic-and-cdna-libraries-and-gene-retrieval.html) — internally reviewed 95/100; saved HTML and browser QA passed; Pages verification pending.
+- [QA evidence](qa/13.A.02-publication-audit.md): production blob 23be147c336364da57d6bfdb370aa7724b3b06c8; tested source ec4be369705d734697815d40e40915e44942c7fc.

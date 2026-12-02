@@ -133,3 +133,8 @@ Link plant culture, transformation, agricultural genomics, molecular diagnostics
 
 - [Germplasm Analysis and Marker-Assisted Breeding](../germplasm-analysis-and-marker-assisted-breeding.html) — existing internally reviewed 95/100 chapter; deployment verification pending.
 - [QA evidence](qa/13.D.05-publication-audit.md): exact reviewed source 8940e68110cc27c483547db71241890ca346c617; production blob 8940e68110cc27c483547db71241890ca346c617.
+
+## V11 batch 01 publication — 2026-12-02 — 13.D.03
+
+- [Agricultural Genomics and Expressed Sequence Tags](../agricultural-genomics-and-expressed-sequence-tags.html) — internally reviewed 95/100; saved HTML and browser QA passed; Pages verification pending.
+- [QA evidence](qa/13.D.03-publication-audit.md): production blob 066820b8589c97f7f0cbf4acac6f3655a9c8030d; tested source 066820b8589c97f7f0cbf4acac6f3655a9c8030d.

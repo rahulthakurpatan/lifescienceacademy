@@ -1,0 +1,74 @@
+name: Temporary V11 12.F.04 checkpoint preparation
+on:
+  push:
+    branches:
+      - draft/12f04-v11-recovery-20261207
+    paths:
+      - .github/workflows/temporary-12f04-checkpoint.yml
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Generate and upload checkpoint blob only
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, subprocess, base64, hashlib, tempfile
+          repo = "rahulthakurpatan/lifescienceacademy"
+          base = "cc9e0c974ee781d069c0fc9548dff417e80e652c"
+          old = "81fb45cf2b72be51b58670abd89f55d4c894ce2b"
+          blob = "67f6a81d7ac07293809fc499b4d4808532ae7cd3"
+          work = "dfd83a7d256e2ad10f1409b30bf5020f3900bfc0"
+          def get(path):
+              return json.loads(subprocess.check_output(["gh","api",f"repos/{repo}/{path}"]))
+          assert get("git/ref/heads/main")["object"]["sha"] == base
+          raw=base64.b64decode(get("git/blobs/"+old)["content"])
+          assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==old
+          j=json.loads(raw)
+          n="12.F.04"
+          title="Adsorption and Chromatographic Purification"
+          path="adsorption-and-chromatographic-purification.html"
+          next_id="12.F.05"
+          next_title="Product Concentration, Crystallisation and Drying"
+          assert not j["quality_hold"] and n not in j["published_node_ids"] and j["published_node_count"]==709
+          qa=dict(node_id=n,title=title,chapter_path=path,chapter_blob_sha=blob,audited_source_blob_sha=blob,original_recovered_blob_sha="5b68a698ad510492be47d434e5fa71dcb6f11ad8",working_branch="draft/12f04-v11-recovery-20261207",working_commit_sha=work,audit_path="curriculum/qa/12.F.04-publication-audit.md",publication_base_sha=base,review_date="2026-12-07",quality_score=95,quality_rubric=dict(scientific_accuracy=19,syllabus_coverage=15,teaching_depth=15,pedagogy=9,scientific_illustrations=9,exam_practice=9,experimental_analytical_reasoning=5,revision_mastery=5,reader_accessibility=4,technical_integrity_seo=5),academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=14174,teaching_paragraphs=133,svg_count=10,table_count=1,question_count=50,part_b_count=22,part_c_count=28,misconception_count=16,active_recall_count=12,reference_count=6,numerical_checks=30,status="published_deployment_verification_pending",review_provenance="Internal scientific and editorial review; 50 keyed option texts checked after shuffling; 30 numerical assertions passed; zero identical normalized teaching paragraphs; internal anchors and SVG accessibility references resolved. Browser/device rendering and external peer review not performed; reference full-text access limited.")
+          def append(a):
+              return sorted(set(a+[n]),key=lambda v:(int(v.split(".")[0]),v.split(".")[1],int(v.split(".")[2])))
+          j["published_node_ids"]=append(j["published_node_ids"])
+          j["published_node_count"]=710
+          j["unit12f_published_node_ids"]=append(j["unit12f_published_node_ids"])
+          j["previous_last_qa"]=j["last_qa"]
+          j["last_qa"]=qa
+          j["qa_history_by_node"][n]=qa
+          j.update(updated_at="2026-12-07",unit=12,status=qa["status"],published=True,node_id=n,title=title,subunit="12.F",topic="Downstream Processing in Biotechnology",slug=path[:-5],url="https://rahulthakurpatan.github.io/lifescienceacademy/"+path,next_pending_node_id=next_id,next_pending_node_title=next_title,main_baseline_sha=base,next_required_action="Verify GitHub Pages deployment and public content")
+          u=j["unit_12"]
+          u["published_node_ids"]=append(u["published_node_ids"])
+          u["published_node_count"]=len(u["published_node_ids"])
+          u["previous_last_qa"]=u["last_qa"]
+          u["last_qa"]=qa
+          u.setdefault("qa_by_node",{})[n]=qa
+          fields=dict(last_published_node_id=n,updated_at="2026-12-07",status=qa["status"],next_pending_node_id=next_id,next_pending_node_title=next_title,complete=False)
+          u.update(fields)
+          sf=u["subunit_12f"]
+          sf["published_node_ids"]=append(sf["published_node_ids"])
+          sf["published_node_count"]=len(sf["published_node_ids"])
+          sf["previous_last_qa"]=sf["last_qa"]
+          sf["last_qa"]=qa
+          sf.update(fields)
+          assert len(j["published_node_ids"])==710 and u["published_node_count"]==37 and sf["published_node_count"]==4
+          content=json.dumps(j,ensure_ascii=False,separators=(",",":"))+"\n"
+          data=content.encode()
+          expect=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+          with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",suffix=".json") as f:
+              json.dump(dict(content=content,encoding="utf-8"),f,ensure_ascii=False)
+              f.flush()
+              result=json.loads(subprocess.check_output(["gh","api","--method","POST",f"repos/{repo}/git/blobs","--input",f.name]))
+          assert result["sha"]==expect
+          print("PROGRESS_BLOB_SHA="+expect)
+          print("COUNTS=710/723,37/48,4/6")
+          PY

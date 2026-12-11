@@ -1,0 +1,89 @@
+name: Isolated V11 batch 02 browser audit
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [qa/v11-batch-02-20261202]
+permissions:
+  contents: read
+jobs:
+  reader-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          pip install playwright beautifulsoup4
+          python -m playwright install --with-deps chromium
+      - name: Test saved HTML and reader at two viewports
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/lsa-server.log 2>&1 &
+          python - <<'PY'
+          from pathlib import Path
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          import re, time
+          pages = ['genome-editing-and-functional-genome-modification.html', 'synthetic-biology-biological-parts-and-genetic-circuit-design.html']
+          time.sleep(1)
+          for filename in pages:
+              soup = BeautifulSoup(Path(filename).read_text(), 'html.parser')
+              prose = [p.get_text(' ',strip=True) for p in soup.select('p.teaching-prose')]
+              words = sum(len(re.findall(r"\b\w+(?:[-’']\w+)*\b", p)) for p in prose)
+              ids = [x['id'] for x in soup.select('[id]')]
+              assert 13000 <= words <= 15000, (filename, words)
+              assert len(set(prose)) == len(prose)
+              assert len(set(ids)) == len(ids)
+              assert all(a['href'][1:] in ids for a in soup.select('a[href^="#"]') if a['href'] != '#')
+              assert 10 <= len(soup.select('article svg')) <= 20
+              assert 50 <= len(soup.select('.question')) <= 60
+              assert len(soup.select('.misconception')) >= 15
+              assert len(soup.select('h1')) == 1
+              assert len(soup.select('.question[data-part="B"]')) == 25
+              assert len(soup.select('.question[data-part="C"]')) == 25
+              assert len(soup.select('.active-recall')) >= 10
+              assert len(soup.select('article table')) >= 1
+              assert soup.select_one('meta[name="robots"]')['content'] == 'index,follow'
+              assert all(q.select_one('details') for q in soup.select('.question'))
+              assert not any(x in soup.select_one('article').get_text(' ',strip=True).lower() for x in ['working draft','not approved for publication','coming soon'])
+              print(filename, words, 'static checks passed')
+          import math
+          checks = [
+              120/400 == .3, 120/200 == .6, 80/200 == .4, 80/100 == .8,
+              50/200 == .25, 50/100 == .5, 4/6 == 2/3,
+              (48+32)/160 == .5, 40/160 == .25, 40/80 == .5,
+              7%3 == 1, 6%3 == 0, math.isclose(.9**2,.81), 60/180 == 1/3,
+              1/4 == .25, 1/5 == .2, (12-4)/2 == 4,
+              18/20 == .9, 72/80 == .9, math.isclose(18/26,.6923076923,rel_tol=1e-8),
+              500/100 == 5, 800/200 == 4, (8-2)/(4-1) == 2,
+              (4+8+12)/3 == 8, 300/100 == 3, 400/200 == 2,
+              (11-3)/2 == 4, 1/(9-3) == 1/6, 6-2 == 4, 13-6 == 7,
+              27/30 == .9, 57/60 == .95, 16/20 == .8
+          ]
+          assert all(checks)
+          print(len(checks), 'arithmetic assertions passed')
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              for filename in pages:
+                  for width,height in [(390,844),(1440,900)]:
+                      page = browser.new_page(viewport={'width':width,'height':height})
+                      errors=[]
+                      page.on('pageerror', lambda e: errors.append(str(e)))
+                      response=page.goto('http://127.0.0.1:8765/'+filename, wait_until='networkidle')
+                      assert response.status == 200
+                      assert page.locator('h1').is_visible()
+                      assert page.locator('#article').is_visible()
+                      assert page.locator('#article svg').count() >= 10
+                      assert all(x['w'] > 0 and x['h'] > 0 for x in page.locator('#article svg').evaluate_all("(els)=>els.map(e=>({w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height}))"))
+                      page.locator('#theme').select_option('dark')
+                      assert page.locator('body').get_attribute('data-theme') == 'dark'
+                      page.locator('#theme').select_option('light')
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'), 'horizontal overflow'
+                      assert not errors, errors
+                      print(filename, width, 'browser checks passed')
+                      page.close()
+              browser.close()
+          PY

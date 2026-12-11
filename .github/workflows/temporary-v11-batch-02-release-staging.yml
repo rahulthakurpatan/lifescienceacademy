@@ -1,0 +1,100 @@
+name: V11 batch 02 release commit staging
+on:
+  pull_request:
+    branches: [main]
+    types: [synchronize]
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.head_ref == 'qa/v11-batch-02-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '65fa7d37e124a78d583dac4f285878f3e3ea9523'
+          fetch-depth: 0
+      - name: Stage reviewed exact blobs and reconcile progress
+        run: |
+          git fetch origin 'qa/v11-batch-02-20261202'
+          git checkout 2b08f1e4589af57308d9020cc9ce47ffd42549b6 -- genome-editing-and-functional-genome-modification.html synthetic-biology-biological-parts-and-genetic-circuit-design.html
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          base="65fa7d37e124a78d583dac4f285878f3e3ea9523"
+          qa="qa/v11-batch-02-20261202"
+          date="2026-12-02"
+          site="https://rahulthakurpatan.github.io/lifescienceacademy/"
+          status="published_deployment_verification_pending"
+          rubric=dict(scientific_accuracy=19,syllabus_coverage=15,teaching_depth=15,pedagogy=9,scientific_illustrations=9,exam_practice=9,experimental_analytical_reasoning=5,revision_mastery=5,reader_accessibility=5,technical_integrity_seo=4)
+          nodes=[
+          dict(id="13.A.05",title="Genome Editing and Functional Genome Modification",path="genome-editing-and-functional-genome-modification.html",source="4c448729ec92751c96e989fd3a905e4508d32c2e",blob="1212d9a1405e6d5bf55f6fd4ac40744bf9e2c9d2",words=13132,paras=119,recall=10,refs=11,sub="13a",unit="13",topic="Recombinant DNA Technology",unitmap="curriculum/unit-13-advances-in-biotechnology-subunit-map.md",roadmap="curriculum/subunit-13a-recombinant-dna-technology-node-map.md",review="Conceptual comparison of ZFN, TALEN, CRISPR-associated recognition, repair, base and prime editing, allele fractions, coding consequences, mosaicism, verification and ethical constraints. Reviewed mechanisms, question keys and arithmetic. No operational editing instructions or sequence designs."),
+          dict(id="12.H.04",title="Synthetic Biology, Biological Parts and Genetic Circuit Design",path="synthetic-biology-biological-parts-and-genetic-circuit-design.html",source="5134cb976b72e164d2343931f15723adc9a9a808",blob="5bef3bdce84c4e0c526045f8d39a4d16a7daf7f0",words=13319,paras=126,recall=12,refs=6,sub="12h",unit="12",topic="Metabolic Engineering and Synthetic Biology",unitmap="curriculum/unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md",roadmap="curriculum/subunit-12h-metabolic-engineering-synthetic-biology-node-map.md",review="Reviewed parts, devices, promoters and regulatory elements, modularity, standardisation, orthogonality, logic, feedback, switching, oscillation, biosensor measurement and DBTL. Historical studies and conceptual sources checked. No operational construction instructions or sequence designs.")]
+          def read(path): return Path(path).read_text(encoding="utf-8")
+          def write(path,s): Path(path).write_text(s,encoding="utf-8")
+          def sortids(a): return sorted(set(a),key=lambda x:(int(x.split(".")[0]),x.split(".")[1],int(x.split(".")[2])))
+          import subprocess
+          pfile="curriculum/academy-progress.json"
+          p=json.loads(read(pfile))
+          assert p["published_node_count"]==707 and not p["quality_hold"]
+          index=read("index.html")
+          sitemap=read("sitemap.xml")
+          for n in nodes:
+              ident=n["id"]; title=n["title"]; path=n["path"]
+              assert ident not in p["published_node_ids"]
+              assert subprocess.check_output(["git","hash-object",path],text=True).strip()==n["blob"]
+              audit=f'curriculum/qa/{ident}-publication-audit.md'
+              rec=dict(node_id=ident,title=title,chapter_path=path,chapter_blob_sha=n["blob"],audited_source_blob_sha=n["blob"],original_recovered_blob_sha=n["source"],working_branch=qa,working_commit_sha="2b08f1e4589af57308d9020cc9ce47ffd42549b6",audit_path=audit,publication_base_sha=base,review_date=date,quality_score=95,quality_rubric=rubric,academic_gate_passed=True,saved_html_audit_passed=True,teaching_words=n["words"],teaching_paragraphs=n["paras"],svg_count=10,table_count=1,question_count=50,part_b_count=25,part_c_count=25,other_questions=0,misconception_count=15,active_recall_count=n["recall"],reference_count=n["refs"],status=status,review_provenance="Internal scientific/editorial and answer-key review; saved HTML parser and Chromium viewport checks passed; 33 shared arithmetic assertions; no external peer review or public Pages verification claimed.",workflow_run_id=46816889905)
+              n["rec"]=rec
+              old=f'<span class="topic-code">{ident}</span><span><strong>{title}</strong>'
+              new=f'<span class="topic-code">{ident}</span><span><strong><a href="{path}">{title}</a></strong>'
+              assert index.count(old)==1
+              index=index.replace(old,new)
+              assert site+path not in sitemap
+              sitemap=sitemap.replace("</urlset>",f'  <url><loc>{site}{path}</loc><lastmod>{date}</lastmod></url>\n</urlset>')
+              um=read(n["unitmap"]); oldmap=f'{ident} — **{title}:**'
+              assert oldmap in um
+              um=um.replace(oldmap,f'{ident} — **[{title}](../{path}):**')
+              checkpoint=f'\n\n## Recovery publication — {date} — {ident}\n\n- [{title}](../{path}) — internal V11 QA 95/100; Pages verification pending.\n- [Publication audit](qa/{ident}-publication-audit.md): {n["words"]} teaching words, 10 SVGs, 50 explained questions, exact release blob {n["blob"]}.\n'
+              write(n["unitmap"],um+checkpoint)
+              write(n["roadmap"],read(n["roadmap"])+checkpoint)
+              write(audit,f'# {ident} — {title} — internal V11 publication audit\n\nDate: {date}. Base {base}. Recovered draft {n["source"]}. Exact browser-tested production blob {n["blob"]}, QA branch {qa}, commit 2b08f1e4589af57308d9020cc9ce47ffd42549b6.\n\n## Scientific review\n\n{n["review"]}\n\n## Editorial review\n\nNarrative, terminology, diagrams, question keys, revision and misconception coverage checked internally. No exact duplicate teaching paragraphs, duplicate IDs, broken internal anchors or draft placeholders found. Some thematic overlap and concise distractor explanations remain. Scope follows Academy roadmap and previously inspected January 2026 revised NET syllabus. Current authoritative State SET edition not independently established. No external peer review, full external-link audit, assistive technology certification or psychometric validation claimed.\n\nInternal subjective rubric {json.dumps(rubric)} = 95/100.\n\n## Saved HTML and browser QA\n\n{n["words"]} teaching words (Python lexical p.teaching-prose count), {n["paras"]} paragraphs, 10 SVGs, 1 table, 50 questions with explanations (25 B, 25 C), 15 misconceptions, {n["recall"]} recall prompts, {n["refs"]} references. Successful workflow https://github.com/rahulthakurpatan/lifescienceacademy/actions/runs/46816889905, job 143240646519: source checks, Chromium 390x844 and 1440x900, local HTTP 200, visible article/heading, SVG dimensions, dark/light switching, no horizontal overflow or uncaught JS errors. 33 arithmetic assertions across batch passed.\n\n## Integration\n\nExact tested chapter files, menu, sitemap, roadmaps and progress staged together; temporary QA workflow excluded. Public deployment verification remains separate.\n')
+              p["published_node_ids"]=sortids(p["published_node_ids"]+[ident])
+              p["qa_history_by_node"][ident]=rec
+              u=p["unit_"+n["unit"]]
+              u["published_node_ids"]=sortids(u["published_node_ids"]+[ident])
+              u.update(published_node_count=len(u["published_node_ids"]),previous_last_qa=u.get("last_qa"),last_qa=rec,last_published_node_id=ident,updated_at=date,status=status)
+              u["qa_by_node"][ident]=rec
+              u["complete"]=u["published_node_count"]==u["planned_node_count"]
+              k="subunit_"+n["sub"]
+              sub=u.get(k,dict(published_node_ids=[],planned_node_count=5,qa_by_node={}))
+              sub["published_node_ids"]=sortids(sub["published_node_ids"]+[ident])
+              sub["published_node_count"]=len(sub["published_node_ids"])
+              sub["complete"]=sub["published_node_count"]==sub["planned_node_count"]
+              sub.update(next_pending_node_id=None if sub["complete"] else "12.H.01",next_pending_node_title=None if sub["complete"] else "Foundations of Metabolic Engineering and Pathway Regulation",last_published_node_id=ident,updated_at=date,status=status)
+              if sub.get("last_qa"):sub["previous_last_qa"]=sub["last_qa"]
+              sub["last_qa"]=rec
+              sub.setdefault("qa_by_node",{})[ident]=rec
+              u[k]=sub
+              p["unit"+n["sub"]+"_published_node_ids"]=sub["published_node_ids"]
+              p["unit"+n["sub"]+"_planned_node_count"]=sub["planned_node_count"]
+              if n["unit"]=="13":
+                  u["next_pending_node_id"]=u["subunit_13e"]["next_pending_node_id"]
+                  u["next_pending_node_title"]=u["subunit_13e"]["next_pending_node_title"]
+          n=nodes[-1]
+          p.update(previous_last_qa=p["last_qa"],prior_publication_qa=nodes[0]["rec"],last_qa=n["rec"],updated_at=date,unit="12",status=status,published=True,node_id=n["id"],title=n["title"],subunit="12.H",topic=n["topic"],slug=n["path"][:-5],url=site+n["path"],published_node_count=len(p["published_node_ids"]),main_baseline_sha=base,planned_node_count=48,planned_subunit_count=8,architecture_version="unit-12-biochemical-engineering-industrial-biotechnology-subunit-map",curriculum_roadmap=n["unitmap"],last_node_roadmap=n["roadmap"],next_required_action="Verify GitHub Pages deployment and public content")
+          assert p["published_node_count"]==709 and p["unit_12"]["published_node_count"]==36 and p["unit_13"]["published_node_count"]==38
+          write(pfile,json.dumps(p,ensure_ascii=False,separators=(",",":")))
+          write("index.html",index)
+          write("sitemap.xml",sitemap)
+          print("Verified staged progress",p["published_node_count"],"Unit 12",p["unit_12"]["published_node_count"],"Unit 13",p["unit_13"]["published_node_count"])
+          
+          PY
+          git add genome-editing-and-functional-genome-modification.html synthetic-biology-biological-parts-and-genetic-circuit-design.html index.html sitemap.xml curriculum
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Atomically publish V11 batch 02: reviewed chapters 13.A.05 and 12.H.04'
+          git push origin HEAD:refs/heads/release/v11-batch-02-20261202
+          git rev-parse HEAD

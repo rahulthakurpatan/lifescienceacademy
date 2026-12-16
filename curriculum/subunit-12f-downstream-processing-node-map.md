@@ -11,7 +11,7 @@
 
 Understand biological product recovery from biomass separation and cellular disruption through isolation, purification, concentration, drying and integrated recovery evaluation.
 
-**Planned nodes:** 6. See [Unit 12 master map](unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md) for full syllabus traceability.
+**Active curriculum nodes:** 4 developed chapters. See [Unit 12 master map](unit-12-biochemical-engineering-industrial-biotechnology-subunit-map.md) for full syllabus traceability.
 
 ## Node contracts
 
@@ -53,27 +53,7 @@ Understand biological product recovery from biomass separation and cellular disr
 
 **Evidence and reasoning:** Interpret illustrative chromatograms and adsorption curves, calculate resolution and compare purification modes.
 
-**Progression:** Build on 12.F.03. Prepare 12.F.05.
-
-### 12.F.05 — Product Concentration, Crystallisation and Drying
-
-**Student-facing description:** Evaporation, concentration, crystallisation, moisture removal, drying kinetics, spray, freeze and fluidised-bed drying, stability and formulation.
-
-**Core scope:** Solvent removal and concentration balances, supersaturation and crystallisation concepts, wet/dry moisture bases, drying-rate stages, comparison of spray/freeze/fluidised-bed technologies, heat-sensitive product considerations, product formulation and quality attributes.
-
-**Evidence and reasoning:** Interpret moisture-loss and drying-rate curves and calculate simple concentration and moisture balances.
-
-**Progression:** Build on 12.F.04. Prepare 12.F.06.
-
-### 12.F.06 — Integrated Downstream Process Design and Recovery Analysis
-
-**Student-facing description:** Select and sequence separation operations using flow sheets, mass balance, percentage recovery, purification fold, specific activity, cumulative yield, purity, quality and economics.
-
-**Core scope:** Product attributes and unit-operation sequence, mass and activity balances, total versus specific activity, step and cumulative yield, purification fold and purity, cost and waste trade-offs, integrated conceptual flow sheets for benign products.
-
-**Evidence and reasoning:** Complete a hypothetical purification table, compare alternative sequences and explain purity/recovery trade-offs.
-
-**Progression:** Build on 12.F.05. Bridge to subunit 12.G.
+**Progression:** Build on 12.F.03. This completes the currently active downstream-processing sequence.
 
 ## Syllabus topic mapping
 
@@ -83,8 +63,6 @@ Understand biological product recovery from biomass separation and cellular disr
 | Salt/solvent precipitation; solvent, aqueous two-phase and supercritical extraction | 12.F.02 |
 | Membrane purification | 12.F.03 |
 | Adsorption and chromatography | 12.F.04 |
-| Drying | 12.F.05 |
-| Integrated recovery (supporting application) | 12.F.06 |
 
 ## Editorial and progression contract
 

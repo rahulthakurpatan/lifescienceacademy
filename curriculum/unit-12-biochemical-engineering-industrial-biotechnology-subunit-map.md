@@ -3,11 +3,11 @@
 ## Sources and scope
 
 - Official revised CSIR–UGC–DBT NET Life Sciences & Biotechnology syllabus, printed page 13, Unit 12: https://www.csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20260121115025355Merged_Syllabus_CSIR-DBT_21Jan2026.pdf
-- All eight official headings and explicit topic groups were checked against page 13. Section H is a broad heading without prescribed microtopics; the five nodes are the approved Academy instructional subdivision.
+- The official syllabus headings and explicit topic groups were checked against page 13. This active map lists only developed chapters; unfinished node entries are not included.
 - The older CSIR Life Sciences syllabus and MP SET have no equivalent standalone biochemical-engineering unit; related applied biology and method topics are connected through relevant units rather than claimed as a separate legacy match.
 - Reference starting points for future lessons: Doran, Bioprocess Engineering Principles; Shuler, Kargi and DeLisa, Bioprocess Engineering: Basic Concepts; Stanbury, Whitaker and Hall, Principles of Fermentation Technology; Bailey and Ollis, Biochemical Engineering Fundamentals; NPTEL (https://nptel.ac.in/); standard engineering mathematics and transport texts. Verify specific formulas, assumptions, reference details, and applicable standards during full lesson development.
 
-## Approved architecture — 8 subunits, 48 planned learning nodes
+## Active curriculum — 7 subunits, 37 developed learning nodes
 
 | Subunit | Title | Nodes | Roadmap |
 |---|---|---:|---|
@@ -16,10 +16,9 @@
 | 12.C | Thermodynamics in Biological Systems | 6 | [Node contracts](subunit-12c-thermodynamics-biological-systems-node-map.md) |
 | 12.D | Bioprocess Engineering and Technology | 8 | [Node contracts](subunit-12d-bioprocess-engineering-technology-node-map.md) |
 | 12.E | Enzymes and Microbial Technology | 6 | [Node contracts](subunit-12e-enzymes-microbial-technology-node-map.md) |
-| 12.F | Downstream Processing in Biotechnology | 6 | [Node contracts](subunit-12f-downstream-processing-node-map.md) |
-| 12.G | Bioprocess Plant Design | 5 | [Node contracts](subunit-12g-bioprocess-plant-design-node-map.md) |
-| 12.H | Metabolic Engineering and Synthetic Biology | 5 | [Node contracts](subunit-12h-metabolic-engineering-synthetic-biology-node-map.md) |
-| Total | | 48 | |
+| 12.F | Downstream Processing in Biotechnology | 4 | [Node contracts](subunit-12f-downstream-processing-node-map.md) |
+| 12.H | Metabolic Engineering and Synthetic Biology | 1 | [Node contracts](subunit-12h-metabolic-engineering-synthetic-biology-node-map.md) |
+| Total | | 37 | |
 
 ## Subunit descriptions and learning sequences
 
@@ -88,28 +87,12 @@ Understand biological product recovery from biomass separation and cellular disr
 - 12.F.02 — **[Product Isolation by Precipitation and Extraction](../product-isolation-by-precipitation-and-extraction.html):** Salting-in/out, ammonium sulfate, isoelectric and solvent precipitation, partition coefficients, liquid–liquid, aqueous two-phase and supercritical extraction.
 - 12.F.03 — **[Membrane-Based Separation and Purification](../membrane-based-separation-and-purification.html):** Microfiltration, ultrafiltration, nanofiltration, reverse osmosis, dialysis, diafiltration, molecular-weight cut-off, flux, rejection, concentration polarisation and fouling.
 - 12.F.04 — **Adsorption and Chromatographic Purification:** Adsorption isotherms, ion exchange, affinity, size exclusion, hydrophobic interaction and reverse-phase chromatography, capacity, breakthrough and resolution.
-- 12.F.05 — **Product Concentration, Crystallisation and Drying:** Evaporation, concentration, crystallisation, moisture removal, drying kinetics, spray, freeze and fluidised-bed drying, stability and formulation.
-- 12.F.06 — **Integrated Downstream Process Design and Recovery Analysis:** Select and sequence separation operations using flow sheets, mass balance, percentage recovery, purification fold, specific activity, cumulative yield, purity, quality and economics.
-
-### 12.G — Bioprocess Plant Design
-
-Integrate production requirements, equipment selection, flow sheets, scale-up and scale-down, and safe, economically sustainable plant operation.
-
-- 12.G.01 — **Fundamentals of Bioprocess Plant Design and Process Flow Sheets:** Design basis, production capacity, process selection, block and process flow diagrams, piping and instrumentation concepts and integrated balances.
-- 12.G.02 — **Bioprocess Equipment Selection and Engineering Specifications:** Bioreactors, tanks, pumps, compressors, heat exchangers, filters, centrifuges, membranes, columns, dryers, materials, sizing and utilities.
-- 12.G.03 — **Bioreactor Scale-Up and Scale-Down Principles:** Laboratory, pilot and industrial scales, geometric similarity, dimensionless numbers, power per volume, tip speed, mixing and oxygen transfer criteria, gradients and scale-down models.
-- 12.G.04 — **Scale-Up of Downstream Processing and Integrated Operations:** Industrial centrifugation and filtration, membrane area, column scale-up, residence time, drying, recovery, bottlenecks and upstream–downstream coordination.
-- 12.G.05 — **Plant Layout, Process Control, Safety and Economic Evaluation:** Facility layout, utilities, sensors, process instrumentation, feedback and PID concepts, GMP, quality assurance, biosafety, waste management, investment, costs and feasibility.
 
 ### 12.H — Metabolic Engineering and Synthetic Biology
 
 Understand cellular metabolism and designed biological systems through pathway regulation, flux analysis, synthetic circuits, industrial biosynthesis and responsible applications.
 
-- 12.H.01 — **Foundations of Metabolic Engineering and Pathway Regulation:** Metabolic networks, pathway regulation, feedback inhibition, precursor availability, bottlenecks, pathway competition, resource allocation and engineering objectives.
-- 12.H.02 — **Metabolic Flux Analysis and Pathway Optimisation:** Stoichiometric networks, isotope-based flux analysis, flux balance analysis, metabolic control analysis, constraints, theoretical yields and production trade-offs.
-- 12.H.03 — **Metabolic Pathway Engineering and Industrial Cell Factories:** Pathway modification principles, metabolic redirection, expression regulation, cofactor balance, heterologous pathways, systems-level approaches and benign products such as organic acids, amino acids and bioplastics.
 - 12.H.04 — **[Synthetic Biology, Biological Parts and Genetic Circuit Design](../synthetic-biology-biological-parts-and-genetic-circuit-design.html):** Biological parts, devices and systems, modularity, standardisation, orthogonality, promoters, regulatory elements, toggle switches, oscillatory circuits, biosensors and design–build–test–learn concepts.
-- 12.H.05 — **Integrated Synthetic Biology Applications and Responsible Biomanufacturing:** Synthetic metabolic pathways, cell-free systems, biological materials, sustainable manufacturing, validation, metabolic burden, genetic stability, containment, bioethics and biosafety.
 
 ## Official syllabus traceability
 
@@ -149,15 +132,8 @@ Understand cellular metabolism and designed biological systems through pathway r
 | Salt/solvent precipitation; solvent, aqueous two-phase and supercritical extraction | 12.F.02 |
 | Membrane purification | 12.F.03 |
 | Adsorption and chromatography | 12.F.04 |
-| Drying | 12.F.05 |
-| Integrated recovery (supporting application) | 12.F.06 |
-| General design and flow sheets | 12.G.01 |
-| Equipment selection and specifications | 12.G.02 |
-| Scale-up and scale-down | 12.G.03 |
-| Downstream scale-up | 12.G.04 |
-| Integrated plant control and feasibility (supporting application) | 12.G.05 |
-| Metabolic engineering | 12.H.01–03 |
-| Synthetic biology | 12.H.04–05 |
+| Metabolic engineering concepts supporting the developed chapter | 12.H.04 |
+| Synthetic biology | 12.H.04 |
 
 ## Quantitative learning map
 
@@ -168,11 +144,10 @@ Understand cellular metabolism and designed biological systems through pathway r
 | Reynolds number, heat transfer, Fick's law | 12.B.04–06 |
 | Entropy production, reaction coupling and electrochemical energy | 12.C.03–05 |
 | Growth models, reactor balances, yield and oxygen transfer concepts | 12.D.01–06 |
-| Process economics | 12.D.08, 12.G.05 |
+| Process economics | 12.D.08 |
 | Immobilised catalyst kinetics, Thiele modulus and effectiveness | 12.E.05–06 |
-| Partition, membrane flux, resolution, purification and recovery | 12.F.02–06 |
-| Conceptual equipment scaling and throughput | 12.G.02–04 |
-| Abstract metabolic flux and circuit models | 12.H.02, 12.H.04 |
+| Partition, membrane flux and purification | 12.F.02–04 |
+| Abstract biological circuit models | 12.H.04 |
 
 ## Learning progression
 

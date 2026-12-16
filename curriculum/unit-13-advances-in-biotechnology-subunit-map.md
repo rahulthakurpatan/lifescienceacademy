@@ -9,7 +9,7 @@
 - Future lesson reference starting points: Alberts et al., Molecular Biology of the Cell; Brown, Gene Cloning and DNA Analysis; Glick et al., Molecular Biotechnology; FAO (https://www.fao.org/); WHO (https://www.who.int/); NCBI (https://www.ncbi.nlm.nih.gov/).
 - Verify individual scientific claims, tool capabilities and dated regulatory/ethical requirements during full lesson development. This is a curriculum map, not a validated laboratory protocol, legal determination or clinical recommendation.
 
-## Architecture — 6 official subunits, 40 planned learning nodes
+## Active curriculum — 6 subunits, 38 developed learning nodes
 
 | Subunit | Title | Nodes | Detailed roadmap |
 |---|---|---:|---|
@@ -17,7 +17,7 @@
 | 13.B | Medical Biotechnology | 8 | [Node contracts](subunit-13b-medical-biotechnology-node-map.md) |
 | 13.C | Animal Biotechnology | 6 | [Node contracts](subunit-13c-animal-biotechnology-node-map.md) |
 | 13.D | Agriculture Biotechnology | 7 | [Node contracts](subunit-13d-agriculture-biotechnology-node-map.md) |
-| 13.E | Marine Biotechnology | 6 | [Node contracts](subunit-13e-marine-biotechnology-node-map.md) |
+| 13.E | Marine Biotechnology | 4 | [Node contracts](subunit-13e-marine-biotechnology-node-map.md) |
 | 13.F | Environmental Biotechnology | 6 | [Node contracts](subunit-13f-environmental-biotechnology-node-map.md) |
 | Total | | 40 | |
 
@@ -75,9 +75,7 @@ Link plant culture, transformation, agricultural genomics, molecular diagnostics
 
 Connect oceanographic conditions and marine biological diversity with resource assessment, microbial functions, seafood quality, bioactive compounds and marine protection.
 
-- 13.E.01 — **Oceanography and Marine Environmental Foundations:** Physical, chemical and biological oceanography, salinity, temperature, pressure, currents, tides, stratification, upwelling, dissolved oxygen and marine ecological zones.
 - 13.E.02 — **[Marine Organisms, Biology and Behaviour](../marine-organisms-biology-and-behaviour.html):** Plankton, nekton and benthos, algae, marine invertebrates, fishes and representative marine mammals, adaptation, reproduction, movement and behaviour.
-- 13.E.03 — **Marine Resource Assessment and Population Protection:** Marine bioresources, biodiversity uses, fish-stock concepts, abundance and population assessment, sampling, sustainable harvest, habitat protection and marine conservation.
 - 13.E.04 — **[Marine Microbiology and Microbial Metabolites](../marine-microbiology-and-microbial-metabolites.html):** Marine microbial diversity, microbial loop, nutrient cycling, symbiosis, extremophile adaptations, microbial metabolites, enzymes and bioresource discovery.
 - 13.E.05 — **[Seafood Microbiology and Marine Pharmacology](../seafood-microbiology-and-marine-pharmacology.html):** Seafood spoilage, foodborne hazards, quality indicators and safety principles, marine natural products, pharmacological discovery, bioactivity and evidence limitations.
 - 13.E.06 — **[Marine Biofilms, Biofouling and Biocorrosion](../marine-biofilms-biofouling-and-biocorrosion.html):** Biofilm formation concepts, surface colonisation, macrofouling, microbially influenced corrosion, environmental and economic effects and sustainable prevention approaches.
@@ -146,9 +144,7 @@ Apply biological principles to wastewater, pollution control, resource recovery,
 
 | Topic group | Assigned nodes |
 |---|---|
-| Oceanography | 13.E.01 |
 | Marine organisms, biology and behaviour | 13.E.02 |
-| Resource assessment, population study and protection | 13.E.03 |
 | Marine microbes and metabolites | 13.E.04 |
 | Seafood microbiology and marine pharmacology | 13.E.05 |
 | Fouling, corrosion and biofilms | 13.E.06 |
@@ -172,7 +168,7 @@ Apply biological principles to wastewater, pollution control, resource recovery,
 | B — immunology, vaccines, diagnostics and animal/plant culture | 13.B.01–03; 13.C.01; 13.D.01 |
 | C — transgenic animals/plants, diagnosis and strain identification | 13.C.03,06; 13.D.02,04 |
 | D — genomics in health/agriculture and gene therapy | 13.B.04; 13.D.03–06 |
-| E — bioresources and biodiversity uses | 10.F.01, 10.G.01; 13.E.03–05; 13.F.04–06 |
+| E — bioresources and biodiversity uses | 10.F.01, 10.G.01; 13.E.04–05; 13.F.04–06 |
 | F — plant and animal breeding and marker-assisted selection | 13.C.04; 13.D.05–06 |
 | G — bioremediation and phytoremediation | 13.F.02–03 |
 | H — biosensors | 13.B.08 |

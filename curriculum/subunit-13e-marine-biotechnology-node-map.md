@@ -13,19 +13,9 @@
 
 Connect oceanographic conditions and marine biological diversity with resource assessment, microbial functions, seafood quality, bioactive compounds and marine protection.
 
-**Planned nodes:** 6. See [master map](unit-13-advances-in-biotechnology-subunit-map.md) for syllabus and legacy traceability.
+**Active curriculum nodes:** 4 developed chapters. See [master map](unit-13-advances-in-biotechnology-subunit-map.md) for syllabus and legacy traceability.
 
 ## Node contracts
-
-### 13.E.01 — Oceanography and Marine Environmental Foundations
-
-**Student-facing description:** Physical, chemical and biological oceanography, salinity, temperature, pressure, currents, tides, stratification, upwelling, dissolved oxygen and marine ecological zones.
-
-**Core scope:** Develop each concept in the description as an internal section, beginning with definitions and prerequisites, then mechanism or measurement principle, comparison, applications, controls, assumptions and limitations. Connect the topics using a representative benign example and evidence appropriate to the node.
-
-**Evidence and reasoning:** Interpret ocean profiles and relate physical gradients to marine productivity.
-
-**Progression:** Build on preceding relevant units and the subunit's prerequisite concepts. Prepare 13.E.02.
 
 ### 13.E.02 — [Marine Organisms, Biology and Behaviour](../marine-organisms-biology-and-behaviour.html)
 
@@ -35,17 +25,7 @@ Connect oceanographic conditions and marine biological diversity with resource a
 
 **Evidence and reasoning:** Compare life strategies and habitat associations using representative species and ecological observations.
 
-**Progression:** Build on 13.E.01. Prepare 13.E.03.
-
-### 13.E.03 — Marine Resource Assessment and Population Protection
-
-**Student-facing description:** Marine bioresources, biodiversity uses, fish-stock concepts, abundance and population assessment, sampling, sustainable harvest, habitat protection and marine conservation.
-
-**Core scope:** Develop each concept in the description as an internal section, beginning with definitions and prerequisites, then mechanism or measurement principle, comparison, applications, controls, assumptions and limitations. Connect the topics using a representative benign example and evidence appropriate to the node.
-
-**Evidence and reasoning:** Interpret simplified stock and survey data, distinguish abundance indices from absolute estimates and assess management uncertainty.
-
-**Progression:** Build on 13.E.02. Prepare 13.E.04.
+**Progression:** Build on preceding relevant units. Prepare 13.E.04.
 
 ### 13.E.04 — [Marine Microbiology and Microbial Metabolites](../marine-microbiology-and-microbial-metabolites.html)
 
@@ -55,7 +35,7 @@ Connect oceanographic conditions and marine biological diversity with resource a
 
 **Evidence and reasoning:** Interpret ecological and metabolite evidence and compare marine microbial functions without cultivation instructions.
 
-**Progression:** Build on 13.E.03. Prepare 13.E.05.
+**Progression:** Build on 13.E.02. Prepare 13.E.05.
 
 ### 13.E.05 — [Seafood Microbiology and Marine Pharmacology](../seafood-microbiology-and-marine-pharmacology.html)
 
@@ -81,9 +61,7 @@ Connect oceanographic conditions and marine biological diversity with resource a
 
 | Topic group | Assigned nodes |
 |---|---|
-| Oceanography | 13.E.01 |
 | Marine organisms, biology and behaviour | 13.E.02 |
-| Resource assessment, population study and protection | 13.E.03 |
 | Marine microbes and metabolites | 13.E.04 |
 | Seafood microbiology and marine pharmacology | 13.E.05 |
 | Fouling, corrosion and biofilms | 13.E.06 |
